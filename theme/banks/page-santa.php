@@ -153,11 +153,18 @@ $b_terms = array(
 			</h2>
 			<p class="sx-slots__note">We only take <?php echo esc_html( $b_total ); ?> builds at this price, so every one gets our full attention. A ticket is stamped the moment someone claims it.</p>
 		</div>
+		<div class="sx-slots__board">
 		<ol class="sx-tickets">
-			<?php for ( $b_i = 0; $b_i < $b_total; $b_i++ ) : ?>
-				<li class="sx-ticket<?php echo esc_attr( $b_i < $b_total - $b_left ? ' is-taken' : '' ); ?>"><span class="sx-ticket__no"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><span class="sx-ticket__state"><?php echo $b_i < $b_total - $b_left ? 'Taken' : 'Open'; ?></span></li>
+			<?php
+			for ( $b_i = 0; $b_i < $b_total; $b_i++ ) :
+				$b_taken = $b_i < $b_total - $b_left;
+				$b_no    = sprintf( '%02d', $b_i + 1 );
+				?>
+				<li><a class="sx-ticket<?php echo esc_attr( $b_taken ? ' is-taken' : ( $b_i === $b_total - $b_left ? ' is-next' : '' ) ); ?>" href="#build" data-ticket="<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo $b_taken ? ' aria-disabled="true" tabindex="-1"' : ''; ?> aria-label="<?php echo esc_attr( 'Ticket ' . $b_no . ( $b_taken ? ', taken' : ', open. Claim it' ) ); ?>"><span class="sx-ticket__no"><?php echo esc_html( $b_no ); ?></span><span class="sx-ticket__state"><?php echo $b_taken ? 'Taken' : ( $b_i === $b_total - $b_left ? 'Next' : 'Open' ); ?></span></a></li>
 			<?php endfor; ?>
 		</ol>
+		<p class="sx-slots__hint">Tap an open ticket to claim it. Tickets go out in order, so you get the next free one.</p>
+		</div>
 	</div>
 </section>
 <?php endif; ?>
@@ -167,25 +174,37 @@ $b_terms = array(
 		<header class="sx-head sx-head--center" data-reveal>
 			<p class="sx-kicker sx-kicker--light"><span>Half price, full finish</span></p>
 			<h2 class="sx-h2" data-split>Same team. Same care. Just half the price.</h2>
-			<p class="sx-sub">Real sites we’ve built for real clients. Yours gets the same attention.</p>
+			<p class="sx-sub">Real sites we’ve built for real clients. Tap a name to look around.</p>
 		</header>
-		<ul class="sx-deck">
-			<?php
-			$b_sites = array(
-				array( 'kuupsy', 'Kuupsy', 'Fashion' ),
-				array( 'bimbomesele', 'Dr. Bimbo Mesele', 'Coaching' ),
-				array( '1904solutions', '1904 Solutions', 'Car wash and cafe' ),
-				array( 'peakstonelaw', 'Peakstone Law', 'Law firm' ),
-				array( '67bc', 'Studio67 Academy', 'Film school' ),
-			);
-			foreach ( $b_sites as $b_s ) :
-				?>
-				<li class="sx-card">
-					<div class="sx-card__phone"><img src="<?php echo esc_url( $b_img . 'site-' . $b_s[0] . '.webp' ); ?>" width="360" height="612" alt="<?php echo esc_attr( 'The ' . $b_s[1] . ' website on a phone' ); ?>" loading="lazy" decoding="async"></div>
-					<p class="sx-card__tag"><strong><?php echo esc_html( $b_s[1] ); ?></strong><span><?php echo esc_html( $b_s[2] ); ?></span></p>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+		<?php
+		$b_sites = array(
+			array( 'kuupsy', 'Kuupsy', 'Fashion house', 'kuupsy.com', 'Bridal and couture collections, with consultations booked online.' ),
+			array( 'bimbomesele', 'Dr. Bimbo Mesele', 'Coaching', 'bimbomesele.com', 'A personal brand with coaching, speaking and books in one place.' ),
+			array( '1904solutions', '1904 Solutions', 'Car wash, cafe and farm', '1904solutions.com', 'Four businesses under one roof, each with its own way in.' ),
+			array( 'peakstonelaw', 'Peakstone Law', 'Law firm, Canada', 'peakstonelaw.ca', 'A Calgary law firm, with its services and a consultation one click away.' ),
+			array( '67bc', 'Studio67 Academy', 'Film school', '67bc.org', 'A film and TV academy, taking applications online.' ),
+		);
+		?>
+		<div class="sx-show" data-show>
+			<ol class="sx-show__tabs" role="list">
+				<?php foreach ( $b_sites as $b_k => $b_s ) : ?>
+					<li><button class="sx-show__tab<?php echo 0 === $b_k ? ' is-on' : ''; ?>" type="button" data-show-tab="<?php echo esc_attr( $b_k ); ?>"><strong><?php echo esc_html( $b_s[1] ); ?></strong><span><?php echo esc_html( $b_s[2] ); ?></span><i class="sx-show__bar" aria-hidden="true"></i></button></li>
+				<?php endforeach; ?>
+			</ol>
+			<div class="sx-show__stage">
+				<?php foreach ( $b_sites as $b_k => $b_s ) : ?>
+					<figure class="sx-show__pane<?php echo 0 === $b_k ? ' is-on' : ''; ?>" data-show-pane="<?php echo esc_attr( $b_k ); ?>">
+						<div class="sx-browser">
+							<p class="sx-browser__bar"><span class="sx-browser__dots" aria-hidden="true"><i></i><i></i><i></i></span><a class="sx-browser__url" href="<?php echo esc_url( 'https://' . $b_s[3] . '/' ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $b_s[3] ); ?> <span aria-hidden="true">↗</span></a></p>
+							<img src="<?php echo esc_url( $b_img . 'desk-' . $b_s[0] . '.webp' ); ?>" width="1200" height="750" alt="<?php echo esc_attr( 'The ' . $b_s[1] . ' website on a laptop' ); ?>" loading="lazy" decoding="async">
+						</div>
+						<div class="sx-show__phone"><img src="<?php echo esc_url( $b_img . 'site-' . $b_s[0] . '.webp' ); ?>" width="360" height="612" alt="<?php echo esc_attr( 'The ' . $b_s[1] . ' website on a phone' ); ?>" loading="lazy" decoding="async"></div>
+						<figcaption class="sx-show__cap"><strong><?php echo esc_html( $b_s[1] ); ?></strong> <?php echo esc_html( $b_s[4] ); ?></figcaption>
+					</figure>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<p class="sx-work__more"><a class="b-btn b-btn--lg sx-btn sx-btn--ink" href="<?php echo esc_url( banks_route( '/work/', '/' ) ); ?>">See everything we’ve built <span aria-hidden="true">→</span></a></p>
 	</div>
 </section>
 
@@ -279,7 +298,7 @@ $b_terms = array(
 			</div>
 
 			<fieldset class="sx-step sx-claim" id="claim">
-				<legend class="sx-step__head"><span class="sx-step__n">3</span> <?php echo $b_left > 0 ? esc_html( 'Claim your ticket' ) : esc_html( 'Join the waiting list' ); ?></legend>
+				<legend class="sx-step__head"><span class="sx-step__n">3</span> <span<?php echo $b_left > 0 ? ' data-claim-title' : ''; ?>><?php echo $b_left > 0 ? esc_html( 'Claim ticket ' . sprintf( '%02d', $b_total - $b_left + 1 ) ) : esc_html( 'Join the waiting list' ); ?></span></legend>
 				<div class="sx-fields">
 					<label class="sx-field" data-field="name"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
 					<label class="sx-field" data-field="email"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>

@@ -10,27 +10,102 @@
   var range = function (lo, hi) { return lo === hi ? naira(lo) : naira(lo) + ' – ' + naira(hi); };
   document.documentElement.classList.add('sx-js');
 
-  /* Entrance: headline by lines, the photo bounces in, then the price sticker and the order pop */
+  /* Entrance: headline by lines, the pill pops, the photo bounces in, then the sticker and the order card.
+     Everything further down pops in as it scrolls into view. */
+  var settle = function (els) { gsap.set(els, { transition: 'none' }); return 'transform,opacity,transition,visibility'; };
+  var onView = function (sel, vars, trigger) {
+    var els = gsap.utils.toArray(sel);
+    if (!els.length || !window.ScrollTrigger) return;
+    vars.clearProps = settle(els);
+    vars.scrollTrigger = { trigger: trigger || els[0], start: 'top 86%', once: true };
+    gsap.from(els, vars);
+  };
   if (motion) {
     var title = document.querySelector('.sx-title');
     var tl = gsap.timeline({ delay: 0.15 });
-    if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 });
-    tl.from('.sx-eyebrow, .sx-lede, .sx-hero__cta', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, '-=0.9');
+    if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 3, duration: 1.2, ease: 'expo.out', stagger: 0.08 });
+    tl.from('.sx-pill', { scale: 0.4, rotate: -14, duration: 0.9, ease: 'back.out(2.6)' }, 0.55)
+      .from('.sx-kicker, .sx-lede, .sx-hero__cta', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.35);
     if (!B.lite) {
       tl.from('.sx-hero__sun', { scale: 0.6, opacity: 0, duration: 1, ease: 'back.out(1.6)' }, 0.1)
         .from('.sx-hero__img', { scale: 0.85, opacity: 0, duration: 1.1, ease: 'back.out(1.4)' }, 0.25)
         .from('.sx-sticker', { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(2.4)' }, 0.8)
         .from('.sx-ping', { y: 30, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, 1)
-        .from('.sx-bubble', { scale: 0, duration: 0.6, ease: 'back.out(3)', stagger: 0.1 }, 0.6);
-      if (window.ScrollTrigger) gsap.from('.sx-card', { y: 120, opacity: 0, duration: 1, ease: 'back.out(1.3)', stagger: 0.08, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sx-deck', start: 'top 85%', once: true } });
-      if (window.ScrollTrigger) gsap.from('.sx-ticket', { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sx-tickets', start: 'top 85%', once: true } });
+        .from('.sx-bubble', { scale: 0, duration: 0.6, ease: 'back.out(3)', stagger: 0.1 }, 0.6)
+        .from('.sx-ticker', { xPercent: -30, opacity: 0, duration: 1, ease: 'expo.out' }, 0.9);
+
+      onView('.sx-slots__big', { scale: 0, rotate: -30, duration: 0.8, ease: 'back.out(2.4)' });
+      onView('.sx-tickets li', { y: 40, scale: 0.6, rotate: function (i) { return i % 2 ? 14 : -14; }, opacity: 0, duration: 0.7, ease: 'back.out(2)', stagger: { each: 0.035, from: 'start' } }, '.sx-tickets');
+      onView('.sx-show__tabs li', { x: -50, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.07 }, '.sx-show');
+      onView('.sx-show__pane.is-on .sx-browser', { y: 90, rotate: -4, opacity: 0, duration: 1.1, ease: 'back.out(1.3)' }, '.sx-show');
+      onView('.sx-show__pane.is-on .sx-show__phone', { x: 120, rotate: 24, opacity: 0, duration: 1.1, delay: 0.25, ease: 'back.out(1.5)' }, '.sx-show');
+      onView('.sx-show__pane.is-on .sx-show__cap', { y: 30, scale: 0.8, opacity: 0, duration: 0.8, delay: 0.5, ease: 'back.out(2)' }, '.sx-show');
+      onView('.sx-work__more', { y: 30, opacity: 0, duration: 0.8, ease: 'back.out(2)' });
+      onView('.sx-pack', { y: 60, rotate: function (i) { return i % 2 ? 4 : -4; }, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.08 }, '.sx-packs');
+      onView('.sx-chip', { scale: 0.5, opacity: 0, duration: 0.5, ease: 'back.out(2.2)', stagger: 0.025 }, '.sx-chips');
+      onView('.sx-total', { x: 60, rotate: 3, opacity: 0, duration: 1, ease: 'back.out(1.4)' });
+      onView('.sx-claim', { y: 60, opacity: 0, duration: 0.9, ease: 'back.out(1.4)' });
+      onView('.sx-gift', { y: 90, rotate: function (i) { return [-8, 6, -5, 7, -6, 5][i % 6]; }, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.08 }, '.sx-gifts');
+      onView('.sx-made__list > *', { y: 50, opacity: 0, duration: 0.8, ease: 'back.out(1.6)', stagger: 0.08 }, '.sx-made__list');
+      onView('.sx-review', { y: -70, rotate: function (i) { return i % 2 ? 10 : -10; }, opacity: 0, duration: 0.9, ease: 'back.out(1.8)', stagger: 0.12 }, '.sx-reviews__grid');
+      onView('.sx-terms__card', { scale: 0.9, rotate: -2, opacity: 0, duration: 0.9, ease: 'back.out(1.6)' });
+      onView('.sx-cta .b-btn', { scale: 0.5, opacity: 0, duration: 0.8, ease: 'back.out(2.6)' });
     }
+  }
+
+  /* Our work: tap a client to swap the browser and phone; plays through on its own until someone taps */
+  var show = document.querySelector('[data-show]');
+  if (show) {
+    var tabs = show.querySelectorAll('[data-show-tab]');
+    var panes = show.querySelectorAll('[data-show-pane]');
+    var cur = 0, auto = !!motion && !B.lite, bar = null;
+    var go = function (n, user) {
+      if (n === cur) return;
+      var from = panes[cur], to = panes[n];
+      tabs[cur].classList.remove('is-on');
+      tabs[n].classList.add('is-on');
+      tabs[n].setAttribute('aria-pressed', 'true');
+      tabs[cur].setAttribute('aria-pressed', 'false');
+      cur = n;
+      if (motion) {
+        gsap.to(from, { opacity: 0, duration: 0.3, onComplete: function () { from.classList.remove('is-on'); gsap.set(from, { clearProps: 'opacity' }); } });
+        to.classList.add('is-on');
+        gsap.fromTo(to.querySelector('.sx-browser'), { y: 40, rotate: -2, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 0.8, ease: 'back.out(1.4)', clearProps: 'transform,opacity' });
+        gsap.fromTo(to.querySelector('.sx-show__phone'), { x: 70, rotate: 20, opacity: 0 }, { x: 0, rotate: 0, opacity: 1, duration: 0.9, delay: 0.12, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
+        gsap.fromTo(to.querySelector('.sx-show__cap'), { y: 20, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, delay: 0.25, ease: 'back.out(2)', clearProps: 'transform,opacity' });
+      } else {
+        from.classList.remove('is-on');
+        to.classList.add('is-on');
+      }
+      if (user) auto = false;
+      run();
+    };
+    var watch = null;
+    var run = function () {
+      if (bar) bar.kill();
+      bar = null;
+      if (motion) gsap.set(show.querySelectorAll('.sx-show__bar'), { scaleX: 0 });
+      if (!auto) return;
+      bar = gsap.fromTo(tabs[cur].querySelector('.sx-show__bar'), { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none', paused: true, onComplete: function () { go((cur + 1) % tabs.length); } });
+      if (watch && watch.isActive) bar.play();
+    };
+    tabs.forEach(function (t, i) {
+      t.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      t.addEventListener('click', function () { go(i, true); });
+    });
+    if (auto && window.ScrollTrigger) {
+      watch = ScrollTrigger.create({ trigger: show, start: 'top 80%', end: 'bottom 20%', onToggle: function (st) { if (bar) { if (st.isActive) bar.play(); else bar.pause(); } } });
+      run();
+    } else auto = false;
   }
 
   if (!S) return;
 
   /* Live slot counter: the page may be cached, so ask the site for the real number */
   var slotsBox = document.querySelector('[data-slots]');
+  var nextNo = function () { return ''; };
+  var claimHead = document.querySelector('[data-claim-title]');
+  var claimLabel = function () { var n = nextNo(); if (claimHead && n) claimHead.textContent = 'Claim ticket ' + n; };
   var paint = function (left, fresh) {
     if (!slotsBox) return;
     var n = slotsBox.querySelector('[data-slots-left]');
@@ -41,17 +116,44 @@
       var was = d.classList.contains('is-taken');
       d.classList.toggle('is-taken', i < taken);
       var st = d.querySelector('.sx-ticket__state');
-      if (st) st.textContent = i < taken ? 'Taken' : 'Open';
+      var no = d.querySelector('.sx-ticket__no').textContent;
+      if (st) st.textContent = i < taken ? 'Taken' : (i === taken ? 'Next' : 'Open');
+      d.classList.toggle('is-next', i === taken);
+      if (i < taken) { d.setAttribute('aria-disabled', 'true'); d.setAttribute('tabindex', '-1'); d.setAttribute('aria-label', 'Ticket ' + no + ', taken'); }
+      else { d.removeAttribute('aria-disabled'); d.removeAttribute('tabindex'); d.setAttribute('aria-label', 'Ticket ' + no + ', open. Claim it'); }
       if (fresh && !was && i < taken) {
         d.classList.add('is-new');
         setTimeout(function () { d.classList.remove('is-new'); }, 600);
       }
     });
   };
+  nextNo = function () { var n = slotsBox && slotsBox.querySelector('.sx-ticket.is-next .sx-ticket__no'); return n ? n.textContent : ''; };
+  if (slotsBox) {
+    slotsBox.addEventListener('click', function (e) {
+      var t = e.target.closest('.sx-ticket');
+      if (!t) return;
+      e.preventDefault();
+      if (t.classList.contains('is-taken')) return;
+      var next = slotsBox.querySelector('.sx-ticket.is-next') || t;
+      next.classList.remove('is-picked');
+      void next.offsetWidth;
+      next.classList.add('is-picked');
+      setTimeout(function () { next.classList.remove('is-picked'); }, 800);
+      claimLabel();
+      var target = document.getElementById('build');
+      if (!target) return;
+      var y = target.getBoundingClientRect().top + window.scrollY - 90;
+      setTimeout(function () {
+        if (B.lenis) B.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: motion ? 'smooth' : 'auto' });
+        var first = document.querySelector('input[name="package"]:checked') || document.querySelector('input[name="package"]');
+        if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, motion ? 900 : 0);
+      }, motion ? 350 : 0);
+    });
+  }
   if (window.fetch && slotsBox) {
     fetch(S.rest, { headers: hdrs(), cache: 'no-store', credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && typeof d.left === 'number') paint(d.left); })
+      .then(function (d) { if (d && typeof d.left === 'number') { paint(d.left); claimLabel(); } })
       .catch(function () {});
   }
 
@@ -139,6 +241,7 @@
         }
         var d = res.d;
         paint(d.left, true);
+        claimLabel();
         done.querySelector('[data-done-title]').textContent = d.kind === 'slot' ? 'Ticket ' + d.slot + ' is yours, ' + d.name.split(' ')[0] + '!' : 'You’re on the waiting list.';
         done.querySelector('[data-done-text]').textContent = 'Your reference is ' + d.ref + '. We’ve emailed you a copy. Someone from Banks Solutions will reply within 24 hours with your confirmed price' + (d.kind === 'slot' ? ', and then you pay the ' + naira(S.deposit) + ' deposit to start.' : '. If a slot opens up, you’re next.');
         form.hidden = true;
