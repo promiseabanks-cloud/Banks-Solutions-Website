@@ -73,6 +73,12 @@ function banks_core_desk_open( $claim_id, array $pay ) {
 	if ( $owners ) {
 		wp_set_current_user( (int) $owners[0] );
 	}
+	// Project Desk's invite greets the account by its display name. An existing ordinary customer
+	// account takes the name they gave us; the team's own accounts are never renamed.
+	$known = get_user_by( 'email', (string) $claim['email'] );
+	if ( $known && ! user_can( $known, 'edit_posts' ) && ! user_can( $known, 'manage_options' ) && (string) $claim['name'] !== $known->display_name ) {
+		wp_update_user( array( 'ID' => $known->ID, 'display_name' => (string) $claim['name'], 'first_name' => (string) strtok( (string) $claim['name'], ' ' ) ) );
+	}
 	$in = array(
 		'company'        => (string) $claim['business'],
 		'contactName'    => (string) $claim['name'],
