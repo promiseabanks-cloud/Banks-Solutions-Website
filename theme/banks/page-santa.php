@@ -1,0 +1,364 @@
+<?php
+/*
+ * Christmas offer (/santa/): half price on every build until 31 December, a real slot counter,
+ * a price calculator and a short claim form. Banks Core (includes/santa.php) owns the prices,
+ * slots and claims; this template only draws them. The page loads its own CSS/JS pair here, so
+ * nothing else in the theme has to know about a seasonal page. With JavaScript off, every card
+ * shows its own normal and Christmas price and the form posts normally.
+ */
+
+$b_ready = function_exists( 'banks_core_santa_offer' );
+$b_offer = $b_ready ? banks_core_santa_offer() : array();
+$b_left  = $b_ready ? banks_core_santa_left() : 0;
+$b_open  = $b_ready && banks_core_santa_open();
+$b_total = $b_ready ? (int) $b_offer['slots'] : 0;
+$b_keep  = $b_ready ? ( 100 - (int) $b_offer['discount'] ) / 100 : 1;
+$b_mail  = banks_detail( 'email' );
+$b_img   = get_template_directory_uri() . '/assets/img/santa/';
+
+// After a no-JavaScript claim, Banks Core sends the visitor back with ?claim=<ref>&slot=<n> or ?claim_error=<code>.
+$b_ref   = isset( $_GET['claim'] ) ? sanitize_text_field( wp_unslash( $_GET['claim'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+$b_ref   = preg_match( '/^XM-\d{6}-\d{4,}$/', $b_ref ) ? $b_ref : '';
+$b_slot  = isset( $_GET['slot'] ) ? absint( $_GET['slot'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+$b_error = isset( $_GET['claim_error'] ) ? sanitize_key( wp_unslash( $_GET['claim_error'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+
+add_action(
+	'wp_enqueue_scripts',
+	function () use ( $b_offer, $b_ready ) {
+		$uri = get_template_directory_uri() . '/assets/';
+		wp_dequeue_style( 'banks-article' );
+		wp_enqueue_style( 'banks-scenes', $uri . 'scenes.css', array( 'banks-motion' ), BANKS_VERSION );
+		wp_enqueue_style( 'banks-santa', $uri . 'santa.css', array( 'banks-scenes' ), BANKS_VERSION );
+		wp_enqueue_script( 'banks-santa', $uri . 'santa.js', array( 'banks-motion' ), BANKS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		if ( $b_ready ) {
+			wp_add_inline_script(
+				'banks-santa',
+				'window.BanksSanta=' . wp_json_encode(
+					array(
+						'packages' => $b_offer['packages'],
+						'addons'   => $b_offer['addons'],
+						'discount' => (int) $b_offer['discount'],
+						'deposit'  => (int) $b_offer['deposit'],
+						'slots'    => (int) $b_offer['slots'],
+						'rest'     => rest_url( 'banks/v1/santa' ),
+					)
+				) . ';',
+				'before'
+			);
+		}
+	},
+	20
+);
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		$classes[] = 'b-hero-dark';
+		$classes[] = 'sx-page';
+		return $classes;
+	}
+);
+
+get_header();
+
+$b_naira = function ( $n ) {
+	return '₦' . number_format( (float) $n );
+};
+$b_range = function ( $lo, $hi ) use ( $b_naira ) {
+	return $lo === $hi ? $b_naira( $lo ) : $b_naira( $lo ) . '–' . $b_naira( $hi );
+};
+
+$b_included = array(
+	array( 'Built for phones first', 'Most of your customers will see it on a phone, so that is where we start.', 'berry' ),
+	array( 'An intelligent contact form', 'It asks the right questions and sends every enquiry to your email, so none get lost.', 'sky' ),
+	array( 'An AI assistant', 'It answers common questions about your business, day and night, while you sleep or serve customers.', 'tangerine' ),
+	array( 'Found on Google and AI search', 'We set up the search basics, so people looking for what you sell can find you.', 'foam' ),
+	array( 'Free hosting for one year', 'We host it for the first 12 months. After that you pay for hosting yearly, and we tell you the cost before you start.', 'violet' ),
+	array( 'Your own back-end, if you want it', 'An easy dashboard made for your business, so you can change prices, photos and text yourself.', 'berry' ),
+);
+
+$b_built = array(
+	array( '1904 Solutions', 'A full car wash system with customer wallets, staff accounts and Paystack payments.' ),
+	array( 'VVA', 'A journal system built into their website.' ),
+	array( 'Kuupsy', 'An AI stylist that helps shoppers pick what to wear. We are building it right now.' ),
+	array( 'Banks Business Engine', 'Our own product: customer records, bookings, invoices and AI in one dashboard.' ),
+);
+
+$b_faqs = array(
+	array( 'Is it really half price?', 'Yes. Every price on this page shows our normal price next to the Christmas price, and you see both before you claim. You pay a ₦50,000 deposit to start and the balance only when you are happy with the work.' ),
+	array( 'I don’t have my content ready. Can I still claim?', 'Yes. Claim your slot now so you keep the price. We start building when your text, logo and photos are ready. If you would like us to write or gather the content for you, we tell you the fee first, or you can log in and add it yourself for free.' ),
+	array( 'What if I need something that isn’t on the list?', 'Pick “Something else” and tell us in plain words what you want to happen. Custom work is what we do every week. We reply within 24 hours with a price, and the Christmas half price applies to it too.' ),
+	array( 'How long will it take?', 'It depends on what you pick, so we confirm a delivery date in writing with your price. Build time starts once we have your content.' ),
+);
+
+$b_terms = array(
+	'Half price applies to builds claimed on this page by 31 December 2026, 11:59pm Lagos time, or until all ' . $b_total . ' slots are taken, whichever comes first. One slot per business.',
+	'Your slot is held when you send the form. To start, you pay a ₦50,000 deposit, which counts towards your total. You pay the balance when you are happy with the work, before it goes live.',
+	'Prices for custom solutions are estimates. We confirm a fixed price in writing within 24 hours, and the half price applies to that confirmed price.',
+	'Hosting is free for the first 12 months after launch. After that you pay for hosting yearly, at a price we tell you before you start.',
+	'The domain name is not included. You buy and own your domain (for example yourbusiness.com.ng), and we connect it for you.',
+	'You provide your content: text, logo and photos. If you would like us to write or source it, a fee may apply and we tell you first. You can also log in and add it yourself for free.',
+	'Anything new you ask for after we confirm your price is quoted separately.',
+);
+?>
+<section class="sx-hero" data-dark data-hero>
+	<div class="sx-lights" aria-hidden="true"><?php for ( $b_i = 0; $b_i < 24; $b_i++ ) : ?><i></i><?php endfor; ?></div>
+	<div class="sx-glow" aria-hidden="true"></div>
+	<div class="b-wrap sx-hero__inner">
+		<div class="sx-hero__copy">
+			<p class="b-eyebrow sx-eyebrow"><span class="sx-spark" aria-hidden="true">✦</span> Christmas at Banks Solutions · until 31 December</p>
+			<h1 class="sx-title">That website you’ve been putting off? <span class="sx-title__hl">It’s half price</span> this Christmas<span class="s-dot">.</span></h1>
+			<p class="sx-lede">Websites, online stores, web apps and custom solutions are 50% off until 31 December. Hosting is on us for a year. You pay ₦50,000 to start and the rest when you’re happy.</p>
+			<div class="sx-hero__cta">
+				<?php if ( $b_open ) : ?>
+					<a class="b-btn b-btn--signal b-btn--lg" href="#build" data-magnetic>Work out my price</a>
+				<?php else : ?>
+					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( banks_route( '/start/', '/contact/' ) ); ?>" data-magnetic>Start a project</a>
+				<?php endif; ?>
+				<a class="sx-link" href="#included">What’s included</a>
+			</div>
+			<?php if ( $b_ready ) : ?>
+				<div class="sx-slots" data-slots aria-live="polite">
+					<p class="sx-slots__text">
+						<?php if ( ! $b_open ) : ?>
+							The Christmas offer has ended. Thank you to everyone who claimed a slot.
+						<?php elseif ( $b_left > 0 ) : ?>
+							<strong data-slots-left><?php echo esc_html( $b_left ); ?></strong> of <?php echo esc_html( $b_total ); ?> Christmas slots left
+						<?php else : ?>
+							All <?php echo esc_html( $b_total ); ?> slots are taken. Join the waiting list below.
+						<?php endif; ?>
+					</p>
+					<ol class="sx-slots__row" aria-hidden="true">
+						<?php for ( $b_i = 0; $b_i < $b_total; $b_i++ ) : ?>
+							<li class="<?php echo esc_attr( $b_i < $b_total - $b_left ? 'is-taken' : '' ); ?>"></li>
+						<?php endfor; ?>
+					</ol>
+					<p class="sx-slots__note">We only build <?php echo esc_html( $b_total ); ?> at this price, so each one gets proper attention. The count drops each time someone claims one.</p>
+				</div>
+			<?php endif; ?>
+		</div>
+		<div class="sx-hero__art" aria-hidden="true">
+			<figure class="sx-photo sx-photo--a"><img src="<?php echo esc_url( $b_img . 'owner-dress.webp' ); ?>" width="560" height="700" alt="" fetchpriority="high"></figure>
+			<figure class="sx-photo sx-photo--b"><img src="<?php echo esc_url( $b_img . 'owner-boutique.webp' ); ?>" width="560" height="700" alt="" loading="lazy"></figure>
+			<figure class="sx-photo sx-photo--c"><img src="<?php echo esc_url( $b_img . 'handshake.webp' ); ?>" width="560" height="466" alt="" loading="lazy"></figure>
+			<span class="sx-tag sx-tag--off">50%<small>off</small></span>
+			<span class="sx-tag sx-tag--host">Hosting<br>on us</span>
+			<span class="sx-sticker sx-sticker--1">✦</span>
+			<span class="sx-sticker sx-sticker--2">❄</span>
+			<span class="sx-sticker sx-sticker--3">✦</span>
+		</div>
+	</div>
+</section>
+
+<?php if ( $b_ready ) : ?>
+<section class="sx-build" id="build">
+	<div class="b-wrap">
+		<header class="sx-head" data-reveal>
+			<p class="b-eyebrow">Your Christmas price</p>
+			<h2 class="sx-h2" data-split>Pick what you need. See what you save<span class="s-dot">.</span></h2>
+			<p class="sx-sub">Every price shows our normal price and the Christmas price side by side. Nothing to pay on this form.</p>
+		</header>
+
+		<?php if ( $b_ref ) : ?>
+			<div class="sx-done sx-done--static" id="claim" role="status">
+				<p class="sx-done__big"><?php echo $b_slot ? esc_html( 'Slot ' . $b_slot . ' is yours.' ) : esc_html( 'You’re on the waiting list.' ); ?></p>
+				<p>Your reference is <strong><?php echo esc_html( $b_ref ); ?></strong>. We’ve emailed you a copy, and someone from Banks Solutions will reply within 24 hours with your confirmed price.</p>
+			</div>
+		<?php endif; ?>
+
+		<?php if ( $b_open ) : ?>
+		<form class="sx-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-santa novalidate>
+			<input type="hidden" name="action" value="banks_santa">
+			<input type="hidden" name="banks_t" value="">
+			<div class="sx-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="banks_hp" tabindex="-1" autocomplete="off"></label></div>
+
+			<div class="sx-calc">
+				<div class="sx-calc__pick">
+					<fieldset class="sx-step">
+						<legend class="sx-step__head"><span class="sx-step__n">1</span> What are we building?</legend>
+						<div class="sx-packs">
+							<?php
+							$b_first = true;
+							foreach ( $b_offer['packages'] as $b_key => $b_p ) :
+								?>
+								<label class="sx-pack sx-pack--<?php echo esc_attr( $b_key ); ?>" data-reveal>
+									<input type="radio" name="package" value="<?php echo esc_attr( $b_key ); ?>" <?php checked( $b_first ); ?> required>
+									<span class="sx-pack__name"><?php echo esc_html( $b_p['label'] ); ?></span>
+									<span class="sx-pack__note"><?php echo esc_html( $b_p['note'] ); ?></span>
+									<?php if ( $b_p['price'] ) : ?>
+										<span class="sx-pack__price"><s><?php echo esc_html( $b_naira( $b_p['price'] ) ); ?></s> <strong><?php echo esc_html( $b_naira( $b_p['price'] * $b_keep ) ); ?></strong></span>
+									<?php else : ?>
+										<span class="sx-pack__price"><strong>Priced from what you pick</strong></span>
+									<?php endif; ?>
+								</label>
+								<?php
+								$b_first = false;
+							endforeach;
+							?>
+						</div>
+					</fieldset>
+
+					<fieldset class="sx-step">
+						<legend class="sx-step__head"><span class="sx-step__n">2</span> Need it to do more? <span class="sx-step__hint">Optional. Tap any that fit.</span></legend>
+						<div class="sx-chips">
+							<?php foreach ( $b_offer['addons'] as $b_key => $b_a ) : ?>
+								<label class="sx-chip">
+									<input type="checkbox" name="addons[]" value="<?php echo esc_attr( $b_key ); ?>">
+									<span class="sx-chip__name"><?php echo esc_html( $b_a[0] ); ?></span>
+									<?php if ( $b_a[1] ) : ?>
+										<span class="sx-chip__price"><s><?php echo esc_html( $b_range( $b_a[1], $b_a[2] ) ); ?></s> <?php echo esc_html( $b_range( $b_a[1] * $b_keep, $b_a[2] * $b_keep ) ); ?></span>
+									<?php else : ?>
+										<span class="sx-chip__price">We price it for you</span>
+									<?php endif; ?>
+								</label>
+							<?php endforeach; ?>
+						</div>
+						<label class="sx-field sx-field--wide" data-field="problem">
+							<span>Tell us what you want, in your own words <em class="sx-opt" data-problem-opt>optional</em></span>
+							<textarea name="problem" rows="3" maxlength="3000" placeholder="e.g. Customers book appointments on WhatsApp and we keep missing some. I want them to book and pay online."></textarea>
+						</label>
+						<label class="sx-check sx-check--backend">
+							<input type="checkbox" name="backend" value="1">
+							<span>I’d like my own easy back-end to update the site myself. <em>Free with the offer.</em></span>
+						</label>
+					</fieldset>
+				</div>
+
+				<aside class="sx-total" aria-live="polite" data-total>
+					<p class="sx-total__label">Your Christmas price</p>
+					<p class="sx-total__was">Normally <s data-was>—</s></p>
+					<p class="sx-total__now" data-now>Pick a package</p>
+					<p class="sx-total__save" data-save hidden></p>
+					<p class="sx-total__custom" data-custom hidden>Plus what we price from your description. We confirm the final price within 24 hours.</p>
+					<ul class="sx-total__list">
+						<li><span>Deposit to start</span><strong><?php echo esc_html( $b_naira( $b_offer['deposit'] ) ); ?></strong></li>
+						<li><span>Balance</span><strong>When you’re happy</strong></li>
+						<li><span>Hosting, first year</span><strong>Free</strong></li>
+					</ul>
+					<p class="sx-total__nojs">Each card shows its normal price crossed out and the Christmas price beside it.</p>
+				</aside>
+			</div>
+
+			<fieldset class="sx-step sx-claim" id="claim">
+				<legend class="sx-step__head"><span class="sx-step__n">3</span> <?php echo $b_left > 0 ? esc_html( 'Claim your slot' ) : esc_html( 'Join the waiting list' ); ?></legend>
+				<div class="sx-fields">
+					<label class="sx-field" data-field="name"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+					<label class="sx-field" data-field="email"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+					<label class="sx-field" data-field="phone"><span>Phone or WhatsApp number</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+234 ..." required></label>
+					<label class="sx-field" data-field="business"><span>Your business, and what it does</span><input type="text" name="business" placeholder="e.g. Adunni Bakes, cakes in Ilorin" required></label>
+				</div>
+				<label class="sx-check" data-field="consent">
+					<input type="checkbox" name="consent" value="1" required>
+					<span>I’ve read the <a href="#terms">offer terms</a>, and Banks Solutions may contact me about my build.</span>
+				</label>
+				<p class="sx-error" data-error role="alert" hidden></p>
+				<?php if ( $b_error ) : ?>
+					<p class="sx-error" role="alert"><?php echo esc_html( 'missing' === $b_error ? 'A few details were missing. Please fill in every field and try again.' : 'We could not save that. Please try again, or email ' . $b_mail . '.' ); ?></p>
+				<?php endif; ?>
+				<div class="sx-submit">
+					<button class="b-btn b-btn--signal b-btn--lg" type="submit" data-magnetic><?php echo $b_left > 0 ? esc_html( 'Claim my Christmas slot' ) : esc_html( 'Put me on the waiting list' ); ?></button>
+					<p class="sx-submit__note">You pay nothing now. We reply within 24 hours.</p>
+				</div>
+			</fieldset>
+		</form>
+		<div class="sx-done" data-done hidden tabindex="-1">
+			<canvas class="sx-confetti" aria-hidden="true"></canvas>
+			<p class="sx-done__big" data-done-title></p>
+			<p data-done-text></p>
+		</div>
+		<?php endif; ?>
+	</div>
+</section>
+<?php endif; ?>
+
+<section class="sx-incl" id="included">
+	<div class="b-wrap">
+		<header class="sx-head" data-reveal>
+			<p class="b-eyebrow">In every Christmas build</p>
+			<h2 class="sx-h2" data-split>The basics are already in the box<span class="s-dot">.</span></h2>
+		</header>
+		<ul class="sx-gifts">
+			<?php foreach ( $b_included as $b_g ) : ?>
+				<li class="sx-gift sx-gift--<?php echo esc_attr( $b_g[2] ); ?>" data-reveal data-tilt>
+					<span class="sx-gift__bow" aria-hidden="true"></span>
+					<h3><?php echo esc_html( $b_g[0] ); ?></h3>
+					<p><?php echo esc_html( $b_g[1] ); ?></p>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+
+<section class="sx-made" data-dark>
+	<div class="b-wrap sx-made__inner">
+		<header class="sx-head" data-reveal>
+			<p class="b-eyebrow">Custom is our everyday</p>
+			<h2 class="sx-h2" data-split>If your business needs it, we’ve probably built something like it<span class="s-dot">.</span></h2>
+			<p class="sx-sub">A few things we’ve made recently. None of them came off a shelf.</p>
+		</header>
+		<ol class="sx-made__list">
+			<?php foreach ( $b_built as $b_b ) : ?>
+				<li data-reveal><strong><?php echo esc_html( $b_b[0] ); ?></strong><span><?php echo esc_html( $b_b[1] ); ?></span></li>
+			<?php endforeach; ?>
+		</ol>
+		<p class="sx-made__stats" data-reveal><span><strong data-count="9.0" data-decimals="1">9.0</strong> rating from clients</span><span><strong data-count="7">7</strong>+ brands built</span><span><strong data-count="6">6</strong> countries</span></p>
+	</div>
+</section>
+
+<section class="s-faq sx-faq">
+	<div class="b-wrap s-faq__grid">
+		<h2 data-split>Fair questions<span class="s-dot">.</span></h2>
+		<div>
+			<?php foreach ( $b_faqs as $b_q ) : ?>
+				<details class="s-qa">
+					<summary><?php echo esc_html( $b_q[0] ); ?><span class="s-qa__icon" aria-hidden="true"></span></summary>
+					<div class="s-qa__a"><p><?php echo esc_html( $b_q[1] ); ?></p></div>
+				</details>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+
+<section class="sx-reviews">
+	<div class="b-wrap">
+		<p class="b-eyebrow">From our Google reviews</p>
+		<div class="sx-reviews__grid">
+			<figure class="sx-review" data-reveal>
+				<blockquote><p>The website they did for me boosted my sales and I got a lot of orders and phone calls as a result of their work.</p></blockquote>
+				<figcaption>Helen Osumah</figcaption>
+			</figure>
+			<figure class="sx-review" data-reveal>
+				<blockquote><p>They consistently deliver beyond our expectations and have helped us build not one, but three successful websites, and are currently building the fourth.</p></blockquote>
+				<figcaption>Dr. Bimbo Mesele</figcaption>
+			</figure>
+			<figure class="sx-review" data-reveal>
+				<blockquote><p>I love my new website and would easily and gladly recommend its service to anyone wishing to build a website.</p></blockquote>
+				<figcaption>Aituaje Aizenobie</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<section class="sx-terms" id="terms">
+	<div class="b-wrap">
+		<div class="sx-terms__card">
+			<h2>Before you claim: the offer terms</h2>
+			<ol>
+				<?php foreach ( $b_terms as $b_t ) : ?>
+					<li><?php echo esc_html( $b_t ); ?></li>
+				<?php endforeach; ?>
+			</ol>
+			<p class="sx-terms__more">Questions? Email <a href="mailto:<?php echo esc_attr( $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>. Our full <a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>">terms</a> also apply.</p>
+		</div>
+	</div>
+</section>
+
+<section class="s-cta sx-cta" data-dark>
+	<div class="sx-lights sx-lights--low" aria-hidden="true"><?php for ( $b_i = 0; $b_i < 24; $b_i++ ) : ?><i></i><?php endfor; ?></div>
+	<div class="b-wrap s-cta__inner">
+		<h2 class="s-cta__title" data-split>Start the new year already open for business<span class="s-dot">.</span></h2>
+		<p>Half price ends on 31 December, or sooner if the slots run out.</p>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_open ? '#build' : banks_route( '/start/', '/contact/' ) ); ?>" data-magnetic><?php echo $b_open ? esc_html( 'Work out my price' ) : esc_html( 'Start a project' ); ?></a>
+	</div>
+</section>
+<?php
+get_footer();
