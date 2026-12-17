@@ -20,6 +20,7 @@ $b_img   = get_template_directory_uri() . '/assets/img/santa/';
 $b_ref   = isset( $_GET['claim'] ) ? sanitize_text_field( wp_unslash( $_GET['claim'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 $b_ref   = preg_match( '/^XM-\d{6}-\d{4,}$/', $b_ref ) ? $b_ref : '';
 $b_slot  = isset( $_GET['slot'] ) ? absint( $_GET['slot'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+$b_paid  = $b_ready && function_exists( 'banks_core_santa_return_state' ) ? banks_core_santa_return_state() : '';
 $b_error = isset( $_GET['claim_error'] ) ? sanitize_key( wp_unslash( $_GET['claim_error'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 
 add_action(
@@ -217,10 +218,23 @@ $b_terms = array(
 			<p class="sx-sub">Every price shows our normal price and the Christmas price side by side. Nothing to pay on this form.</p>
 		</header>
 
+		<?php if ( 'paid' === $b_paid ) : ?>
+			<div class="sx-done sx-done--static" id="claim" role="status">
+				<p class="sx-done__big">Payment received. Thank you!</p>
+				<p>Your slot is locked in. We have emailed you the way into your Banks Solutions client portal, where you follow your project and upload your logo, photos and text. Check your inbox (and spam) in the next minute or two.</p>
+				<p><a class="b-btn b-btn--lagoon b-btn--lg" href="<?php echo esc_url( function_exists( 'banks_portal_url' ) ? banks_portal_url( '/' ) : home_url( '/portal/' ) ); ?>">Go to my portal</a></p>
+			</div>
+		<?php elseif ( 'pending' === $b_paid ) : ?>
+			<div class="sx-done sx-done--static" id="claim" role="status">
+				<p class="sx-done__big">We are confirming your payment.</p>
+				<p>This can take a minute. Once Paystack confirms it, we email you the way into your client portal. If nothing arrives in 10 minutes, reply to your slot email and we will sort it out.</p>
+			</div>
+		<?php endif; ?>
+
 		<?php if ( $b_ref ) : ?>
 			<div class="sx-done sx-done--static" id="claim" role="status">
 				<p class="sx-done__big"><?php echo $b_slot ? esc_html( 'Ticket ' . $b_slot . ' is yours!' ) : esc_html( 'You’re on the waiting list.' ); ?></p>
-				<p>Your reference is <strong><?php echo esc_html( $b_ref ); ?></strong>. We’ve emailed you a copy, and someone from Banks Solutions will reply within 24 hours with your confirmed price.</p>
+				<p>Your reference is <strong><?php echo esc_html( $b_ref ); ?></strong>. We’ve emailed you a copy<?php echo $b_slot ? ', and your deposit payment link is in that email. Pay it to lock your slot in. Someone from Banks Solutions will also reply within 24 hours with your confirmed price.' : '. Someone from Banks Solutions will reply within 24 hours.'; ?></p>
 			</div>
 		<?php endif; ?>
 
@@ -322,6 +336,7 @@ $b_terms = array(
 		<div class="sx-done" data-done hidden tabindex="-1">
 			<p class="sx-done__big" data-done-title></p>
 			<p data-done-text></p>
+			<p class="sx-done__pay" data-done-pay-wrap hidden><a class="b-btn b-btn--signal b-btn--lg sx-btn" data-done-pay href="#">Pay the <?php echo esc_html( $b_naira( $b_offer['deposit'] ?? 50000 ) ); ?> deposit now</a></p>
 		</div>
 		<?php endif; ?>
 	</div>

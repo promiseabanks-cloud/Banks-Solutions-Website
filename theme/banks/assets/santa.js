@@ -243,7 +243,10 @@
         paint(d.left, true);
         claimLabel();
         done.querySelector('[data-done-title]').textContent = d.kind === 'slot' ? 'Ticket ' + d.slot + ' is yours, ' + d.name.split(' ')[0] + '!' : 'You’re on the waiting list.';
-        done.querySelector('[data-done-text]').textContent = 'Your reference is ' + d.ref + '. We’ve emailed you a copy. Someone from Banks Solutions will reply within 24 hours with your confirmed price' + (d.kind === 'slot' ? ', and then you pay the ' + naira(S.deposit) + ' deposit to start.' : '. If a slot opens up, you’re next.');
+        done.querySelector('[data-done-text]').textContent = 'Your reference is ' + d.ref + '. We’ve emailed you a copy' + (d.kind === 'slot' ? ', with your payment link. Pay the ' + naira(S.deposit) + ' deposit to lock your slot in, and your client portal opens as soon as it is confirmed. We will also reply within 24 hours with your confirmed price.' : '. Someone from Banks Solutions will reply within 24 hours. If a slot opens up, you’re next.');
+        var payWrap = done.querySelector('[data-done-pay-wrap]');
+        var payLink = done.querySelector('[data-done-pay]');
+        if (payWrap && payLink && d.pay) { payLink.href = d.pay; payWrap.hidden = false; }
         form.hidden = true;
         done.hidden = false;
         done.focus({ preventScroll: true });

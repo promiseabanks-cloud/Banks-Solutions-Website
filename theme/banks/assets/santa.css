@@ -201,6 +201,7 @@
 .sx-done p{max-width:56ch;margin:0 auto 10px;font-size:1.1rem}
 .sx-done__big{font:700 clamp(2.2rem,5vw,3.6rem)/1 var(--b-head)!important;letter-spacing:-.04em;margin-bottom:18px!important}
 .sx-done:focus{outline:none}
+.sx-done__pay{margin-top:22px!important}
 
 /* What's included: colourful tiles */
 .sx-incl{padding-block:clamp(80px,10vw,128px);background:var(--x-white);border-block:var(--x-line)}

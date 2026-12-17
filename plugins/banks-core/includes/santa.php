@@ -288,6 +288,7 @@ function banks_core_santa_claim( array $raw ) {
 		'kind' => $kind,
 		'slot' => $slot,
 		'left' => banks_core_santa_left(),
+		'pay'  => 'slot' === $kind ? banks_core_santa_pay_url( $ref ) : '',
 	);
 }
 
@@ -346,16 +347,18 @@ function banks_core_santa_emails( $id, $ref, array $claim, array $quote, $kind, 
 		array( 'Reply-To: ' . $claim['name'] . ' <' . $claim['email'] . '>' )
 	);
 	if ( 'slot' === $kind ) {
-		$intro = 'Merry Christmas! Slot ' . $slot . ' of ' . $offer['slots'] . ' is yours. Your reference is ' . $ref . ".\n\n" .
-			"Within 24 hours we'll email you to confirm the final price, what we'll build and when. " .
-			'To start, you pay a ' . banks_core_naira( $offer['deposit'] ) . " deposit. The rest is paid when you're happy with the work.\n\n";
+		$intro = 'Merry Christmas! Slot ' . $slot . ' of ' . $offer['slots'] . ' is held for you. Your reference is ' . $ref . ".\n\n" .
+			'To lock it in, pay the ' . banks_core_naira( $offer['deposit'] ) . " deposit here (card, bank transfer or USSD, through Paystack):\n" . banks_core_santa_pay_url( $ref ) . "\n\n" .
+			"The moment your payment is confirmed we'll email you again with your Banks Solutions client portal, where you follow your project and upload your logo, photos and text. " .
+			"The rest of the price is paid when you're happy with the work.\n\n" .
+			"Within 24 hours we'll also email you to confirm the final price, what we'll build and when.\n\n";
 	} else {
 		$intro = "Thank you. All the Christmas slots were taken just before you, so you're on the waiting list (reference " . $ref . ").\n\n" .
 			"If a slot opens up, you're next and we'll email you straight away. Either way, someone from Banks Solutions will reply within 24 hours.\n\n";
 	}
 	wp_mail(
 		$claim['email'],
-		'slot' === $kind ? 'Your Christmas slot is held (' . $ref . ')' : 'You\'re on the Christmas waiting list (' . $ref . ')',
+		'slot' === $kind ? 'Your Christmas slot is held. Pay your deposit to start (' . $ref . ')' : 'You\'re on the Christmas waiting list (' . $ref . ')',
 		'Hi ' . $claim['name'] . ",\n\n" . $intro . "Here is what you picked:\n\n" . $text . "\n\n" .
 		'The terms are at ' . home_url( '/santa/#terms' ) . "\n\nBanks Solutions\n" . home_url( '/' ),
 		array( 'Reply-To: Banks Solutions <' . $studio . '>' )
