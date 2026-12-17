@@ -10,15 +10,19 @@
   var range = function (lo, hi) { return lo === hi ? naira(lo) : naira(lo) + ' – ' + naira(hi); };
   document.documentElement.classList.add('sx-js');
 
-  /* Entrance: headline by lines, the photo settles, then the order notification pops in */
+  /* Entrance: headline by lines, the photo bounces in, then the price sticker and the order pop */
   if (motion) {
     var title = document.querySelector('.sx-title');
     var tl = gsap.timeline({ delay: 0.15 });
     if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 });
     tl.from('.sx-eyebrow, .sx-lede, .sx-hero__cta', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, '-=0.9');
     if (!B.lite) {
-      tl.from('.sx-hero__photo img', { scale: 1.08, duration: 1.6, ease: 'expo.out' }, 0)
-        .from('.sx-ping', { y: 30, opacity: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.9);
+      tl.from('.sx-hero__sun', { scale: 0.6, opacity: 0, duration: 1, ease: 'back.out(1.6)' }, 0.1)
+        .from('.sx-hero__img', { scale: 0.85, opacity: 0, duration: 1.1, ease: 'back.out(1.4)' }, 0.25)
+        .from('.sx-sticker', { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(2.4)' }, 0.8)
+        .from('.sx-ping', { y: 30, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, 1)
+        .from('.sx-bubble', { scale: 0, duration: 0.6, ease: 'back.out(3)', stagger: 0.1 }, 0.6);
+      if (window.ScrollTrigger) gsap.from('.sx-card', { y: 120, opacity: 0, duration: 1, ease: 'back.out(1.3)', stagger: 0.08, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sx-deck', start: 'top 85%', once: true } });
       if (window.ScrollTrigger) gsap.from('.sx-ticket', { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sx-tickets', start: 'top 85%', once: true } });
     }
   }
@@ -123,7 +127,7 @@
     form.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
     var label = btn.textContent;
     btn.disabled = true;
-    btn.textContent = 'Holding your slot…';
+    btn.textContent = 'Stamping your ticket…';
     fetch(S.rest, { method: 'POST', body: new FormData(form), headers: hdrs(), credentials: 'same-origin' })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
@@ -135,7 +139,7 @@
         }
         var d = res.d;
         paint(d.left, true);
-        done.querySelector('[data-done-title]').textContent = d.kind === 'slot' ? 'Slot ' + d.slot + ' is yours, ' + d.name.split(' ')[0] + '!' : 'You’re on the waiting list.';
+        done.querySelector('[data-done-title]').textContent = d.kind === 'slot' ? 'Ticket ' + d.slot + ' is yours, ' + d.name.split(' ')[0] + '!' : 'You’re on the waiting list.';
         done.querySelector('[data-done-text]').textContent = 'Your reference is ' + d.ref + '. We’ve emailed you a copy. Someone from Banks Solutions will reply within 24 hours with your confirmed price' + (d.kind === 'slot' ? ', and then you pay the ' + naira(S.deposit) + ' deposit to start.' : '. If a slot opens up, you’re next.');
         form.hidden = true;
         done.hidden = false;

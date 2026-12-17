@@ -56,7 +56,6 @@ add_action(
 add_filter(
 	'body_class',
 	function ( $classes ) {
-		$classes[] = 'b-hero-dark';
 		$classes[] = 'sx-page';
 		return $classes;
 	}
@@ -104,30 +103,40 @@ $b_terms = array(
 	'Anything new you ask for after we confirm your price is quoted separately.',
 );
 ?>
-<section class="sx-hero" data-dark data-hero>
-	<div class="sx-hero__grid">
+<section class="sx-hero">
+	<span class="sx-bubble sx-bubble--1" aria-hidden="true"></span>
+	<span class="sx-bubble sx-bubble--2" aria-hidden="true"></span>
+	<span class="sx-bubble sx-bubble--3" aria-hidden="true"></span>
+	<div class="b-wrap sx-hero__grid">
 		<div class="sx-hero__copy">
-			<p class="b-eyebrow sx-eyebrow">Christmas offer · ends 31 December</p>
-			<h1 class="sx-title">This Christmas, your website is half price<span class="s-dot">.</span></h1>
-			<p class="sx-lede">A 5-page website for <strong>₦160,000</strong> <s>₦320,000</s>. Online stores, bigger sites, web apps and custom solutions are all 50% off too. Hosting is free for a year, and you pay ₦50,000 to start.</p>
+			<p class="sx-kicker"><span>Christmas offer</span> ends 31 December</p>
+			<h1 class="sx-title">This Christmas, your website is <mark class="sx-pill">half price</mark></h1>
+			<p class="sx-lede">A 5-page website for <strong>₦160,000</strong> <s>₦320,000</s>. Stores, bigger sites, web apps and custom solutions are all 50% off too. Hosting’s free for a year, and ₦50,000 gets you started.</p>
 			<div class="sx-hero__cta">
 				<?php if ( $b_open ) : ?>
-					<a class="b-btn b-btn--signal b-btn--lg" href="#build" data-magnetic>Work out my price</a>
+					<a class="b-btn b-btn--signal b-btn--lg sx-btn" href="#build" data-magnetic>Work out my price</a>
 				<?php else : ?>
-					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( banks_route( '/start/', '/contact/' ) ); ?>" data-magnetic>Start a project</a>
+					<a class="b-btn b-btn--signal b-btn--lg sx-btn" href="<?php echo esc_url( banks_route( '/start/', '/contact/' ) ); ?>" data-magnetic>Start a project</a>
 				<?php endif; ?>
-				<a class="sx-link" href="#work">See what we build</a>
+				<a class="sx-link" href="#work">See our work</a>
 			</div>
 		</div>
-		<figure class="sx-hero__photo">
-			<img src="<?php echo esc_url( $b_img . 'owner-call.webp' ); ?>" width="900" height="1187" alt="A business owner laughing on the phone at her laptop" fetchpriority="high">
-			<figcaption class="sx-ping" aria-hidden="true">
-				<span class="sx-ping__icon"></span>
-				<span><strong>New order from your website</strong><small>Paid online · just now</small></span>
-			</figcaption>
-		</figure>
+		<div class="sx-hero__art">
+			<div class="sx-hero__sun" aria-hidden="true"></div>
+			<img class="sx-hero__img" src="<?php echo esc_url( $b_img . 'owner-call.webp' ); ?>" width="900" height="1187" alt="A business owner laughing on the phone at her laptop" fetchpriority="high">
+			<p class="sx-sticker" aria-hidden="true"><small>now</small><strong>₦160k</strong><s>₦320k</s></p>
+			<p class="sx-ping" aria-hidden="true"><span class="sx-ping__icon">₦</span><span><strong>New order from your website</strong><small>Paid online · just now</small></span></p>
+		</div>
 	</div>
 </section>
+
+<div class="sx-ticker" aria-hidden="true">
+	<div class="sx-ticker__track">
+		<?php for ( $b_i = 0; $b_i < 2; $b_i++ ) : ?>
+			<span>50% off every build</span><i>✺</i><span>Free hosting for a year</span><i>✺</i><span>Only <?php echo esc_html( $b_total ); ?> builds</span><i>✺</i><span>Ends 31 December</span><i>✺</i><span>₦50,000 to start</span><i>✺</i>
+		<?php endfor; ?>
+	</div>
+</div>
 
 <?php if ( $b_ready ) : ?>
 <section class="sx-slots" data-slots aria-labelledby="sx-slots-title">
@@ -135,11 +144,11 @@ $b_terms = array(
 		<div class="sx-slots__head">
 			<h2 class="sx-slots__title" id="sx-slots-title">
 				<?php if ( ! $b_open ) : ?>
-					The Christmas offer has ended.
+					That’s a wrap for Christmas.
 				<?php elseif ( $b_left > 0 ) : ?>
-					<span data-slots-left><?php echo esc_html( $b_left ); ?></span> of <?php echo esc_html( $b_total ); ?> Christmas builds still open
+					<span class="sx-slots__big" data-slots-left><?php echo esc_html( $b_left ); ?></span> of <?php echo esc_html( $b_total ); ?> tickets left. Grab yours.
 				<?php else : ?>
-					All <?php echo esc_html( $b_total ); ?> Christmas builds are taken
+					All <?php echo esc_html( $b_total ); ?> tickets are gone.
 				<?php endif; ?>
 			</h2>
 			<p class="sx-slots__note">We only take <?php echo esc_html( $b_total ); ?> builds at this price, so every one gets our full attention. A ticket is stamped the moment someone claims it.</p>
@@ -155,24 +164,25 @@ $b_terms = array(
 
 <section class="sx-work" id="work">
 	<div class="b-wrap">
-		<header class="sx-head" data-reveal>
-			<p class="b-eyebrow">What half price gets you</p>
-			<h2 class="sx-h2" data-split>The same work our clients pay full price for<span class="s-dot">.</span></h2>
-			<p class="sx-sub">Same team, same care, same finish. These are real sites we’ve built for clients.</p>
+		<header class="sx-head sx-head--center" data-reveal>
+			<p class="sx-kicker sx-kicker--light"><span>Half price, full finish</span></p>
+			<h2 class="sx-h2" data-split>Same team. Same care. Just half the price.</h2>
+			<p class="sx-sub">Real sites we’ve built for real clients. Yours gets the same attention.</p>
 		</header>
-		<ul class="sx-phones">
+		<ul class="sx-deck">
 			<?php
 			$b_sites = array(
-				array( 'theamorhotels', 'The Amor Hotels', 'Hotel' ),
-				array( 'umihairbraids', 'Umi Hair Braids', 'Hair salon' ),
-				array( 'kuupsy', 'Kuupsy', 'Fashion store' ),
+				array( 'kuupsy', 'Kuupsy', 'Fashion' ),
+				array( 'bimbomesele', 'Dr. Bimbo Mesele', 'Coaching' ),
 				array( '1904solutions', '1904 Solutions', 'Car wash and cafe' ),
+				array( 'peakstonelaw', 'Peakstone Law', 'Law firm' ),
+				array( '67bc', 'Studio67 Academy', 'Film school' ),
 			);
 			foreach ( $b_sites as $b_s ) :
 				?>
-				<li class="sx-phone" data-reveal>
-					<div class="sx-phone__frame"><img src="<?php echo esc_url( $b_img . 'site-' . $b_s[0] . '.webp' ); ?>" width="360" height="778" alt="<?php echo esc_attr( 'The ' . $b_s[1] . ' website on a phone' ); ?>" loading="lazy" decoding="async"></div>
-					<p><strong><?php echo esc_html( $b_s[1] ); ?></strong><span><?php echo esc_html( $b_s[2] ); ?></span></p>
+				<li class="sx-card">
+					<div class="sx-card__phone"><img src="<?php echo esc_url( $b_img . 'site-' . $b_s[0] . '.webp' ); ?>" width="360" height="612" alt="<?php echo esc_attr( 'The ' . $b_s[1] . ' website on a phone' ); ?>" loading="lazy" decoding="async"></div>
+					<p class="sx-card__tag"><strong><?php echo esc_html( $b_s[1] ); ?></strong><span><?php echo esc_html( $b_s[2] ); ?></span></p>
 				</li>
 			<?php endforeach; ?>
 		</ul>
@@ -190,7 +200,7 @@ $b_terms = array(
 
 		<?php if ( $b_ref ) : ?>
 			<div class="sx-done sx-done--static" id="claim" role="status">
-				<p class="sx-done__big"><?php echo $b_slot ? esc_html( 'Slot ' . $b_slot . ' is yours.' ) : esc_html( 'You’re on the waiting list.' ); ?></p>
+				<p class="sx-done__big"><?php echo $b_slot ? esc_html( 'Ticket ' . $b_slot . ' is yours!' ) : esc_html( 'You’re on the waiting list.' ); ?></p>
 				<p>Your reference is <strong><?php echo esc_html( $b_ref ); ?></strong>. We’ve emailed you a copy, and someone from Banks Solutions will reply within 24 hours with your confirmed price.</p>
 			</div>
 		<?php endif; ?>
@@ -269,7 +279,7 @@ $b_terms = array(
 			</div>
 
 			<fieldset class="sx-step sx-claim" id="claim">
-				<legend class="sx-step__head"><span class="sx-step__n">3</span> <?php echo $b_left > 0 ? esc_html( 'Claim your slot' ) : esc_html( 'Join the waiting list' ); ?></legend>
+				<legend class="sx-step__head"><span class="sx-step__n">3</span> <?php echo $b_left > 0 ? esc_html( 'Claim your ticket' ) : esc_html( 'Join the waiting list' ); ?></legend>
 				<div class="sx-fields">
 					<label class="sx-field" data-field="name"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
 					<label class="sx-field" data-field="email"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
@@ -285,7 +295,7 @@ $b_terms = array(
 					<p class="sx-error" role="alert"><?php echo esc_html( 'missing' === $b_error ? 'A few details were missing. Please fill in every field and try again.' : 'We could not save that. Please try again, or email ' . $b_mail . '.' ); ?></p>
 				<?php endif; ?>
 				<div class="sx-submit">
-					<button class="b-btn b-btn--signal b-btn--lg" type="submit" data-magnetic><?php echo $b_left > 0 ? esc_html( 'Claim my Christmas slot' ) : esc_html( 'Put me on the waiting list' ); ?></button>
+					<button class="b-btn b-btn--signal b-btn--lg" type="submit" data-magnetic><?php echo $b_left > 0 ? esc_html( 'Claim my Christmas ticket' ) : esc_html( 'Put me on the waiting list' ); ?></button>
 					<p class="sx-submit__note">You pay nothing now. We reply within 24 hours.</p>
 				</div>
 			</fieldset>
