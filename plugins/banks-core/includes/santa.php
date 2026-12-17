@@ -88,7 +88,10 @@ function banks_core_santa_open() {
 	return $ends && time() <= $ends->getTimestamp();
 }
 
-/** Claims saved so far (trashed ones don't count). */
+/**
+ * Claims saved so far (trashed ones don't count), plus places given to real clients who were
+ * onboarded directly and so have no claim here. That second number is the option banks_santa_reserved.
+ */
 function banks_core_santa_claimed() {
 	$q = new WP_Query(
 		array(
@@ -107,7 +110,7 @@ function banks_core_santa_claimed() {
 			'no_found_rows'  => false,
 		)
 	);
-	return (int) $q->found_posts;
+	return (int) $q->found_posts + max( 0, (int) get_option( 'banks_santa_reserved', 0 ) );
 }
 
 /** Slots still free, never below zero. */
