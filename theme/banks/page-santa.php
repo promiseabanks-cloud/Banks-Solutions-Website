@@ -70,12 +70,12 @@ $b_range = function ( $lo, $hi ) use ( $b_naira ) {
 };
 
 $b_included = array(
-	array( 'Built for phones first', 'Most of your customers will see it on a phone, so that is where we start.', 'berry' ),
-	array( 'An intelligent contact form', 'It asks the right questions and sends every enquiry to your email, so none get lost.', 'sky' ),
-	array( 'An AI assistant', 'It answers common questions about your business, day and night, while you sleep or serve customers.', 'tangerine' ),
-	array( 'Found on Google and AI search', 'We set up the search basics, so people looking for what you sell can find you.', 'foam' ),
-	array( 'Free hosting for one year', 'We host it for the first 12 months. After that you pay for hosting yearly, and we tell you the cost before you start.', 'violet' ),
-	array( 'Your own back-end, if you want it', 'An easy dashboard made for your business, so you can change prices, photos and text yourself.', 'berry' ),
+	array( 'Built for phones first', 'Most of your customers will see it on a phone, so that is where we start.' ),
+	array( 'An intelligent contact form', 'It asks the right questions and sends every enquiry to your email, so none get lost.' ),
+	array( 'An AI assistant', 'It answers common questions about your business, day and night, while you sleep or serve customers.' ),
+	array( 'Found on Google and AI search', 'We set up the search basics, so people looking for what you sell can find you.' ),
+	array( 'Free hosting for one year', 'We host it for the first 12 months. After that you pay for hosting yearly, and we tell you the cost before you start.' ),
+	array( 'Your own back-end, if you want it', 'An easy dashboard made for your business, so you can change prices, photos and text yourself.' ),
 );
 
 $b_built = array(
@@ -103,12 +103,10 @@ $b_terms = array(
 );
 ?>
 <section class="sx-hero" data-dark data-hero>
-	<div class="sx-lights" aria-hidden="true"><?php for ( $b_i = 0; $b_i < 24; $b_i++ ) : ?><i></i><?php endfor; ?></div>
-	<div class="sx-glow" aria-hidden="true"></div>
 	<div class="b-wrap sx-hero__inner">
 		<div class="sx-hero__copy">
-			<p class="b-eyebrow sx-eyebrow"><span class="sx-spark" aria-hidden="true">✦</span> Christmas at Banks Solutions · until 31 December</p>
-			<h1 class="sx-title">That website you’ve been putting off? <span class="sx-title__hl">It’s half price</span> this Christmas<span class="s-dot">.</span></h1>
+			<p class="b-eyebrow sx-eyebrow">Christmas offer · ends 31 December</p>
+			<h1 class="sx-title">Your website, half price this Christmas<span class="s-dot">.</span></h1>
 			<p class="sx-lede">Websites, online stores, web apps and custom solutions are 50% off until 31 December. Hosting is on us for a year. You pay ₦50,000 to start and the rest when you’re happy.</p>
 			<div class="sx-hero__cta">
 				<?php if ( $b_open ) : ?>
@@ -138,15 +136,10 @@ $b_terms = array(
 				</div>
 			<?php endif; ?>
 		</div>
-		<div class="sx-hero__art" aria-hidden="true">
-			<figure class="sx-photo sx-photo--a"><img src="<?php echo esc_url( $b_img . 'owner-dress.webp' ); ?>" width="560" height="700" alt="" fetchpriority="high"></figure>
-			<figure class="sx-photo sx-photo--b"><img src="<?php echo esc_url( $b_img . 'owner-boutique.webp' ); ?>" width="560" height="700" alt="" loading="lazy"></figure>
-			<figure class="sx-photo sx-photo--c"><img src="<?php echo esc_url( $b_img . 'handshake.webp' ); ?>" width="560" height="466" alt="" loading="lazy"></figure>
-			<span class="sx-tag sx-tag--off">50%<small>off</small></span>
-			<span class="sx-tag sx-tag--host">Hosting<br>on us</span>
-			<span class="sx-sticker sx-sticker--1">✦</span>
-			<span class="sx-sticker sx-sticker--2">❄</span>
-			<span class="sx-sticker sx-sticker--3">✦</span>
+		<figure class="sx-hero__art">
+			<img src="<?php echo esc_url( $b_img . 'excited.webp' ); ?>" width="658" height="880" alt="A young man holding his laptop, cheering" fetchpriority="high">
+			<figcaption class="sx-badge" aria-hidden="true"><strong>50%</strong> off every build</figcaption>
+		</figure>
 		</div>
 	</div>
 </section>
@@ -263,7 +256,6 @@ $b_terms = array(
 			</fieldset>
 		</form>
 		<div class="sx-done" data-done hidden tabindex="-1">
-			<canvas class="sx-confetti" aria-hidden="true"></canvas>
 			<p class="sx-done__big" data-done-title></p>
 			<p data-done-text></p>
 		</div>
@@ -280,8 +272,7 @@ $b_terms = array(
 		</header>
 		<ul class="sx-gifts">
 			<?php foreach ( $b_included as $b_g ) : ?>
-				<li class="sx-gift sx-gift--<?php echo esc_attr( $b_g[2] ); ?>" data-reveal data-tilt>
-					<span class="sx-gift__bow" aria-hidden="true"></span>
+				<li class="sx-gift" data-reveal>
 					<h3><?php echo esc_html( $b_g[0] ); ?></h3>
 					<p><?php echo esc_html( $b_g[1] ); ?></p>
 				</li>
@@ -355,7 +346,6 @@ $b_terms = array(
 </section>
 
 <section class="s-cta sx-cta" data-dark>
-	<div class="sx-lights sx-lights--low" aria-hidden="true"><?php for ( $b_i = 0; $b_i < 24; $b_i++ ) : ?><i></i><?php endfor; ?></div>
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Start the new year already open for business<span class="s-dot">.</span></h2>
 		<p>Half price ends on 31 December, or sooner if the slots run out.</p>

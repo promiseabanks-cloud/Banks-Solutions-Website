@@ -49,26 +49,26 @@ function banks_core_santa_offer() {
 				'note'  => 'No website needed, just the tool. Pick what it should do below.',
 			),
 		),
-		// Common needs we build, as a normal price range [ low, high ]. Researched against what
-		// Nigerian business software bundles (bookings, payments, stock, CRM, staff access) and
-		// what we have built before. "other" has no range: we price it from the description.
+		// Common needs we build, as a normal price range [ low, high ]; the page shows half. Promise set
+		// the Christmas prices on 2026-12-17 (normal = double). "other" has no range: we price it from
+		// the description.
 		'addons'   => array(
-			'booking'   => array( 'Online booking and appointments', 150000, 300000 ),
+			'booking'   => array( 'Online booking and appointments', 100000, 200000 ),
 			'payments'  => array( 'Online payments, invoices and receipts', 100000, 200000 ),
-			'alerts'    => array( 'Order alerts by WhatsApp and email', 80000, 180000 ),
+			'alerts'    => array( 'Order alerts by WhatsApp and email', 40000, 40000 ),
 			'crm'       => array( 'Customer records and follow-ups (CRM)', 200000, 450000 ),
-			'stock'     => array( 'Stock and inventory tracking', 200000, 400000 ),
-			'portal'    => array( 'Customer or member login area', 250000, 500000 ),
-			'staff'     => array( 'Staff dashboard with roles and reports', 200000, 450000 ),
-			'delivery'  => array( 'Delivery and order tracking', 200000, 400000 ),
+			'stock'     => array( 'Stock and inventory tracking', 150000, 300000 ),
+			'portal'    => array( 'Customer or member login area', 200000, 300000 ),
+			'staff'     => array( 'Staff dashboard with roles and reports', 360000, 800000 ),
+			'delivery'  => array( 'Delivery and order tracking', 150000, 200000 ),
 			'ai'        => array( 'AI assistant that takes orders or bookings', 250000, 600000 ),
 			'campaigns' => array( 'Email and SMS campaigns', 120000, 250000 ),
 			'courses'   => array( 'Online courses or a learning portal', 300000, 700000 ),
 			'members'   => array( 'Memberships and recurring payments', 250000, 500000 ),
 			'events'    => array( 'Event tickets and registration', 150000, 350000 ),
 			'quotes'    => array( 'Instant quote or price calculator', 120000, 250000 ),
-			'listings'  => array( 'Listings or a directory (property, cars, vendors)', 250000, 500000 ),
-			'journal'   => array( 'Publishing or journal system', 300000, 600000 ),
+			'listings'  => array( 'Listings or a directory (property, cars, vendors)', 400000, 800000 ),
+			'journal'   => array( 'Publishing or journal system', 150000, 200000 ),
 			'market'    => array( 'Multi-vendor marketplace', 700000, 1500000 ),
 			'other'     => array( 'Something else (tell us below)', 0, 0 ),
 		),

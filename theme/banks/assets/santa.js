@@ -10,16 +10,16 @@
   var range = function (lo, hi) { return lo === hi ? naira(lo) : naira(lo) + ' – ' + naira(hi); };
   document.documentElement.classList.add('sx-js');
 
-  /* Entrance: headline by lines, then the photos drop in like cards on a table */
+  /* Entrance: headline by lines, then the photo rises and the slots fill in */
   if (motion) {
     var title = document.querySelector('.sx-title');
     var tl = gsap.timeline({ delay: 0.15 });
     if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 });
     tl.from('.sx-eyebrow, .sx-lede, .sx-hero__cta, .sx-slots', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, '-=0.9');
     if (!B.lite) {
-      tl.from('.sx-photo', { y: 120, opacity: 0, rotate: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12 }, 0.2)
-        .from('.sx-tag, .sx-sticker', { scale: 0, duration: 0.7, ease: 'back.out(2.6)', stagger: 0.07 }, '-=0.6')
-        .from('.sx-slots__row li', { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.025, clearProps: 'transform' }, '-=0.8');
+      tl.from('.sx-hero__art img', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.25)
+        .from('.sx-badge', { y: 20, opacity: 0, duration: 0.8, ease: 'expo.out' }, '-=0.7')
+        .from('.sx-slots__row li', { scale: 0, duration: 0.4, ease: 'back.out(2)', stagger: 0.02, clearProps: 'transform' }, '-=0.6');
     }
   }
 
@@ -67,9 +67,6 @@
     shown = { lo: lo, hi: hi };
     if (!motion) { now.textContent = range(lo, hi); return; }
     gsap.to(o, { lo: lo, hi: hi, duration: 0.6, ease: 'power3.out', onUpdate: function () { now.textContent = range(Math.round(o.lo / 1000) * 1000, Math.round(o.hi / 1000) * 1000); }, onComplete: function () { now.textContent = range(lo, hi); } });
-    now.classList.remove('is-bump');
-    void now.offsetWidth;
-    now.classList.add('is-bump');
   };
 
   var update = function () {
@@ -145,7 +142,6 @@
         if (B.lenis) B.lenis.scrollTo(y, { duration: 0.9 }); else window.scrollTo({ top: y, behavior: motion ? 'smooth' : 'auto' });
         if (motion) {
           gsap.from(done, { scale: 0.92, opacity: 0, duration: 0.9, ease: 'expo.out' });
-          if (!B.lite) confetti(done.querySelector('canvas'));
         }
       })
       .catch(function () {
@@ -155,29 +151,4 @@
       });
   });
 
-  /* A short burst of confetti in the brand's festive colours; stops by itself */
-  function confetti(c) {
-    if (!c || !c.getContext) return;
-    var ctx = c.getContext('2d');
-    var r = c.getBoundingClientRect();
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    c.width = r.width * dpr;
-    c.height = r.height * dpr;
-    ctx.scale(dpr, dpr);
-    var css = getComputedStyle(document.body);
-    var cols = ['--sx-berry', '--sx-sky', '--sx-tangerine', '--sx-violet', '--sx-mint'].map(function (v) { return css.getPropertyValue(v).trim() || '#fff'; });
-    var bits = [];
-    for (var i = 0; i < 110; i++) {
-      bits.push({ x: r.width / 2, y: r.height * 0.35, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 12 - 3, s: 5 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.3, c: cols[i % cols.length] });
-    }
-    var t0 = performance.now();
-    (function frame(t) {
-      ctx.clearRect(0, 0, r.width, r.height);
-      bits.forEach(function (b) {
-        b.vy += 0.32; b.vx *= 0.99; b.x += b.vx; b.y += b.vy; b.a += b.va;
-        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); ctx.restore();
-      });
-      if (t - t0 < 3200) requestAnimationFrame(frame); else ctx.clearRect(0, 0, r.width, r.height);
-    })(t0);
-  }
 })();
