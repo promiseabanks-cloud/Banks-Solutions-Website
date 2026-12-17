@@ -2,7 +2,7 @@
 /**
  * The Christmas deposit: a Paystack payment link for every claim, and what happens when the money lands.
  *
- * The emailed link (admin-post.php?action=banks_pay) opens a fresh Paystack checkout for the
+ * The emailed link (a clean link on the main site) opens a fresh Paystack checkout for the
  * claim every time it is clicked, so it never expires. Payment is confirmed two ways, both
  * through Paystack's verify call: the webhook (banks/v1/paystack) and the visitor coming back
  * to /santa/?paid=<ref>. Whichever arrives first marks the claim paid, once, and fires
@@ -54,15 +54,25 @@ function banks_core_santa_pay_token( $ref ) {
 	return substr( hash_hmac( 'sha256', 'pay|' . $ref, wp_salt( 'auth' ) ), 0, 24 );
 }
 
-/** The link in the client's email and on the confirmation panel. */
+/** The link in the client's email and on the confirmation panel. No wp-admin in the address. */
 function banks_core_santa_pay_url( $ref ) {
 	return add_query_arg(
 		array(
-			'action' => 'banks_pay',
-			'ref'    => $ref,
-			'k'      => banks_core_santa_pay_token( $ref ),
+			'santa_pay' => $ref,
+			'k'         => banks_core_santa_pay_token( $ref ),
 		),
-		admin_url( 'admin-post.php' )
+		home_url( '/' )
+	);
+}
+
+/** Where Paystack sends the client after paying: our own thank-you page. */
+function banks_core_santa_thanks_url( $ref ) {
+	return add_query_arg(
+		array(
+			'ref' => $ref,
+			'k'   => banks_core_santa_pay_token( $ref ),
+		),
+		home_url( '/order-confirmed/' )
 	);
 }
 
@@ -116,14 +126,18 @@ function banks_core_santa_deposit( array $claim ) {
 
 /** The emailed link: open a fresh Paystack checkout for this claim and send the visitor there. */
 function banks_core_santa_pay_go() {
-	$ref = isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link, checked below.
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
+	nocache_headers();
+	$ref = isset( $_GET['santa_pay'] ) ? sanitize_text_field( wp_unslash( $_GET['santa_pay'] ) ) : ( isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link, checked below.
 	$key = isset( $_GET['k'] ) ? sanitize_text_field( wp_unslash( $_GET['k'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$id  = banks_core_santa_find( $ref );
 	if ( ! $id || ! hash_equals( banks_core_santa_pay_token( $ref ), $key ) ) {
 		wp_die( 'This payment link is not valid. Please use the link in your email, or reply to it and we will help.', 'Payment link', array( 'response' => 400 ) );
 	}
 	if ( 'paid' === banks_core_santa_pay_state( $id )['status'] ) {
-		wp_safe_redirect( function_exists( 'banks_core_portal_url' ) ? banks_core_portal_url() : home_url( '/' ) );
+		wp_safe_redirect( banks_core_santa_thanks_url( $ref ) );
 		exit;
 	}
 	if ( 'slot' !== get_post_meta( $id, '_banks_santa_kind', true ) ) {
@@ -145,7 +159,7 @@ function banks_core_santa_pay_go() {
 			'amount'       => banks_core_santa_deposit( $claim ) * 100,
 			'currency'     => 'NGN',
 			'reference'    => $reference,
-			'callback_url' => add_query_arg( 'paid', $ref, home_url( '/santa/' ) ),
+			'callback_url' => banks_core_santa_thanks_url( $ref ),
 			'metadata'     => array(
 				'banks_ref'     => $ref,
 				'custom_fields' => array(
@@ -167,6 +181,15 @@ function banks_core_santa_pay_go() {
 	wp_redirect( $res['data']['authorization_url'] ); // phpcs:ignore WordPress.Security.SafeRedirect -- Paystack checkout.
 	exit;
 }
+add_action(
+	'init',
+	function () {
+		if ( isset( $_GET['santa_pay'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link, checked in the handler.
+			banks_core_santa_pay_go();
+		}
+	},
+	1
+);
 add_action( 'admin_post_nopriv_banks_pay', 'banks_core_santa_pay_go' );
 add_action( 'admin_post_banks_pay', 'banks_core_santa_pay_go' );
 
@@ -304,6 +327,53 @@ function banks_core_santa_return_state() {
 		}
 	}
 	return $state;
+}
+
+/**
+ * What the thank-you page shows, for /order-confirmed/?ref=...&k=... (the key is the signed token).
+ *
+ * @return array { state: paid|pending|unknown, id, name, email, amount, reference, ref }
+ */
+function banks_core_santa_order_view() {
+	static $view = null;
+	if ( null !== $view ) {
+		return $view;
+	}
+	$view = array( 'state' => 'unknown' );
+	$ref  = isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the signed key is checked below.
+	$key  = isset( $_GET['k'] ) ? sanitize_text_field( wp_unslash( $_GET['k'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$id   = banks_core_santa_find( $ref );
+	if ( ! $id || ! hash_equals( banks_core_santa_pay_token( $ref ), $key ) ) {
+		return $view;
+	}
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		define( 'DONOTCACHEPAGE', true );
+	}
+	nocache_headers();
+	$state = 'pending';
+	if ( 'paid' === banks_core_santa_pay_state( $id )['status'] ) {
+		$state = 'paid';
+	} else {
+		foreach ( array_reverse( (array) get_post_meta( $id, '_banks_santa_pay_refs', true ) ) as $reference ) {
+			if ( banks_core_santa_confirm( $id, (string) $reference ) ) {
+				$state = 'paid';
+				break;
+			}
+		}
+	}
+	wp_cache_delete( $id, 'post_meta' );
+	$pay   = banks_core_santa_pay_state( $id );
+	$claim = (array) get_post_meta( $id, '_banks_santa', true );
+	$view  = array(
+		'state'     => $state,
+		'id'        => $id,
+		'ref'       => $ref,
+		'name'      => (string) ( $claim['name'] ?? '' ),
+		'email'     => (string) ( $claim['email'] ?? '' ),
+		'amount'    => (int) ( $pay['amount'] ?? 0 ),
+		'reference' => (string) ( $pay['reference'] ?? '' ),
+	);
+	return $view;
 }
 
 /** Briefs > Payments: where the Paystack secret key goes, and the webhook address to give Paystack. */

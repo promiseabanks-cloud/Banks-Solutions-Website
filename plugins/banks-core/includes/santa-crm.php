@@ -37,11 +37,10 @@ function banks_core_santa_continue_url( $ref ) {
 function banks_core_santa_stop_url( $ref ) {
 	return add_query_arg(
 		array(
-			'action' => 'banks_santa_stop',
-			'ref'    => $ref,
-			'k'      => banks_core_santa_pay_token( $ref ),
+			'santa_stop' => $ref,
+			'k'          => banks_core_santa_pay_token( $ref ),
 		),
-		admin_url( 'admin-post.php' )
+		home_url( '/' )
 	);
 }
 
@@ -283,7 +282,8 @@ add_action(
 
 /** The unsubscribe link. */
 function banks_core_santa_stop() {
-	$ref = isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link.
+	nocache_headers();
+	$ref = isset( $_GET['santa_stop'] ) ? sanitize_text_field( wp_unslash( $_GET['santa_stop'] ) ) : ( isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link.
 	$key = isset( $_GET['k'] ) ? sanitize_text_field( wp_unslash( $_GET['k'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$id  = banks_core_santa_find( $ref );
 	if ( $id && hash_equals( banks_core_santa_pay_token( $ref ), $key ) ) {
@@ -292,6 +292,15 @@ function banks_core_santa_stop() {
 	}
 	wp_die( 'This link is not valid.', 'Unsubscribe', array( 'response' => 400 ) );
 }
+add_action(
+	'init',
+	function () {
+		if ( isset( $_GET['santa_stop'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link, checked in the handler.
+			banks_core_santa_stop();
+		}
+	},
+	1
+);
 add_action( 'admin_post_nopriv_banks_santa_stop', 'banks_core_santa_stop' );
 add_action( 'admin_post_banks_santa_stop', 'banks_core_santa_stop' );
 
