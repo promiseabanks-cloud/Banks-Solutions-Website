@@ -179,7 +179,7 @@
 .sx-gate{margin-bottom:28px}
 .sx-gate__note{margin:0 0 18px;font-size:15px;opacity:.8}
 .sx-fields--gate{grid-template-columns:repeat(3,minmax(0,1fr))}
-.sx-gate.is-done .sx-fields,.sx-gate.is-done .sx-gate__note{display:none}
+.sx-gate.is-done .sx-fields,.sx-gate.is-done .sx-gate__note,.sx-gate.is-done .sx-submit{display:none}
 .sx-gate__hi{display:none;margin:0;font-weight:700}
 .sx-gate.is-done .sx-gate__hi{display:block}
 [data-after-gate][hidden]{display:none!important}
