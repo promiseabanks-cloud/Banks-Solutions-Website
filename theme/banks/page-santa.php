@@ -28,8 +28,10 @@ add_action(
 		$uri = get_template_directory_uri() . '/assets/';
 		wp_dequeue_style( 'banks-article' );
 		wp_enqueue_style( 'banks-scenes', $uri . 'scenes.css', array( 'banks-motion' ), BANKS_VERSION );
-		wp_enqueue_style( 'banks-santa', $uri . 'santa.css', array( 'banks-scenes' ), BANKS_VERSION );
-		wp_enqueue_script( 'banks-santa', $uri . 'santa.js', array( 'banks-motion' ), BANKS_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		// File times as versions, so a change shows straight away instead of waiting on the theme version.
+		$dir = get_template_directory() . '/assets/';
+		wp_enqueue_style( 'banks-santa', $uri . 'santa.css', array( 'banks-scenes' ), (string) filemtime( $dir . 'santa.css' ) );
+		wp_enqueue_script( 'banks-santa', $uri . 'santa.js', array( 'banks-motion' ), (string) filemtime( $dir . 'santa.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		if ( $b_ready ) {
 			wp_add_inline_script(
 				'banks-santa',
@@ -103,44 +105,77 @@ $b_terms = array(
 );
 ?>
 <section class="sx-hero" data-dark data-hero>
-	<div class="b-wrap sx-hero__inner">
+	<div class="sx-hero__grid">
 		<div class="sx-hero__copy">
 			<p class="b-eyebrow sx-eyebrow">Christmas offer · ends 31 December</p>
-			<h1 class="sx-title">Your website, half price this Christmas<span class="s-dot">.</span></h1>
-			<p class="sx-lede">Websites, online stores, web apps and custom solutions are 50% off until 31 December. Hosting is on us for a year. You pay ₦50,000 to start and the rest when you’re happy.</p>
+			<h1 class="sx-title">This Christmas, your website is half price<span class="s-dot">.</span></h1>
+			<p class="sx-lede">A 5-page website for <strong>₦160,000</strong> <s>₦320,000</s>. Online stores, bigger sites, web apps and custom solutions are all 50% off too. Hosting is free for a year, and you pay ₦50,000 to start.</p>
 			<div class="sx-hero__cta">
 				<?php if ( $b_open ) : ?>
 					<a class="b-btn b-btn--signal b-btn--lg" href="#build" data-magnetic>Work out my price</a>
 				<?php else : ?>
 					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( banks_route( '/start/', '/contact/' ) ); ?>" data-magnetic>Start a project</a>
 				<?php endif; ?>
-				<a class="sx-link" href="#included">What’s included</a>
+				<a class="sx-link" href="#work">See what we build</a>
 			</div>
-			<?php if ( $b_ready ) : ?>
-				<div class="sx-slots" data-slots aria-live="polite">
-					<p class="sx-slots__text">
-						<?php if ( ! $b_open ) : ?>
-							The Christmas offer has ended. Thank you to everyone who claimed a slot.
-						<?php elseif ( $b_left > 0 ) : ?>
-							<strong data-slots-left><?php echo esc_html( $b_left ); ?></strong> of <?php echo esc_html( $b_total ); ?> Christmas slots left
-						<?php else : ?>
-							All <?php echo esc_html( $b_total ); ?> slots are taken. Join the waiting list below.
-						<?php endif; ?>
-					</p>
-					<ol class="sx-slots__row" aria-hidden="true">
-						<?php for ( $b_i = 0; $b_i < $b_total; $b_i++ ) : ?>
-							<li class="<?php echo esc_attr( $b_i < $b_total - $b_left ? 'is-taken' : '' ); ?>"></li>
-						<?php endfor; ?>
-					</ol>
-					<p class="sx-slots__note">We only build <?php echo esc_html( $b_total ); ?> at this price, so each one gets proper attention. The count drops each time someone claims one.</p>
-				</div>
-			<?php endif; ?>
 		</div>
-		<figure class="sx-hero__art">
-			<img src="<?php echo esc_url( $b_img . 'excited.webp' ); ?>" width="658" height="880" alt="A young man holding his laptop, cheering" fetchpriority="high">
-			<figcaption class="sx-badge" aria-hidden="true"><strong>50%</strong> off every build</figcaption>
+		<figure class="sx-hero__photo">
+			<img src="<?php echo esc_url( $b_img . 'owner-call.webp' ); ?>" width="900" height="1187" alt="A business owner laughing on the phone at her laptop" fetchpriority="high">
+			<figcaption class="sx-ping" aria-hidden="true">
+				<span class="sx-ping__icon"></span>
+				<span><strong>New order from your website</strong><small>Paid online · just now</small></span>
+			</figcaption>
 		</figure>
+	</div>
+</section>
+
+<?php if ( $b_ready ) : ?>
+<section class="sx-slots" data-slots aria-labelledby="sx-slots-title">
+	<div class="b-wrap sx-slots__inner">
+		<div class="sx-slots__head">
+			<h2 class="sx-slots__title" id="sx-slots-title">
+				<?php if ( ! $b_open ) : ?>
+					The Christmas offer has ended.
+				<?php elseif ( $b_left > 0 ) : ?>
+					<span data-slots-left><?php echo esc_html( $b_left ); ?></span> of <?php echo esc_html( $b_total ); ?> Christmas builds still open
+				<?php else : ?>
+					All <?php echo esc_html( $b_total ); ?> Christmas builds are taken
+				<?php endif; ?>
+			</h2>
+			<p class="sx-slots__note">We only take <?php echo esc_html( $b_total ); ?> builds at this price, so every one gets our full attention. A ticket is stamped the moment someone claims it.</p>
 		</div>
+		<ol class="sx-tickets">
+			<?php for ( $b_i = 0; $b_i < $b_total; $b_i++ ) : ?>
+				<li class="sx-ticket<?php echo esc_attr( $b_i < $b_total - $b_left ? ' is-taken' : '' ); ?>"><span class="sx-ticket__no"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><span class="sx-ticket__state"><?php echo $b_i < $b_total - $b_left ? 'Taken' : 'Open'; ?></span></li>
+			<?php endfor; ?>
+		</ol>
+	</div>
+</section>
+<?php endif; ?>
+
+<section class="sx-work" id="work">
+	<div class="b-wrap">
+		<header class="sx-head" data-reveal>
+			<p class="b-eyebrow">What half price gets you</p>
+			<h2 class="sx-h2" data-split>The same work our clients pay full price for<span class="s-dot">.</span></h2>
+			<p class="sx-sub">Same team, same care, same finish. These are real sites we’ve built for clients.</p>
+		</header>
+		<ul class="sx-phones">
+			<?php
+			$b_sites = array(
+				array( 'theamorhotels', 'The Amor Hotels', 'Hotel' ),
+				array( 'umihairbraids', 'Umi Hair Braids', 'Hair salon' ),
+				array( 'kuupsy', 'Kuupsy', 'Fashion store' ),
+				array( '1904solutions', '1904 Solutions', 'Car wash and cafe' ),
+			);
+			foreach ( $b_sites as $b_s ) :
+				?>
+				<li class="sx-phone" data-reveal>
+					<div class="sx-phone__frame"><img src="<?php echo esc_url( $b_img . 'site-' . $b_s[0] . '.webp' ); ?>" width="360" height="778" alt="<?php echo esc_attr( 'The ' . $b_s[1] . ' website on a phone' ); ?>" loading="lazy" decoding="async"></div>
+					<p><strong><?php echo esc_html( $b_s[1] ); ?></strong><span><?php echo esc_html( $b_s[2] ); ?></span></p>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	</div>
 </section>
 

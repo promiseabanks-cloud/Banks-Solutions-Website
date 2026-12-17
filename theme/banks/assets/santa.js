@@ -10,16 +10,16 @@
   var range = function (lo, hi) { return lo === hi ? naira(lo) : naira(lo) + ' – ' + naira(hi); };
   document.documentElement.classList.add('sx-js');
 
-  /* Entrance: headline by lines, then the photo rises and the slots fill in */
+  /* Entrance: headline by lines, the photo settles, then the order notification pops in */
   if (motion) {
     var title = document.querySelector('.sx-title');
     var tl = gsap.timeline({ delay: 0.15 });
     if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.08 });
-    tl.from('.sx-eyebrow, .sx-lede, .sx-hero__cta, .sx-slots', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, '-=0.9');
+    tl.from('.sx-eyebrow, .sx-lede, .sx-hero__cta', { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, '-=0.9');
     if (!B.lite) {
-      tl.from('.sx-hero__art img', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.25)
-        .from('.sx-badge', { y: 20, opacity: 0, duration: 0.8, ease: 'expo.out' }, '-=0.7')
-        .from('.sx-slots__row li', { scale: 0, duration: 0.4, ease: 'back.out(2)', stagger: 0.02, clearProps: 'transform' }, '-=0.6');
+      tl.from('.sx-hero__photo img', { scale: 1.08, duration: 1.6, ease: 'expo.out' }, 0)
+        .from('.sx-ping', { y: 30, opacity: 0, duration: 0.9, ease: 'back.out(1.6)' }, 0.9);
+      if (window.ScrollTrigger) gsap.from('.sx-ticket', { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', stagger: 0.03, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.sx-tickets', start: 'top 85%', once: true } });
     }
   }
 
@@ -31,11 +31,13 @@
     if (!slotsBox) return;
     var n = slotsBox.querySelector('[data-slots-left]');
     if (n) n.textContent = left;
-    var dots = slotsBox.querySelectorAll('.sx-slots__row li');
+    var dots = slotsBox.querySelectorAll('.sx-ticket');
     var taken = S.slots - left;
     dots.forEach(function (d, i) {
       var was = d.classList.contains('is-taken');
       d.classList.toggle('is-taken', i < taken);
+      var st = d.querySelector('.sx-ticket__state');
+      if (st) st.textContent = i < taken ? 'Taken' : 'Open';
       if (fresh && !was && i < taken) {
         d.classList.add('is-new');
         setTimeout(function () { d.classList.remove('is-new'); }, 600);
