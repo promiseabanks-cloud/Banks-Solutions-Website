@@ -44,6 +44,7 @@ add_action(
 						'deposit'  => (int) $b_offer['deposit'],
 						'slots'    => (int) $b_offer['slots'],
 						'rest'     => rest_url( 'banks/v1/santa' ),
+						'lead'     => rest_url( 'banks/v1/santa/lead' ),
 						// Logged-in visitors (staging, editors) need a REST nonce, or WordPress treats them as logged out.
 						'nonce'    => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 					)
@@ -244,10 +245,25 @@ $b_terms = array(
 			<input type="hidden" name="banks_t" value="">
 			<div class="sx-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="banks_hp" tabindex="-1" autocomplete="off"></label></div>
 
-			<div class="sx-calc">
+			<fieldset class="sx-step sx-gate" id="start" data-gate>
+				<legend class="sx-step__head"><span class="sx-step__n">1</span> First, who are you?</legend>
+				<p class="sx-gate__hi" data-gate-hi></p>
+				<p class="sx-gate__note">We save your details straight away, so your Christmas place is kept even if you pause.</p>
+				<div class="sx-fields sx-fields--gate">
+					<label class="sx-field" data-field="name"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
+					<label class="sx-field" data-field="email"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+					<label class="sx-field" data-field="phone"><span>Phone or WhatsApp number</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+234 ..." required></label>
+				</div>
+				<p class="sx-error" data-gate-error role="alert" hidden></p>
+				<div class="sx-submit"><button class="b-btn b-btn--signal b-btn--lg" type="button" data-gate-next hidden>Next: choose what you need</button></div>
+			</fieldset>
+
+			<input type="hidden" name="lead" value="">
+			<input type="hidden" name="lk" value="">
+			<div class="sx-calc" data-after-gate>
 				<div class="sx-calc__pick">
 					<fieldset class="sx-step">
-						<legend class="sx-step__head"><span class="sx-step__n">1</span> What are we building?</legend>
+						<legend class="sx-step__head"><span class="sx-step__n">2</span> What are we building?</legend>
 						<div class="sx-packs">
 							<?php
 							$b_first = true;
@@ -271,7 +287,7 @@ $b_terms = array(
 					</fieldset>
 
 					<fieldset class="sx-step">
-						<legend class="sx-step__head"><span class="sx-step__n">2</span> Need it to do more? <span class="sx-step__hint">Optional. Tap any that fit.</span></legend>
+						<legend class="sx-step__head"><span class="sx-step__n">3</span> Need it to do more? <span class="sx-step__hint">Optional. Tap any that fit.</span></legend>
 						<div class="sx-chips">
 							<?php foreach ( $b_offer['addons'] as $b_key => $b_a ) : ?>
 								<label class="sx-chip">
@@ -311,13 +327,10 @@ $b_terms = array(
 				</aside>
 			</div>
 
-			<fieldset class="sx-step sx-claim" id="claim">
-				<legend class="sx-step__head"><span class="sx-step__n">3</span> <span<?php echo $b_left > 0 ? ' data-claim-title' : ''; ?>><?php echo $b_left > 0 ? esc_html( 'Claim ticket ' . sprintf( '%02d', $b_total - $b_left + 1 ) ) : esc_html( 'Join the waiting list' ); ?></span></legend>
+			<fieldset class="sx-step sx-claim" id="claim" data-after-gate>
+				<legend class="sx-step__head"><span class="sx-step__n">4</span> <span<?php echo $b_left > 0 ? ' data-claim-title' : ''; ?>><?php echo $b_left > 0 ? esc_html( 'Claim ticket ' . sprintf( '%02d', $b_total - $b_left + 1 ) ) : esc_html( 'Join the waiting list' ); ?></span></legend>
 				<div class="sx-fields">
-					<label class="sx-field" data-field="name"><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
-					<label class="sx-field" data-field="email"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-					<label class="sx-field" data-field="phone"><span>Phone or WhatsApp number</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+234 ..." required></label>
-					<label class="sx-field" data-field="business"><span>Your business, and what it does</span><input type="text" name="business" placeholder="e.g. Adunni Bakes, cakes in Ilorin" required></label>
+					<label class="sx-field sx-field--wide" data-field="business"><span>Your business, and what it does</span><input type="text" name="business" placeholder="e.g. Adunni Bakes, cakes in Ilorin" required></label>
 				</div>
 				<label class="sx-check" data-field="consent">
 					<input type="checkbox" name="consent" value="1" required>

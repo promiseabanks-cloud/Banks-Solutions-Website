@@ -96,6 +96,12 @@ function banks_core_santa_claimed() {
 			'post_status'    => array( 'private', 'publish', 'draft', 'pending' ),
 			'meta_key'       => '_banks_santa_kind', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'meta_value'     => 'slot', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					'key'     => '_banks_santa_test',
+					'compare' => 'NOT EXISTS',
+				),
+			),
 			'fields'         => 'ids',
 			'posts_per_page' => 1,
 			'no_found_rows'  => false,
@@ -226,16 +232,34 @@ function banks_core_santa_claim( array $raw ) {
 	$left   = banks_core_santa_left();
 	$kind   = $left > 0 ? 'slot' : 'waitlist';
 	$quote  = banks_core_santa_quote( $claim['package'], $claim['addons'] );
-	$id     = wp_insert_post(
-		array(
-			'post_type'   => 'banks_brief',
-			'post_status' => 'private',
-			'post_title'  => ( 'slot' === $kind ? 'Christmas slot: ' : 'Christmas waiting list: ' ) . $claim['business'] . ' (' . $claim['name'] . ')',
-		),
-		true
-	);
+	$title  = ( 'slot' === $kind ? 'Christmas slot: ' : 'Christmas waiting list: ' ) . $claim['business'] . ' (' . $claim['name'] . ')';
+	// A visitor who already gave their name and email (the first step) completes that same record.
+	$lead_ref = isset( $raw['lead'] ) && is_scalar( $raw['lead'] ) ? sanitize_text_field( (string) $raw['lead'] ) : '';
+	$lead_key = isset( $raw['lk'] ) && is_scalar( $raw['lk'] ) ? sanitize_text_field( (string) $raw['lk'] ) : '';
+	$lead_id  = $lead_ref ? banks_core_santa_find( $lead_ref ) : 0;
+	if ( $lead_id && ( ! hash_equals( banks_core_santa_pay_token( $lead_ref ), $lead_key ) || 'lead' !== get_post_meta( $lead_id, '_banks_santa_kind', true ) ) ) {
+		$lead_id = 0;
+	}
+	if ( $lead_id ) {
+		$id = $lead_id;
+		wp_update_post( array( 'ID' => $id, 'post_title' => $title ) );
+	} else {
+		$id = wp_insert_post(
+			array(
+				'post_type'   => 'banks_brief',
+				'post_status' => 'private',
+				'post_title'  => $title,
+			),
+			true
+		);
+	}
 	if ( ! is_wp_error( $id ) ) {
 		update_post_meta( $id, '_banks_santa_kind', $kind );
+		update_post_meta( $id, '_banks_santa_claimed_at', time() );
+		$test = strtolower( trim( (string) get_option( 'banks_santa_test_email', '' ) ) );
+		if ( '' !== $test && strtolower( $claim['email'] ) === $test ) {
+			update_post_meta( $id, '_banks_santa_test', 1 );
+		}
 	}
 	if ( $locked ) {
 		$wpdb->query( "SELECT RELEASE_LOCK('banks_santa_claim')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -245,7 +269,10 @@ function banks_core_santa_claim( array $raw ) {
 	}
 
 	$slot = 'slot' === $kind ? $offer['slots'] - $left + 1 : 0;
-	$ref  = 'XM-' . wp_date( 'ymd' ) . '-' . str_pad( (string) $id, 4, '0', STR_PAD_LEFT );
+	$ref  = $lead_id ? (string) get_post_meta( $id, '_banks_brief_ref', true ) : '';
+	if ( '' === $ref ) {
+		$ref = 'XM-' . wp_date( 'ymd' ) . '-' . str_pad( (string) $id, 4, '0', STR_PAD_LEFT );
+	}
 	update_post_meta( $id, '_banks_santa', $claim + array( 'quote' => $quote, 'slot' => $slot ) );
 	update_post_meta( $id, '_banks_brief_ref', $ref );
 	update_post_meta( $id, '_banks_brief_email', $claim['email'] );
@@ -348,7 +375,8 @@ function banks_core_santa_emails( $id, $ref, array $claim, array $quote, $kind, 
 	);
 	if ( 'slot' === $kind ) {
 		$intro = 'Merry Christmas! Slot ' . $slot . ' of ' . $offer['slots'] . ' is held for you. Your reference is ' . $ref . ".\n\n" .
-			'To lock it in, pay the ' . banks_core_naira( $offer['deposit'] ) . " deposit here (card, bank transfer or USSD, through Paystack):\n" . banks_core_santa_pay_url( $ref ) . "\n\n" .
+			"What is next: make your payment and secure your spot. Until the deposit is paid, your place is only held, not yours.\n\n" .
+			'Pay the ' . banks_core_naira( $offer['deposit'] ) . " deposit here (card, bank transfer or USSD, through Paystack):\n" . banks_core_santa_pay_url( $ref ) . "\n\n" .
 			"The moment your payment is confirmed we'll email you again with your Banks Solutions client portal, where you follow your project and upload your logo, photos and text. " .
 			"The rest of the price is paid when you're happy with the work.\n\n" .
 			"Within 24 hours we'll also email you to confirm the final price, what we'll build and when.\n\n";

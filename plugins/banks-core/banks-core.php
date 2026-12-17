@@ -28,3 +28,4 @@ require BANKS_CORE_DIR . 'includes/shop.php';
 require BANKS_CORE_DIR . 'includes/santa.php';
 require BANKS_CORE_DIR . 'includes/pay.php';
 require BANKS_CORE_DIR . 'includes/desk-bridge.php';
+require BANKS_CORE_DIR . 'includes/santa-crm.php';

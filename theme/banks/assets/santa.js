@@ -145,7 +145,7 @@
       var y = target.getBoundingClientRect().top + window.scrollY - 90;
       setTimeout(function () {
         if (B.lenis) B.lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: motion ? 'smooth' : 'auto' });
-        var first = document.querySelector('input[name="package"]:checked') || document.querySelector('input[name="package"]');
+        var first = (document.querySelector('[data-gate]:not(.is-done) input[name="name"]')) || document.querySelector('input[name="package"]:checked') || document.querySelector('input[name="package"]');
         if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, motion ? 900 : 0);
       }, motion ? 350 : 0);
     });
@@ -202,6 +202,71 @@
   };
   form.addEventListener('change', update);
   update();
+
+  /* Step 1: save name, email and phone straight away, then open the rest of the form */
+  var gate = form.querySelector('[data-gate]');
+  var after = form.querySelectorAll('[data-after-gate]');
+  var gateBtn = form.querySelector('[data-gate-next]');
+  var gateErr = form.querySelector('[data-gate-error]');
+  var gateHi = form.querySelector('[data-gate-hi]');
+  var gated = !!(gate && gateBtn && window.fetch && window.FormData && S.lead);
+  var openRest = function (d, scroll) {
+    form.elements.lead.value = d.ref;
+    form.elements.lk.value = d.k;
+    ['name', 'email', 'phone'].forEach(function (k) { if (d[k]) form.elements[k].value = d[k]; });
+    gate.classList.add('is-done');
+    gateHi.textContent = 'Hi ' + String(d.name || '').split(' ')[0] + ', your details are saved. Now choose what you need.';
+    gateBtn.parentNode.hidden = true;
+    after.forEach(function (el) { el.hidden = false; });
+    if (scroll) {
+      var tgt = form.querySelector('.sx-calc');
+      var y = tgt.getBoundingClientRect().top + window.scrollY - 100;
+      if (B.lenis) B.lenis.scrollTo(y, { duration: 0.9 }); else window.scrollTo({ top: y, behavior: motion ? 'smooth' : 'auto' });
+      if (motion) gsap.from(tgt, { y: 40, opacity: 0, duration: 0.8, ease: 'expo.out' });
+    }
+  };
+  if (gated) {
+    gateBtn.hidden = false;
+    after.forEach(function (el) { el.hidden = true; });
+    gateBtn.addEventListener('click', function () {
+      gateErr.hidden = true;
+      gate.querySelectorAll('.is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+      var fd = new FormData();
+      ['name', 'email', 'phone', 'banks_hp'].forEach(function (k) { fd.append(k, form.elements[k].value); });
+      var label = gateBtn.textContent;
+      gateBtn.disabled = true;
+      gateBtn.textContent = 'Saving…';
+      fetch(S.lead, { method: 'POST', body: fd, headers: hdrs(), credentials: 'same-origin' })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          gateBtn.disabled = false;
+          gateBtn.textContent = label;
+          if (!res.ok) {
+            gateErr.textContent = res.d.message || 'Something went wrong. Please try again.';
+            gateErr.hidden = false;
+            (res.d.fields || []).forEach(function (f) { var el = gate.querySelector('[data-field="' + f + '"]'); if (el) el.classList.add('is-invalid'); });
+            var first = gate.querySelector('.is-invalid input');
+            if (first) first.focus();
+            return;
+          }
+          openRest(res.d, true);
+        })
+        .catch(function () {
+          gateBtn.disabled = false;
+          gateBtn.textContent = label;
+          gateErr.textContent = 'We could not reach the site. Check your connection and try again.';
+          gateErr.hidden = false;
+        });
+    });
+    /* Coming back from a reminder email: the details are already saved */
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get('lead') && qs.get('lk')) {
+      fetch(S.lead + '?lead=' + encodeURIComponent(qs.get('lead')) + '&lk=' + encodeURIComponent(qs.get('lk')), { headers: hdrs(), cache: 'no-store', credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.ref) openRest(d, false); })
+        .catch(function () {});
+    }
+  }
 
   /* Send: claim the slot without leaving the page */
   var err = form.querySelector('[data-error]');
