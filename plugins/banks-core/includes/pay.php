@@ -6,7 +6,7 @@
  * claim every time it is clicked, so it never expires. Payment is confirmed two ways, both
  * through Paystack's verify call: the webhook (banks/v1/paystack) and the visitor coming back
  * to /santa/?paid=<ref>. Whichever arrives first marks the claim paid, once, and fires
- * banks_core_santa_paid, which the portal listens to.
+ * banks_core_santa_paid, which the Project Desk bridge listens to.
  *
  * The secret key is never in the repository: put it under Briefs > Payments, or define
  * BANKS_PAYSTACK_SECRET in wp-config.php.
@@ -182,7 +182,7 @@ function banks_core_santa_confirm( $id, $reference ) {
 }
 
 /**
- * Record the deposit, once, and tell the portal.
+ * Record the deposit, once, and tell Project Desk.
  *
  * @param int   $id Claim post ID.
  * @param array $tx Paystack transaction data.

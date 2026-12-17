@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Banks Core
- * Description: Business logic for bankssolution.ng: project briefs and the Work portfolio and the shop catalogue now; a first client portal (accounts, project progress, file uploads, notes), the Christmas deposit through Paystack; invoices, retainers and licences to follow.
+ * Description: Business logic for bankssolution.ng: project briefs and the Work portfolio and the shop catalogue now; the Christmas deposit through Paystack, handed to Project Desk; invoices, retainers and licences to follow.
  * Version: 0.5.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
@@ -27,4 +27,4 @@ require BANKS_CORE_DIR . 'includes/work.php';
 require BANKS_CORE_DIR . 'includes/shop.php';
 require BANKS_CORE_DIR . 'includes/santa.php';
 require BANKS_CORE_DIR . 'includes/pay.php';
-require BANKS_CORE_DIR . 'includes/portal.php';
+require BANKS_CORE_DIR . 'includes/desk-bridge.php';

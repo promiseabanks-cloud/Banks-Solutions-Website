@@ -222,7 +222,7 @@ $b_terms = array(
 			<div class="sx-done sx-done--static" id="claim" role="status">
 				<p class="sx-done__big">Payment received. Thank you!</p>
 				<p>Your slot is locked in. We have emailed you the way into your Banks Solutions client portal, where you follow your project and upload your logo, photos and text. Check your inbox (and spam) in the next minute or two.</p>
-				<p><a class="b-btn b-btn--lagoon b-btn--lg" href="<?php echo esc_url( function_exists( 'banks_portal_url' ) ? banks_portal_url( '/' ) : home_url( '/portal/' ) ); ?>">Go to my portal</a></p>
+				<p><a class="b-btn b-btn--lagoon b-btn--lg" href="<?php echo esc_url( function_exists( 'banks_core_portal_url' ) ? banks_core_portal_url() : home_url( '/client/' ) ); ?>">Go to my portal</a></p>
 			</div>
 		<?php elseif ( 'pending' === $b_paid ) : ?>
 			<div class="sx-done sx-done--static" id="claim" role="status">
