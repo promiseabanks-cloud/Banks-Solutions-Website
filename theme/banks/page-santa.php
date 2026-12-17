@@ -41,6 +41,8 @@ add_action(
 						'deposit'  => (int) $b_offer['deposit'],
 						'slots'    => (int) $b_offer['slots'],
 						'rest'     => rest_url( 'banks/v1/santa' ),
+						// Logged-in visitors (staging, editors) need a REST nonce, or WordPress treats them as logged out.
+						'nonce'    => is_user_logged_in() ? wp_create_nonce( 'wp_rest' ) : '',
 					)
 				) . ';',
 				'before'

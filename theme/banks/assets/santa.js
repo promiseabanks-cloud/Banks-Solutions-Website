@@ -5,6 +5,7 @@
   var B = window.Banks || {};
   var S = window.BanksSanta;
   var motion = gsap && !B.reduce;
+  var hdrs = function () { var h = { Accept: 'application/json' }; if (S && S.nonce) h['X-WP-Nonce'] = S.nonce; return h; };
   var naira = function (n) { return '₦' + Math.round(n).toLocaleString('en-NG'); };
   var range = function (lo, hi) { return lo === hi ? naira(lo) : naira(lo) + ' – ' + naira(hi); };
   document.documentElement.classList.add('sx-js');
@@ -42,7 +43,7 @@
     });
   };
   if (window.fetch && slotsBox) {
-    fetch(S.rest, { headers: { Accept: 'application/json' }, cache: 'no-store' })
+    fetch(S.rest, { headers: hdrs(), cache: 'no-store', credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && typeof d.left === 'number') paint(d.left); })
       .catch(function () {});
@@ -124,7 +125,7 @@
     var label = btn.textContent;
     btn.disabled = true;
     btn.textContent = 'Holding your slot…';
-    fetch(S.rest, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+    fetch(S.rest, { method: 'POST', body: new FormData(form), headers: hdrs(), credentials: 'same-origin' })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok) {
