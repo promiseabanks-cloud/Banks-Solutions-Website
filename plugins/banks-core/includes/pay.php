@@ -98,6 +98,22 @@ function banks_core_paystack_call( $path, $body = null ) {
 	return is_array( $data ) && ! empty( $data['status'] ) ? $data : null;
 }
 
+/**
+ * The deposit for one claim, in naira. Normally the offer's deposit. For a test, the option
+ * banks_santa_test_email makes claims from that one email address pay 500 instead, so the
+ * webhook and redirect can be checked with real money. Empty the option when done.
+ *
+ * @param array $claim The saved claim.
+ */
+function banks_core_santa_deposit( array $claim ) {
+	$offer = banks_core_santa_offer();
+	$test  = strtolower( trim( (string) get_option( 'banks_santa_test_email', '' ) ) );
+	if ( '' !== $test && strtolower( (string) ( $claim['email'] ?? '' ) ) === $test ) {
+		return 500;
+	}
+	return (int) $offer['deposit'];
+}
+
 /** The emailed link: open a fresh Paystack checkout for this claim and send the visitor there. */
 function banks_core_santa_pay_go() {
 	$ref = isset( $_GET['ref'] ) ? sanitize_text_field( wp_unslash( $_GET['ref'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- signed link, checked below.
@@ -126,7 +142,7 @@ function banks_core_santa_pay_go() {
 		'/transaction/initialize',
 		array(
 			'email'        => $claim['email'],
-			'amount'       => (int) $offer['deposit'] * 100,
+			'amount'       => banks_core_santa_deposit( $claim ) * 100,
 			'currency'     => 'NGN',
 			'reference'    => $reference,
 			'callback_url' => add_query_arg( 'paid', $ref, home_url( '/santa/' ) ),
@@ -171,7 +187,7 @@ function banks_core_santa_confirm( $id, $reference ) {
 		return false;
 	}
 	$offer = banks_core_santa_offer();
-	if ( (int) ( $tx['amount'] ?? 0 ) < (int) $offer['deposit'] * 100 || 'NGN' !== ( $tx['currency'] ?? 'NGN' ) ) {
+	if ( (int) ( $tx['amount'] ?? 0 ) < banks_core_santa_deposit( (array) get_post_meta( $id, '_banks_santa', true ) ) * 100 || 'NGN' !== ( $tx['currency'] ?? 'NGN' ) ) {
 		return false;
 	}
 	$meta = isset( $tx['metadata'] ) && is_array( $tx['metadata'] ) ? $tx['metadata'] : array();
