@@ -29,4 +29,13 @@
     gsap.from(next.querySelectorAll('.cs-next__copy > *'), { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
     gsap.from(next.querySelector('.cs-next__rig'), { y: 90, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
   }
+
+  /* 4. Written study: each module's drawing settles in as it arrives */
+  if (!B.lite) {
+    gsap.utils.toArray('.cs-ui').forEach(function (ui) {
+      gsap.from(ui, { y: 36, rotation: 2, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: ui, start: 'top 88%', once: true } });
+      var rows = ui.querySelectorAll('p, li');
+      gsap.from(rows, { x: -14, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09, delay: 0.25, scrollTrigger: { trigger: ui, start: 'top 88%', once: true } });
+    });
+  }
 })();

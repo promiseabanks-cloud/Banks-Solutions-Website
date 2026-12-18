@@ -37,14 +37,14 @@ if ( $b_item['domain'] ) {
 	$b_summary .= sprintf( ' It is live at %s.', $b_item['domain'] );
 }
 $b_story = trim( get_the_content() );
+$b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? banks_core_case_study( $b_item['domain'] ) : null;
 ?>
 <section class="cs-hero" data-dark data-hero>
 	<div class="cs-stage">
-		<div class="s-glow" aria-hidden="true"></div>
 		<div class="b-wrap cs-inner">
 			<p class="b-eyebrow cs-eyebrow"><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a><span aria-hidden="true"> / </span><?php echo esc_html( sprintf( 'Project %02d of %02d', $b_at + 1, max( 1, count( $b_all ) ) ) ); ?></p>
 			<h1 class="cs-title"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
-			<p class="cs-lede"><?php echo esc_html( $b_item['excerpt'] ? $b_item['excerpt'] : $b_summary ); ?></p>
+			<p class="cs-lede"><?php echo esc_html( $b_study ? $b_study['lede'] : ( $b_item['excerpt'] ? $b_item['excerpt'] : $b_summary ) ); ?></p>
 			<div class="cs-actions">
 				<?php if ( $b_item['url'] ) : ?>
 					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_item['url'] ); ?>" target="_blank" rel="noopener" data-magnetic>Visit <?php echo esc_html( $b_item['domain'] ); ?><span aria-hidden="true"> ↗</span><span class="b-sr"> (opens in a new tab)</span></a>
@@ -59,6 +59,99 @@ $b_story = trim( get_the_content() );
 	</div>
 </section>
 
+<?php if ( $b_study ) : ?>
+<section class="cs-nums" aria-label="The project in numbers">
+	<div class="b-wrap cs-nums__row">
+		<?php foreach ( $b_study['numbers'] as $b_n ) : ?>
+			<div class="cs-num" data-reveal>
+				<strong><span data-count="<?php echo esc_attr( $b_n[0] ); ?>"><?php echo esc_html( $b_n[0] ); ?></span><?php echo esc_html( $b_n[1] ); ?></strong>
+				<span><?php echo esc_html( $b_n[2] ); ?></span>
+			</div>
+		<?php endforeach; ?>
+	</div>
+</section>
+
+<section class="cs-problem">
+	<div class="b-wrap">
+		<p class="b-eyebrow">The problem</p>
+		<h2 class="cs-big" data-split><?php echo esc_html( $b_study['problem'][0] ); ?></h2>
+		<p class="cs-intro" data-reveal><?php echo esc_html( $b_study['problem'][1] ); ?></p>
+		<ol class="cs-pains">
+			<?php foreach ( $b_study['problem'][2] as $b_i => $b_p ) : ?>
+				<li class="cs-pain" data-reveal><span class="cs-pain__n"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><h3><?php echo esc_html( $b_p[0] ); ?></h3><p><?php echo esc_html( $b_p[1] ); ?></p></li>
+			<?php endforeach; ?>
+		</ol>
+	</div>
+</section>
+
+<section class="cs-build" data-dark>
+	<div class="b-wrap">
+		<p class="b-eyebrow">What we built</p>
+		<h2 class="cs-big" data-split><?php echo esc_html( $b_study['build'][0] ); ?></h2>
+		<p class="cs-intro" data-reveal><?php echo esc_html( $b_study['build'][1] ); ?></p>
+		<div class="cs-mods">
+			<?php foreach ( $b_study['build'][2] as $b_i => $b_m ) : ?>
+				<article class="cs-mod" data-reveal>
+					<div class="cs-mod__copy">
+						<span class="cs-mod__n"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
+						<h3><?php echo esc_html( $b_m[0] ); ?></h3>
+						<p><?php echo esc_html( $b_m[1] ); ?></p>
+					</div>
+					<div class="cs-mod__vis" aria-hidden="true" data-tilt>
+						<?php if ( 'receipt' === $b_m[2] ) : ?>
+							<div class="cs-ui cs-ui--receipt"><b><?php echo esc_html( $b_item['title'] ); ?></b>
+								<?php foreach ( $b_m[3] as $b_r ) : ?>
+									<p><span><?php echo esc_html( $b_r[0] ); ?></span><span><?php echo esc_html( $b_r[1] ); ?></span></p>
+								<?php endforeach; ?>
+							</div>
+						<?php elseif ( 'tracker' === $b_m[2] ) : ?>
+							<div class="cs-ui cs-ui--tracker"><b>Live</b>
+								<ul>
+									<?php foreach ( $b_m[3] as $b_k => $b_s ) : ?>
+										<li<?php echo 1 === $b_k ? ' class="is-now"' : ''; ?>><i></i><?php echo esc_html( $b_s ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+							</div>
+						<?php else : ?>
+							<div class="cs-ui cs-ui--stepper"><b>Requisition</b>
+								<ol>
+									<?php foreach ( $b_m[3] as $b_s ) : ?>
+										<li><i></i><?php echo esc_html( $b_s ); ?></li>
+									<?php endforeach; ?>
+								</ol>
+							</div>
+						<?php endif; ?>
+					</div>
+				</article>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+
+<section class="cs-day">
+	<div class="b-wrap">
+		<p class="b-eyebrow">In use</p>
+		<h2 class="cs-big" data-split><?php echo esc_html( $b_study['day'][0] ); ?></h2>
+		<ol class="cs-timeline">
+			<?php foreach ( $b_study['day'][1] as $b_d ) : ?>
+				<li class="cs-step" data-reveal><span class="cs-step__t"><?php echo esc_html( $b_d[0] ); ?></span><div><h3><?php echo esc_html( $b_d[1] ); ?></h3><p><?php echo esc_html( $b_d[2] ); ?></p></div></li>
+			<?php endforeach; ?>
+		</ol>
+		<ul class="cs-stack" aria-label="Built with">
+			<?php foreach ( $b_study['stack'] as $b_t ) : ?>
+				<li><?php echo esc_html( $b_t ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+
+<section class="cs-close">
+	<div class="b-wrap">
+		<h2 class="cs-big" data-split><?php echo esc_html( $b_study['close'][0] ); ?></h2>
+		<p class="cs-intro" data-reveal><?php echo esc_html( $b_study['close'][1] ); ?></p>
+	</div>
+</section>
+<?php else : ?>
 <section class="cs-body">
 	<div class="b-wrap cs-body__grid">
 		<?php if ( $b_facts ) : ?>
@@ -84,6 +177,7 @@ $b_story = trim( get_the_content() );
 		</div>
 	</div>
 </section>
+<?php endif; ?>
 
 <?php if ( $b_next ) : ?>
 	<section class="cs-next" data-dark>
@@ -101,7 +195,6 @@ $b_story = trim( get_the_content() );
 <?php endif; ?>
 
 <section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Want one like this<span class="s-dot">?</span></h2>
 		<p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
