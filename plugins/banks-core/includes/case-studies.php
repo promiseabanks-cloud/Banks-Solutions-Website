@@ -22,6 +22,10 @@
  *   phones   [ file, file, file ]: three phone captures.
  *   folder   Folder of captures under uploads/work/cases/.
  *   close    [ heading, text ].
+ *   scene    The moment before: a short, human paragraph that opens the story.
+ *   turn     One line where the story turns from the problem to what we built.
+ *   after    What the client can do now, as short lines.
+ *   ask      The closing question to the reader.
  *
  * @package Banks_Core
  */
@@ -57,6 +61,10 @@ function banks_core_case_media( $folder, $file ) {
 function banks_core_case_studies() {
 	return array(
 		'1904solutions.com' => array(
+			'scene'   => 'Iju Road, early morning. The first car rolls in before the gate is fully open. By evening there are plates to remember, washers to pay, cash to count and a cafe about to open next door. All of it held together by memory and a notebook.',
+			'turn'    => 'So we built one system for all of it.',
+			'after'   => array( 'See every wash, every naira and every order from one screen.', 'Know who came to work, and when, without asking anyone.', 'Approve spending with the receipt already attached.', 'Open a cafe without doubling the chaos.' ),
+			'ask'     => 'Somewhere in your business, there is a notebook too.',
 			'folder'  => '1904solutions',
 			'theme'   => array( '#0A1236', '#FFC72C' ),
 			'role'    => array( 'Business system', 'Customer apps', 'Staff apps', 'Website', 'Payments' ),
@@ -146,6 +154,10 @@ function banks_core_case_studies() {
 			),
 		),
 		'bimbomesele.com'   => array(
+			'scene'   => 'Somewhere, someone types her name into a search bar late at night. A pastor who is tired. A founder who is stuck. A woman standing at the edge of a new chapter. They have one question: is this for me? The site has a few seconds to answer.',
+			'turn'    => 'So we gave the site a guide.',
+			'after'   => array( 'Every visitor is welcomed, even at midnight.', 'Every pathway has its own door.', 'An enquiry is one tap from any page.', 'The message is felt before it is read.' ),
+			'ask'     => 'Your message deserves a home this good.',
 			'folder'  => 'bimbomesele',
 			'theme'   => array( '#0F2347', '#C9A55B' ),
 			'role'    => array( 'Website', 'AI guide', 'Brand system', 'Content structure', 'Motion' ),
@@ -222,6 +234,10 @@ function banks_core_case_studies() {
 			'phones'  => array( 'p1.webp', 'p2.webp', 'p3.webp' ),
 		),
 		'peakstonelaw.ca'   => array(
+			'scene'   => 'Nobody looks for a lawyer on a good day. A deal has gone wrong, a loved one has passed, an accident has changed everything. They open a website with a knot in their stomach, and in a few seconds they decide whether to pick up the phone.',
+			'turn'    => 'So we built a site that feels like a steady hand.',
+			'after'   => array( 'A firm that looks as serious as its work.', 'Every practice area one tap away.', 'A free evaluation that feels safe to ask for.', 'Hours, phone and email on every page.' ),
+			'ask'     => 'Your clients decide in seconds. Make those seconds count.',
 			'folder'  => 'peakstonelaw',
 			'theme'   => array( '#06100E', '#E4183B' ),
 			'role'    => array( 'Website', 'Brand look', 'Enquiry form', 'Local search' ),
@@ -291,6 +307,10 @@ function banks_core_case_studies() {
 			'phones'  => array( 'p1.webp', 'p2.webp', 'p3.webp' ),
 		),
 		'kuupsy.com'        => array(
+			'scene'   => 'She has a wedding coming, or a dinner on Friday, or simply a feeling she wants to wear. She is not looking for a shop. She is looking for someone who understands the woman she is becoming.',
+			'turn'    => 'So we built her a house, not a shop.',
+			'after'   => array( 'A house you can walk through, not a catalogue.', 'Brides feel the work before they book.', 'An AI stylist answers questions at any hour.', 'Shop and story, side by side.' ),
+			'ask'     => 'Your work is beautiful. Your website should be too.',
 			'folder'  => 'kuupsy',
 			'theme'   => array( '#101010', '#C8714F' ),
 			'role'    => array( 'Website', 'Online shop', 'AI stylist', 'Booking', 'Editorial design' ),
