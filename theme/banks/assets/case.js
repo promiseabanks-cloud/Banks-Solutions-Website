@@ -38,4 +38,20 @@
       gsap.from(rows, { x: -14, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09, delay: 0.25, scrollTrigger: { trigger: ui, start: 'top 88%', once: true } });
     });
   }
+
+  /* 5. The gallery pins and slides sideways with the scroll; phones drift at their own speeds */
+  var gal = document.querySelector('.cs-gallery');
+  if (gal && !B.lite && window.matchMedia('(min-width: 861px)').matches) {
+    var rail = gal.querySelector('.cs-gallery__rail');
+    var track = gal.querySelector('.cs-gallery__track');
+    var dist = function () { return Math.max(0, track.scrollWidth - rail.clientWidth + 48); };
+    if (dist() > 0) {
+      gal.classList.add('is-pinned');
+      gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: { trigger: gal, start: 'top top', end: function () { return '+=' + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } });
+    }
+  }
+  gsap.utils.toArray('.cs-ph').forEach(function (ph) {
+    gsap.from(ph, { y: 90, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: ph, start: 'top 92%', once: true } });
+    if (!B.lite) gsap.to(ph, { y: -40 * parseFloat(ph.getAttribute('data-speed') || 1), ease: 'none', scrollTrigger: { trigger: ph, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+  });
 })();
