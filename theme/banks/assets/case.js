@@ -170,7 +170,8 @@
   /* Next project: the name and the device rise as the band arrives */
   var next = document.querySelector('.cs-next');
   if (next) {
-    gsap.from(next.querySelectorAll('.cs-next__copy > *'), { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
+    // The copy moves as one block: the name has its own CSS hover slide, which a GSAP transform on it would fight.
+    gsap.from(next.querySelector('.cs-next__copy'), { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
     gsap.from(next.querySelector('.cs-next__rig'), { y: 90, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
   }
 })();
