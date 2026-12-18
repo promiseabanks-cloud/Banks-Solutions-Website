@@ -54,10 +54,15 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 			<?php endif; ?>
 		</div>
 		<div class="cx-film__phone" aria-hidden="true">
-			<img src="<?php echo esc_url( $b_pstill ); ?>" alt="" width="390" height="844" loading="lazy" decoding="async">
-			<?php if ( $b_item['video_phone'] ) : ?>
-				<video class="cx-film__vid" muted playsinline loop preload="none" data-src="<?php echo esc_url( $b_item['video_phone'] ); ?>"></video>
-			<?php endif; ?>
+			<div class="cx-phone">
+				<div class="cx-phone__screen">
+					<span class="cx-phone__island"></span>
+					<img src="<?php echo esc_url( $b_pstill ); ?>" alt="" width="390" height="844" loading="lazy" decoding="async">
+					<?php if ( $b_item['video_phone'] ) : ?>
+						<video class="cx-film__vid" muted playsinline loop preload="none" data-src="<?php echo esc_url( $b_item['video_phone'] ); ?>"></video>
+					<?php endif; ?>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
@@ -82,7 +87,7 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 <?php endif; ?>
 
 <section class="cx-weight">
-	<div class="b-wrap cx-weight__grid">
+	<div class="b-wrap">
 		<div class="cx-weight__head">
 			<p class="b-eyebrow">The problem</p>
 			<h2 class="cx-h2" data-split><?php echo esc_html( $b_s['problem'][0] ); ?></h2>
@@ -91,9 +96,9 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 		<ol class="cx-cards">
 			<?php foreach ( $b_s['problem'][2] as $b_i => $b_p ) : ?>
 				<li class="cx-card" style="--i:<?php echo esc_attr( $b_i ); ?>">
-					<span class="cx-card__n"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?><i aria-hidden="true">/<?php echo esc_html( sprintf( '%02d', count( $b_s['problem'][2] ) ) ); ?></i></span>
-					<h3><?php echo esc_html( $b_p[0] ); ?></h3>
-					<p><?php echo esc_html( $b_p[1] ); ?></p>
+					<span class="cx-card__n"><i aria-hidden="true"><?php echo esc_html( sprintf( 'Problem %d of %d', $b_i + 1, count( $b_s['problem'][2] ) ) ); ?></i><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
+					<div class="cx-card__copy"><h3><?php echo esc_html( $b_p[0] ); ?></h3>
+					<p><?php echo esc_html( $b_p[1] ); ?></p></div>
 				</li>
 			<?php endforeach; ?>
 		</ol>
@@ -195,7 +200,7 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 			</div>
 			<div class="cs-phones__stage" aria-hidden="true">
 				<?php foreach ( $b_s['phones'] as $b_i => $b_f ) : ?>
-					<div class="cs-ph cs-ph--<?php echo esc_attr( $b_i + 1 ); ?>" data-speed="<?php echo esc_attr( array( 0.9, 1.15, 1.0 )[ $b_i % 3 ] ); ?>"><img src="<?php echo esc_url( banks_core_case_media( $b_folder, $b_f ) ); ?>" alt="" width="390" height="664" loading="lazy" decoding="async"></div>
+					<div class="cs-ph cs-ph--<?php echo esc_attr( $b_i + 1 ); ?>" data-speed="<?php echo esc_attr( array( 0.9, 1.15, 1.0 )[ $b_i % 3 ] ); ?>"><div class="cx-phone"><div class="cx-phone__screen"><span class="cx-phone__island"></span><img src="<?php echo esc_url( banks_core_case_media( $b_folder, $b_f ) ); ?>" alt="" width="390" height="664" loading="lazy" decoding="async"></div></div></div>
 				<?php endforeach; ?>
 			</div>
 		</div>

@@ -84,11 +84,11 @@
     }
   }
 
-  /* The problem cards rise in; once stacked, each one sinks back a little under the next */
+  /* The problem cards rise in; once stacked, each one shrinks back a little under the next */
   gsap.utils.toArray('.cx-card').forEach(function (card, i, all) {
     gsap.from(card, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 92%', once: true } });
     if (!B.lite && all[i + 1]) {
-      gsap.to(card, { scale: 0.94, opacity: 0.55, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 85%', end: 'top 30%', scrub: 0.5 } });
+      gsap.to(card, { scale: 0.92, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 90%', end: 'top 25%', scrub: 0.5 } });
     }
   });
 
