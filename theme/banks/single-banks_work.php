@@ -1,8 +1,9 @@
 <?php
 /*
- * One case study (/work/<project>/), built as scenes: the project in a laptop and a phone that
- * settle flat as you scroll, the facts, the story, and the next project. Projects come from
- * Banks Core; motion lives in case.js, and everything reads with JavaScript off.
+ * One case study (/work/<project>/). A project with a written study in Banks Core is told in full
+ * by template-parts/case-study.php; one without gets the short version: the project in a laptop
+ * and a phone, the facts and the story. Both end on the next project and the brief. Motion lives
+ * in case.js, and everything reads with JavaScript off.
  */
 get_header();
 
@@ -37,10 +38,26 @@ if ( $b_item['domain'] ) {
 	$b_summary .= sprintf( ' It is live at %s.', $b_item['domain'] );
 }
 $b_story = trim( get_the_content() );
+$b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? banks_core_case_study( $b_item['domain'] ) : null;
 ?>
+<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . '"' : ''; ?>>
+<?php if ( $b_study ) : ?>
+	<?php
+	get_template_part(
+		'template-parts/case-study',
+		null,
+		array(
+			'item'  => $b_item,
+			'study' => $b_study,
+			'at'    => $b_at,
+			'count' => count( $b_all ),
+			'start' => $b_start,
+		)
+	);
+	?>
+<?php else : ?>
 <section class="cs-hero" data-dark data-hero>
 	<div class="cs-stage">
-		<div class="s-glow" aria-hidden="true"></div>
 		<div class="b-wrap cs-inner">
 			<p class="b-eyebrow cs-eyebrow"><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a><span aria-hidden="true"> / </span><?php echo esc_html( sprintf( 'Project %02d of %02d', $b_at + 1, max( 1, count( $b_all ) ) ) ); ?></p>
 			<h1 class="cs-title"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
@@ -84,6 +101,7 @@ $b_story = trim( get_the_content() );
 		</div>
 	</div>
 </section>
+<?php endif; ?>
 
 <?php if ( $b_next ) : ?>
 	<section class="cs-next" data-dark>
@@ -101,13 +119,14 @@ $b_story = trim( get_the_content() );
 <?php endif; ?>
 
 <section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
 	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Want one like this<span class="s-dot">?</span></h2>
+		<h2 class="s-cta__title" data-split><?php if ( $b_study && ! empty( $b_study['ask'] ) ) : ?><?php echo esc_html( $b_study['ask'] ); ?><?php else : ?>Want one like this<span class="s-dot">?</span><?php endif; ?></h2>
 		<p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
 		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
 	</div>
 </section>
+
+</div>
 
 <script type="application/ld+json">
 <?php
@@ -122,7 +141,7 @@ echo wp_json_encode(
 					'url'      => $b_item['link'],
 					'sameAs'   => $b_item['url'],
 					'genre'    => $b_item['industry'],
-					'abstract' => $b_item['excerpt'] ? $b_item['excerpt'] : $b_summary,
+					'abstract' => $b_study ? $b_study['lede'] : ( $b_item['excerpt'] ? $b_item['excerpt'] : $b_summary ),
 					'image'    => $b_item['poster'],
 					'creator'  => array(
 						'@type' => 'Organization',

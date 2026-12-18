@@ -24,4 +24,5 @@ require BANKS_CORE_DIR . 'includes/briefs.php';
 require BANKS_CORE_DIR . 'includes/briefs-admin.php';
 require BANKS_CORE_DIR . 'includes/briefs-privacy.php';
 require BANKS_CORE_DIR . 'includes/work.php';
+require BANKS_CORE_DIR . 'includes/case-studies.php';
 require BANKS_CORE_DIR . 'includes/shop.php';

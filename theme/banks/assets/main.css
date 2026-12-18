@@ -156,45 +156,30 @@ p{margin:0 0 1em}
 .b-card__title{font:600 1.25rem/1.2 var(--b-head);letter-spacing:-.01em}
 .b-card__excerpt{color:var(--b-muted);font-size:15.5px}
 
-/* Footer: a glass panel across the full width (with a little room around it). Around it the
-   footer takes the colour of the section above it, so the page flows straight into the panel. */
-.b-footer{position:relative;background:var(--b-bg);color:#C9DAD6;padding:clamp(12px,1.6vw,24px);font-size:15.5px}
-/* After a dark closing section the footer continues it instead of switching back to paper */
-.b-main:has(>section:last-of-type[data-dark])+.b-footer{background:var(--b-hero)}
+/* Footer: flat and full width in the deep lagoon, with a hairline where it meets the page */
+.b-footer{position:relative;background:var(--b-hero);color:#C9DAD6;padding-block:clamp(72px,9vw,128px) 28px;font-size:15.5px;border-top:1px solid color-mix(in srgb,var(--b-paper) 12%,transparent)}
 .b-footer a{color:var(--b-paper);text-decoration:none}
 .b-footer a:hover{color:var(--b-signal)}
 .b-footer .b-btn--signal:hover{color:var(--b-ink)}
-.b-footer__glass>.b-footer__scene{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.b-footer__blob{position:absolute;width:52vmax;height:52vmax;border-radius:50%;opacity:.6}
-.b-footer__blob--1{left:-12vmax;top:-18vmax;background:radial-gradient(circle,rgba(127,214,198,.5),transparent 62%)}
-.b-footer__blob--2{right:-16vmax;bottom:-22vmax;background:radial-gradient(circle,rgba(22,117,108,.8),transparent 62%)}
-.js-motion:not(.js-lite) .b-footer__blob{animation:b-liquid 16s ease-in-out infinite alternate}
-.js-motion:not(.js-lite) .b-footer__blob--2{animation-duration:21s;animation-direction:alternate-reverse}
-@keyframes b-liquid{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(9vmax,5vmax,0) scale(1.18)}100%{transform:translate3d(-4vmax,10vmax,0) scale(.92)}}
-.b-footer__glass{position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.2);border-radius:clamp(20px,2.4vw,36px);padding:clamp(24px,4vw,64px) clamp(20px,4vw,64px) clamp(20px,2.6vw,32px);background:linear-gradient(155deg,rgba(244,245,241,.14),rgba(244,245,241,.03) 42%,rgba(127,214,198,.08)),radial-gradient(120% 90% at 50% 100%,var(--b-current) 0,var(--b-lagoon) 48%,var(--b-ink) 100%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(255,255,255,.08) inset,0 40px 80px -40px rgba(0,0,0,.6)}
-/* A small light on the glass follows the pointer (motion.js sets --fx/--fy); it rests top left */
-.b-footer__glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(200px circle at var(--fx,18%) var(--fy,0%),rgba(255,255,255,.13),transparent 70%)}
-.b-footer__glass>:not(.b-footer__scene){position:relative}
-.b-footer__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
-.b-footer__line{margin:22px 0 10px;font:700 clamp(1.7rem,3.2vw,2.7rem)/1.02 var(--b-head);letter-spacing:-.035em;color:var(--b-paper)}
+.b-footer__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 48px;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid color-mix(in srgb,var(--b-paper) 14%,transparent)}
+.b-footer__line{margin:0;max-width:13ch;font:700 clamp(2.4rem,6.2vw,5.6rem)/.96 var(--b-head);letter-spacing:-.05em;color:var(--b-paper)}
 .b-footer__line span{color:var(--b-signal)}
-.b-footer__brand p{max-width:36ch}
-/* Wide screens: the tagline on one line, the brand column as wide as it needs */
-@media (min-width:1200px){.b-footer__grid{grid-template-columns:auto minmax(0,1fr)}.b-footer__brand p{max-width:none;white-space:nowrap}}
-.b-footer__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.b-footer__actions .b-btn{min-width:min(240px,100%)}
-.b-footer__links{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:28px;padding:clamp(18px,2.6vw,30px);border:1px solid rgba(255,255,255,.14);border-radius:clamp(16px,2vw,24px);background:rgba(244,245,241,.09);box-shadow:0 1px 0 rgba(255,255,255,.2) inset}
+.b-footer__top .b-btn{min-width:min(240px,100%)}
+.b-footer__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start;padding-block:clamp(40px,5vw,64px)}
+.b-footer__brand p{max-width:34ch;margin:22px 0 0}
+.b-footer__links{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:28px}
 .b-footer__title{font:500 12px/1.2 var(--b-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--b-foam);margin:0 0 14px}
 .b-footer__list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .b-footer__list a{display:inline-block;padding-block:3px}
-.b-footer__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(22px,3vw,36px);padding-top:18px;border-top:1px solid rgba(244,245,241,.16);font:400 13px/1.4 var(--b-mono);color:#A9C4BE}
+.b-footer__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--b-paper) 14%,transparent);font:400 13px/1.4 var(--b-mono);color:#A9C4BE}
 .b-footer__legal{display:flex;gap:18px}.b-footer__legal a{color:inherit;text-decoration:none}.b-footer__legal a:hover{color:var(--b-paper)}
 @media (max-width:960px){.b-footer__grid{grid-template-columns:minmax(0,1fr)}}
 /* Phones: centred, with the links in two columns */
 @media (max-width:767px){
  .b-footer{text-align:center}
+ .b-footer__top{flex-direction:column;align-items:center}
+ .b-footer__line{margin-inline:auto}
  .b-footer__brand p{margin-inline:auto}
- .b-footer__actions{justify-content:center}
  .b-footer__links{grid-template-columns:1fr 1fr}
  .b-footer__links>:last-child{grid-column:1/-1}
  .b-footer__base{flex-direction:column;align-items:center}

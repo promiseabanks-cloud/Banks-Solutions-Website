@@ -1,7 +1,7 @@
 /*
  * Banks motion layer: smooth scroll, island header, page curtain, Signal cursor,
  * magnetic buttons, 3D tilt, split headings, scroll reveals, counters, reading progress,
- * the glass footer and the speed receipt. Pages opt in with data attributes:
+ * the footer and the speed receipt. Pages opt in with data attributes:
  *   data-reveal  data-split  data-magnetic="0.3"  data-tilt  data-count="9.0" data-decimals="1"
  */
 (function () {
@@ -271,17 +271,10 @@
     window.addEventListener('load', function () { ST.sort(); ST.refresh(); });
   }
 
-  /* Footer: the light on the glass follows the pointer; the glass rises as the footer arrives */
-  var glass = document.querySelector('.b-footer__glass');
-  if (glass && !reduce) {
-    if (fine) {
-      document.querySelector('.b-footer').addEventListener('mousemove', function (e) {
-        var r = glass.getBoundingClientRect();
-        glass.style.setProperty('--fx', Math.round(e.clientX - r.left) + 'px');
-        glass.style.setProperty('--fy', Math.round(e.clientY - r.top) + 'px');
-      }, { passive: true });
-    }
-    if (ST && !lite) gsap.from(glass, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.b-footer', start: 'top 90%', once: true } });
+  /* Footer: the big line and the links rise in as the footer arrives */
+  var foot = document.querySelector('.b-footer');
+  if (foot && !reduce && ST && !lite) {
+    gsap.from(foot.querySelectorAll('.b-footer__top > *, .b-footer__grid > *'), { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: foot, start: 'top 85%', once: true } });
   }
 
   /* Speed receipt: what this page actually cost the visitor to load */
