@@ -126,4 +126,16 @@ get_template_part(
 	)
 );
 
+if ( function_exists( 'pd_managed_enabled' ) && pd_managed_enabled() ) :
+	?>
+	<section class="so-fit">
+		<div class="b-wrap so-fit__head">
+			<h2>Get a website on a monthly plan</h2>
+			<p>We build and maintain your site, with hosting and an eligible .com.ng domain included. Launch Website starts at ₦19,900 a month, and your first month starts at go-live.</p>
+			<a class="b-btn b-btn--signal" href="<?php echo esc_url( pd_managed_public_url() ); ?>">See managed website plans</a>
+		</div>
+	</section>
+	<?php
+endif;
+
 get_footer();
