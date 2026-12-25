@@ -3,15 +3,16 @@
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
   var B = window.Banks || {};
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!gsap || B.reduce) return;
 
-  /* 1. Hero: the headline rises line by line, then the page's own visual plays */
+  // How each drawing arrives: thrown up from the bottom corner, landing flat.
+  var RISE = { yPercent: 46, rotation: 6, opacity: 0, duration: 1.25, ease: 'expo.out', transformOrigin: '0% 100%' };
+
+  /* 1. Hero: the headline rises, the full stop drops in, then the page's own drawing plays */
   var title = document.querySelector('.so-hero__title');
-  var tl = gsap.timeline({ delay: 0.15 });
-  if (title) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.25, ease: 'expo.out', stagger: 0.1 });
-  tl.from('.so-crumbs, .so-hero__lede, .so-hero__actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, '-=0.95')
-    .from('.so-hero__facts li', { y: 20, opacity: 0, duration: 0.8, stagger: 0.07 }, '-=0.6');
+  var tl = B.heroIn(title);
+  tl.from('.so-hero .p-crumbs, .so-hero .p-lede, .so-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.3)
+    .from('.so-hero__facts li', { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07 }, 0.75);
 
   var visuals = {
     /* Websites: a wireframe draws, the blocks paint in, the phone version slides in with its load time */
@@ -22,14 +23,14 @@
       var v = gsap.timeline();
       gsap.set(blocks, { '--f': 0 });
       vis.classList.add('is-wire');
-      v.from(vis.querySelector('.vw-browser'), { y: 60, rotationX: -14, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%' })
+      v.from(vis.querySelector('.vw-browser'), RISE)
         .fromTo(grid, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4)
         .from(grid.querySelectorAll('i'), { scaleY: 0, duration: 0.8, ease: 'expo.inOut', stagger: 0.06 }, 0.4)
-        .from(blocks, { scale: 0.92, opacity: 0, duration: 0.6, ease: 'expo.out', stagger: 0.035 }, 0.7)
-        .to(blocks, { '--f': 1, duration: 0.7, ease: 'power2.out', stagger: 0.04 }, 1.7)
+        .from(blocks, { opacity: 0, duration: 0.4, stagger: 0.03 }, 0.7)
+        .to(blocks, { '--f': 1, duration: 0.6, ease: 'expo.inOut', stagger: 0.045 }, 1.5)
         .call(function () { vis.classList.remove('is-wire'); }, null, 1.9)
         .to(grid, { opacity: 0, duration: 0.6 }, 2.2)
-        .from(vis.querySelector('.vw-phone'), { x: 80, y: 30, rotate: 8, opacity: 0, duration: 1.2, ease: 'expo.out' }, 2.3)
+        .from(vis.querySelector('.vw-phone'), { yPercent: 60, rotate: 14, opacity: 0, duration: 1.2, ease: 'expo.out' }, 2.3)
         .from(vis.querySelectorAll('.vw-phone .vw-b'), { opacity: 0, y: 10, duration: 0.5, stagger: 0.05 }, 2.6)
         .from(vis.querySelector('.vw-badge--speed'), { y: 30, scale: 0.8, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, 2.9)
         .from(vis.querySelector('.vw-badge--lead'), { x: 50, opacity: 0, duration: 0.9, ease: 'expo.out' }, 3.5);
@@ -44,15 +45,7 @@
         [vis.querySelector('.vw-phone'), vis.querySelector('.vw-badge--speed'), vis.querySelector('.vw-badge--lead')].forEach(function (el, i) {
           if (el) gsap.to(el, { yPercent: i % 2 ? -5 : 5, duration: 3 + i * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 4.5 });
         });
-        if (fine) {
-          var br = vis.querySelector('.vw-browser');
-          var rx = gsap.quickTo(br, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-          var ry = gsap.quickTo(br, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-          document.querySelector('.so-hero__stage').addEventListener('mousemove', function (e) {
-            ry((e.clientX / window.innerWidth - 0.5) * 8);
-            rx((e.clientY / window.innerHeight - 0.5) * -6);
-          });
-        }
+        B.lean(vis.querySelector('.vw-browser'));
       }
       // On scroll, the page inside the browser scrolls too.
       if (ST) gsap.to(vis.querySelector('.vw-page'), { yPercent: -28, ease: 'none', scrollTrigger: { trigger: '.so-hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -98,7 +91,7 @@
       gsap.set(toast, { autoAlpha: 0, y: 20 });
 
       var v = gsap.timeline();
-      v.from(app, { y: 60, rotationX: -14, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%' })
+      v.from(app, RISE)
         .from(vis.querySelectorAll('.va-side span'), { x: -14, opacity: 0, duration: 0.5, stagger: 0.05 }, 0.5)
         .from(vis.querySelectorAll('.va-kpi'), { y: 20, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.08 }, 0.6)
         .from(vis.querySelectorAll('.va-col'), { y: 30, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.8)
@@ -145,14 +138,7 @@
       };
       gsap.delayedCall(3.4, step);
 
-      if (fine && !B.lite) {
-        var rx = gsap.quickTo(app, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-        var ry = gsap.quickTo(app, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-        document.querySelector('.so-hero__stage').addEventListener('mousemove', function (e) {
-          ry((e.clientX / window.innerWidth - 0.5) * 7);
-          rx((e.clientY / window.innerHeight - 0.5) * -5);
-        });
-      }
+      B.lean(app);
     },
 
     /* Automation: enquiries flow along the river. Every one is replied to; some are quoted;
@@ -177,7 +163,7 @@
       gsap.set([msg, paid], { autoAlpha: 0 });
 
       var v = gsap.timeline();
-      v.from(panel, { y: 60, rotationX: -14, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%' })
+      v.from(panel, RISE)
         .from(vis.querySelector('.vf-bank'), { opacity: 0, duration: 1.2 }, 0.5)
         .from(vis.querySelectorAll('.vf-stage__node'), { scale: 0, duration: 0.7, ease: 'back.out(2.4)', stagger: 0.12 }, 0.8)
         .from(vis.querySelectorAll('.vf-stage__label'), { y: 10, opacity: 0, duration: 0.6, ease: 'expo.out', stagger: 0.12 }, 1)
@@ -246,14 +232,7 @@
       };
       gsap.delayedCall(2.6, tick);
 
-      if (fine && !B.lite) {
-        var rx = gsap.quickTo(panel, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-        var ry = gsap.quickTo(panel, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-        document.querySelector('.so-hero__stage').addEventListener('mousemove', function (e) {
-          ry((e.clientX / window.innerWidth - 0.5) * 7);
-          rx((e.clientY / window.innerHeight - 0.5) * -5);
-        });
-      }
+      B.lean(panel);
     },
 
     /* AI: messages arrive and are read, tagged with how sure the AI is, and routine ones get a
@@ -277,10 +256,10 @@
         ['G', 'Gbemi L.', 'The app logged me out again', 'support', 91, null]
       ];
       var k = 0;
-      var sentText = 'Approved by you · sent';
+      var sentText = 'Approved by you, sent';
 
       var v = gsap.timeline();
-      v.from(panel, { y: 60, rotationX: -14, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%' })
+      v.from(panel, RISE)
         .from(vis.querySelectorAll('.vi-cat'), { y: 14, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.07 }, 0.5)
         .from(vis.querySelectorAll('.vi-row'), { x: -24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.7)
         .from(vis.querySelectorAll('.vi-row .vi-tag'), { scale: 0.6, opacity: 0, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.08 }, 1)
@@ -304,7 +283,7 @@
         gsap.timeline()
           .fromTo(draft, { y: 10 }, { y: 0, duration: 0.5, ease: 'expo.out' })
           .to(t, { n: text.length, duration: Math.min(2.2, text.length * 0.022), ease: 'none', onUpdate: function () { draftText.textContent = text.slice(0, Math.round(t.n)); } }, 0)
-          .add(function () { state.textContent = 'Draft ready · waiting for you'; })
+          .add(function () { state.textContent = 'Draft ready, waiting for you'; })
           .fromTo(approve, { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '+=0.4')
           .add(function () {
             draft.classList.add('is-sent');
@@ -362,14 +341,7 @@
       };
       gsap.delayedCall(3.4, tick);
 
-      if (fine && !B.lite) {
-        var rx = gsap.quickTo(panel, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-        var ry = gsap.quickTo(panel, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-        document.querySelector('.so-hero__stage').addEventListener('mousemove', function (e) {
-          ry((e.clientX / window.innerWidth - 0.5) * 7);
-          rx((e.clientY / window.innerHeight - 0.5) * -5);
-        });
-      }
+      B.lean(panel);
     },
 
     /* Care plans: the pulse keeps beating, tonight's routine runs check by check, and a support
@@ -396,7 +368,7 @@
       var id = 214;
 
       var v = gsap.timeline();
-      v.from(panel, { y: 60, rotationX: -14, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%' })
+      v.from(panel, RISE)
         .from(vis.querySelectorAll('.vc-kpi'), { y: 14, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.08 }, 0.5)
         .from(vis.querySelector('.vc-pulse'), { scaleX: 0.6, opacity: 0, duration: 1, ease: 'expo.out' }, 0.7)
         .from(checks, { x: -24, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.9)
@@ -476,14 +448,7 @@
       };
       gsap.delayedCall(3, cycle);
 
-      if (fine && !B.lite) {
-        var rx = gsap.quickTo(panel, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-        var ry = gsap.quickTo(panel, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-        document.querySelector('.so-hero__stage').addEventListener('mousemove', function (e) {
-          ry((e.clientX / window.innerWidth - 0.5) * 7);
-          rx((e.clientY / window.innerHeight - 0.5) * -5);
-        });
-      }
+      B.lean(panel);
     },
 
     /* SEO & AI search: a question goes to an AI assistant, the answer cites you, and your
@@ -510,7 +475,7 @@
       var score = 7;
 
       var v = gsap.timeline();
-      v.from(chat, { y: 60, rotationX: -14, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%' })
+      v.from(chat, RISE)
         .from(ask, { y: 16, opacity: 0, duration: 0.7, ease: 'expo.out' }, 0.6)
         .from(vis.querySelector('.vs-answer'), { y: 16, opacity: 0, duration: 0.8, ease: 'expo.out' }, 0.8)
         .from(sources.children, { scale: 0.7, opacity: 0, duration: 0.5, ease: 'back.out(2.2)', stagger: 0.08 }, 1.1)
@@ -553,7 +518,7 @@
             answer.appendChild(dots);
             gsap.fromTo(dots.children, { y: 0 }, { y: -5, duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut', stagger: 0.1 });
             sources.innerHTML = '';
-            [['1 · yourbusiness.ng', 'vs-src is-you'], ['2 · ' + f.others[0][0], 'vs-src'], ['3 · ' + f.others[1][0], 'vs-src']].forEach(function (s) { sources.appendChild(el('span', s[1], s[0])); });
+            [['yourbusiness.ng', 'vs-src is-you'], [f.others[0][0], 'vs-src'], [f.others[1][0], 'vs-src']].forEach(function (s) { sources.appendChild(el('span', s[1], s[0])); });
             gsap.set(sources, { opacity: 0 });
             // Your result starts fourth on Google and works its way up.
             list.innerHTML = '';
@@ -599,14 +564,7 @@
       };
       gsap.delayedCall(4, cycle);
 
-      if (fine && !B.lite) {
-        var rx = gsap.quickTo(chat, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-        var ry = gsap.quickTo(chat, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-        document.querySelector('.so-hero__stage').addEventListener('mousemove', function (e) {
-          ry((e.clientX / window.innerWidth - 0.5) * 7);
-          rx((e.clientY / window.innerHeight - 0.5) * -5);
-        });
-      }
+      B.lean(chat);
     }
   };
   var vis = document.querySelector('.so-vis[data-visual]');
@@ -614,72 +572,93 @@
 
   if (!ST) return;
   var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* Hero exit: the frame pulls in and rounds off, the copy drifts up */
+  /* Leaving the opening: the lines of the headline part ways and the drawing rises over the page below */
   if (!B.lite) {
     var scrub = { trigger: '.so-hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.fromTo('.so-hero__stage', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 2.5% 6% 2.5% round 32px)', ease: 'none', scrollTrigger: scrub });
-    gsap.to('.so-hero__copy', { yPercent: -18, opacity: 0.15, ease: 'none', scrollTrigger: scrub });
+    $$('.so-hero__title .b-split-line').forEach(function (l, i) {
+      gsap.to(l.parentNode, { x: function () { return (i % 2 ? 1 : -1) * window.innerWidth * 0.07; }, ease: 'none', scrollTrigger: Object.assign({}, scrub) });
+    });
+    gsap.to('.so-vis', { y: -70, ease: 'none', scrollTrigger: Object.assign({}, scrub) });
   }
 
-  /* 2. Sound familiar: each box ticks as its row reaches the middle of the screen; the score keeps count */
-  var score = document.querySelector('[data-so-score]');
-  var syms = Array.prototype.slice.call(document.querySelectorAll('.so-sym'));
-  var tally = function () { if (score) score.textContent = syms.filter(function (s) { return s.classList.contains('is-on'); }).length; };
-  syms.forEach(function (row) {
-    var tick = row.querySelector('.so-sym__box path');
-    var len = tick && tick.getTotalLength ? tick.getTotalLength() : 0;
-    if (len) gsap.set(tick, { strokeDasharray: len, strokeDashoffset: len });
-    gsap.from(row.children, { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, scrollTrigger: once(row, 'top 90%') });
-    ST.create({
-      trigger: row, start: 'top 58%', end: 'max',
-      onToggle: function (self) {
-        var on = self.isActive;
-        row.classList.toggle('is-on', on);
-        if (len) gsap.to(tick, { strokeDashoffset: on ? 0 : len, duration: on ? 0.5 : 0.25, ease: 'power2.out', delay: on ? 0.15 : 0 });
-        if (on) gsap.fromTo(row.querySelector('.so-sym__box'), { scale: 0.7 }, { scale: 1, duration: 0.6, ease: 'back.out(2.4)' });
-        tally();
-      }
+  /* 2. Sound familiar: each mark fills as its row reaches the middle of the screen; the figure keeps count */
+  B.near($('.so-check'), function () {
+    var score = $('[data-so-score]');
+    var syms = $$('.so-sym');
+    var was = 0;
+    if (score) score.textContent = '0';
+    var tally = function () {
+      var n = syms.filter(function (s) { return s.classList.contains('is-on'); }).length;
+      if (!score || n === was) return;
+      gsap.fromTo(score, { yPercent: n > was ? 40 : -40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'back.out(2)' });
+      score.textContent = n;
+      was = n;
+    };
+    syms.forEach(function (row) {
+      var tick = $('.so-sym__box path', row);
+      var len = tick && tick.getTotalLength ? tick.getTotalLength() : 0;
+      if (len) gsap.set(tick, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.from(row.children[1], { x: 70, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(row, 'top 90%') });
+      gsap.from(row.children[0], { scale: 0, duration: 0.8, ease: 'back.out(2)', scrollTrigger: once(row, 'top 90%') });
+      ST.create({
+        trigger: row, start: 'top 58%', end: 'max',
+        onToggle: function (self) {
+          var on = self.isActive;
+          row.classList.toggle('is-on', on);
+          if (len) gsap.to(tick, { strokeDashoffset: on ? 0 : len, duration: on ? 0.45 : 0.2, ease: 'power2.out', delay: on ? 0.1 : 0 });
+          if (on) gsap.fromTo(row.children[0], { scale: 0.6 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
+          tally();
+        }
+      });
+    });
+    gsap.from('.so-check__text, .so-check__score', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: once('.so-check__head', 'top 70%') });
+  });
+
+  /* 3. The statement: its words light up (scenes.js), then the supporting paragraphs rise */
+  B.near($('.so-say'), function () {
+    gsap.from('.so-say__text p', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.12, scrollTrigger: once('.so-say__text', 'top 88%') });
+  });
+
+  /* 4. What's included: each block steps back as the next slides over it, its rows arrive from the side */
+  var groups = $$('.so-group');
+  groups.forEach(function (g) {
+    B.near(g, function () {
+      gsap.from($$('.so-item', g), { x: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, scrollTrigger: once(g, 'top 70%') });
+      gsap.from(B.split($('.so-group__head', g)), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.05, scrollTrigger: once(g, 'top 78%') });
     });
   });
-  if (score) gsap.from('.so-check__score', { y: 20, opacity: 0, duration: 0.8, scrollTrigger: once('.so-check__score', 'top 95%') });
-
-  /* 3. The statement: the supporting paragraphs rise after it (the words light up in scenes.js) */
-  gsap.from('.so-say__text p', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.12, scrollTrigger: once('.so-say__text', 'top 85%') });
-
-  /* 4. What's included: each group's rule draws, then its cards tip up in turn */
-  document.querySelectorAll('.so-group').forEach(function (g, i) {
-    gsap.timeline({ scrollTrigger: once(g, 'top 85%') })
-      .from(g.querySelector('.so-group__head'), { y: 20, opacity: 0, duration: 0.7, ease: 'expo.out' }, i * 0.1)
-      .from(g.querySelectorAll('.so-item'), { y: 70, rotationX: -18, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, transformPerspective: 1000, transformOrigin: '50% 100%' }, i * 0.1 + 0.15);
-  });
-
-  /* 5. How it runs: the line draws with the scroll, each stage lights when the line reaches it */
-  var line = document.querySelector('.so-run__line span');
-  var stages = document.querySelectorAll('.so-stage');
   var mm = gsap.matchMedia();
-  if (line) {
-    mm.add('(min-width: 901px)', function () {
-      gsap.fromTo(line, { scaleX: 0, scaleY: 1 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.so-run__track', start: 'top 75%', end: 'bottom 45%', scrub: true,
-        onUpdate: function (self) { stages.forEach(function (s, i) { s.classList.toggle('is-on', self.progress >= i / Math.max(1, stages.length - 1) - 0.02); }); } } });
+  mm.add('(min-width: 1000px) and (min-height: 640px)', function () {
+    groups.forEach(function (g, i) {
+      if (!groups[i + 1] || B.lite) return;
+      gsap.to($('.so-group__in', g), { scale: 0.94, opacity: 0.25, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: groups[i + 1], start: 'top 92%', end: 'top 14%', scrub: true } });
     });
-    mm.add('(max-width: 900px)', function () {
-      gsap.fromTo(line, { scaleY: 0, scaleX: 1 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.so-run__track', start: 'top 60%', end: 'bottom 60%', scrub: true } });
-      stages.forEach(function (s) { ST.create({ trigger: s, start: 'top 60%', end: 'max', onToggle: function (self) { s.classList.toggle('is-on', self.isActive); } }); });
-    });
-  }
-  stages.forEach(function (s, i) {
-    gsap.timeline({ scrollTrigger: once('.so-run__track', 'top 80%') })
-      .from(s.querySelector('.so-stage__dot'), { scale: 0, rotate: -90, duration: 0.7, ease: 'back.out(2.2)' }, i * 0.1)
-      .from(s.querySelectorAll('.so-stage__when, h3, p:last-child'), { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, i * 0.1 + 0.2);
   });
 
-  /* 6. Fit: the two columns slide in from either side, the ticks and crosses pop in */
-  gsap.from('.so-fit__col--yes', { x: -60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: once('.so-fit__grid') });
-  gsap.from('.so-fit__col--no', { x: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: once('.so-fit__grid') });
-  gsap.from('.so-fit__col li', { y: 16, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.05, scrollTrigger: once('.so-fit__grid', 'top 75%') });
+  /* 5. How it runs: the dot drops onto the first step and hops along the figures with the scroll */
+  B.near($('.so-run'), function () { B.hop($('.so-run__track'), '.so-stage', '.so-stage__num', '.so-run__ball', 1000); });
+  $$('.so-stage').forEach(function (s, i) {
+    B.near(s, function () {
+      gsap.from($('.so-stage__text', s).children, { y: 34, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, delay: window.innerWidth >= 1000 ? i * 0.08 : 0, scrollTrigger: once(s, 'top 86%') });
+    });
+  });
 
-  /* 7. Prices: the cards are dealt in, the featured one last and highest */
-  gsap.from('.so-plan', { y: 90, rotationX: -20, scale: 0.94, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.12, transformPerspective: 1000, transformOrigin: '50% 100%', scrollTrigger: once('.so-plans__grid', 'top 85%') });
-  gsap.from('.so-plans__note', { y: 20, opacity: 0, duration: 0.8, scrollTrigger: once('.so-plans__note', 'top 95%') });
+  /* 6. Fit: the two halves slide in from the edges and meet, then their lists fill in */
+  B.near($('.so-fit__grid'), function () {
+    var side = window.innerWidth >= 900;
+    gsap.from('.so-fit__col--yes', { xPercent: -100, duration: 1.2, ease: 'expo.inOut', scrollTrigger: once('.so-fit__grid', 'top 84%') });
+    gsap.from('.so-fit__col--no', { xPercent: 100, duration: 1.2, ease: 'expo.inOut', scrollTrigger: once(side ? '.so-fit__grid' : '.so-fit__col--no', side ? 'top 84%' : 'top 96%') });
+    $$('.so-fit__col').forEach(function (c) {
+      gsap.from($$('h3, li', c), { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, delay: 0.75, scrollTrigger: once(side ? '.so-fit__grid' : c, 'top 84%') });
+    });
+  });
+
+  /* 7. Prices: the blocks are dealt in, swinging flat as they land */
+  B.near($('.so-plans__grid'), function () {
+    gsap.from('.so-plan', { y: 140, rotation: function (i) { return [-5, 3, 6][i % 3]; }, opacity: 0, duration: 1.25, ease: 'expo.out', stagger: 0.12, clearProps: 'transform', scrollTrigger: once('.so-plans__grid', 'top 88%') });
+    gsap.from('.so-plans__note', { y: 20, opacity: 0, duration: 0.8, scrollTrigger: once('.so-plans__note', 'top 96%') });
+  });
 })();

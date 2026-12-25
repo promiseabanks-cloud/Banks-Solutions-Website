@@ -18,6 +18,8 @@ const BANKS_MOBILE_TYPE_MEDIA = '(max-width:767px)';
 const BANKS_MOBILE_TYPE_STEP = 4;
 /** Nothing shrinks below this, so the smallest mono labels stay legible. */
 const BANKS_MOBILE_TYPE_FLOOR = 10;
+/** Redesigned stylesheets: their phone sizes are written by hand, so they get no companion. */
+const BANKS_MOBILE_TYPE_SKIP = array( 'main.css', 'motion.css', 'scenes.css', 'home.css', 'solution.css', 'solutions.css', 'devices.css', 'work.css', 'case.css', 'product.css', 'engine.css', 'labs.css', 'shop.css', 'industries.css', 'industry.css', 'about.css', 'contact.css', 'start.css', 'knowledge.css', 'glossary.css', 'read.css', 'legal.css', 'lost.css', 'offer.css' );
 /** Bump to rebuild every companion. */
 const BANKS_MOBILE_TYPE_REV = '1';
 
@@ -29,6 +31,9 @@ add_action(
 		foreach ( $styles->queue as $handle ) {
 			$src = isset( $styles->registered[ $handle ] ) ? (string) $styles->registered[ $handle ]->src : '';
 			if ( 0 !== strpos( $src, $base ) || '.css' !== substr( $src, -4 ) ) {
+				continue;
+			}
+			if ( in_array( basename( $src ), BANKS_MOBILE_TYPE_SKIP, true ) ) {
 				continue;
 			}
 			$url = banks_mobile_type_file( basename( $src ) );

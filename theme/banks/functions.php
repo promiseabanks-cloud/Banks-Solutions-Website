@@ -3,11 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BANKS_VERSION', '0.17.2' );
+define( 'BANKS_VERSION', '1.1.3' );
 define( 'BANKS_GSAP', '3.13.0' );
 define( 'BANKS_LENIS', '1.3.4' );
 
 require_once __DIR__ . '/inc/industries.php';
+require_once __DIR__ . '/inc/cities.php';
 require_once __DIR__ . '/inc/nav.php';
 require_once __DIR__ . '/inc/mobile-type.php';
 require_once __DIR__ . '/inc/lab-products.php';
@@ -77,7 +78,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-product', 'banks-nav' ), true ) ) {
+		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-nav' ), true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 		return $tag;
@@ -166,7 +167,7 @@ add_filter(
 	function ( $classes ) {
 		$classes[] = 'b-site-' . banks_site();
 		if ( banks_scene() ) {
-			$classes[] = 'b-hero-dark';
+			$classes[] = 'b-hero-' . banks_hero_tone();
 		}
 		return $classes;
 	}
@@ -181,6 +182,9 @@ add_filter(
 function banks_scene() {
 	if ( is_front_page() ) {
 		return 'home';
+	}
+	if ( is_404() ) {
+		return 'lost';
 	}
 	if ( is_singular( 'banks_work' ) ) {
 		return 'case';
@@ -208,6 +212,12 @@ function banks_scene() {
 			return $b_scene;
 		}
 	}
+	if ( banks_city() ) {
+		return 'industry';
+	}
+	if ( is_page( array( 'offer', 'offer-preview' ) ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return 'offer';
+	}
 	$parent = wp_get_post_parent_id( get_queried_object_id() );
 	if ( $parent && 'industries' === get_post_field( 'post_name', $parent ) && isset( banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ] ) ) {
 		return 'industry';
@@ -219,6 +229,56 @@ function banks_scene() {
 		return 'solution';
 	}
 	return '';
+}
+
+/** Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. */
+function banks_solution_field( $slug ) {
+	$fields = array(
+		'websites'       => 'foam',
+		'web-apps'       => 'lagoon',
+		'automation-crm' => 'current',
+		'ai'             => 'ink',
+		'care-plans'     => 'soft',
+		'seo-aeo'        => 'white',
+	);
+	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'lagoon';
+}
+
+/**
+ * How the header sits on the page's opening colour: dark (light text on a deep colour), bright
+ * (dark text on a light colour in both themes) or plain (the opening follows the theme).
+ */
+function banks_hero_tone() {
+	$scene = banks_scene();
+	if ( 'solution' === $scene ) {
+		$field = banks_solution_field( get_post_field( 'post_name', get_queried_object_id() ) );
+		$tones = array(
+			'foam'  => 'bright',
+			'soft'  => 'bright',
+			'white' => 'plain',
+		);
+		return isset( $tones[ $field ] ) ? $tones[ $field ] : 'dark';
+	}
+	$tones = array(
+		'home'      => 'bright',
+		'solutions' => 'plain',
+		'work'      => 'dark',
+		'labs'      => 'bright',
+		'start'     => 'bright',
+		'glossary'  => 'bright',
+		'read'      => 'bright',
+		'legal'     => 'bright',
+		'shop'      => 'bright',
+	);
+	if ( 'industry' === $scene ) {
+		$b_page = banks_city() ?? banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ];
+		return in_array( $b_page['field'], array( 'foam', 'soft' ), true ) ? 'bright' : 'dark';
+	}
+	if ( 'product' === $scene ) {
+		$b_lab = banks_lab_product( get_post_field( 'post_name', get_queried_object_id() ) );
+		return $b_lab && 'foam' === $b_lab['field'] ? 'bright' : 'dark';
+	}
+	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }
 
 /** Which front door we are on: the public site or the client portal. */
@@ -271,6 +331,22 @@ function banks_work_items() {
 	return function_exists( 'banks_core_work_items' ) ? banks_core_work_items() : array();
 }
 
+/** How many characters the longest line of a project's name holds, so the page can set it as large as fits. */
+function banks_work_fit( $name ) {
+	$len = mb_strlen( $name );
+	return max( 9, $len > 16 ? (int) ceil( $len / 2 ) + 3 : $len );
+}
+
+/** The flat colour a project stands on: its own, from its case study, or one of the brand's. */
+function banks_work_ground( $item, $n = 0 ) {
+	$study = function_exists( 'banks_core_case_study' ) && ! empty( $item['domain'] ) ? banks_core_case_study( $item['domain'] ) : null;
+	if ( $study && ! empty( $study['theme'][0] ) ) {
+		return $study['theme'][0];
+	}
+	$own = array( 'var(--b-lagoon)', 'var(--b-current)', 'var(--b-ink)' );
+	return $own[ $n % 3 ];
+}
+
 /** The shop catalogue from Banks Core, or nothing when the plugin is off. */
 function banks_products() {
 	return function_exists( 'banks_core_products' ) ? banks_core_products() : array();
@@ -306,6 +382,9 @@ function banks_detail( $key ) {
 		'locations' => 'Lagos and Ilorin, Nigeria',
 		'instagram' => 'https://instagram.com/bankssolutions',
 		'linkedin'  => '',
+		'facebook'  => '',
+		'x'         => '',
+		'gbp'       => '',
 		'tagline'   => 'Websites, web apps and custom solutions, automation and AI for businesses in any field.',
 	);
 	$v = get_option( 'banks_' . $key, null );
@@ -325,6 +404,9 @@ add_action(
 			'whatsapp'  => 'WhatsApp number (international, e.g. 2348030000000)',
 			'instagram' => 'Instagram URL',
 			'linkedin'  => 'LinkedIn URL',
+			'facebook'  => 'Facebook URL',
+			'x'         => 'X (Twitter) URL',
+			'gbp'       => 'Google Business Profile URL',
 		);
 		foreach ( $fields as $k => $label ) {
 			$c->add_setting( 'banks_' . $k, array( 'type' => 'option', 'sanitize_callback' => 'sanitize_text_field' ) );
@@ -385,7 +467,8 @@ function banks_theme_toggle() {
  * each one is rebuilt as a theme template, then delete this function.
  */
 function banks_legacy_styles() {
-	if ( is_front_page() || ! is_page() || ! banks_is_elementor_page() ) {
+	// Contact, Knowledge and Glossary are theme templates now, but their pages still hold the old Elementor content.
+	if ( banks_scene() || is_front_page() || ! is_page() || ! banks_is_elementor_page() ) {
 		return;
 	}
 	$dir = get_theme_root() . '/baseplate/assets/css/';
@@ -438,11 +521,15 @@ add_filter(
 		if ( ! $scene || 'main' !== banks_site() ) {
 			return $template;
 		}
-		if ( 'case' === $scene ) {
+		// Articles, glossary terms and case studies are single posts: never swap in the page that shares their slug.
+		if ( in_array( $scene, array( 'case', 'read', 'lost' ), true ) ) {
 			return $template;
 		}
 		if ( 'industry' === $scene ) {
-			return locate_template( 'page-industry.php' );
+			return locate_template( banks_city() ? 'page-city.php' : 'page-industry.php' );
+		}
+		if ( 'offer' === $scene ) {
+			return locate_template( 'page-offer.php' );
 		}
 		if ( 'product' === $scene ) {
 			return locate_template( 'page-lab-product.php' );
@@ -480,8 +567,9 @@ add_action(
 		if ( ! banks_scene() ) {
 			return;
 		}
+		// Its widget styles (widget-heading and so on) would pull the main stylesheet back in.
 		foreach ( wp_styles()->queue as $handle ) {
-			if ( 0 === strpos( $handle, 'elementor' ) ) {
+			if ( 0 === strpos( $handle, 'elementor' ) || 0 === strpos( $handle, 'widget-' ) ) {
 				wp_dequeue_style( $handle );
 			}
 		}
@@ -492,6 +580,14 @@ add_action(
 		}
 	},
 	999
+);
+
+/** Nor the Google Fonts its kit asks for: the theme carries its own fonts. */
+add_filter(
+	'elementor/frontend/print_google_fonts',
+	function ( $show ) {
+		return banks_scene() ? false : $show;
+	}
 );
 
 add_filter(
@@ -516,6 +612,7 @@ function banks_redirects() {
 		'aeo'                          => '/solutions/seo-aeo/',
 		'services'                     => '/solutions/',
 		'pricing'                      => '/solutions/',
+		'invoice-naija'                => '/labs/invoicenaija/',
 		'audit'                        => '/start/',
 		'banks-solution'               => '/',
 		'home-v2'                      => '/',
@@ -647,6 +744,93 @@ add_action(
 		}
 		$id = esc_js( $id );
 		echo "<script>(function(){var id='" . $id . "',done=false;function load(){if(done){return}done=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s)}var evts=['scroll','pointerdown','keydown','touchstart'];function go(){evts.forEach(function(n){window.removeEventListener(n,go)});load()}evts.forEach(function(n){window.addEventListener(n,go,{passive:true,once:true})});setTimeout(load,5000)})();</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- id escaped with esc_js above.
+	},
+	99
+);
+
+/** Same profile URL, upgraded to https and without www, so duplicates collapse. */
+function banks_clean_url( $url ) {
+	$url = preg_replace( '#^http://#i', 'https://', esc_url_raw( trim( $url ) ) );
+	return preg_replace( '#^https://www\.(instagram|x|twitter|linkedin)\.#i', 'https://$1.', (string) $url );
+}
+
+/** Profile URLs that confirm the brand to search and AI engines. Empty ones are skipped. */
+function banks_same_as() {
+	$urls = array();
+	foreach ( array( 'instagram', 'linkedin', 'facebook', 'x', 'gbp' ) as $k ) {
+		$u = banks_detail( $k );
+		if ( $u ) {
+			$urls[] = banks_clean_url( $u );
+		}
+	}
+	return $urls;
+}
+
+/**
+ * Organisation facts and the two offices as structured data. Rank Math already prints an
+ * Organization node; we add the legal name, RC number and profile links to it, and on the pages
+ * that show the address (home, About, Contact) add a ProfessionalService with both locations.
+ */
+add_filter(
+	'rank_math/json_ld',
+	function ( $data ) {
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+		$org_id = banks_main_url( '/' ) . '#organization';
+		foreach ( $data as $key => $entity ) {
+			if ( ! is_array( $entity ) || empty( $entity['@type'] ) ) {
+				continue;
+			}
+			$types = (array) $entity['@type'];
+			if ( in_array( 'Organization', $types, true ) ) {
+				$data[ $key ]['legalName'] = banks_detail( 'legal' );
+				$same                      = array_map( 'banks_clean_url', array_merge( isset( $entity['sameAs'] ) ? (array) $entity['sameAs'] : array(), banks_same_as() ) );
+				$data[ $key ]['sameAs']    = array_values( array_unique( $same ) );
+			}
+		}
+		if ( is_front_page() || is_page( array( 'about', 'contact' ) ) ) {
+			$offices = array( 'Lagos', 'Ilorin' );
+			foreach ( $offices as $city ) {
+				$data[ 'banksOffice' . $city ] = array(
+					'@type'           => 'ProfessionalService',
+					'@id'             => banks_main_url( '/' ) . '#office-' . strtolower( $city ),
+					'name'            => 'Banks Solutions, ' . $city,
+					'url'             => banks_main_url( '/' ),
+					'email'           => banks_detail( 'email' ),
+					'image'           => banks_img( 'banks-solutions-og.jpg' ),
+					'priceRange'      => '₦₦',
+					'parentOrganization' => array( '@id' => $org_id ),
+					'address'         => array(
+						'@type'           => 'PostalAddress',
+						'addressLocality' => $city,
+						'addressCountry'  => 'NG',
+					),
+					'areaServed'      => array( 'Nigeria', 'United States', 'United Kingdom', 'Canada', 'Kenya', 'Australia' ),
+					'sameAs'          => banks_same_as(),
+				);
+			}
+		}
+		return $data;
+	},
+	98
+);
+
+/**
+ * Google cuts titles near 60 characters. When a title with the brand suffix is longer than that,
+ * drop the suffix (Google adds the site name itself) so the keywords stay visible.
+ */
+add_filter(
+	'rank_math/frontend/title',
+	function ( $title ) {
+		$plain = html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' );
+		if ( mb_strlen( $plain ) > 60 ) {
+			$short = preg_replace( '/\s*[|\x{2013}\x{2014}-]\s*Banks Solutions\s*$/u', '', $plain );
+			if ( is_string( $short ) && mb_strlen( $short ) >= 25 && $short !== $plain ) {
+				return $short;
+			}
+		}
+		return $title;
 	},
 	99
 );

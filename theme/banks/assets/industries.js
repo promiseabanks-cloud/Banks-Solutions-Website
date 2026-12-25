@@ -1,50 +1,108 @@
 /* Industries hub. Without JS (or with reduced motion) the headline keeps its first field and the
-   index is a plain list. Motion: the fields roll through the headline, a preview of each field
-   follows the pointer over the index, the hero folds away on scroll. */
+   index is a plain list. Motion: the fields roll through the headline letter by letter while the
+   full stop hops to the end of the next one, and a preview of each field follows the pointer. */
 (function () {
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
   var B = window.Banks || {};
   if (!gsap || B.reduce) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* 1. Hero: the headline rises, then the field rolls over every couple of seconds */
-  var tl = gsap.timeline({ delay: 0.15 });
-  tl.from('.ix-title__line, .ix-roll', { yPercent: 110, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.12 })
-    .from('.ix-eyebrow, .ix-lede, .ix-inner > .b-btn', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, '-=0.9');
-
-  var words = gsap.utils.toArray('.ix-roll__word');
+  /* 1. Opening */
+  var hero = $('.ix-hero');
+  var roll = $('.ix-roll');
+  var words = $$('.ix-roll__word');
+  var ball = $('.ix-ball');
+  var tl = gsap.timeline({ delay: 0.1 });
   if (words.length > 1) {
+    // Letters roll inside their own line; the full stop is drawn by one ball that belongs to no word.
+    var chars = words.map(function (w) {
+      var stop = $('.ix-stop', w);
+      var set = Array.prototype.slice.call(w.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.nodeValue; }).join('').trim().split('');
+      w.textContent = '';
+      var out = set.map(function (c) {
+        var m = document.createElement('span');
+        var i = document.createElement('span');
+        m.className = 'ix-m';
+        m.style.cssText = 'display:inline-block;overflow:clip;overflow-clip-margin:.06em;white-space:pre';
+        i.style.cssText = 'display:inline-block';
+        i.textContent = c;
+        m.appendChild(i);
+        w.appendChild(m);
+        return i;
+      });
+      stop.style.visibility = 'hidden';
+      w.appendChild(stop);
+      return out;
+    });
     var at = 0;
     var live = true;
-    words.forEach(function (w, i) { if (i) gsap.set(w, { yPercent: 110 }); w.classList.add('is-on'); });
-    var roll = function () {
-      if (!live || document.hidden) { gsap.delayedCall(1, roll); return; }
-      var out = words[at];
-      at = (at + 1) % words.length;
-      gsap.to(out, { yPercent: -110, duration: 0.7, ease: 'power3.in' });
-      gsap.fromTo(words[at], { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', delay: 0.45, onComplete: function () { gsap.delayedCall(1.6, roll); } });
+    var spot = function (i) {
+      var s = $('.ix-stop', words[i]).getBoundingClientRect();
+      var r = roll.getBoundingClientRect();
+      return { x: s.left - r.left, y: s.top - r.top, k: s.width / ball.offsetWidth };
     };
-    gsap.delayedCall(2.6, roll);
-    if (ST) ST.create({ trigger: '.ix-hero', start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
+    words.forEach(function (w, i) { gsap.set(w, { visibility: 'visible' }); gsap.set(chars[i], { yPercent: 115 }); });
+    gsap.set(ball, { transformOrigin: '0% 0%' });
+
+    // The first word rises and the ball drops in at its end.
+    tl.from('.ix-title__line', { y: 60, opacity: 0, duration: 1, ease: 'expo.out' })
+      .to(chars[0], { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.035 }, 0.1)
+      .add(function () { var p = spot(0); gsap.set(ball, { visibility: 'visible', x: p.x, scale: p.k, y: p.y - window.innerHeight }); }, 0.6)
+      .to(ball, { y: function () { return spot(0).y; }, duration: 0.55, ease: 'power2.in' }, 0.62)
+      .to(ball, { y: function () { return spot(0).y - 70; }, duration: 0.2, ease: 'power2.out' })
+      .to(ball, { y: function () { return spot(0).y; }, duration: 0.18, ease: 'power2.in' })
+      .from('.ix-hero .p-lede, .ix-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.45);
+
+    // Phones: the drawing under the headline sinks and the next field's rises in its place.
+    var arts = $$('.ix-art .fd');
+    var swap = function (from, to) {
+      if (arts.length !== words.length || !arts[from].getBoundingClientRect().width) return;
+      gsap.to(arts[from], { yPercent: 108, duration: 0.5, ease: 'power3.in', onComplete: function () { arts[from].classList.remove('is-on'); } });
+      gsap.fromTo(arts[to], { yPercent: 108 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', delay: 0.5, onStart: function () { arts[to].classList.add('is-on'); } });
+    };
+    if (arts[0]) tl.from(arts[0], { yPercent: 108, duration: 1.2, ease: 'expo.out' }, 0.3);
+
+    var next = function () {
+      if (!live || document.hidden) { gsap.delayedCall(1, next); return; }
+      var from = at;
+      at = (at + 1) % words.length;
+      var a = spot(from);
+      var b = spot(at);
+      swap(from, at);
+      var t = gsap.timeline({ onComplete: function () { gsap.delayedCall(1.5, next); } });
+      t.to(chars[from], { yPercent: -115, duration: 0.55, ease: 'power3.in', stagger: 0.025 }, 0)
+        .fromTo(chars[at], { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'expo.out', stagger: 0.03 }, 0.45);
+      if (B.lite) { t.to(ball, { x: b.x, y: b.y, scale: b.k, duration: 0.7, ease: 'power2.inOut' }, 0.2); return; }
+      t.to(ball, { x: b.x, scale: b.k, duration: 0.95, ease: 'none' }, 0.15)
+        .to(ball, { y: Math.min(a.y, b.y) - window.innerHeight * 0.3, duration: 0.47, ease: 'power2.out' }, 0.15)
+        .to(ball, { y: b.y, duration: 0.48, ease: 'power2.in' }, 0.62)
+        .to(ball, { y: b.y - 34, duration: 0.14, ease: 'power2.out' })
+        .to(ball, { y: b.y, duration: 0.13, ease: 'power2.in' });
+    };
+    gsap.delayedCall(3, next);
+    window.addEventListener('resize', function () { var p = spot(at); gsap.set(ball, { x: p.x, y: p.y, scale: p.k }); });
+    if (ST) ST.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
   }
 
   if (!ST) return;
 
-  /* Hero exit, as on every scene page */
+  // On the way out the two halves of the headline part ways.
   if (!B.lite) {
-    var scrub = { trigger: '.ix-hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.fromTo('.ix-stage', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 2.5% 6% 2.5% round 32px)', ease: 'none', scrollTrigger: scrub });
-    gsap.to('.ix-inner', { yPercent: -14, opacity: 0.15, ease: 'none', scrollTrigger: scrub });
+    var out = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+    gsap.to('.ix-title__line', { x: function () { return window.innerWidth * 0.12; }, ease: 'none', scrollTrigger: out });
+    gsap.to(roll, { x: function () { return -window.innerWidth * 0.08; }, ease: 'none', scrollTrigger: out });
   }
 
-  /* 2. The index rows slide in, then a preview of each field follows the pointer */
-  ST.batch('.ix-row', { start: 'top 92%', once: true, onEnter: function (els) { gsap.from(els, { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }); } });
-
-  var index = document.querySelector('.ix-index');
-  var peek = document.querySelector('.ix-peek');
-  if (index && peek && !B.lite && window.matchMedia('(pointer: fine) and (min-width: 901px)').matches) {
-    var cards = peek.querySelectorAll('.ix-peek__card');
-    index.classList.add('js-peek');
+  /* 2. A preview of each field follows the pointer over the index */
+  var index = $('.ix-index');
+  var peek = $('.ix-peek');
+  if (index && peek && !B.lite && window.matchMedia('(pointer: fine) and (min-width: 1100px)').matches) {
+    // Fixed to the screen, so it must not sit inside anything that moves.
+    document.body.appendChild(peek);
+    document.body.classList.add('js-peek');
+    var cards = $$('.ix-peek__card', peek);
     gsap.set(peek, { yPercent: -50, autoAlpha: 0, scale: 0.7, transformOrigin: '0% 50%' });
     gsap.set(cards, { autoAlpha: 0 });
     var px = gsap.quickTo(peek, 'x', { duration: 0.55, ease: 'power3.out' });
@@ -58,12 +116,13 @@
       pr(Math.max(-8, Math.min(8, (e.clientX - lastX) * 0.4)));
       lastX = e.clientX;
     });
-    index.querySelectorAll('[data-peek]').forEach(function (row) {
+    $$('[data-peek]', index).forEach(function (row) {
       var i = parseInt(row.getAttribute('data-peek'), 10);
       row.addEventListener('mouseenter', function () {
         if (shown !== i) {
-          if (cards[shown]) gsap.to(cards[shown], { autoAlpha: 0, duration: 0.25 });
-          gsap.fromTo(cards[i], { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' });
+          if (cards[shown]) gsap.to(cards[shown], { autoAlpha: 0, duration: 0.2 });
+          gsap.set(cards[i], { autoAlpha: 1 });
+          gsap.fromTo(cards[i].children, { opacity: 0, y: 40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)', stagger: 0.08 });
           shown = i;
         }
         gsap.to(peek, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'expo.out' });
@@ -71,7 +130,4 @@
       row.addEventListener('mouseleave', function () { gsap.to(peek, { autoAlpha: 0, scale: 0.85, duration: 0.3, ease: 'power2.in' }); });
     });
   }
-
-  /* 3. The three standards draw in */
-  gsap.from('.ix-same__list li', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.ix-same__list', start: 'top 85%', once: true } });
 })();

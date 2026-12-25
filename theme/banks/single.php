@@ -1,6 +1,6 @@
 <?php
 /*
- * Knowledge article, built as scenes: a dark masthead with the cover sliding over the fold,
+ * Knowledge article, built as scenes: a masthead with the cover opening to the full width,
  * the text beside a numbered contents list that follows you down, the questions people ask
  * as an accordion, guides from the same topic, closing call. The text lives in the custom
  * fields the old site used (bs_lead, bs_body_html, bs_toc_html, bs_faqs_html, bs_related_html,
@@ -82,31 +82,30 @@ while ( have_posts() ) :
 		);
 	}
 	?>
-	<div class="rd-progress" aria-hidden="true" hidden><span></span></div>
+	<div class="rd-progress" aria-hidden="true" hidden><span></span><i></i></div>
 	<article <?php post_class( 'rd' ); ?>>
-		<header class="rd-hero" data-dark data-hero>
-			<div class="s-glow" aria-hidden="true"></div>
+		<header class="rd-hero p-hero f-soft" data-hero>
 			<div class="b-wrap rd-head">
-				<nav class="rd-crumbs" aria-label="Breadcrumb">
+				<nav class="p-crumbs" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( $b_hub ); ?>">Knowledge</a>
 					<?php if ( $b_cat ) : ?>
 						<span aria-hidden="true">/</span>
 						<a href="<?php echo esc_url( add_query_arg( 'topic', $b_cat->slug, $b_hub ) . '#library' ); ?>"><?php echo esc_html( $b_catn ); ?></a>
 					<?php endif; ?>
 				</nav>
-				<h1 class="rd-title"><?php echo esc_html( $b_title ); ?></h1>
+				<h1 class="p-title rd-title"><?php echo esc_html( $b_title ); ?></h1>
 				<?php if ( $b_lead ) : ?>
 					<p class="rd-lead"><?php echo wp_kses_post( $b_lead ); ?></p>
 				<?php endif; ?>
 				<ul class="rd-meta">
-					<li><span class="rd-meta__mark" aria-hidden="true">B</span>Banks Solutions</li>
+					<li>By Banks Solutions</li>
 					<li><time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'j F Y' ) ); ?></time></li>
 					<li><?php echo esc_html( $b_read ); ?></li>
 				</ul>
 			</div>
 			<?php if ( has_post_thumbnail() ) : ?>
-				<figure class="b-wrap rd-cover">
-					<span class="rd-cover__frame"><?php the_post_thumbnail( 'large', array( 'alt' => banks_image_alt( get_post_thumbnail_id(), get_the_title() ), 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 1240px) 94vw, 1180px' ) ); ?></span>
+				<figure class="rd-cover">
+					<span class="rd-cover__frame"><?php the_post_thumbnail( 'large', array( 'alt' => banks_image_alt( get_post_thumbnail_id(), get_the_title() ), 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '96vw' ) ); ?></span>
 				</figure>
 			<?php endif; ?>
 		</header>
@@ -115,10 +114,10 @@ while ( have_posts() ) :
 			<aside class="rd-side">
 				<?php if ( $b_steps ) : ?>
 					<details class="rd-toc" open>
-						<summary>In this article <span><?php echo esc_html( count( $b_steps ) ); ?> parts</span></summary>
+						<summary>In this article</summary>
 						<ol>
 							<?php foreach ( $b_steps as $b_n => $b_s ) : ?>
-								<li><a href="#<?php echo esc_attr( $b_s[0] ); ?>"><span class="rd-toc__n"><?php echo esc_html( sprintf( '%02d', $b_n + 1 ) ); ?></span><?php echo esc_html( $b_s[1] ); ?></a></li>
+								<li><a href="#<?php echo esc_attr( $b_s[0] ); ?>"><span class="rd-toc__n"><?php echo esc_html( $b_n + 1 ); ?></span><?php echo esc_html( $b_s[1] ); ?></a></li>
 							<?php endforeach; ?>
 						</ol>
 					</details>
@@ -147,12 +146,11 @@ while ( have_posts() ) :
 
 				<?php if ( $b_qs ) : ?>
 					<section class="rd-faqs" aria-labelledby="rd-faqs-title">
-						<p class="b-eyebrow">Short answers</p>
 						<h2 id="rd-faqs-title">Questions people ask</h2>
 						<?php foreach ( $b_qs as $b_q ) : ?>
-							<details class="rd-qa">
-								<summary><?php echo esc_html( $b_q[0] ); ?><span class="rd-qa__icon" aria-hidden="true"></span></summary>
-								<div class="rd-qa__a"><p><?php echo wp_kses_post( $b_q[1] ); ?></p></div>
+							<details class="s-qa rd-qa">
+								<summary><?php echo esc_html( $b_q[0] ); ?><span class="s-qa__icon" aria-hidden="true"></span></summary>
+								<div class="s-qa__a rd-qa__a"><p><?php echo wp_kses_post( $b_q[1] ); ?></p></div>
 							</details>
 						<?php endforeach; ?>
 					</section>
@@ -163,10 +161,9 @@ while ( have_posts() ) :
 					</section>
 				<?php endif; ?>
 
-				<aside class="rd-note" data-dark>
-					<span class="rd-note__mark" aria-hidden="true">B<span class="s-dot">.</span></span>
+				<aside class="rd-note f-lagoon" data-dark>
 					<div>
-						<p class="rd-note__by">Written by Banks Solutions</p>
+						<p class="rd-note__by">Written by Banks Solutions<span class="s-dot">.</span></p>
 						<p>We build websites, web apps and custom solutions for businesses in Nigeria and abroad. If this raised a question about your own setup, ask us. You’ll get a straight answer.</p>
 						<a class="b-btn b-btn--signal" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Ask about your business</a>
 					</div>
@@ -177,7 +174,7 @@ while ( have_posts() ) :
 						<p class="rd-label">Read next</p>
 						<ul>
 							<?php foreach ( $b_next as $b_x ) : ?>
-								<li><a href="<?php echo esc_url( $b_x[0] ); ?>"><?php echo esc_html( $b_x[1] ); ?><span aria-hidden="true">→</span></a></li>
+								<li><a href="<?php echo esc_url( $b_x[0] ); ?>"><?php echo esc_html( $b_x[1] ); ?></a></li>
 							<?php endforeach; ?>
 						</ul>
 					</nav>
@@ -190,11 +187,8 @@ while ( have_posts() ) :
 		<section class="rd-more">
 			<div class="b-wrap">
 				<div class="rd-more__head">
-					<div>
-						<p class="b-eyebrow"><?php echo $b_cat ? esc_html( 'More on ' . $b_catn ) : 'More guides'; ?></p>
-						<h2 data-split>Keep reading.</h2>
-					</div>
-					<a class="b-btn b-btn--line" href="<?php echo esc_url( $b_hub . '#library' ); ?>">Every guide</a>
+					<h2 class="p-h2" data-split>Keep reading.</h2>
+					<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_hub . '#library' ); ?>">Every guide</a>
 				</div>
 				<ul class="rd-cards">
 					<?php foreach ( $b_more as $b_p ) : ?>
@@ -206,8 +200,8 @@ while ( have_posts() ) :
 						<li>
 							<a class="rd-card" href="<?php echo esc_url( get_permalink( $b_p ) ); ?>">
 								<span class="rd-card__img"><?php echo get_the_post_thumbnail( $b_p, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 92vw, 33vw' ) ); ?></span>
-								<span class="rd-card__meta"><?php echo $b_pc ? esc_html( html_entity_decode( $b_pc[0]->name, ENT_QUOTES ) ) : ''; ?><?php echo $b_pr ? ' · ' . esc_html( $b_pr ) : ''; ?></span>
 								<span class="rd-card__title"><?php echo esc_html( get_the_title( $b_p ) ); ?></span>
+								<span class="rd-card__meta"><b><?php echo $b_pc ? esc_html( html_entity_decode( $b_pc[0]->name, ENT_QUOTES ) ) : ''; ?></b><?php echo $b_pr ? ' ' . esc_html( $b_pr ) : ''; ?></span>
 								<?php if ( $b_ps ) : ?><span class="rd-card__sum"><?php echo esc_html( $b_ps ); ?></span><?php endif; ?>
 							</a>
 						</li>
@@ -217,12 +211,11 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<section class="s-cta" data-dark>
-		<div class="s-glow" aria-hidden="true"></div>
+	<section class="s-cta">
 		<div class="b-wrap s-cta__inner">
-			<h2 class="s-cta__title" data-split>Rather have it done for you<span class="s-dot">?</span></h2>
+			<h2 class="s-cta__title" data-split>Rather have it done for you?</h2>
 			<p>Tell us what you’re trying to fix. We’ll come back within two working days with a plan and a price, or an honest answer that you don’t need us.</p>
-			<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Start a brief</a>
+			<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
 		</div>
 	</section>
 

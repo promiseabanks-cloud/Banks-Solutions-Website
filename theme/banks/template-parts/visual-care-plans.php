@@ -18,8 +18,8 @@ for ( $b_i = 0; $b_i < 8; $b_i++ ) {
 }
 ?>
 <div class="so-vis vc" data-visual="care-plans" aria-hidden="true">
-	<div class="vc-panel">
-		<div class="vc-chrome"><i></i><i></i><i></i><span>care / yourbusiness.ng</span><em><span class="s-live"></span>All systems normal</em></div>
+	<div class="vc-panel v-panel">
+		<div class="v-bar"><i></i><i></i><i></i><span>yourbusiness.ng</span><em><span class="s-live"></span>All systems normal</em></div>
 		<div class="vc-kpis">
 			<div class="vc-kpi"><em>Uptime, 90 days</em><b><span data-vc-up>99.98</span>%</b></div>
 			<div class="vc-kpi"><em>Load on a phone</em><b>1.2s</b></div>
@@ -41,8 +41,8 @@ for ( $b_i = 0; $b_i < 8; $b_i++ ) {
 			<?php endforeach; ?>
 		</div>
 	</div>
-	<div class="vc-ticket">
-		<em>Portal · Support · <span data-vc-id>#214</span></em>
+	<div class="vc-ticket v-card">
+		<b>Support request <span data-vc-id>#214</span></b>
 		<p data-vc-ask>Please update our opening hours for the holiday</p>
 		<div class="vc-ticket__foot"><span class="vc-status" data-vc-status>Done · 1h 40m</span><span>Handled by your care lead</span></div>
 	</div>
