@@ -108,9 +108,11 @@
 
           /* At rest the form waits under the headline, or beside its last word when there is room */
           var title = stop.closest('.h-title').getBoundingClientRect();
-          var clear = titleSide.x + W * 0.03 < wr.left - sr.left + W * 0.02;
+          // The chat button lives in the bottom right corner, so the form rests to the left of it.
+          var startX = Math.min(W * 0.02, W - 148 - (wr.right - sr.left));
+          var clear = titleSide.x + W * 0.03 < wr.left - sr.left + startX;
           var startY = title.bottom - sr.top + (clear ? -title.height * 0.3 : H * 0.03) - (wr.top - sr.top);
-          var from = { y: startY, x: W * 0.02 };
+          var from = { y: startY, x: startX };
 
           gsap.set(web, { x: from.x, y: from.y });
           gsap.set(words[0], { yPercent: 110 });
