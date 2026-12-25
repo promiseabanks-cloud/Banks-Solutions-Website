@@ -15,12 +15,12 @@ if ( ! $b_p ) {
 }
 $b_labs = banks_route( '/labs/' );
 ?>
-<section class="lp-hero p-hero f-<?php echo esc_attr( $b_p['field'] ); ?>" data-hero<?php echo 'foam' === $b_p['field'] ? '' : ' data-dark'; ?>>
+<section class="lp-hero p-hero p-show f-<?php echo esc_attr( $b_p['field'] ); ?>" data-hero<?php echo 'foam' === $b_p['field'] ? '' : ' data-dark'; ?>>
 	<div class="b-wrap">
 		<?php if ( $b_labs ) : ?><p class="p-crumbs"><a href="<?php echo esc_url( $b_labs ); ?>">Banks Labs</a><span aria-hidden="true">/</span><span><?php echo esc_html( $b_p['name'] ); ?></span></p><?php endif; ?>
 		<h1 class="p-title"><?php echo esc_html( $b_p['title'] ); ?><span class="s-dot">.</span></h1>
-		<div class="lp-hero__row">
-			<div class="lp-copy">
+		<div class="lp-hero__row p-un">
+			<div class="lp-copy p-un">
 				<p class="p-lede"><?php echo esc_html( $b_p['lede'] ); ?></p>
 				<div class="p-actions">
 					<?php foreach ( $b_p['actions'] as $b_i => $b_a ) : ?>

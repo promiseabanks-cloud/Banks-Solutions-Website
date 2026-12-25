@@ -55,12 +55,22 @@
       .to(ball, { y: function () { return spot(0).y; }, duration: 0.18, ease: 'power2.in' })
       .from('.ix-hero .p-lede, .ix-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.45);
 
+    // Phones: the drawing under the headline sinks and the next field's rises in its place.
+    var arts = $$('.ix-art .fd');
+    var swap = function (from, to) {
+      if (arts.length !== words.length || !arts[from].getBoundingClientRect().width) return;
+      gsap.to(arts[from], { yPercent: 108, duration: 0.5, ease: 'power3.in', onComplete: function () { arts[from].classList.remove('is-on'); } });
+      gsap.fromTo(arts[to], { yPercent: 108 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', delay: 0.5, onStart: function () { arts[to].classList.add('is-on'); } });
+    };
+    if (arts[0]) tl.from(arts[0], { yPercent: 108, duration: 1.2, ease: 'expo.out' }, 0.3);
+
     var next = function () {
       if (!live || document.hidden) { gsap.delayedCall(1, next); return; }
       var from = at;
       at = (at + 1) % words.length;
       var a = spot(from);
       var b = spot(at);
+      swap(from, at);
       var t = gsap.timeline({ onComplete: function () { gsap.delayedCall(1.5, next); } });
       t.to(chars[from], { yPercent: -115, duration: 0.55, ease: 'power3.in', stagger: 0.025 }, 0)
         .fromTo(chars[at], { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'expo.out', stagger: 0.03 }, 0.45);

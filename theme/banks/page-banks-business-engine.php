@@ -168,11 +168,11 @@ $b_faqs = array(
 	array( 'What happens if I stop paying?', 'The public assistant pauses, but you keep full access to your dashboard, leads, customers and bookings. Nothing is deleted.' ),
 );
 ?>
-<section class="en-hero p-hero f-ink" data-dark data-hero>
+<section class="en-hero p-hero p-show f-ink" data-dark data-hero>
 	<div class="b-wrap">
 		<?php if ( banks_route( '/labs/' ) ) : ?><p class="p-crumbs"><span>A <a href="<?php echo esc_url( banks_route( '/labs/' ) ); ?>">Banks Labs</a> product</span></p><?php endif; ?>
 		<h1 class="p-title en-title">Every enquiry answered, qualified and followed up<span class="s-dot">.</span></h1>
-		<div class="en-hero__row">
+		<div class="en-hero__row p-un">
 			<p class="p-lede">Banks Business Engine is an AI assistant from Banks Solutions that answers your website visitors in real time, qualifies them and sends ready leads to a built-in dashboard with bookings and automations. It works on your website, in your voice.</p>
 			<div class="p-actions">
 				<button type="button" class="b-btn b-btn--signal b-btn--lg en-try" data-magnetic hidden>Try it live</button>

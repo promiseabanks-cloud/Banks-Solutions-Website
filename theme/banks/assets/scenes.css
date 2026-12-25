@@ -87,6 +87,23 @@
 .p-h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
 @media (max-width:767px){.p-title{font-size:min(var(--tm,12.6vw),5rem)}.p-hero{padding-top:calc(var(--b-header) + 26px)}.p-actions .b-btn{flex:1 1 auto}}
 
+/* Openings with a drawing (.p-show), on phones: headline, buttons and the drawing at work share the
+   first screen. The introduction follows on the page's own colour, right under the drawing. The
+   wrappers (.p-un) step aside so the parts can take their places. */
+@media (max-width:767px){
+ .p-show.p-show{display:flex;flex-direction:column;min-height:0;padding-top:calc(var(--b-header) + 14px);padding-bottom:0}
+ .p-show.p-show > .b-wrap,.p-show.p-show .p-un{display:contents}
+ .p-show.p-show :is(.p-crumbs,.p-title,.p-actions){margin-inline:20px}
+ .p-show .p-crumbs{margin-bottom:12px}
+ .p-show.p-show .p-title{margin-bottom:22px}
+ .p-show .p-actions{order:1;position:relative;z-index:1;gap:10px;margin-bottom:28px}
+ .p-show .p-actions .b-btn{padding-inline:12px}
+ .p-show > *,.p-show .p-un > *{order:2}
+ .p-show :is(.p-crumbs,.p-title){order:0}
+ .p-show.p-show .p-lede{order:3;max-width:none;margin:0;position:relative;z-index:1;padding:40px 30px 44px;background:var(--b-bg);color:var(--b-fg);font-size:17px}
+}
+@media (max-width:379px){.p-show .p-actions{gap:8px}.p-show .p-actions .b-btn{padding-inline:8px;font-size:14px}}
+
 /* Section opening: a very large line, with its one quiet sentence beside it */
 .p-head{display:grid;gap:22px;margin-bottom:clamp(36px,5vw,84px)}
 .p-head .p-h2{max-width:9em}

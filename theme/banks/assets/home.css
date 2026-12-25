@@ -286,6 +286,19 @@
 /* Phones --------------------------------------------------------------------------------------- */
 @media (max-width:767px){
  .h-scene .h-ui{font-size:15px}
+ /* First screen: the headline, the main button, and the form already filling itself in. The introduction
+    follows it, then the other three stops. The wrappers step aside so the parts can take their places. */
+ .h-stage{display:flex;flex-direction:column}
+ .h-intro,.h-intro__in,.h-intro__side,.h-flow,.h-scenes{display:contents}
+ .h-title{order:0;padding:calc(var(--b-header) + 18px) 20px 0;font-size:min(13.4vw,5rem)}
+ .h-actions{order:1;gap:6px;margin:24px 20px 0}
+ .h-actions .b-btn--ghost{min-height:44px;padding-block:8px;border-color:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+ .h-stage .h-scene--web.h-scene--web{order:2;position:relative;height:auto;min-height:0;padding:14px 20px 0}
+ .h-scene--web .h-word{display:none}
+ .h-scene--web .h-say{order:3;margin:14px 0 0}
+ .h-stage .h-lede{order:3;margin:0;padding:18px 20px 0;font-size:17px}
+ .h-stage .h-assure{order:4;margin:0;padding:18px 20px 64px;font-size:16px}
+ .h-scene{order:5}
  .h-scene--ai .h-word{font-size:80cqi}
  /* Colour runs to the edges; the words keep the 30px the rest of the page has */
  .b-main .h-work.h-work.h-work,.b-main .h-clients.h-clients.h-clients{padding-inline:0}

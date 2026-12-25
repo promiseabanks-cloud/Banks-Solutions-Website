@@ -26,7 +26,7 @@ $b_faqs = array(
 	array( 'Do you work with businesses outside Nigeria?', 'Yes. We work with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia.' ),
 );
 ?>
-<section class="ix-hero p-hero f-lagoon" data-dark data-hero>
+<section class="ix-hero p-hero p-show f-lagoon" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="ix-title">
 			<span class="ix-title__line">Technology built for</span>
@@ -38,10 +38,18 @@ $b_faqs = array(
 			</span>
 			<span class="b-sr">finance, law firms, hotels, schools, clinics, foundations and fashion.</span>
 		</h1>
-		<div class="ix-hero__row">
+		<div class="ix-hero__row p-un">
 			<p class="p-lede">Every field runs on its own paperwork, its own customers and its own rules. Banks Solutions builds websites, web apps and custom solutions around how yours actually works, in Nigeria and abroad.</p>
 			<div class="p-actions"><a class="b-btn b-btn--signal b-btn--lg" href="#fields" data-magnetic>Find your field</a></div>
 		</div>
+	</div>
+	<?php // On phones the drawing of each field stands under the headline and changes with it. Same order as the words. ?>
+	<div class="ix-art" aria-hidden="true">
+		<?php
+		foreach ( array( 'finance', 'legal', 'hospitality', 'education', 'health', 'non-profit', 'fashion' ) as $b_n => $b_k ) {
+			get_template_part( 'template-parts/field-drawing', null, array( 'key' => $b_k, 'on' => 0 === $b_n ) );
+		}
+		?>
 	</div>
 </section>
 

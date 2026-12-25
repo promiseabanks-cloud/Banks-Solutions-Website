@@ -12,12 +12,12 @@ $b_field = banks_solution_field( $b_slug );
 $b_dark  = in_array( $b_field, array( 'lagoon', 'current', 'ink' ), true );
 $b_tones = array( 'lagoon', 'foam', 'current' );
 ?>
-<section class="so-hero p-hero so--<?php echo esc_attr( $b_slug ); ?> f-<?php echo esc_attr( $b_field ); ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-hero>
+<section class="so-hero p-hero p-show so--<?php echo esc_attr( $b_slug ); ?> f-<?php echo esc_attr( $b_field ); ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-hero>
 	<div class="b-wrap">
 		<nav class="p-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/solutions/' ) ); ?>">Solutions</a><span aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $b['name'] ); ?></span></nav>
 		<h1 class="p-title so-hero__title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
-		<div class="so-hero__row">
-			<div class="so-hero__copy">
+		<div class="so-hero__row p-un">
+			<div class="so-hero__copy p-un">
 				<p class="p-lede"><?php echo esc_html( $b['answer'] ); ?></p>
 				<div class="p-actions">
 					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b['start'] ); ?>" data-magnetic>Start a project</a>

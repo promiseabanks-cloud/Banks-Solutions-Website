@@ -123,10 +123,10 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 	<?php
 };
 ?>
-<section class="kn-hero p-hero f-current" data-dark data-hero>
+<section class="kn-hero p-hero p-show f-current" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title kn-title">We’d rather you understood it<span class="s-dot">.</span></h1>
-		<div class="kn-hero__row">
+		<div class="kn-hero__row p-un">
 			<p class="p-lede">Plain guides on websites, AI, automation, money, law and growth for Nigerian business owners. A lot of what gets sold in this industry depends on the buyer not understanding it, so we explain it instead.</p>
 			<p class="kn-count"><?php echo esc_html( sprintf( '%d guides and %d glossary terms on %d topics. All free, no email needed.', count( $b_items ), count( $b_terms ), count( $b_topics ) ) ); ?></p>
 		</div>

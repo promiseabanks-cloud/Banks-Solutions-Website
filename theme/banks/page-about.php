@@ -54,10 +54,10 @@ $b_faqs = array(
 	array( 'How is a small team able to take on big projects?', 'By diagnosing first, so the work is the right work, and by using AI in our own process for research, drafting, testing and checks, with people reviewing everything. That lets a focused team deliver at the pace of a much larger one.' ),
 );
 ?>
-<section class="ab-hero p-hero f-lagoon" data-dark data-hero>
+<section class="ab-hero p-hero p-show f-lagoon" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title ab-title">A small team that builds like a big one<span class="s-dot">.</span></h1>
-		<div class="ab-hero__row">
+		<div class="ab-hero__row p-un">
 			<p class="p-lede">Banks Solutions is a Nigerian technology company based in Lagos and Ilorin, founded by Promise Banks. We design and build websites, web apps and custom solutions, automation and AI for businesses in any industry, and we use AI in our own work so a focused team can deliver at the pace of a much larger one.</p>
 			<div class="p-actions">
 				<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>

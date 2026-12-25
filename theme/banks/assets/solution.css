@@ -313,3 +313,10 @@
 @media (min-width:1000px){.so-plans__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 @media (prefers-reduced-motion:reduce){.so-sym__box,.so-stage__num,.vw-b,.vw-img svg{transition:none}}
+
+/* Phones: the drawing stands half on the opening's colour, half on the page (see .p-show in scenes.css) */
+@media (max-width:767px){
+ .so-hero.so-hero .so-vis{z-index:2;margin:0 20px -84px;font-size:min(3.2vw,15px)}
+ .so-hero.so-hero .p-lede{padding:112px 30px 0}
+ .so-hero.so-hero .so-hero__facts{order:4;margin:0;padding:30px 30px 0;background:var(--b-bg);color:var(--b-fg)}
+}

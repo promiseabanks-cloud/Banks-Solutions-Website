@@ -18,7 +18,21 @@
 .ix-hero .p-lede{max-width:44em}
 /* The right padding keeps the button clear of the floating Ask AI button. */
 @media (min-width:1000px){.ix-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end;padding-right:128px}.ix-hero .p-lede{margin:0}}
-@media (max-width:767px){.ix-title__line{font-size:9.6vw}.ix-roll{height:44vw}.ix-ball{width:5vw;height:5vw}}
+/* Phones: each field brings its own drawing (template-parts/field-drawing.php) */
+.ix-art{display:none}
+@media (max-width:767px){
+ .ix-title{flex:none;margin:6px 20px 14px}
+ .ix-title__line{font-size:10.4vw}
+ .ix-roll{height:32vw}
+ .ix-ball{width:5vw;height:5vw}
+ .ix-art{--fa:var(--b-foam);--fb:var(--b-current);--fc:var(--b-paper);display:grid;margin:0 20px;padding-top:30px;overflow:clip}
+ .fd{grid-area:1/1;display:block;width:100%;max-width:420px;height:auto;justify-self:center;align-self:end;overflow:visible;visibility:hidden}
+ .fd.is-on{visibility:visible}
+ .fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--b-signal)}
+ .fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+ .fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
+ .fd-pulse{stroke:var(--fa);stroke-width:12}
+}
 
 /* 2. The index */
 .ix-index{padding-block:clamp(96px,12vw,190px)}

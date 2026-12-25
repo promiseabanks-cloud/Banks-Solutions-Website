@@ -97,10 +97,10 @@ $b_faqs = array(
 	array( 'Do you only work with certain industries?', 'No. We work with businesses in any field. Clients include a microfinance bank, law firms, a hotel, a fashion designer, beauty salons, a coach and a foundation, in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia. We also build for schools, clinics and the wider health sector.' ),
 );
 ?>
-<section class="sl-hero p-hero f-paper" data-hero>
+<section class="sl-hero p-hero p-show f-paper" data-hero>
 	<div class="b-wrap sl-hero__copy">
 		<h1 class="p-title sl-hero__title">Whatever the business runs on, we can build it<span class="s-dot">.</span></h1>
-		<div class="sl-hero__row">
+		<div class="sl-hero__row p-un">
 			<p class="p-lede">Banks Solutions builds six kinds of system: websites, web apps and custom solutions, automation and CRM, AI, care plans, and SEO for Google and AI search. Most clients start with one. The brief tells us which, and often which ones you don’t need.</p>
 			<div class="p-actions">
 				<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>

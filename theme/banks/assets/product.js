@@ -154,14 +154,19 @@
             .to(car, { x: off, duration: 1.1, ease: 'power2.in' }, '<').to(booked, { autoAlpha: 0, duration: 0.3 }, '<')
             .add(function () { menu[0].classList.remove('is-on'); });
         } else count(t, $('.lv-wallet', lv), 0, 12500, '₦', 0);
+        // On phones the car stands above the app, in plain sight, so the first time it is already on its way.
+        var early = !again && window.innerWidth < 1000;
+        if (early) t.to(car, { x: 0, duration: 1.5, ease: 'power3.out' }, 0).to(wheels, { rotation: '+=900', transformOrigin: '50% 50%', duration: 1.5, ease: 'power3.out' }, 0);
         press(t, menu[0]);
         t.add(function () { menu[0].classList.add('is-on'); }, '-=0.3')
           .set(check, { opacity: B.lite ? 1 : 0 })
           .fromTo(booked, { autoAlpha: 0, scale: 0.86 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', immediateRender: false })
           .to(ball, { x: function () { return at(check).x; }, y: function () { return at(check).y; }, duration: 0.5, ease: 'power3.inOut' }, '<0.1')
-          .set(check, { opacity: 1 }).set(ball, { autoAlpha: 0 })
-          .to(car, { x: 0, duration: 1.7, ease: 'power3.out' })
-          .to(wheels, { rotation: '+=900', transformOrigin: '50% 50%', duration: 1.7, ease: 'power3.out' }, '<');
+          .set(check, { opacity: 1 }).set(ball, { autoAlpha: 0 });
+        if (!early) {
+          t.to(car, { x: 0, duration: 1.7, ease: 'power3.out' })
+            .to(wheels, { rotation: '+=900', transformOrigin: '50% 50%', duration: 1.7, ease: 'power3.out' }, '<');
+        }
         if (!B.lite) {
           t.fromTo(suds, { scale: 0 }, { scale: 1, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.05 }, '-=0.3')
             .to(suds, { y: 70, scale: 0, duration: 0.7, ease: 'power2.in', stagger: 0.04 }, '+=0.7')

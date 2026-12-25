@@ -78,3 +78,14 @@
 .in-others a::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.06em;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--b-ease-out)}
 .in-others a:is(:hover,:focus-visible)::after{transform:none}
 @media (prefers-reduced-motion:reduce){.in-pain h3,.in-others a::after{transition:none}}
+
+/* Phones: the day's jobs, then the drawing standing on the edge of the page (.p-show in scenes.css) */
+@media (max-width:767px){
+ .in-hero.in-hero .in-feed{margin-inline:20px;padding-bottom:18px;font-size:14px}
+ .in-feed__foot{display:none}
+ .in-feed__list{gap:8px;margin:.8em 0 0}
+ .in-note{padding:.8em 1em;gap:.9em;border-radius:1.4em}
+ .in-note strong{font-size:1.45em}
+ .in-note__tick,.in-feed__ball{width:2.2em;height:2.2em}
+ .in-hero .fd{width:min(100% - 40px,360px);margin-top:16px}
+}
