@@ -16,7 +16,8 @@
 .ix-ball{position:absolute;left:0;top:0;width:3.2vw;height:3.2vw;visibility:hidden}
 .ix-hero__row{display:grid}
 .ix-hero .p-lede{max-width:44em}
-@media (min-width:1000px){.ix-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end}.ix-hero .p-lede{margin:0}}
+/* The right padding keeps the button clear of the floating Ask AI button. */
+@media (min-width:1000px){.ix-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end;padding-right:128px}.ix-hero .p-lede{margin:0}}
 @media (max-width:767px){.ix-title__line{font-size:9.6vw}.ix-roll{height:44vw}.ix-ball{width:5vw;height:5vw}}
 
 /* 2. The index */

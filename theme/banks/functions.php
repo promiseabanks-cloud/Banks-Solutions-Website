@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BANKS_VERSION', '1.1.0' );
+define( 'BANKS_VERSION', '1.1.1' );
 define( 'BANKS_GSAP', '3.13.0' );
 define( 'BANKS_LENIS', '1.3.4' );
 
@@ -467,7 +467,8 @@ function banks_theme_toggle() {
  * each one is rebuilt as a theme template, then delete this function.
  */
 function banks_legacy_styles() {
-	if ( is_front_page() || ! is_page() || ! banks_is_elementor_page() ) {
+	// Contact, Knowledge and Glossary are theme templates now, but their pages still hold the old Elementor content.
+	if ( banks_scene() || is_front_page() || ! is_page() || ! banks_is_elementor_page() ) {
 		return;
 	}
 	$dir = get_theme_root() . '/baseplate/assets/css/';
@@ -566,8 +567,9 @@ add_action(
 		if ( ! banks_scene() ) {
 			return;
 		}
+		// Its widget styles (widget-heading and so on) would pull the main stylesheet back in.
 		foreach ( wp_styles()->queue as $handle ) {
-			if ( 0 === strpos( $handle, 'elementor' ) ) {
+			if ( 0 === strpos( $handle, 'elementor' ) || 0 === strpos( $handle, 'widget-' ) ) {
 				wp_dequeue_style( $handle );
 			}
 		}
@@ -578,6 +580,14 @@ add_action(
 		}
 	},
 	999
+);
+
+/** Nor the Google Fonts its kit asks for: the theme carries its own fonts. */
+add_filter(
+	'elementor/frontend/print_google_fonts',
+	function ( $show ) {
+		return banks_scene() ? false : $show;
+	}
 );
 
 add_filter(
