@@ -1,24 +1,27 @@
 <?php
 /*
- * One solution page, built as scenes: hero with the solution's own visual, "sound familiar?"
+ * One solution page, built as scenes: hero with the solution's own drawing, "sound familiar?"
  * checklist, the statement, what's included, how a build runs, who it's for, prices, questions,
- * closing call. Each page-<slug>.php passes its copy in $args; the hero visual comes from
- * template-parts/visual-<slug>.php. Motion lives in solution.js; everything reads without JS.
+ * closing call. Each page-<slug>.php passes its copy in $args; the hero drawing comes from
+ * template-parts/visual-<slug>.php. Every solution owns one flat colour (banks_solution_field()).
+ * Motion lives in solution.js; everything reads without JS.
  */
-$b      = $args;
-$b_slug = $b['slug'];
+$b       = $args;
+$b_slug  = $b['slug'];
+$b_field = banks_solution_field( $b_slug );
+$b_dark  = in_array( $b_field, array( 'lagoon', 'current', 'ink' ), true );
+$b_tones = array( 'lagoon', 'foam', 'current' );
 ?>
-<section class="so-hero" data-dark data-hero>
-	<div class="so-hero__stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap so-hero__inner">
+<section class="so-hero p-hero so--<?php echo esc_attr( $b_slug ); ?> f-<?php echo esc_attr( $b_field ); ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-hero>
+	<div class="b-wrap">
+		<nav class="p-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/solutions/' ) ); ?>">Solutions</a><span aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $b['name'] ); ?></span></nav>
+		<h1 class="p-title so-hero__title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
+		<div class="so-hero__row">
 			<div class="so-hero__copy">
-				<nav class="so-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/solutions/' ) ); ?>">Solutions</a><span aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $b['name'] ); ?></span></nav>
-				<h1 class="so-hero__title" data-split-hero><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
-				<p class="so-hero__lede"><?php echo esc_html( $b['answer'] ); ?></p>
-				<div class="so-hero__actions">
+				<p class="p-lede"><?php echo esc_html( $b['answer'] ); ?></p>
+				<div class="p-actions">
 					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b['start'] ); ?>" data-magnetic>Start a project</a>
-					<a class="b-btn b-btn--line b-btn--lg" href="#so-plans">See prices</a>
+					<a class="b-btn b-btn--on b-btn--lg" href="#so-plans">See prices</a>
 				</div>
 				<ul class="so-hero__facts">
 					<?php foreach ( $b['facts'] as $b_f ) : ?>
@@ -35,9 +38,9 @@ $b_slug = $b['slug'];
 	<div class="b-wrap so-check__grid">
 		<div class="so-check__head">
 			<p class="b-eyebrow">Sound familiar?</p>
-			<h2 data-split><?php echo esc_html( $b['check_title'] ); ?></h2>
-			<p><?php echo esc_html( $b['check_text'] ); ?></p>
-			<p class="so-check__score" aria-hidden="true"><span data-so-score>0</span> of <?php echo esc_html( count( $b['symptoms'] ) ); ?> sound familiar</p>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b['check_title'] ); ?></h2>
+			<p class="so-check__text"><?php echo esc_html( $b['check_text'] ); ?></p>
+			<p class="so-check__score" aria-hidden="true"><b data-so-score>0</b><span>of <?php echo esc_html( count( $b['symptoms'] ) ); ?> sound familiar</span></p>
 		</div>
 		<ul class="so-check__list">
 			<?php foreach ( $b['symptoms'] as $b_s ) : ?>
@@ -50,9 +53,9 @@ $b_slug = $b['slug'];
 	</div>
 </section>
 
-<section class="so-say" data-dark>
+<section class="so-say f-<?php echo esc_attr( 'white' === $b_field ? 'lagoon' : $b_field ); ?>"<?php echo $b_dark || 'white' === $b_field ? ' data-dark' : ''; ?>>
 	<div class="b-wrap">
-		<p class="b-eyebrow"><?php echo esc_html( $b['say_label'] ); ?></p>
+		<p class="so-say__label"><?php echo esc_html( $b['say_label'] ); ?></p>
 		<p class="so-say__big" data-scrub-words><?php echo esc_html( $b['say'] ); ?></p>
 		<div class="so-say__text">
 			<?php foreach ( $b['say_text'] as $b_p ) : ?>
@@ -65,20 +68,23 @@ $b_slug = $b['slug'];
 <section class="so-inc">
 	<div class="b-wrap">
 		<div class="so-inc__head">
-			<p class="b-eyebrow">What’s included</p>
-			<h2 data-split><?php echo esc_html( $b['inc_title'] ); ?></h2>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b['inc_title'] ); ?></h2>
 			<p><?php echo esc_html( $b['inc_text'] ); ?></p>
 		</div>
 		<div class="so-inc__groups">
 			<?php foreach ( $b['included'] as $b_i => $b_g ) : ?>
-				<div class="so-group">
-					<p class="so-group__head"><span><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><?php echo esc_html( $b_g['title'] ); ?></p>
-					<?php foreach ( $b_g['items'] as $b_item ) : ?>
-						<div class="so-item" data-spot>
-							<h3><?php echo esc_html( $b_item[0] ); ?></h3>
-							<p><?php echo esc_html( $b_item[1] ); ?></p>
+				<div class="so-group f-<?php echo esc_attr( $b_tones[ $b_i % 3 ] ); ?>"<?php echo 'foam' === $b_tones[ $b_i % 3 ] ? '' : ' data-dark'; ?>>
+					<div class="so-group__in">
+						<p class="so-group__head"><?php echo esc_html( $b_g['title'] ); ?></p>
+						<div class="so-group__items">
+							<?php foreach ( $b_g['items'] as $b_item ) : ?>
+								<div class="so-item">
+									<h3><?php echo esc_html( $b_item[0] ); ?></h3>
+									<p><?php echo esc_html( $b_item[1] ); ?></p>
+								</div>
+							<?php endforeach; ?>
 						</div>
-					<?php endforeach; ?>
+					</div>
 				</div>
 			<?php endforeach; ?>
 		</div>
@@ -88,19 +94,20 @@ $b_slug = $b['slug'];
 <section class="so-run">
 	<div class="b-wrap">
 		<div class="so-run__head">
-			<p class="b-eyebrow">How it runs</p>
-			<h2 data-split><?php echo esc_html( $b['run_title'] ); ?></h2>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b['run_title'] ); ?></h2>
 			<p><?php echo esc_html( $b['run_text'] ); ?></p>
 		</div>
 		<div class="so-run__track">
-			<span class="so-run__line" aria-hidden="true"><span></span></span>
+			<span class="so-run__ball" aria-hidden="true"></span>
 			<ol class="so-run__list">
 				<?php foreach ( $b['steps'] as $b_i => $b_s ) : ?>
 					<li class="so-stage">
-						<span class="so-stage__dot" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
-						<p class="so-stage__when"><?php echo esc_html( $b_s[0] ); ?></p>
-						<h3><?php echo esc_html( $b_s[1] ); ?></h3>
-						<p><?php echo esc_html( $b_s[2] ); ?></p>
+						<span class="so-stage__num" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
+						<div class="so-stage__text">
+							<p class="so-stage__when"><?php echo esc_html( $b_s[0] ); ?></p>
+							<h3><?php echo esc_html( $b_s[1] ); ?></h3>
+							<p><?php echo esc_html( $b_s[2] ); ?></p>
+						</div>
 					</li>
 				<?php endforeach; ?>
 			</ol>
@@ -109,21 +116,18 @@ $b_slug = $b['slug'];
 </section>
 
 <section class="so-fit">
-	<div class="b-wrap">
-		<div class="so-fit__head">
-			<p class="b-eyebrow">Fit</p>
-			<h2 data-split>Who this is for, and who it isn’t.</h2>
-			<p>We would rather turn work down than take on a job that was never going to succeed.</p>
+	<div class="b-wrap so-fit__head">
+		<h2 class="p-h2" data-split>Who this is for, and who it isn’t.</h2>
+		<p>We would rather turn work down than take on a job that was never going to succeed.</p>
+	</div>
+	<div class="so-fit__grid">
+		<div class="so-fit__col so-fit__col--yes f-foam">
+			<h3>This is for you if</h3>
+			<ul><?php foreach ( $b['fit_yes'] as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 		</div>
-		<div class="so-fit__grid">
-			<div class="so-fit__col so-fit__col--yes">
-				<h3>This is for you if</h3>
-				<ul><?php foreach ( $b['fit_yes'] as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
-			</div>
-			<div class="so-fit__col so-fit__col--no">
-				<h3>This is not for you if</h3>
-				<ul><?php foreach ( $b['fit_no'] as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
-			</div>
+		<div class="so-fit__col so-fit__col--no f-ink" data-dark>
+			<h3>This is not for you if</h3>
+			<ul><?php foreach ( $b['fit_no'] as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 		</div>
 	</div>
 </section>
@@ -131,13 +135,12 @@ $b_slug = $b['slug'];
 <section class="so-plans" id="so-plans">
 	<div class="b-wrap">
 		<div class="so-plans__head">
-			<p class="b-eyebrow">Prices</p>
-			<h2 data-split><?php echo esc_html( $b['plans_title'] ); ?></h2>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b['plans_title'] ); ?></h2>
 			<p><?php echo esc_html( $b['plans_text'] ); ?></p>
 		</div>
 		<div class="so-plans__grid">
 			<?php foreach ( $b['plans'] as $b_p ) : ?>
-				<div class="so-plan<?php echo ! empty( $b_p['featured'] ) ? ' so-plan--featured' : ''; ?>"<?php echo ! empty( $b_p['featured'] ) ? ' data-dark' : ''; ?> data-spot>
+				<div class="so-plan <?php echo ! empty( $b_p['featured'] ) ? 'so-plan--featured f-lagoon' : 'f-white'; ?>"<?php echo ! empty( $b_p['featured'] ) ? ' data-dark' : ''; ?>>
 					<h3><?php echo esc_html( $b_p['name'] ); ?></h3>
 					<p class="so-plan__price">
 						<?php if ( ! empty( $b_p['from'] ) ) : ?><small>From</small><?php endif; ?>
@@ -149,7 +152,7 @@ $b_slug = $b['slug'];
 					</p>
 					<p class="so-plan__when"><?php echo esc_html( $b_p['when'] ); ?></p>
 					<p><?php echo esc_html( $b_p['text'] ); ?></p>
-					<a class="b-btn <?php echo ! empty( $b_p['featured'] ) ? 'b-btn--signal' : 'b-btn--lagoon'; ?>" href="<?php echo esc_url( $b['start'] ); ?>" data-magnetic><?php echo esc_html( $b_p['cta'] ); ?></a>
+					<a class="b-btn <?php echo ! empty( $b_p['featured'] ) ? 'b-btn--signal' : 'b-btn--on'; ?>" href="<?php echo esc_url( $b['start'] ); ?>" data-magnetic><?php echo esc_html( $b_p['cta'] ); ?></a>
 				</div>
 			<?php endforeach; ?>
 		</div>
@@ -160,7 +163,6 @@ $b_slug = $b['slug'];
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>Straight answers.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -174,8 +176,7 @@ $b_slug = $b['slug'];
 	</div>
 </section>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split><?php echo esc_html( $b['cta_title'] ); ?><span class="s-dot">.</span></h2>
 		<p><?php echo esc_html( $b['cta_text'] ); ?></p>

@@ -2,7 +2,7 @@
    the one moving part of the brand. Colour is always flat: no gradients, no glows, no glass. */
 :root{
  --b-lagoon:#0B3B40;--b-paper:#F4F5F1;--b-signal:#F5B72E;--b-ink:#0E1A1B;
- --b-current:#16756C;--b-foam:#7FD6C6;--b-mist:#5E6E6E;--b-rule:#D9DEDA;--b-white:#FFFFFF;
+ --b-current:#16756C;--b-foam:#7FD6C6;--b-soft:#CFE0DB;--b-mist:#5E6E6E;--b-rule:#D9DEDA;--b-white:#FFFFFF;
  /* Not a brand colour: the green of a WhatsApp message, for mock-ups of one only */
  --b-wa:#25D366;
  --b-bg:var(--b-paper);--b-fg:var(--b-ink);--b-muted:var(--b-mist);--b-line:var(--b-rule);--b-surface:var(--b-white);--b-link:var(--b-current);
@@ -91,7 +91,7 @@ p{margin:0 0 1em}
 .b-header .b-btn{white-space:nowrap;flex-shrink:0}
 .b-nav__meta{display:none}
 .b-nav__portal{font-size:15.5px}
-.b-nav__link:hover,.b-nav__list .is-current>.b-nav__link{color:var(--b-current)}
+.b-nav__link:hover,.b-nav__list .is-current>.b-nav__link{color:var(--b-link)}
 .b-nav__item{position:relative}
 .b-nav__top{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;margin:0;font-family:inherit;line-height:inherit;cursor:pointer}
 .b-nav__chev{width:11px;height:11px;flex-shrink:0;transition:transform .35s var(--b-ease-out)}

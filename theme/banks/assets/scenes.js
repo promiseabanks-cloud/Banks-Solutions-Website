@@ -45,6 +45,54 @@
     });
   }
 
+  /* How every page opens: the headline rises line by line, then the full stop drops in from above,
+     squashes, and settles at the end of the sentence. Returns the timeline for the page to build on. */
+  B.heroIn = function (title, delay) {
+    var tl = gsap.timeline({ delay: delay === undefined ? 0.1 : delay });
+    if (!title) return tl;
+    var host = title.closest('[data-hero]');
+    var stop = title.querySelector('.s-dot');
+    var ball = null;
+    var fall = 0;
+    if (stop && host && !B.lite) {
+      var r = stop.getBoundingClientRect();
+      var h = host.getBoundingClientRect();
+      ball = document.createElement('span');
+      ball.className = 's-ball';
+      ball.setAttribute('aria-hidden', 'true');
+      ball.style.cssText = 'left:' + (r.left - h.left) + 'px;top:' + (r.top - h.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+      fall = r.bottom - h.top + 20;
+      host.appendChild(ball);
+    }
+    tl.from(B.split(title, 'lines'), { yPercent: 112, rotate: 2, duration: 1.15, ease: 'expo.out', stagger: 0.09 }, 0);
+    if (ball) {
+      stop = title.querySelector('.s-dot');
+      gsap.set(stop, { opacity: 0 });
+      gsap.set(ball, { y: -fall, transformOrigin: '50% 100%' });
+      var up = ball.offsetHeight * 2.4;
+      tl.to(ball, { y: 0, duration: 0.42, ease: 'power2.in' }, 0.62)
+        .to(ball, { scaleX: 1.5, scaleY: 0.6, duration: 0.07 })
+        .to(ball, { scaleX: 1, scaleY: 1, y: -up, duration: 0.2, ease: 'power2.out' })
+        .to(ball, { y: 0, duration: 0.18, ease: 'power2.in' })
+        .to(ball, { scaleX: 1.25, scaleY: 0.8, duration: 0.05 })
+        .to(ball, { scaleX: 1, scaleY: 1, duration: 0.18, ease: 'back.out(3)' })
+        .add(function () { gsap.set(stop, { opacity: 1 }); ball.remove(); });
+    }
+    return tl;
+  };
+
+  /* A drawing leans a little towards the pointer */
+  B.lean = function (el, k) {
+    var host = el && el.closest('[data-hero]');
+    if (!fine || B.lite || !host) return;
+    var rx = gsap.quickTo(el, 'rotationX', { duration: 1.2, ease: 'power3.out' });
+    var ry = gsap.quickTo(el, 'rotationY', { duration: 1.2, ease: 'power3.out' });
+    host.addEventListener('mousemove', function (e) {
+      ry((e.clientX / window.innerWidth - 0.5) * (k || 7));
+      rx((e.clientY / window.innerHeight - 0.5) * -(k || 7) * 0.7);
+    });
+  };
+
   if (!ST) return;
 
   // Each block is prepared shortly before it is reached.
@@ -52,6 +100,52 @@
     document.querySelectorAll(sel).forEach(function (el, i) { B.near(el, function () { fn(el, i); }); });
   };
   var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
+
+  /* The dot hops from one numbered step to the next with the scroll, and each figure lights as it lands.
+     In a row it lands on top of the figures; stacked in a column (below `wide` px) it drops from one to the next. */
+  B.hop = function (track, stepSel, numSel, ballSel, wide) {
+    var ball = track && track.querySelector(ballSel);
+    var steps = track ? Array.prototype.slice.call(track.querySelectorAll(stepSel)) : [];
+    if (!ball || !steps.length) return;
+    var ctx = null;
+    var build = function () {
+      if (ctx) ctx.revert();
+      ctx = gsap.context(function () {
+        var row = window.innerWidth >= wide;
+        var t = track.getBoundingClientRect();
+        var size = ball.offsetWidth;
+        var spots = steps.map(function (s) {
+          var r = s.querySelector(numSel).getBoundingClientRect();
+          return { x: r.left - t.left + (row ? r.height * 0.22 : r.width * 0.5) - size / 2, y: r.top - t.top - size - 2 };
+        });
+        var light = function (n) { steps.forEach(function (s, i) { s.classList.toggle('is-on', i <= n); }); };
+        var tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: track, start: row ? 'top 78%' : 'top 66%', end: row ? 'bottom 72%' : 'bottom 62%', scrub: 0.35 },
+          onUpdate: function () { light(Math.floor(tl.time() + 0.04) - 1); }
+        });
+        var lift = size * (row ? 3.4 : 1.6);
+        gsap.set(ball, { x: spots[0].x, y: spots[0].y - lift * 1.4, transformOrigin: '50% 100%' });
+        light(-1);
+        tl.to(ball, { y: spots[0].y, duration: 0.96, ease: 'power2.in' }, 0);
+        spots.forEach(function (p, i) {
+          tl.to(ball, { scaleX: 1.35, scaleY: 0.7, duration: 0.07 }, i + 0.97).to(ball, { scaleX: 1, scaleY: 1, duration: 0.1 }, i + 1.04);
+          var next = spots[i + 1];
+          if (!next) return;
+          tl.to(ball, { x: next.x, duration: 0.82 }, i + 1.14)
+            .to(ball, { y: Math.min(p.y, next.y) - lift, duration: 0.34, ease: 'power2.out' }, i + 1.14)
+            .to(ball, { y: next.y, duration: 0.48, ease: 'power2.in' }, i + 1.48);
+        });
+      });
+    };
+    build();
+    var w = window.innerWidth;
+    var wait;
+    window.addEventListener('resize', function () {
+      clearTimeout(wait);
+      wait = setTimeout(function () { if (Math.abs(window.innerWidth - w) < 2) return; w = window.innerWidth; build(); ST.sort(); ST.refresh(); }, 200);
+    });
+  };
 
   // Section labels decode from random characters into their text. Hero labels arrive with their hero.
   var glyphs = 'abcdefghijklmnopqrstuvwxyz';

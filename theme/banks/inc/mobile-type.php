@@ -19,7 +19,7 @@ const BANKS_MOBILE_TYPE_STEP = 4;
 /** Nothing shrinks below this, so the smallest mono labels stay legible. */
 const BANKS_MOBILE_TYPE_FLOOR = 10;
 /** Redesigned stylesheets: their phone sizes are written by hand, so they get no companion. */
-const BANKS_MOBILE_TYPE_SKIP = array( 'main.css', 'motion.css', 'scenes.css', 'home.css' );
+const BANKS_MOBILE_TYPE_SKIP = array( 'main.css', 'motion.css', 'scenes.css', 'home.css', 'solution.css', 'solutions.css' );
 /** Bump to rebuild every companion. */
 const BANKS_MOBILE_TYPE_REV = '1';
 

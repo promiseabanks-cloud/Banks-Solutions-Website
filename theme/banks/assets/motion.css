@@ -40,7 +40,10 @@
 .b-hero-dark .b-header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent}
 .b-hero-dark .b-header:not(.is-scrolled) .b-nav__link,.b-hero-dark .b-header:not(.is-scrolled) .b-nav__portal,.b-hero-dark .b-header:not(.is-scrolled) .b-burger{color:var(--b-paper)}
 
-/* Transparent header over a bright hero (the homepage) */
+/* Plain openings follow the theme: the header just loses its own background */
+.b-hero-plain .b-header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent}
+
+/* Transparent header over a bright opening, the same in both themes */
 .b-hero-bright .b-header{position:fixed;left:0;right:0;top:0;background:transparent;border-bottom-color:transparent}
 .b-hero-bright:not(.b-nav-open) .b-header:not(.is-scrolled) .b-mark{color:var(--b-lagoon)}
 .b-hero-bright:not(.b-nav-open) .b-header:not(.is-scrolled) :is(.b-nav__top,.b-nav__link,.b-nav__portal,.b-burger,.b-theme){color:var(--b-ink)}

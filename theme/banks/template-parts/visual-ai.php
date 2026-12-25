@@ -19,8 +19,8 @@ $b_cats = array(
 );
 ?>
 <div class="so-vis vi" data-visual="ai" aria-hidden="true">
-	<div class="vi-panel">
-		<div class="vi-chrome"><i></i><i></i><i></i><span>inbox.yourbusiness.ng / sorted</span><em><span class="s-live"></span>Sorting</em></div>
+	<div class="vi-panel v-panel">
+		<div class="v-bar"><i></i><i></i><i></i><span>inbox.yourbusiness.ng</span><em><span class="s-live"></span>Sorting</em></div>
 		<div class="vi-cats">
 			<?php foreach ( $b_cats as $b_key => $b_cat ) : ?>
 				<p class="vi-cat" data-tag="<?php echo esc_attr( $b_key ); ?>"><?php echo esc_html( $b_cat[0] ); ?><b data-vi-cat="<?php echo esc_attr( $b_key ); ?>"><?php echo esc_html( $b_cat[1] ); ?></b></p>
@@ -37,8 +37,8 @@ $b_cats = array(
 		</div>
 		<div class="vi-foot"><span>Sorted today <b data-vi-sorted>143</b></span><span>Every reply checked by a person</span></div>
 	</div>
-	<div class="vi-draft">
-		<em><span class="vi-draft__spark">✦</span><span data-vi-state>Draft ready · waiting for you</span></em>
+	<div class="vi-draft v-card">
+		<b data-vi-state>Draft ready, waiting for you</b>
 		<p data-vi-draft>Hi Chioma, 50 branded shirts come to ₦212,500 with delivery in 6 days. Shall I send the invoice?</p>
 		<div class="vi-draft__actions"><span>Edit</span><span class="vi-approve" data-vi-approve>Approve &amp; send</span></div>
 	</div>

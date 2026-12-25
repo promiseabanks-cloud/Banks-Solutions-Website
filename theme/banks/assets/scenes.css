@@ -58,5 +58,34 @@
  .b-review:nth-child(4n+2),.b-review:nth-child(4n+3){grid-column:span 5}
 }
 
+/* Colour fields. Any section, block or page opening picks one; everything inside reads --k (text),
+   --ks (quiet text) and --kl (hairlines), so a field never needs its own overrides. */
+.f-foam,.f-soft,.f-lagoon,.f-current,.f-ink,.f-white,.f-paper{background:var(--f);color:var(--k)}
+.f-foam{--f:var(--b-foam);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 86%,var(--b-foam));--kl:color-mix(in srgb,var(--b-ink) 18%,var(--b-foam))}
+.f-soft{--f:var(--b-soft);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 80%,var(--b-soft));--kl:color-mix(in srgb,var(--b-ink) 16%,var(--b-soft))}
+.f-lagoon{--f:var(--b-lagoon);--k:var(--b-paper);--ks:var(--b-soft);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-lagoon))}
+.f-current{--f:var(--b-current);--k:var(--b-paper);--ks:var(--b-paper);--kl:color-mix(in srgb,var(--b-paper) 26%,var(--b-current))}
+.f-ink{--f:var(--b-ink);--k:var(--b-paper);--ks:var(--b-soft);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-ink))}
+.f-white{--f:var(--b-surface);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
+.f-paper{--f:var(--b-bg);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
+
+/* Page openings: one colour, one very large headline, and the full stop is the dot itself */
+.p-hero{position:relative;z-index:1;padding-top:calc(var(--b-header) + clamp(28px,5.6svh,64px))}
+.p-title{margin:0 0 clamp(26px,4svh,48px);font-size:max(2.7rem,min(var(--t,8vw),15.5svh,150px));line-height:.89;letter-spacing:-.058em}
+[data-hero] h1 .s-dot,.s-ball{border-radius:50%;background:var(--b-signal)}
+[data-hero] h1 .s-dot{display:inline-block;width:.2em;height:.2em;margin-left:.05em;color:transparent;overflow:hidden;line-height:.2em;letter-spacing:0;vertical-align:baseline}
+.s-ball{position:absolute;z-index:6;pointer-events:none}
+.p-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(14px,2.4svh,26px);font-weight:600}
+.p-crumbs a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-underline-offset .3s var(--b-ease-out)}
+.p-crumbs a:hover{text-underline-offset:.55em}
+.p-lede{max-width:33em;margin:0 0 30px;font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.5}
+.p-actions{display:flex;flex-wrap:wrap;gap:12px}
+/* The second button takes the colour of the field's own text */
+.b-btn--on{border-color:currentColor;color:var(--k)}
+.b-btn--on::before{background:var(--k)}
+.b-btn--on:hover,.b-btn--on:focus-visible{color:var(--f)}
+.p-h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
+@media (max-width:767px){.p-title{font-size:min(var(--tm,12.6vw),5rem)}.p-hero{padding-top:calc(var(--b-header) + 26px)}.p-actions .b-btn{flex:1 1 auto}}
+
 /* Phones */
 @media (max-width:767px){.s-qa__icon{width:40px;height:40px}}

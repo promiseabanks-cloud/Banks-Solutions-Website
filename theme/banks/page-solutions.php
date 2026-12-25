@@ -1,7 +1,7 @@
 <?php
 /*
- * Solutions hub (/solutions/), built as scenes: hero with the six solutions shown working, "start where
- * it hurts" (symptom to solution), the six in depth as stacking cards, prices at a glance, the
+ * Solutions hub (/solutions/), built as scenes: hero with the six solutions shown working in six
+ * coloured panels, "start where it hurts" (symptom to solution), the six in depth as full-width slabs, prices at a glance, the
  * fields we work in, questions, closing call. Copy: "Banks Solutions website: sitemap and copy" doc.
  * Motion lives in solutions.js; everything here reads in full with JavaScript off.
  */
@@ -18,6 +18,7 @@ $b_solutions = array(
 		'answer' => 'Business websites start at ₦380,000 and take about 5 weeks. Online stores start at ₦450,000 and take about 8 weeks. Both are built around how your customers decide.',
 		'items'  => array( 'Business websites', 'Online stores', 'Landing pages', 'Copy guidance', 'Fast on mobile data', 'Launch support' ),
 		'price'  => 'From ₦380,000 · about 5 weeks',
+		'field'  => banks_solution_field( 'websites' ),
 		'url'    => banks_route( '/solutions/websites/', '/services/digital-foundation/' ),
 	),
 	array(
@@ -28,6 +29,7 @@ $b_solutions = array(
 		'answer' => 'Client portals, booking systems, dashboards, membership sites and internal tools, scoped from a short brief and paid in stages. You own the code, and it is documented so another developer could take over.',
 		'items'  => array( 'Client and member portals', 'Booking and scheduling', 'Order and inventory tools', 'Dashboards and reports', 'Online payment solutions', 'WhatsApp, Zoho and HubSpot links' ),
 		'price'  => 'Priced from a written spec',
+		'field'  => banks_solution_field( 'web-apps' ),
 		'url'    => banks_route( '/solutions/web-apps/', '/services/' ),
 	),
 	array(
@@ -38,6 +40,7 @@ $b_solutions = array(
 		'answer' => 'Every enquiry captured, followed up and tracked to payment, with WhatsApp first because that is where Nigerian customers talk. We set up Zoho, HubSpot or a custom system.',
 		'items'  => array( 'CRM setup', 'WhatsApp automation', 'Lead capture', 'Follow-up sequences', 'Invoices and reminders', 'Team dashboards' ),
 		'price'  => 'Quoted from your brief',
+		'field'  => banks_solution_field( 'automation-crm' ),
 		'url'    => banks_route( '/solutions/automation-crm/', '/services/automation-crm/' ),
 	),
 	array(
@@ -48,6 +51,7 @@ $b_solutions = array(
 		'answer' => 'Assistants that answer routine customer questions, tools that sort enquiries, and systems that draft documents or find answers in your own files. We will also tell you when a simpler fix will do more for less.',
 		'items'  => array( 'Customer assistants', 'Enquiry sorting', 'Document drafting', 'Search across your files', 'Banks Business Engine' ),
 		'price'  => 'Scoped to one job at a time',
+		'field'  => banks_solution_field( 'ai' ),
 		'url'    => banks_route( '/solutions/ai/', '/services/ai-custom-solutions/' ),
 	),
 	array(
@@ -58,6 +62,7 @@ $b_solutions = array(
 		'answer' => 'Updates, verified backups, security, monitoring and a monthly allowance for changes, handled by a named person. Every plan is sized to what you run.',
 		'items'  => array( 'Updates', 'Verified backups', 'Security monitoring', 'Uptime checks', 'Monthly changes', 'A named contact' ),
 		'price'  => 'Sized to what you run',
+		'field'  => banks_solution_field( 'care-plans' ),
 		'url'    => banks_route( '/solutions/care-plans/', '/services/managed-technology/' ),
 	),
 	array(
@@ -68,6 +73,7 @@ $b_solutions = array(
 		'answer' => 'Search engine optimisation (SEO) and answer engine optimisation (AEO), done together: clear answers, structured data, consistent business facts and fast pages, so Google ranks you and ChatGPT, Gemini and Perplexity quote you.',
 		'items'  => array( 'Technical SEO', 'Structured data', 'Answer-first content', 'Business facts across the web', 'Page speed', 'AI visibility checks' ),
 		'price'  => 'SEO and AEO, built together',
+		'field'  => banks_solution_field( 'seo-aeo' ),
 		'url'    => banks_route( '/solutions/seo-aeo/', '/aeo/' ),
 	),
 );
@@ -91,141 +97,166 @@ $b_faqs = array(
 	array( 'Do you only work with certain industries?', 'No. We work with businesses in any field. Clients include a microfinance bank, law firms, a hotel, a fashion designer, beauty salons, a coach and a foundation, in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia. We also build for schools, clinics and the wider health sector.' ),
 );
 ?>
-<section class="sl-hero" data-dark data-hero>
-	<div class="sl-hero__stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap sl-hero__inner">
-			<div class="sl-hero__copy">
-				<p class="b-eyebrow sl-hero__eyebrow"><span class="s-live" aria-hidden="true"></span>Solutions · Six systems, one partner</p>
-				<h1 class="sl-hero__title" data-split-hero>Whatever the business runs on, we can build it<span class="s-dot">.</span></h1>
-				<p class="sl-hero__lede">Banks Solutions builds six kinds of system: websites, web apps and custom solutions, automation and CRM, AI, care plans, and SEO for Google and AI search. Most clients start with one. The brief tells us which, and often which ones you don’t need.</p>
-				<div class="sl-hero__actions">
-					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>
-					<a class="b-btn b-btn--line b-btn--lg" href="#sl-pain">Find your starting point</a>
-				</div>
+<section class="sl-hero p-hero f-paper" data-hero>
+	<div class="b-wrap sl-hero__copy">
+		<h1 class="p-title sl-hero__title">Whatever the business runs on, we can build it<span class="s-dot">.</span></h1>
+		<div class="sl-hero__row">
+			<p class="p-lede">Banks Solutions builds six kinds of system: websites, web apps and custom solutions, automation and CRM, AI, care plans, and SEO for Google and AI search. Most clients start with one. The brief tells us which, and often which ones you don’t need.</p>
+			<div class="p-actions">
+				<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>
+				<a class="b-btn b-btn--on b-btn--lg" href="#sl-pain">Find your starting point</a>
 			</div>
-			<div class="sl-reel" aria-hidden="true">
-				<div class="sl-reel__frame">
-					<div class="sl-reel__bar"><i></i><i></i><i></i><span class="sl-reel__where">yourbusiness.ng</span><span class="sl-reel__live"><span class="s-live"></span>Live</span></div>
-					<div class="sl-reel__stage">
-						<div class="sl-scr sl-scr--site is-on" data-where="yourbusiness.ng">
-							<span class="sl-scr__bar sl-scr__bar--lg"></span>
-							<span class="sl-scr__bar sl-scr__bar--md"></span>
-							<span class="sl-scr__bar"></span>
+		</div>
+	</div>
+	<?php // Six systems shown at work. The dot rolls along the open panel and opens the next one. Sample data only. ?>
+	<div class="sl-reel" aria-hidden="true">
+		<span class="sl-reel__ball"></span>
+		<div class="sl-reel__row">
+			<?php $b_s = $b_solutions[ 0 ]; ?>
+			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?> is-on">
+				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
+				<div class="sl-slab__open">
+					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<div class="sl-slab__scr">
+						<div class="sl-scr sl-scr--site">
+							<p class="sl-scr__bar"><i></i><i></i><i></i><span>yourbusiness.ng</span></p>
+							<p class="sl-scr__h">Cakes worth crossing Lagos for</p>
 							<span class="sl-scr__pill">Get a quote</span>
 							<div class="sl-scr__tiles"><span></span><span></span><span></span></div>
-							<div class="sl-scr__toast"><b>↗</b><span><em>New enquiry · website form</em>Ada wants a quote for an online store</span></div>
+							<p class="sl-scr__toast"><b>New enquiry</b>Wedding cake, 3 tiers</p>
 						</div>
-						<div class="sl-scr sl-scr--portal" data-where="portal.yourbusiness.ng">
-							<div class="sl-scr__side"><span></span><span></span><span></span><span></span></div>
-							<div class="sl-scr__main">
-								<em>Project · New website</em>
-								<p class="sl-scr__big"><span data-reel-count="68">68</span>% built</p>
-								<span class="sl-scr__meter"><span style="width:68%"></span></span>
-								<ul class="sl-scr__steps"><li class="is-done">Brief approved</li><li class="is-done">Design signed off</li><li class="is-now">Build in progress</li><li>Launch</li></ul>
-								<span class="sl-scr__pill">Pay invoice 2 of 2 · Online</span>
-							</div>
+					</div>
+				</div>
+			</div>
+			<?php $b_s = $b_solutions[ 1 ]; ?>
+			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
+				<div class="sl-slab__open">
+					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<div class="sl-slab__scr">
+						<div class="sl-scr sl-scr--portal">
+							<p class="sl-scr__bar"><i></i><i></i><i></i><span>portal.yourbusiness.ng</span></p>
+							<p class="sl-scr__big"><span data-reel-count="68">68</span>%</p>
+							<span class="sl-scr__meter"><span style="width:68%"></span></span>
+							<ul class="sl-scr__steps"><li class="is-done">Brief approved</li><li class="is-done">Design signed off</li><li class="is-now">Build in progress</li><li>Launch</li></ul>
 						</div>
-						<div class="sl-scr sl-scr--flow" data-where="WhatsApp → CRM">
-							<div class="sl-scr__node"><em>WhatsApp · 09:41</em>“Hi, how much for an online store?”</div>
+					</div>
+				</div>
+			</div>
+			<?php $b_s = $b_solutions[ 2 ]; ?>
+			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
+				<div class="sl-slab__open">
+					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<div class="sl-slab__scr">
+						<div class="sl-scr sl-scr--flow">
+							<p class="sl-scr__node"><b>WhatsApp, 09:41</b>Hi, how much for an online store?</p>
 							<span class="sl-scr__link"></span>
-							<div class="sl-scr__node"><em>CRM · lead created</em>Tagged “Store”, assigned to sales</div>
+							<p class="sl-scr__node"><b>Lead created</b>Tagged Store, assigned to sales</p>
 							<span class="sl-scr__link"></span>
-							<div class="sl-scr__node is-ok"><em>Follow-up · 40 seconds later</em>Price guide and booking link sent</div>
+							<p class="sl-scr__node is-ok"><b>40 seconds later</b>Price guide and booking link sent</p>
 						</div>
-						<div class="sl-scr sl-scr--chat" data-where="Assistant · yourbusiness.ng">
+					</div>
+				</div>
+			</div>
+			<?php $b_s = $b_solutions[ 3 ]; ?>
+			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
+				<div class="sl-slab__open">
+					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<div class="sl-slab__scr">
+						<div class="sl-scr sl-scr--chat">
 							<p class="sl-scr__msg sl-scr__msg--in">Do you deliver to Abuja?</p>
 							<p class="sl-scr__msg">Yes. Abuja orders arrive in 2 to 3 days. Shall I start one for you?</p>
 							<p class="sl-scr__msg sl-scr__msg--in">Yes please</p>
 							<p class="sl-scr__msg sl-scr__typing"><span></span><span></span><span></span></p>
 						</div>
-						<div class="sl-scr sl-scr--care" data-where="Care plan · status">
-							<div class="sl-scr__stat"><em>Uptime, 30 days</em><b>99.98%</b></div>
-							<div class="sl-scr__stat"><em>Last backup</em><b>Verified</b></div>
-							<div class="sl-scr__stat"><em>Security scan</em><b>Clean</b></div>
-							<div class="sl-scr__stat"><em>Changes this month</em><b>3 of 5</b></div>
+					</div>
+				</div>
+			</div>
+			<?php $b_s = $b_solutions[ 4 ]; ?>
+			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
+				<div class="sl-slab__open">
+					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<div class="sl-slab__scr">
+						<div class="sl-scr sl-scr--care">
+							<p class="sl-scr__stat"><b>99.98%</b>Uptime, 30 days</p>
+							<p class="sl-scr__stat"><b>Verified</b>Last night’s backup</p>
+							<p class="sl-scr__stat"><b>Clean</b>Security scan</p>
+							<p class="sl-scr__stat"><b>3 of 5</b>Changes this month</p>
 							<div class="sl-scr__uptime"><?php echo str_repeat( '<span></span>', 30 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?></div>
-						</div>
-						<div class="sl-scr sl-scr--search" data-where="AI search">
-							<p class="sl-scr__query">Who makes the best wedding cakes in Ilorin?</p>
-							<div class="sl-scr__answer"><em>AI answer</em><p>Customers often recommend <mark>Your Business</mark>, known for custom tiered cakes, delivery across Ilorin and orders from ₦85,000.</p><span class="sl-scr__src">Source · yourbusiness.ng</span></div>
 						</div>
 					</div>
 				</div>
-				<ol class="sl-reel__tabs">
-					<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
-						<li<?php echo 0 === $b_i ? ' class="is-on"' : ''; ?>><button type="button" tabindex="-1"><i><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></i><?php echo esc_html( $b_s['short'] ); ?><span class="sl-reel__prog"><span></span></span></button></li>
-					<?php endforeach; ?>
-				</ol>
+			</div>
+			<?php $b_s = $b_solutions[ 5 ]; ?>
+			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
+				<div class="sl-slab__open">
+					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<div class="sl-slab__scr">
+						<div class="sl-scr sl-scr--search">
+							<p class="sl-scr__query">Who makes the best wedding cakes in Ilorin?</p>
+							<div class="sl-scr__answer"><p>Customers often recommend <mark>Your Business</mark>, known for custom tiered cakes and delivery across Ilorin.</p><span class="sl-scr__src">Source: yourbusiness.ng</span></div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</div>
 </section>
 
 <section class="sl-pain" id="sl-pain">
-	<div class="b-wrap">
-		<div class="sl-pain__head">
-			<p class="b-eyebrow">Start where it hurts</p>
-			<h2 data-split>Which of these sounds like your business?</h2>
-		</div>
-		<ol class="sl-pain__list">
-			<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
-				<li>
-					<a class="sl-row" href="#sl-<?php echo esc_attr( $b_i + 1 ); ?>">
-						<span class="sl-row__num"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
-						<span class="sl-row__pain"><?php echo esc_html( $b_s['pain'] ); ?></span>
-						<span class="sl-row__arrow" aria-hidden="true"><span></span></span>
-						<span class="sl-row__fix"><?php echo esc_html( $b_s['title'] ); ?></span>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ol>
+	<div class="b-wrap sl-pain__head">
+		<p class="b-eyebrow">Start where it hurts</p>
+		<h2 class="p-h2" data-split>Which of these sounds like your business?</h2>
 	</div>
+	<ol class="sl-pain__list">
+		<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
+			<li>
+				<a class="sl-row f-<?php echo esc_attr( $b_s['field'] ); ?>" href="#sl-<?php echo esc_attr( $b_i + 1 ); ?>">
+					<span class="sl-row__pain"><?php echo esc_html( $b_s['pain'] ); ?></span>
+					<span class="sl-row__fix"><?php echo esc_html( $b_s['title'] ); ?><span class="sl-row__arrow" aria-hidden="true"></span></span>
+				</a>
+			</li>
+		<?php endforeach; ?>
+	</ol>
 </section>
 
 <section class="sl-deep" aria-label="The six solutions">
 	<div class="b-wrap sl-deep__head">
-		<p class="b-eyebrow">What we build</p>
-		<h2 data-split>Six systems, each built to do one job well.</h2>
+		<h2 class="p-h2" data-split>Six systems, each built to do one job well.</h2>
 	</div>
-	<div class="b-wrap sl-stack">
-		<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
-			<article class="sl-card" id="sl-<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo $b_i % 2 ? ' data-dark' : ''; ?>>
-				<div class="sl-card__inner" data-spot>
-					<div class="sl-card__main">
-						<p class="sl-card__num"><?php echo esc_html( sprintf( '%02d / 06', $b_i + 1 ) ); ?></p>
-						<h3 class="sl-card__title"><?php echo esc_html( $b_s['title'] ); ?></h3>
-						<p class="sl-card__line"><?php echo esc_html( $b_s['line'] ); ?></p>
-						<p class="sl-card__answer"><?php echo esc_html( $b_s['answer'] ); ?></p>
-						<p class="sl-card__price"><?php echo esc_html( $b_s['price'] ); ?></p>
-						<a class="sl-card__go" href="<?php echo esc_url( $b_s['url'] ); ?>">Explore <?php echo esc_html( strtolower( $b_s['short'] ) === 'ai' ? 'AI' : $b_s['short'] ); ?> <span aria-hidden="true">→</span></a>
-					</div>
-					<div class="sl-card__side">
-						<span class="sl-card__big" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
-						<p class="sl-card__label">What’s included</p>
-						<ul class="sl-card__items">
-							<?php foreach ( $b_s['items'] as $b_item ) : ?>
-								<li><?php echo esc_html( $b_item ); ?></li>
-							<?php endforeach; ?>
-						</ul>
-					</div>
-					<span class="sl-card__shade" aria-hidden="true"></span>
+	<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
+		<article class="sl-card f-<?php echo esc_attr( $b_s['field'] ); ?>" id="sl-<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo in_array( $b_s['field'], array( 'lagoon', 'current', 'ink' ), true ) ? ' data-dark' : ''; ?>>
+			<div class="b-wrap sl-card__in">
+				<h3 class="sl-card__title"><?php echo esc_html( $b_s['title'] ); ?></h3>
+				<div class="sl-card__main">
+					<p class="sl-card__line"><?php echo esc_html( $b_s['line'] ); ?></p>
+					<p><?php echo esc_html( $b_s['answer'] ); ?></p>
+					<p class="sl-card__price"><?php echo esc_html( $b_s['price'] ); ?></p>
+					<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_s['url'] ); ?>">Explore <?php echo esc_html( 'AI' === $b_s['short'] ? 'AI solutions' : $b_s['title'] ); ?></a>
 				</div>
-			</article>
-		<?php endforeach; ?>
-	</div>
+				<ul class="sl-card__items" aria-label="What’s included">
+					<?php foreach ( $b_s['items'] as $b_item ) : ?>
+						<li><?php echo esc_html( $b_item ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		</article>
+	<?php endforeach; ?>
 </section>
 
 <section class="sl-prices">
-	<div class="b-wrap sl-prices__grid">
+	<div class="b-wrap">
 		<div class="sl-prices__head">
-			<p class="b-eyebrow">Prices at a glance</p>
-			<h2 data-split>How much does it cost?</h2>
+			<h2 class="p-h2" data-split>How much does it cost?</h2>
 			<p>Starting prices in naira, before anything is built. Every quote includes structure, copy guidance, mobile performance and launch support, and most projects are paid half at the start and half on delivery.</p>
 		</div>
 		<table class="sl-table">
 			<caption class="b-sr">Banks Solutions starting prices and timelines</caption>
-			<thead><tr><th scope="col">Solution</th><th scope="col">Starts at</th><th scope="col">Timeline</th></tr></thead>
+			<thead class="b-sr"><tr><th scope="col">Solution</th><th scope="col">Starts at</th><th scope="col">Timeline</th></tr></thead>
 			<tbody>
 				<?php foreach ( $b_prices as $b_p ) : ?>
 					<tr>
@@ -234,7 +265,7 @@ $b_faqs = array(
 							<?php if ( $b_p[1] ) : ?>
 								<strong>₦<span data-naira="<?php echo esc_attr( $b_p[1] ); ?>"><?php echo esc_html( number_format( $b_p[1] ) ); ?></span></strong><?php echo esc_html( $b_p[2] ); ?>
 							<?php else : ?>
-								<strong><?php echo esc_html( $b_p[2] ); ?></strong>
+								<?php echo esc_html( $b_p[2] ); ?>
 							<?php endif; ?>
 						</td>
 						<td><?php echo esc_html( $b_p[3] ); ?></td>
@@ -245,15 +276,14 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="sl-fields" data-dark>
+<section class="sl-fields f-lagoon" data-dark>
 	<div class="b-wrap sl-fields__head">
-		<p class="b-eyebrow">Any field, any distance</p>
-		<h2 data-split>Built for businesses in any field.</h2>
+		<h2 class="p-h2" data-split>Built for businesses in any field.</h2>
 		<p>Banks Solutions, a technology company based in Lagos and Ilorin, Nigeria, has built for businesses in 6 countries. Projects run through the client portal, so distance never slows the work.</p>
 	</div>
 	<div class="sl-fields__rows" aria-hidden="true">
-		<p class="sl-fields__row"><?php echo esc_html( implode( ' / ', $b_fields ) ); ?> /</p>
-		<p class="sl-fields__row sl-fields__row--2"><?php echo esc_html( implode( ' · ', $b_places ) ); ?> ·</p>
+		<p class="sl-fields__row"><?php foreach ( $b_fields as $b_f ) : ?><span><?php echo esc_html( $b_f ); ?></span><?php endforeach; ?></p>
+		<p class="sl-fields__row sl-fields__row--2"><?php foreach ( $b_places as $b_f ) : ?><span><?php echo esc_html( $b_f ); ?></span><?php endforeach; ?></p>
 	</div>
 	<p class="b-sr">Industries: <?php echo esc_html( implode( ', ', $b_fields ) ); ?>. Countries: <?php echo esc_html( implode( ', ', $b_places ) ); ?>.</p>
 </section>
@@ -261,7 +291,6 @@ $b_faqs = array(
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>What people ask before choosing.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -275,8 +304,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Not sure where to start? Start with the brief<span class="s-dot">.</span></h2>
 		<p>Ten minutes on the brief, and within two working days we’ll tell you what we’d build, how long it takes and what it costs.</p>

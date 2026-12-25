@@ -167,8 +167,7 @@ add_filter(
 	function ( $classes ) {
 		$classes[] = 'b-site-' . banks_site();
 		if ( banks_scene() ) {
-			// The homepage opens on Foam, so its header is dark on light; every other scene opens dark.
-			$classes[] = 'home' === banks_scene() ? 'b-hero-bright' : 'b-hero-dark';
+			$classes[] = 'b-hero-' . banks_hero_tone();
 		}
 		return $classes;
 	}
@@ -227,6 +226,41 @@ function banks_scene() {
 		return 'solution';
 	}
 	return '';
+}
+
+/** Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. */
+function banks_solution_field( $slug ) {
+	$fields = array(
+		'websites'       => 'foam',
+		'web-apps'       => 'lagoon',
+		'automation-crm' => 'current',
+		'ai'             => 'ink',
+		'care-plans'     => 'soft',
+		'seo-aeo'        => 'white',
+	);
+	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'lagoon';
+}
+
+/**
+ * How the header sits on the page's opening colour: dark (light text on a deep colour), bright
+ * (dark text on a light colour in both themes) or plain (the opening follows the theme).
+ */
+function banks_hero_tone() {
+	$scene = banks_scene();
+	if ( 'solution' === $scene ) {
+		$field = banks_solution_field( get_post_field( 'post_name', get_queried_object_id() ) );
+		$tones = array(
+			'foam'  => 'bright',
+			'soft'  => 'bright',
+			'white' => 'plain',
+		);
+		return isset( $tones[ $field ] ) ? $tones[ $field ] : 'dark';
+	}
+	$tones = array(
+		'home'      => 'bright',
+		'solutions' => 'plain',
+	);
+	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }
 
 /** Which front door we are on: the public site or the client portal. */
