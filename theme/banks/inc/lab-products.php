@@ -40,6 +40,7 @@ function banks_lab_products() {
 		'project-desk'  => array(
 			'name'    => 'Project Desk',
 			'visual'  => 'project-desk',
+			'field'   => 'foam',
 			'eyebrow' => 'Project Desk · Client portal and studio desk',
 			'title'   => 'Every client project, in one place they can open',
 			'lede'    => 'Project Desk is the app we run Banks Solutions on. Clients sign their agreement, follow every phase, send files, approve work and pay in one portal on their phone. The team gets the money, leads, tasks and insights behind it.',
@@ -179,6 +180,7 @@ function banks_lab_products() {
 		'invoicenaija'  => array(
 			'name'    => 'InvoiceNaija',
 			'visual'  => 'invoicenaija',
+			'field'   => 'current',
 			'eyebrow' => 'InvoiceNaija · Invoices and receipts',
 			'title'   => 'Invoices that get paid, receipts that send themselves',
 			'lede'    => 'InvoiceNaija makes a professional naira invoice in under a minute, with VAT, your bank details and a private payment link. When the money lands, a numbered receipt goes to you and your customer at once.',
@@ -284,6 +286,7 @@ function banks_lab_products() {
 		'1904-car-wash' => array(
 			'name'    => '1904 Car Wash system',
 			'visual'  => 'car-wash',
+			'field'   => 'lagoon',
 			'eyebrow' => '1904 Car Wash · Built for 1904 Solutions',
 			'title'   => 'A car wash that fits in a customer’s pocket',
 			'lede'    => 'We built the booking app, customer accounts and wallet behind 1904 Solutions, a premium car care business in Ogba, Lagos. Customers book a wash in under a minute, keep their cars on file and pay from a wallet at the counter.',

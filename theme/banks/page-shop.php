@@ -14,7 +14,7 @@ $b_includes = array(
 	array( 'A licence key', 'One key per website. It switches the software on and ties it to your domain.' ),
 	array( 'Updates in your dashboard', 'New versions arrive as we release them, so your tools keep getting better.' ),
 	array( 'Set up for you', 'We install it, shape it to your business, connect your accounts and test it before it goes live.' ),
-	array( 'A person to ask', 'Support from the team that built it, on WhatsApp or email, not a ticket queue abroad.' ),
+	array( 'A person to ask', 'Support by email from the team that built it, not a ticket queue abroad.' ),
 );
 
 $b_steps = array(
@@ -34,50 +34,28 @@ $b_faqs = array(
 	array( 'Can you build something that isn’t in the shop?', 'Yes. Most of what we build is custom: web apps and custom solutions shaped around how your business works, priced from a spec.' ),
 );
 ?>
-<section class="sh-hero" data-dark data-hero>
-	<div class="sh-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap sh-inner">
-			<div class="sh-copy">
-				<p class="b-eyebrow sh-eyebrow">Shop · Software for business websites</p>
-				<h1 class="sh-title">Ready-made tools for your website<span class="s-dot">.</span></h1>
-				<p class="sh-lede">The Banks Solutions shop sells software we built for our own clients, ready to add to your website. Every tool comes with a licence key, updates and a person who sets it up for you.</p>
-				<div class="sh-actions">
-					<a class="b-btn b-btn--signal b-btn--lg" href="#shelf" data-magnetic>See what’s on the shelf</a>
-				</div>
-			</div>
-
-			<figure class="sh-rig" aria-label="An example licence key, active on one website">
-				<div class="sh-card" data-tilt>
-					<div class="sh-card__sheen" aria-hidden="true"></div>
-					<div class="sh-card__top">
-						<span class="sh-card__brand">Banks Solutions<span class="s-dot">.</span></span>
-						<span class="sh-card__type">Licence</span>
-					</div>
-					<span class="sh-card__chip" aria-hidden="true"><i></i><i></i><i></i></span>
-					<p class="sh-card__name">Banks Business Engine</p>
-					<p class="sh-card__key" aria-label="Licence key <?php echo esc_attr( implode( '-', $b_key ) ); ?>">
-						<?php foreach ( $b_key as $b_i => $b_seg ) : ?>
-							<?php echo $b_i ? '<i aria-hidden="true">-</i>' : ''; ?><span class="sh-seg" aria-hidden="true"><?php echo esc_html( $b_seg ); ?></span>
-						<?php endforeach; ?>
-					</p>
-					<dl class="sh-card__rows">
-						<div><dt>Website</dt><dd>yourbusiness.ng</dd></div>
-						<div><dt>Updates</dt><dd>Included</dd></div>
-						<div><dt>Status</dt><dd class="sh-status"><span class="s-live"></span><span class="sh-status__t">Active</span></dd></div>
-					</dl>
-				</div>
-				<p class="sh-notice"><span class="sh-notice__dot" aria-hidden="true"></span>A new version is ready · <strong>Update now</strong></p>
-			</figure>
+<section class="sh-hero p-hero f-soft" data-hero>
+	<div class="b-wrap">
+		<h1 class="p-title sh-title">Ready-made tools for your website<span class="s-dot">.</span></h1>
+		<div class="sh-hero__row">
+			<p class="p-lede">The Banks Solutions shop sells software we built for our own clients, ready to add to your website. Every tool comes with a licence key, updates and a person who sets it up for you.</p>
+			<div class="p-actions"><a class="b-btn b-btn--signal b-btn--lg" href="#shelf" data-magnetic>See what’s on the shelf</a></div>
 		</div>
 	</div>
+
+	<?php // A licence being issued: the dot rolls along the key, setting each part as it passes, and ends as the light that says it is active. An example. ?>
+	<figure class="sh-key f-lagoon" aria-label="An example licence key, active on one website">
+		<p class="sh-key__top"><span>Banks Business Engine, licence for one website</span><span class="sh-key__state"><i class="sh-lamp" aria-hidden="true"></i><span class="sh-key__t">Active on yourbusiness.ng</span></span></p>
+		<p class="sh-key__code"><span class="b-sr">Licence key <?php echo esc_html( implode( '-', $b_key ) ); ?></span><?php foreach ( $b_key as $b_i => $b_seg ) : ?><?php echo $b_i ? '<i aria-hidden="true"></i>' : ''; ?><span class="sh-seg" aria-hidden="true"><?php echo esc_html( $b_seg ); ?></span><?php endforeach; ?></p>
+		<p class="sh-notice"><span>A new version is ready</span><b>Updates included</b></p>
+		<span class="sh-ball" aria-hidden="true"></span>
+	</figure>
 </section>
 
 <section class="sh-shelf" id="shelf">
 	<div class="b-wrap">
-		<div class="sh-head">
-			<p class="b-eyebrow">On the shelf</p>
-			<h2 data-split>Built for our clients first. Now ready for yours.</h2>
+		<div class="p-head">
+			<h2 class="p-h2" data-split>Built for our clients first. Now ready for yours.</h2>
 			<p>Each tool started as something a client needed. When it worked, we made it ready for any business.</p>
 		</div>
 		<div class="sh-grid">
@@ -86,66 +64,55 @@ $b_faqs = array(
 				$b_live = 'available' === $b_p['status'];
 				$b_page = $b_p['url'] ? banks_route( $b_p['url'] ) : '';
 				?>
-				<article class="sh-product sh-product--<?php echo esc_attr( $b_live ? 'live' : 'soon' ); ?>"<?php echo $b_live ? ' data-dark' : ''; ?> data-reveal>
+				<article class="sh-product sh-product--<?php echo esc_attr( $b_live ? 'live f-current' : 'soon f-soft' ); ?>"<?php echo $b_live ? ' data-dark' : ''; ?>>
+					<div class="sh-product__body">
+						<p class="sh-product__kind"><?php echo esc_html( $b_p['kind'] . ', ' . ( $b_live ? 'available now' : 'in the works' ) ); ?></p>
+						<h3 class="sh-product__name"><?php echo esc_html( $b_p['name'] ); ?></h3>
+						<p class="sh-product__sum"><?php echo esc_html( $b_p['summary'] ); ?></p>
+						<ul class="sh-product__feats">
+							<?php foreach ( $b_p['features'] as $b_f ) : ?>
+								<li><?php echo esc_html( $b_f ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+						<p class="sh-product__price"><?php echo esc_html( $b_p['price'] ); ?></p>
+						<div class="p-actions">
+							<?php if ( $b_live ) : ?>
+								<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( add_query_arg( 'need', $b_p['need'], banks_route( '/start/', '/contact/' ) ) ); ?>" data-magnetic>Book a setup</a>
+								<?php if ( $b_page ) : ?>
+									<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_page ); ?>">See how it works</a>
+								<?php endif; ?>
+							<?php else : ?>
+								<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_p['need'] ? add_query_arg( 'need', $b_p['need'], banks_route( '/start/', '/contact/' ) ) : banks_route( '/start/', '/contact/' ) ); ?>">Tell me when it’s ready</a>
+							<?php endif; ?>
+						</div>
+					</div>
 					<?php if ( 'banks-business-engine' === $b_p['slug'] ) : ?>
 						<div class="sh-art" aria-hidden="true">
 							<p class="sh-art__msg sh-art__msg--in">Do you deliver to Abuja?</p>
 							<p class="sh-art__msg sh-art__msg--out">Yes, in two to three days for ₦6,500. Shall I start your order?</p>
-							<div class="sh-art__lead"><span class="sh-art__tag">New lead</span><strong>Tunde A.</strong><span>Order · Abuja · This week</span><b>86</b></div>
-							<p class="sh-art__toast"><span>WhatsApp</span>New lead: Tunde A., order to Abuja</p>
+							<div class="sh-art__lead"><p>New lead</p><strong>Tunde A.</strong><p>Order to Abuja, this week</p><b>86</b></div>
 						</div>
 					<?php endif; ?>
-					<div class="sh-product__body">
-					<div class="sh-product__top">
-						<span class="sh-badge"><?php echo $b_live ? '<span class="s-live"></span>Available now' : 'In the works'; ?></span>
-						<span class="sh-product__kind"><?php echo esc_html( $b_p['kind'] ); ?></span>
-					</div>
-					<h3 class="sh-product__name"><?php echo esc_html( $b_p['name'] ); ?></h3>
-					<p class="sh-product__sum"><?php echo esc_html( $b_p['summary'] ); ?></p>
-					<ul class="sh-product__feats">
-						<?php foreach ( $b_p['features'] as $b_f ) : ?>
-							<li><?php echo esc_html( $b_f ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-					<div class="sh-product__foot">
-						<p class="sh-product__price"><?php echo esc_html( $b_p['price'] ); ?></p>
-						<div class="sh-product__go">
-							<?php if ( $b_live ) : ?>
-								<?php if ( $b_page ) : ?>
-									<a class="b-btn b-btn--line" href="<?php echo esc_url( $b_page ); ?>">See how it works</a>
-								<?php endif; ?>
-								<a class="b-btn b-btn--signal" href="<?php echo esc_url( add_query_arg( 'need', $b_p['need'], banks_route( '/start/', '/contact/' ) ) ); ?>" data-magnetic>Book a setup</a>
-							<?php else : ?>
-								<a class="b-btn b-btn--line" href="<?php echo esc_url( add_query_arg( 'need', $b_p['need'], banks_route( '/start/', '/contact/' ) ) ); ?>">Tell me when it’s ready</a>
-							<?php endif; ?>
-						</div>
-					</div>
-					</div>
 				</article>
 			<?php endforeach; ?>
-			<a class="sh-custom" href="<?php echo esc_url( $b_custom ); ?>" data-reveal>
+			<a class="sh-custom f-foam" href="<?php echo esc_url( $b_custom ); ?>">
 				<span class="sh-custom__label">Not on the shelf?</span>
 				<span class="sh-custom__title">We build web apps and custom solutions around how your business works.</span>
-				<span class="sh-custom__go">Priced from a spec <span aria-hidden="true">→</span></span>
+				<span class="sh-custom__foot"><span>Priced from a spec</span><span class="p-row__go" aria-hidden="true"></span></span>
 			</a>
 		</div>
 	</div>
 </section>
 
-<section class="sh-incl" data-dark>
-	<div class="b-wrap sh-incl__grid">
-		<div class="sh-head sh-head--dark">
-			<p class="b-eyebrow">Every licence includes</p>
-			<h2 data-split>Not just a download.</h2>
+<section class="sh-incl f-ink" data-dark>
+	<div class="b-wrap">
+		<div class="p-head">
+			<h2 class="p-h2" data-split>Not just a download.</h2>
 			<p>Software is only useful once it’s working on your site. So every licence comes with the people who make that happen.</p>
 		</div>
 		<ol class="sh-incl__list">
-			<?php foreach ( $b_includes as $b_i => $b_in ) : ?>
-				<li class="sh-incl__item" data-reveal>
-					<span class="sh-incl__n"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
-					<h3><?php echo esc_html( $b_in[0] ); ?></h3>
-					<p><?php echo esc_html( $b_in[1] ); ?></p>
-				</li>
+			<?php foreach ( $b_includes as $b_in ) : ?>
+				<li class="sh-incl__item"><h3><?php echo esc_html( $b_in[0] ); ?></h3><p><?php echo esc_html( $b_in[1] ); ?></p></li>
 			<?php endforeach; ?>
 		</ol>
 	</div>
@@ -153,26 +120,14 @@ $b_faqs = array(
 
 <section class="sh-buy">
 	<div class="b-wrap">
-		<div class="sh-head">
-			<p class="b-eyebrow">How buying works</p>
-			<h2 data-split>Three steps, and we do the hard one.</h2>
-		</div>
-		<ol class="sh-steps">
-			<?php foreach ( $b_steps as $b_i => $b_s ) : ?>
-				<li class="sh-step">
-					<span class="sh-step__n"><?php echo esc_html( $b_i + 1 ); ?></span>
-					<h3><?php echo esc_html( $b_s[0] ); ?></h3>
-					<p><?php echo esc_html( $b_s[1] ); ?></p>
-				</li>
-			<?php endforeach; ?>
-		</ol>
+		<h2 class="p-h2" data-split>Three steps, and we do the hard one.</h2>
+		<?php get_template_part( 'template-parts/steps', null, array( 'steps' => $b_steps ) ); ?>
 	</div>
 </section>
 
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>About the shop.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -186,12 +141,11 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Add a tool that works while you sleep<span class="s-dot">.</span></h2>
 		<p>Start with Banks Business Engine. Tell us about your business and we’ll come back within two working days with the setup and the price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( add_query_arg( 'need', 'ai', banks_route( '/start/', '/contact/' ) ) ); ?>" data-magnetic>Book a setup</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( add_query_arg( 'need', 'ai', banks_route( '/start/', '/contact/' ) ) ); ?>" data-magnetic="0.45">Book a setup</a>
 	</div>
 </section>
 

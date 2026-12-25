@@ -83,6 +83,14 @@
     return tl;
   };
 
+  /* Leaving a page's opening: the lines of its headline part ways */
+  B.part = function (title) {
+    if (!ST || !title || B.lite) return;
+    title.querySelectorAll('.b-split-line').forEach(function (l, i) {
+      gsap.to(l.parentNode, { x: function () { return (i % 2 ? 1 : -1) * window.innerWidth * 0.08; }, ease: 'none', scrollTrigger: { trigger: title.closest('[data-hero]'), start: 'top top', end: 'bottom top', scrub: true } });
+    });
+  };
+
   /* A drawing leans a little towards the pointer */
   B.lean = function (el, k) {
     var host = el && el.closest('[data-hero]');
@@ -148,6 +156,24 @@
       wait = setTimeout(function () { if (Math.abs(window.innerWidth - w) < 2) return; w = window.innerWidth; build(); ST.sort(); ST.refresh(); }, 200);
     });
   };
+
+  // Shared parts, wherever a page uses them.
+  each('.p-steps', function (el) { if (!B.lite) B.hop(el, '.p-step', '.p-step__num', '.p-steps__ball', 1000); });
+  each('.p-say__note', function (el) { gsap.from(el, { y: 34, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(el, 'top 88%') }); });
+  each('.p-head p', function (el) { gsap.from(el, { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.25, scrollTrigger: once(el, 'top 92%') }); });
+  each('.p-orbit', function (el) {
+    var rings = el.querySelectorAll('.p-orbit__ring');
+    gsap.from(rings, { scale: 0, duration: 1.5, ease: 'expo.out', stagger: 0.12, scrollTrigger: once(el, 'top 78%') });
+    gsap.from(el.querySelector('.p-orbit__core'), { scale: 0, duration: 1.1, ease: 'elastic.out(1, 0.6)', delay: 0.5, scrollTrigger: once(el, 'top 78%') });
+    if (!B.lite) gsap.to(rings, { rotation: function (i) { return i % 2 ? -360 : 360; }, duration: 26, ease: 'none', repeat: -1, scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', toggleActions: 'play pause resume pause' } });
+  });
+  each('.p-row', function (r) {
+    gsap.from(r.firstElementChild.children, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity', scrollTrigger: once(r, 'top 94%') });
+    if (!fine) return;
+    var side = function (e) { var b = r.getBoundingClientRect(); r.style.setProperty('--from', e.clientY < b.top + b.height / 2 ? '0%' : '100%'); };
+    r.addEventListener('mouseenter', side);
+    r.addEventListener('mouseleave', side);
+  });
 
   // Section labels decode from random characters into their text. Hero labels arrive with their hero.
   var glyphs = 'abcdefghijklmnopqrstuvwxyz';

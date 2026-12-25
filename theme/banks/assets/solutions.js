@@ -126,11 +126,7 @@
   var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
 
   /* Leaving the opening: the lines of the headline part ways */
-  if (!B.lite) {
-    $$('.sl-hero__title .b-split-line').forEach(function (l, i) {
-      gsap.to(l.parentNode, { x: function () { return (i % 2 ? 1 : -1) * window.innerWidth * 0.07; }, ease: 'none', scrollTrigger: { trigger: '.sl-hero', start: 'top top', end: 'bottom top', scrub: true } });
-    });
-  }
+  B.part($('.sl-hero__title'));
 
   /* 2. Start where it hurts: words rise in, and the row at the middle of the screen floods with colour */
   $$('.sl-row').forEach(function (r) {

@@ -260,7 +260,13 @@ function banks_hero_tone() {
 		'home'      => 'bright',
 		'solutions' => 'plain',
 		'work'      => 'dark',
+		'labs'      => 'bright',
+		'shop'      => 'bright',
 	);
+	if ( 'product' === $scene ) {
+		$b_lab = banks_lab_product( get_post_field( 'post_name', get_queried_object_id() ) );
+		return $b_lab && 'foam' === $b_lab['field'] ? 'bright' : 'dark';
+	}
 	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }
 

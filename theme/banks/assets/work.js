@@ -127,11 +127,7 @@
   var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 85%', once: true }; };
 
   /* Hero exit: the lines of the headline part ways while the machines stay on their line */
-  if (!B.lite) {
-    document.querySelectorAll('.wk-hero__title .b-split-line').forEach(function (l, i) {
-      gsap.to(l.parentNode, { x: function () { return (i % 2 ? 1 : -1) * window.innerWidth * 0.09; }, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    });
-  }
+  B.part(document.querySelector('.wk-hero__title'));
 
   /* 2. The reel */
   var reel = document.querySelector('.wk-reel');
