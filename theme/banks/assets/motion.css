@@ -102,6 +102,6 @@ html.lenis,html.lenis body{height:auto}
 
 /* SplitText masks */
 /* SplitText mask wrappers: room for descenders so g, p and y are never clipped */
-[class$="word-mask"],[class$="line-mask"]{padding-bottom:.14em;margin-bottom:-.14em}
+[class$="word-mask"],[class$="line-mask"],[class$="char-mask"]{padding-bottom:.2em;margin-bottom:-.2em}
 /* ...and to the right, because tight tracking pulls the last letter past its own box */
-[class$="word-mask"]{padding-right:.08em;margin-right:-.08em}
+[class$="word-mask"],[class$="char-mask"]{padding-right:.08em;margin-right:-.08em}

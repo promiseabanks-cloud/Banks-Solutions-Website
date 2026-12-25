@@ -53,7 +53,7 @@
     var name = open.querySelector('.cx-name');
     var intro = gsap.timeline({ delay: 0.1, defaults: { ease: 'expo.out' } });
     if (name && window.SplitText) {
-      var chars = window.SplitText.create(name, { type: 'chars', mask: 'chars', aria: 'auto' }).chars;
+      var chars = window.SplitText.create(name, { type: 'chars', mask: 'chars', charsClass: 'b-split-char', aria: 'auto' }).chars;
       intro.from(chars, { yPercent: 115, duration: 1.4, stagger: 0.035 });
     }
     intro.from(open.querySelectorAll('.cx-kicker'), { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.2)

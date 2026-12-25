@@ -210,7 +210,7 @@ $b_scraps = array(
 
 <section class="h-problem">
 	<div class="b-wrap h-problem__in">
-		<h2 class="h-problem__title" data-split>Most businesses don't need more software. They need software that fits.</h2>
+		<h2 class="h-problem__title" data-split>Most businesses don’t need more software. They need software that fits.</h2>
 		<div class="h-scraps" aria-hidden="true">
 			<?php foreach ( $b_scraps as $b_s ) : ?>
 				<p class="h-scrap h-scrap--<?php echo esc_attr( $b_s[0] ); ?>"><b><?php echo esc_html( $b_s[1] ); ?></b><span><?php echo esc_html( $b_s[2] ); ?></span></p>
@@ -282,7 +282,7 @@ $b_scraps = array(
 
 <section class="h-products">
 	<div class="b-wrap">
-		<h2 data-split>Things we've built for everyone.</h2>
+		<h2 data-split>Things we’ve built for everyone.</h2>
 		<div class="h-products__grid">
 			<?php foreach ( $b_products as $b_i => $b_p ) : ?>
 				<?php $b_tag = $b_p[3] ? 'a' : 'div'; ?>
@@ -323,8 +323,8 @@ $b_scraps = array(
 
 <section class="s-cta">
 	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title">Tell us what's slowing the business down<span class="s-dot">.</span></h2>
-		<p>Ten minutes on the brief, and we'll come back within two working days with what we'd build, how long it takes and what it costs.</p>
+		<h2 class="s-cta__title">Tell us what’s slowing the business down<span class="s-dot">.</span></h2>
+		<p>Ten minutes on the brief, and we’ll come back within two working days with what we’d build, how long it takes and what it costs.</p>
 		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start a project</a>
 	</div>
 </section>
