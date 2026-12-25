@@ -12,7 +12,7 @@ $b_mail  = banks_detail( 'email' );
 
 $b_chat = array(
 	array( 'in', 'Hi, we run a hotel in Ilorin. Can you help us take bookings on our website?' ),
-	array( 'out', 'Hello! Yes, we build booking websites with Paystack payments. What happens with bookings now?' ),
+	array( 'out', 'Hello! Yes, we build booking websites with online payments. What happens with bookings now?' ),
 	array( 'in', 'Mostly phone calls and WhatsApp, and we miss a lot of them.' ),
 	array( 'out', 'That’s fixable. Fill in the brief and within two working days you’ll have what we’d build, the timeline and a fixed price.' ),
 );

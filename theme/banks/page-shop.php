@@ -20,7 +20,7 @@ $b_includes = array(
 $b_steps = array(
 	array( 'Pick a tool', 'Read what it does, then tell us about your business in a short brief.' ),
 	array( 'Get your quote', 'We price it on what it needs to do on your site and come back within two working days.' ),
-	array( 'Pay and go live', 'Pay the Paystack invoice, we set it up, and your licence key is active.' ),
+	array( 'Pay and go live', 'Pay the invoice online, we set it up, and your licence key is active.' ),
 );
 
 $b_faqs = array(
@@ -29,7 +29,7 @@ $b_faqs = array(
 	array( 'What does a licence cover?', 'One website. The licence switches the software on, keeps the updates coming and gives you support from our team for as long as it is active.' ),
 	array( 'Who sets it up?', 'We do. Every product comes with setup on your website: installed, shaped to your business, connected to your accounts and tested before it goes live.' ),
 	array( 'How much does it cost?', 'Each tool is priced on scope, meaning what it needs to do on your website, and runs on a monthly licence per site. Send a brief and the quote comes back within two working days.' ),
-	array( 'How do I pay?', 'We send a Paystack invoice, and you can pay by card, bank transfer or USSD.' ),
+	array( 'How do I pay?', 'We send an invoice, and you can pay online by card, bank transfer or USSD.' ),
 	array( 'What happens if I stop renewing?', 'Updates and support stop, and the software’s public features pause. Your data stays on your own website and nothing is deleted.' ),
 	array( 'Can you build something that isn’t in the shop?', 'Yes. Most of what we build is custom: web apps and custom solutions shaped around how your business works, priced from a spec.' ),
 );

@@ -15,7 +15,7 @@ get_template_part(
 		'service_type' => 'Website design and development',
 		'start'        => banks_route( '/start/', '/contact/' ),
 		'h1'           => 'A website that does a job, not one that just exists',
-		'answer'       => 'Banks Solutions designs and builds business websites and online stores in Nigeria. Business sites start at ₦380,000 and take about 5 weeks; online stores with Paystack start at ₦750,000 and take about 8 weeks.',
+		'answer'       => 'Banks Solutions designs and builds business websites and online stores in Nigeria. Business sites start at ₦380,000 and take about 5 weeks; online stores start at ₦450,000 and take about 8 weeks.',
 		'facts'        => array(
 			array( '₦380k', 'websites from' ),
 			array( '~5 wks', 'brief to launch' ),
@@ -97,11 +97,11 @@ get_template_part(
 			),
 			array(
 				'name'     => 'Online store',
-				'naira'    => 750000,
+				'naira'    => 450000,
 				'from'     => true,
 				'featured' => true,
 				'when'     => 'About 8 weeks',
-				'text'     => 'A store that sells while you sleep: product pages, checkout and Paystack payments, built to handle real traffic and grow with the catalogue.',
+				'text'     => 'A store that sells while you sleep: product pages, checkout and secure online payments, built to handle real traffic and grow with the catalogue.',
 				'cta'      => 'Start a store',
 			),
 			array(
@@ -112,12 +112,12 @@ get_template_part(
 				'cta'   => 'Tell us about it',
 			),
 		),
-		'plans_note'   => 'Every quote is fixed before we start: no hourly rate that drifts, no surprises at invoice time. Pay in full, or half at the start and half on delivery, through Paystack.',
+		'plans_note'   => 'Every quote is fixed before we start: no hourly rate that drifts, no surprises at invoice time. Pay in full, or half at the start and half on delivery, through our online payment solutions.',
 		'faqs'         => array(
-			array( 'How much does a website cost in Nigeria?', 'At Banks Solutions a business website starts at ₦380,000 and an online store at ₦750,000. Larger builds with integrations are priced from a written spec. Every quote is fixed before work starts and includes copy, mobile performance, search foundations and launch support.' ),
+			array( 'How much does a website cost in Nigeria?', 'At Banks Solutions a business website starts at ₦380,000 and an online store at ₦450,000. Larger builds with integrations are priced from a written spec. Every quote is fixed before work starts and includes copy, mobile performance, search foundations and launch support.' ),
 			array( 'How long does it take to build a website?', 'A business website takes about 5 weeks from brief to launch, and an online store about 8 weeks. The variable is usually how quickly content, photographs and feedback come back; the build itself is the predictable part.' ),
 			array( 'Will I be able to update it myself?', 'Yes. We build with an editor a non-technical person can genuinely use, and train you on it at handover. Many clients add a care plan so they do not have to, but that is a choice, not a dependency we design in.' ),
-			array( 'Do you build online stores with Paystack?', 'Yes. Our online stores take card and bank transfer payments through Paystack, with product pages, checkout, order emails and stock handled in the store. Stores start at ₦750,000 and take about 8 weeks.' ),
+			array( 'Can my online store take payments?', 'Yes. Our online stores take card and bank transfer payments through secure online payment solutions, with product pages, checkout, order emails and stock handled in the store. Stores start at ₦450,000 and take about 8 weeks.' ),
 			array( 'Do you write the content?', 'Yes. Copy is part of every build, written from the brief, and you review it for accuracy and voice. Asking clients to write their own copy is the most common reason website projects stall for months.' ),
 			array( 'Do I own the website and the domain?', 'Yes, completely. The site is built on WordPress, hosted wherever you choose, with full administrator access, and the domain is registered in your name. Nothing holds your site hostage and no monthly fee is needed to keep it online.' ),
 		),

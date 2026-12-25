@@ -206,7 +206,7 @@ $b_terms = array(
 				<?php endforeach; ?>
 			</div>
 		</div>
-		<p class="sx-work__more"><a class="b-btn b-btn--lg sx-btn sx-btn--ink" href="<?php echo esc_url( banks_route( '/work/', '/' ) ); ?>">See everything we’ve built <span aria-hidden="true">→</span></a></p>
+		<p class="sx-work__more"><a class="b-btn b-btn--lg sx-btn sx-btn--ink" href="<?php echo esc_url( banks_route( '/work/', '/' ) ); ?>">See some of our selected builds <span aria-hidden="true">→</span></a></p>
 	</div>
 </section>
 

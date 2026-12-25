@@ -13,7 +13,7 @@ $b_setup = add_query_arg( 'need', 'ai', banks_route( '/start/', '/contact/' ) );
 // The conversation in the console, and the lead it turns into.
 $b_chat = array(
 	array( 'in', 'Hi, do you have a room for two this Friday? And can I pay online?' ),
-	array( 'out', 'Yes, a deluxe double is free on Friday at ₦85,000 a night. I can hold it and send a Paystack link. What name should I book it under?' ),
+	array( 'out', 'Yes, a deluxe double is free on Friday at ₦85,000 a night. I can hold it and send a payment link. What name should I book it under?' ),
 	array( 'in', 'Adaeze Okafor. Two nights please.' ),
 );
 $b_lead = array(
@@ -103,7 +103,7 @@ $b_caps = array(
 			'title' => 'Payments',
 			'blurb' => 'Get paid from the same place the lead came in.',
 			'feats' => array(
-				array( 'Paystack links', 'Send a payment link from any lead. Money goes straight to your own Paystack account.' ),
+				array( 'Payment links', 'Send a payment link from any lead. Money goes straight to your own payment account.' ),
 				array( 'Payments that trigger the next step', 'A payment received can start an automation, such as a thank-you or a task for the team.' ),
 			),
 		),
@@ -159,11 +159,11 @@ $b_caps = array(
 );
 
 $b_faqs = array(
-	array( 'What is Banks Business Engine?', 'Banks Business Engine is an AI assistant and lead CRM from Banks Solutions. It adds an assistant to your website that answers visitors in real time, qualifies them, books appointments and sends ready leads to a dashboard with a CRM, automations, WhatsApp alerts, Paystack payment links and insights.' ),
+	array( 'What is Banks Business Engine?', 'Banks Business Engine is an AI assistant and lead CRM from Banks Solutions. It adds an assistant to your website that answers visitors in real time, qualifies them, books appointments and sends ready leads to a dashboard with a CRM, automations, WhatsApp alerts, payment links and insights.' ),
 	array( 'Does it work on WhatsApp?', 'Yes, for notifications. You get each new lead on WhatsApp with the service, budget and timeline, and customers get their confirmation on WhatsApp too, through Meta’s WhatsApp Cloud API or Twilio. The conversation itself happens on your website.' ),
 	array( 'Which AI does it use?', 'It runs on OpenAI or Groq, using your own API key, which is encrypted before it is stored. The assistant answers from what you tell it about your business, and it only offers appointment times from your real booking hours.' ),
 	array( 'What does it cost a month?', 'It’s priced on scope: what the assistant needs to do on your website, from answering questions to taking bookings, payments and WhatsApp follow-ups. It runs on a monthly licence per website, and we quote both with the setup. AI model usage is billed by the provider on your own key, never marked up. Start the brief and the quote comes back within two working days.' ),
-	array( 'Does it work with my website?', 'Yes. We set it up on your website, whatever it was built with, and connect it to WhatsApp, Paystack and your calendar. If you don’t have a website yet, we can build one with it included.' ),
+	array( 'Does it work with my website?', 'Yes. We set it up on your website, whatever it was built with, and connect it to WhatsApp, your online payments and your calendar. If you don’t have a website yet, we can build one with it included.' ),
 	array( 'Where is my data kept?', 'With your own website and business, not on a shared platform you don’t control. API keys and credentials are encrypted with AES-256-GCM, and the setup follows Nigeria’s Data Protection Act 2023.' ),
 	array( 'What happens if I stop paying?', 'The public assistant pauses, but you keep full access to your dashboard, leads, customers and bookings. Nothing is deleted.' ),
 );
@@ -205,7 +205,7 @@ $b_faqs = array(
 								<div class="en-field"><dt><?php echo esc_html( $b_k ); ?></dt><dd><?php echo esc_html( $b_v ); ?></dd></div>
 							<?php endforeach; ?>
 						</dl>
-						<p class="en-booked"><span class="en-booked__tick" aria-hidden="true"></span>Booked for Friday · Paystack link sent</p>
+						<p class="en-booked"><span class="en-booked__tick" aria-hidden="true"></span>Booked for Friday · Payment link sent</p>
 					</div>
 					<p class="en-toast"><span class="en-toast__app">WhatsApp</span>New lead: Adaeze Okafor, deluxe double, ₦170,000, this Friday</p>
 				</div>
@@ -301,7 +301,7 @@ $b_faqs = array(
 		</div>
 		<ol class="en-get__steps">
 			<li class="en-get__step" data-reveal><span>01</span><h3>Tell us about your business</h3><p>Your services, prices, hours and the questions customers ask most. The brief takes about 10 minutes.</p></li>
-			<li class="en-get__step" data-reveal><span>02</span><h3>We set it up</h3><p>Installed on your site, trained on your business, connected to WhatsApp, Paystack and your calendar, and tested with real questions.</p></li>
+			<li class="en-get__step" data-reveal><span>02</span><h3>We set it up</h3><p>Installed on your site, trained on your business, connected to WhatsApp, online payments and your calendar, and tested with real questions.</p></li>
 			<li class="en-get__step" data-reveal><span>03</span><h3>It goes to work</h3><p>A monthly licence keeps the assistant live and the updates coming. Your leads, customers and data are always yours.</p></li>
 		</ol>
 		<div class="en-get__cta">
@@ -356,7 +356,7 @@ echo wp_json_encode(
 				'applicationCategory' => 'BusinessApplication',
 				'applicationSubCategory' => 'AI assistant and lead CRM',
 				'operatingSystem'     => 'Web',
-				'description'         => 'An AI assistant and lead CRM that answers website visitors in real time, qualifies them, books appointments and sends ready leads to a dashboard with a CRM, automations, WhatsApp alerts, Paystack payment links and insights.',
+				'description'         => 'An AI assistant and lead CRM that answers website visitors in real time, qualifies them, books appointments and sends ready leads to a dashboard with a CRM, automations, WhatsApp alerts, payment links and insights.',
 				'featureList'         => $b_feature_list,
 				'publisher'           => array(
 					'@type' => 'Organization',

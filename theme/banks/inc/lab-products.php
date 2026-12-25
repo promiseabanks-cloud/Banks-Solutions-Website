@@ -229,7 +229,7 @@ function banks_lab_products() {
 						'feats' => array(
 							array( 'Bank details on the paper', 'Account name, bank and number, with the invoice number as the narration to use.' ),
 							array( 'Private customer link', 'Your customer opens the invoice on any phone to view, print, pay and upload proof of a transfer.' ),
-							array( 'Paystack checkout', 'An optional Paystack link per invoice for card and USSD. A paid invoice is marked paid on its own.' ),
+							array( 'Online checkout', 'An optional payment link per invoice for card and USSD. A paid invoice is marked paid on its own.' ),
 							array( 'No account for customers', 'They open the link, pay and receive their receipt. Nothing to sign up for.' ),
 						),
 					),
@@ -264,14 +264,14 @@ function banks_lab_products() {
 				'lede'    => 'Most people use the free web app. If you run a WordPress website, the InvoiceNaija plugin adds the same invoicing to your own admin, with receipts sent from your own domain.',
 				'points'  => array(
 					array( 'The web app', 'Open invoices.bankssolution.ng, sign in with Google or your email, add your business once and send your first invoice.' ),
-					array( 'The WordPress plugin', 'Invoicing inside your own site, with Paystack checkout and receipts from your domain. We set it up for you.' ),
-					array( 'Your Paystack key stays private', 'It never reaches the browser. Paystack’s payment notices are checked with an HMAC-SHA512 signature.' ),
+					array( 'The WordPress plugin', 'Invoicing inside your own site, with online checkout and receipts from your domain. We set it up for you.' ),
+					array( 'Your payment keys stay private', 'They never reach the browser. Payment notices are checked with an HMAC-SHA512 signature.' ),
 					array( 'Records are kept', 'Invoices are business records, so they stay even if the plugin is removed, unless you choose otherwise.' ),
 				),
 			),
 			'faqs'    => array(
-				array( 'Is InvoiceNaija really free?', 'Yes. There is no account charge and no subscription. You only pay your payment provider’s normal fee, such as Paystack’s, when a customer pays online.' ),
-				array( 'Do I need Paystack?', 'No. Bank transfer is the default and the invoice prints your account details. A Paystack link is optional, for card or USSD payments confirmed automatically.' ),
+				array( 'Is InvoiceNaija really free?', 'Yes. There is no account charge and no subscription. You only pay your payment provider’s normal fee, when a customer pays online.' ),
+				array( 'Do I need an online payment account?', 'No. Bank transfer is the default and the invoice prints your account details. An online payment link is optional, for card or USSD payments confirmed automatically.' ),
 				array( 'Does it work on my phone?', 'Yes. It is built for the phone. Add it to your home screen and it opens full-screen like an app. Your customer’s invoice page works on any phone too.' ),
 				array( 'Who sends the receipt email?', 'InvoiceNaija does, in your business’s name, the moment you confirm a payment. It goes to your customer and a copy comes to you.' ),
 				array( 'Can it handle part payments?', 'Yes. Record any amount. The invoice shows the balance and each payment gets its own receipt stating what is still outstanding.' ),

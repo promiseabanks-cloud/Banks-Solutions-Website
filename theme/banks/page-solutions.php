@@ -15,8 +15,8 @@ $b_solutions = array(
 		'short'  => 'Websites',
 		'pain'   => 'Visitors arrive and leave without a word.',
 		'line'   => 'A website that does a job, not one that just exists.',
-		'answer' => 'Business websites start at ₦380,000 and take about 5 weeks. Online stores with Paystack start at ₦750,000 and take about 8 weeks. Both are built around how your customers decide.',
-		'items'  => array( 'Business websites', 'Online stores with Paystack', 'Landing pages', 'Copy guidance', 'Fast on mobile data', 'Launch support' ),
+		'answer' => 'Business websites start at ₦380,000 and take about 5 weeks. Online stores start at ₦450,000 and take about 8 weeks. Both are built around how your customers decide.',
+		'items'  => array( 'Business websites', 'Online stores', 'Landing pages', 'Copy guidance', 'Fast on mobile data', 'Launch support' ),
 		'price'  => 'From ₦380,000 · about 5 weeks',
 		'url'    => banks_route( '/solutions/websites/', '/services/digital-foundation/' ),
 	),
@@ -26,7 +26,7 @@ $b_solutions = array(
 		'pain'   => 'Nothing off the shelf does what you need.',
 		'line'   => 'Software that fits the way you already work.',
 		'answer' => 'Client portals, booking systems, dashboards, membership sites and internal tools, scoped from a short brief and paid in stages. You own the code, and it is documented so another developer could take over.',
-		'items'  => array( 'Client and member portals', 'Booking and scheduling', 'Order and inventory tools', 'Dashboards and reports', 'Paystack and Flutterwave payments', 'WhatsApp, Zoho and HubSpot links' ),
+		'items'  => array( 'Client and member portals', 'Booking and scheduling', 'Order and inventory tools', 'Dashboards and reports', 'Online payment solutions', 'WhatsApp, Zoho and HubSpot links' ),
 		'price'  => 'Priced from a written spec',
 		'url'    => banks_route( '/solutions/web-apps/', '/services/' ),
 	),
@@ -37,7 +37,7 @@ $b_solutions = array(
 		'line'   => 'Systems, not spreadsheets.',
 		'answer' => 'Every enquiry captured, followed up and tracked to payment, with WhatsApp first because that is where Nigerian customers talk. We set up Zoho, HubSpot or a custom system.',
 		'items'  => array( 'CRM setup', 'WhatsApp automation', 'Lead capture', 'Follow-up sequences', 'Invoices and reminders', 'Team dashboards' ),
-		'price'  => 'From ₦800,000 + ₦250,000 a month',
+		'price'  => 'Quoted from your brief',
 		'url'    => banks_route( '/solutions/automation-crm/', '/services/automation-crm/' ),
 	),
 	array(
@@ -55,9 +55,9 @@ $b_solutions = array(
 		'short'  => 'Care',
 		'pain'   => 'Something breaks and nobody knows who to call.',
 		'line'   => 'Someone who already knows your setup.',
-		'answer' => 'Updates, verified backups, security, monitoring and a monthly allowance for changes, handled by a named person. Plans start at ₦150,000 a month.',
+		'answer' => 'Updates, verified backups, security, monitoring and a monthly allowance for changes, handled by a named person. Every plan is sized to what you run.',
 		'items'  => array( 'Updates', 'Verified backups', 'Security monitoring', 'Uptime checks', 'Monthly changes', 'A named contact' ),
-		'price'  => 'From ₦150,000 a month',
+		'price'  => 'Sized to what you run',
 		'url'    => banks_route( '/solutions/care-plans/', '/services/managed-technology/' ),
 	),
 	array(
@@ -74,9 +74,9 @@ $b_solutions = array(
 
 $b_prices = array(
 	array( 'Business website', 380000, '', 'About 5 weeks' ),
-	array( 'Online store with Paystack', 750000, '', 'About 8 weeks' ),
-	array( 'Automation & CRM', 800000, ' + ₦250,000 a month', 'Scoped from the brief' ),
-	array( 'Care plan', 150000, ' a month', 'Ongoing, cancel any time' ),
+	array( 'Online store', 450000, '', 'About 8 weeks' ),
+	array( 'Automation & CRM', 0, 'Quoted from your brief', 'Scoped from the brief' ),
+	array( 'Care plan', 0, 'Sized to what you run', 'Ongoing, cancel any time' ),
 	array( 'Web apps, custom solutions and AI', 0, 'Priced from a written spec', 'Timeline before you commit' ),
 );
 
@@ -87,7 +87,7 @@ $b_faqs = array(
 	array( 'What does Banks Solutions build?', 'Banks Solutions, a technology company based in Lagos and Ilorin, Nigeria, builds six kinds of system: websites and online stores, web apps and custom solutions, automation and CRM, AI solutions, care plans, and SEO for Google and AI search. Most clients start with one and add others as the business grows.' ),
 	array( 'How do I know which solution I need?', 'Start with the brief. It takes about 10 minutes and asks what is slowing the business down. Within two working days we come back with what we would build, how long it takes and what it costs. We will also tell you which solutions you do not need.' ),
 	array( 'Can you combine solutions in one project?', 'Yes. A common pairing is a website with automation, so every enquiry from the site lands in a CRM and gets a WhatsApp reply. That takes about 8 weeks. You get one plan, one timeline and one client portal for the whole project.' ),
-	array( 'How much do your solutions cost?', 'Websites start at ₦380,000 and online stores at ₦750,000. Automation and CRM starts at ₦800,000 plus ₦250,000 a month, and care plans at ₦150,000 a month. Web apps, custom solutions and AI are priced from a written spec, so you see the full cost before you commit.' ),
+	array( 'How much do your solutions cost?', 'Websites start at ₦380,000 and online stores at ₦450,000. Automation and CRM, care plans, web apps, custom solutions and AI are priced from a written spec, so you see the full cost before you commit.' ),
 	array( 'Do you only work with certain industries?', 'No. We work with businesses in any field. Clients include a microfinance bank, law firms, a hotel, a fashion designer, beauty salons, a coach and a foundation, in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia. We also build for schools, clinics and the wider health sector.' ),
 );
 ?>
@@ -123,7 +123,7 @@ $b_faqs = array(
 								<p class="sl-scr__big"><span data-reel-count="68">68</span>% built</p>
 								<span class="sl-scr__meter"><span style="width:68%"></span></span>
 								<ul class="sl-scr__steps"><li class="is-done">Brief approved</li><li class="is-done">Design signed off</li><li class="is-now">Build in progress</li><li>Launch</li></ul>
-								<span class="sl-scr__pill">Pay invoice 2 of 2 · Paystack</span>
+								<span class="sl-scr__pill">Pay invoice 2 of 2 · Online</span>
 							</div>
 						</div>
 						<div class="sl-scr sl-scr--flow" data-where="WhatsApp → CRM">

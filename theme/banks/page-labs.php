@@ -9,7 +9,7 @@ get_header();
 $b_products = banks_products();
 $b_email    = banks_detail( 'email' );
 $b_brief    = add_query_arg( 'need', 'web-app', banks_route( '/start/', '/contact/' ) );
-$b_agency   = banks_route( '/wordpress-development/' );
+$b_agency   = '';
 $b_webapps  = banks_route( '/solutions/web-apps/', '/solutions/' );
 $b_1904     = banks_route( '/labs/1904-car-wash/', banks_route( '/work/1904-solutions/', '/work/' ) );
 
@@ -31,12 +31,11 @@ $b_principles = array(
 );
 
 $b_faqs = array(
-	array( 'What is Banks Labs?', 'Banks Labs is the software side of Banks Solutions. It is where our products, such as Banks Business Engine, are built, documented and supported, and where developers and agencies can see how we work.' ),
+	array( 'What is Banks Labs?', 'Banks Labs is the software side of Banks Solutions. It is where our products, such as Banks Business Engine, are built, documented and supported, and where you can see how we work.' ),
 	array( 'Where do I find the documentation?', 'Every product ships with a setup guide written for your business, handed over at setup. Public documentation for each product is being written and will be published here.' ),
 	array( 'How do I get support?', 'Message us on WhatsApp or email us, and the team that built the product answers. Support is included for as long as your licence is active.' ),
 	array( 'How are updates delivered?', 'New versions reach your website as they are released, as part of your licence. We test each release before it ships.' ),
 	array( 'Can you build software for my business?', 'Yes. Most of what we build is custom: web apps and custom solutions shaped around how a business works, priced from a spec. Start a brief and we come back within two working days.' ),
-	array( 'Do you work with agencies and developers?', 'Yes. We take on development work for agencies and developers, from a single feature to a full product.' ),
 );
 ?>
 <section class="lb-hero" data-dark data-hero>
@@ -46,7 +45,7 @@ $b_faqs = array(
 			<div class="lb-copy">
 				<p class="b-eyebrow lb-eyebrow">Banks Labs · Software by Banks Solutions</p>
 				<h1 class="lb-title">Where we build the tools<span class="s-dot">.</span></h1>
-				<p class="lb-lede">Banks Labs is the software side of Banks Solutions. It’s where our products are made, documented and supported, and where developers and agencies can see how we work.</p>
+				<p class="lb-lede">Banks Labs is the software side of Banks Solutions. It’s where our products are made, documented and supported, and where you can see how we work.</p>
 				<div class="lb-actions">
 					<a class="b-btn b-btn--signal b-btn--lg" href="#catalogue" data-magnetic>See the software</a>
 					<a class="b-btn b-btn--line b-btn--lg" href="#support">Get support</a>
