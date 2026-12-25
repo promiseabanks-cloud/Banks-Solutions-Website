@@ -84,4 +84,4 @@
 .en-get{padding-block:clamp(96px,12vw,190px) 0}
 .en-get__cta{margin:clamp(40px,5vw,80px) 0 0}
 @media (prefers-reduced-motion:reduce){.en-does,.en-step *{transition:none}}
-@media (max-width:767px){.en-try:not([hidden]) ~ .b-btn--on{display:none}}
+@media (max-width:767px){.en-try:not([hidden]) ~ .b-btn:not(.en-setup){display:none}}
