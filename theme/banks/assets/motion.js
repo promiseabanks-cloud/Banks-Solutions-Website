@@ -172,6 +172,41 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) curtain.style.display = 'none'; });
   }
 
+  /* Set a section up shortly before it is reached instead of all at once on load, so the first screen
+     stays quick on weak phones. Jobs run one per task. Returns a function that cancels the job. */
+  var jobs = [];
+  var busy = false;
+  var tidy;
+  function work() {
+    var job = jobs.shift();
+    if (!job) { busy = false; return; }
+    if (!job.off) {
+      // A section already behind us (a reload part-way down) has to be measured from the top.
+      var past = job.el.getBoundingClientRect().top < 0;
+      job.fn(job.el);
+      if (ST) {
+        ST.sort();
+        if (past) { clearTimeout(tidy); tidy = setTimeout(function () { ST.refresh(); }, 60); }
+      }
+    }
+    setTimeout(work, 0);
+  }
+  var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      jobs = jobs.concat((e.target.__near || []).splice(0));
+    });
+    if (jobs.length && !busy) { busy = true; work(); }
+  }, { rootMargin: '110% 0px' }) : null;
+  B.near = function (el, fn) {
+    var job = { el: el, fn: fn, off: false };
+    if (!el) return function () {};
+    if (!seen) fn(el);
+    else { (el.__near = el.__near || []).push(job); seen.observe(el); }
+    return function () { job.off = true; };
+  };
+
   /* Split a heading into masked words; SplitText keeps the original text for screen readers */
   B.split = function (el, type) {
     if (!window.SplitText) return [el];
@@ -248,8 +283,9 @@
     /* Split headings rise word by word */
     document.querySelectorAll('[data-split]').forEach(function (h) {
       if (h.closest('.h-hero')) return;
-      var words = B.split(h);
-      gsap.from(words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+      B.near(h, function () {
+        gsap.from(B.split(h), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: h, start: 'top 90%', once: true } });
+      });
     });
 
     /* Counters keep their final value in the HTML, so the page reads right without JS */

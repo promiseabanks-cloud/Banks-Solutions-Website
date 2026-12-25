@@ -1,176 +1,297 @@
-/* Homepage scenes. Colours come from the tokens in main.css, so both themes work. */
+/* Homepage scenes. Flat colour fields, one yellow dot. Colours come from the tokens in main.css.
+   The base layout below is the whole page with no JavaScript, with reduced motion and on phones;
+   the large-screen film is layered on top under .js-motion:not(.js-lite). */
 
-/* 1. Hero: the promise on the left, one enquiry moving through a connected system on the right
-   (website, CRM, automation, AI), built step by step with the scroll. The page reads in full
-   without JS; home.js sets every start state. */
-.h-hero{background:var(--b-bg)}
-.h-hero__stage{position:relative;overflow:hidden;min-height:100svh;display:grid;align-items:center;background:var(--b-hero);color:var(--b-on);padding-block:calc(var(--b-header) + 40px) 72px;will-change:clip-path}
-.h-hero__stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--b-on-line) 1px,transparent 1px),linear-gradient(90deg,var(--b-on-line) 1px,transparent 1px);background-size:88px 88px;-webkit-mask-image:radial-gradient(ellipse at 72% 45%,#000 0,transparent 68%);mask-image:radial-gradient(ellipse at 72% 45%,#000 0,transparent 68%);opacity:.35}
-.h-hero__inner{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(40px,5vw,80px)}
-.h-hero__eyebrow{color:var(--b-foam)}
-.h-hero__title{max-width:12ch;font-size:clamp(2.7rem,5.6vw,5.4rem);line-height:.98;letter-spacing:-.045em;margin:0 0 26px}
-.h-hero__lede{max-width:50ch;margin:0 0 36px;font-size:clamp(1.05rem,1.4vw,1.2rem);color:var(--b-on-soft)}
-.h-hero__actions{display:flex;flex-wrap:wrap;gap:12px}
-.h-hero__assure{margin:18px 0 0;font:500 13px/1.5 var(--b-mono);letter-spacing:.02em;color:var(--b-on-soft)}
-.h-hero__proof{display:flex;flex-wrap:wrap;gap:12px 36px;list-style:none;margin:36px 0 0;padding:20px 0 0;border-top:1px solid var(--b-on-line);font:400 13px/1.3 var(--b-mono);letter-spacing:.04em;color:var(--b-on-soft)}
-.h-hero__proof strong{display:block;font:700 clamp(1.4rem,2.2vw,1.85rem)/1.1 var(--b-head);letter-spacing:-.03em;color:var(--b-on);margin-bottom:4px}
-@media (max-width:1080px){.h-hero__inner{grid-template-columns:minmax(0,1fr);gap:56px}.h-hero__stage{min-height:0}}
-@media (max-width:400px){.h-hero__actions .b-btn{padding-inline:14px;font-size:15.5px}}
-@media (max-width:560px){.h-hero__stage{padding-block:calc(var(--b-header) + 24px) 56px}.h-hero__title{margin-bottom:18px}.h-hero__lede{margin-bottom:26px}.h-hero__actions .b-btn{width:100%}.h-hero__proof{gap:14px 26px}}
+/* 1. Hero ------------------------------------------------------------------------------------ */
+.h-hero{position:relative;background:var(--b-foam);color:var(--b-ink)}
+.h-stage{position:relative;overflow:clip}
+.h-intro{padding-block:calc(var(--b-header) + clamp(28px,5svh,64px)) clamp(48px,7svh,88px)}
+.h-title{max-width:8.6em;margin:0;font-size:clamp(2.9rem,12.6vw,8rem);line-height:.88;letter-spacing:-.055em;text-wrap:wrap;color:var(--b-lagoon)}
+/* The full stop is the dot. It keeps its text for screen readers and copy-paste. */
+.h-stop{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:var(--b-signal);color:transparent;overflow:hidden;line-height:.2em;letter-spacing:0;vertical-align:baseline}
+.h-intro__side{max-width:33rem;margin-top:clamp(24px,4svh,44px)}
+.h-lede{margin:0 0 26px;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.5}
+.h-actions{display:flex;flex-wrap:wrap;gap:12px}
+.h-assure{margin:18px 0 0;font-size:.95rem;font-weight:500}
+@media (max-width:560px){.h-actions .b-btn{width:100%}}
 
-/* Large screens with motion: the hero is a few screens tall and the stage sticks inside it while
-   the scroll builds the system step by step (home.js). Sticky, not a scripted pin, so nothing
-   below moves when the script arrives. Weak phones (js-lite) keep the plain one-screen hero. */
-@media (min-width:1081px){
- .js-motion:not(.js-lite) .h-hero{height:320vh;height:320svh}
- .js-motion:not(.js-lite) .h-hero__stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;padding-block:calc(var(--b-header) + 24px) 40px}
- .js-motion:not(.js-lite) .h-hero__title{font-size:clamp(2.7rem,min(5.6vw,9.6svh),5.4rem)}
-}
-@media (min-width:1081px) and (max-height:860px){.js-motion:not(.js-lite) .h-sys{zoom:.86}.js-motion:not(.js-lite) .h-hero__proof{display:none}}
-@media (min-width:1081px) and (max-height:720px){.js-motion:not(.js-lite) .h-sys{zoom:.76}}
+/* The four stops. Base: colour slabs, one after another. */
+.h-flow{margin:0}
+.h-scenes{list-style:none;margin:0;padding:0}
+.h-scene{--g:var(--b-foam);--w:color-mix(in srgb,var(--g) 86%,var(--b-lagoon));--t:var(--b-lagoon);position:relative;display:flex;flex-direction:column;gap:clamp(20px,4svh,36px);min-height:min(660px,100svh);padding:clamp(92px,13svh,120px) 20px 0;overflow:clip;isolation:isolate;background:var(--g);color:var(--t);container-type:inline-size}
+.h-scene p{margin:0}
+.h-scene--crm{--g:var(--b-lagoon);--w:color-mix(in srgb,var(--g) 86%,var(--b-foam));--t:var(--b-paper)}
+.h-scene--auto{--g:var(--b-paper);--w:color-mix(in srgb,var(--g) 91%,var(--b-lagoon))}
+.h-scene--ai{--g:var(--b-current);--w:color-mix(in srgb,var(--g) 84%,var(--b-lagoon));--t:var(--b-paper)}
+.h-say{order:1;max-width:11em;font:700 clamp(2rem,10.4cqi,3.6rem)/.96 var(--b-head);letter-spacing:-.04em;text-wrap:balance}
+.h-scene>.h-ui,.h-msgs{order:2;position:relative;z-index:1}
+.h-word::before{content:attr(data-word)}
+.h-word{order:3;margin-inline:-20px!important;font:700 33cqi/.76 var(--b-head);letter-spacing:-.06em;white-space:nowrap;color:var(--w);transform:translateY(.06em)}
+.h-scene--crm .h-word{font-size:55cqi}
+.h-scene--auto .h-word{font-size:23.5cqi}
+.h-scene--ai .h-word{font-size:92cqi}
+.h-scene>.h-ui,.h-scene>.h-msgs{margin-block:auto}
+.h-ui{border-radius:1.1em;background:var(--b-white);color:var(--b-ink);font-size:15px;line-height:1.35}
+.h-ui small{display:block;color:var(--b-mist);font-size:.82em}
+.h-press{position:relative;display:grid;place-items:center;height:3em;padding:0 1.5em;border-radius:99px;overflow:clip;isolation:isolate;background:var(--b-lagoon);color:var(--b-paper);font-weight:600}
+.h-press::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--b-signal);clip-path:circle(calc(var(--p,1)*110%) at 50% 50%)}
+.h-press span{grid-area:1/1}
+.h-press__a{opacity:0}
+.h-press__b{color:var(--b-ink)}
 
-/* The system: four steps on a rail, each a small piece of the real thing */
-.h-sys{position:relative;margin:0;padding-left:52px;max-width:560px;justify-self:end;width:100%}
-@media (max-width:1080px){.h-sys{justify-self:start}}
-.h-sys__rail{position:absolute;left:17px;top:14px;bottom:30px;width:2px;border-radius:2px;background:var(--b-on-line)}
-.h-sys__rail span{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--b-foam),var(--b-current));transform-origin:50% 0}
-.h-sys__list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.h-node{position:relative}
-.h-node:nth-child(even){margin-left:28px}
-.h-node__tag{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:500 11.5px/1 var(--b-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--b-foam)}
-.h-node__tag i{position:absolute;left:-52px;top:-6px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--b-foam);background:var(--b-hero);font:600 11.5px/1 var(--b-mono);font-style:normal;letter-spacing:0;color:var(--b-foam);transition:background .4s,color .4s}
-.h-node:nth-child(even) .h-node__tag i{left:-80px}
-.h-node.is-on .h-node__tag i,:root:not(.js-motion) .h-node__tag i{background:var(--b-foam);color:var(--b-lagoon)}
-.h-card{border-radius:16px;background:var(--b-white);color:var(--b-ink);box-shadow:0 30px 60px -32px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);font-size:13px;line-height:1.35;overflow:hidden}
-.h-card p{margin:0}
-.h-card small{color:var(--b-mist)}
-/* 01 Website: the enquiry form */
-.h-web__bar{display:flex;align-items:center;gap:5px;padding:9px 12px;border-bottom:1px solid var(--b-rule);background:var(--b-paper)}
-.h-web__bar b{width:7px;height:7px;border-radius:50%;background:var(--b-rule)}
-.h-web__bar span{margin-left:8px;font:400 11px/1 var(--b-mono);color:var(--b-mist)}
-.h-web__form{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
-.h-field{display:grid;gap:3px;padding:7px 10px;border:1px solid var(--b-rule);border-radius:9px}
-.h-field small{font:400 10.5px/1.2 var(--b-mono);letter-spacing:.04em}
-.h-field span{font-weight:600}
-.h-field--wide{grid-column:1/-1}
-.h-web__send{grid-column:1/-1;display:grid;place-items:center;height:36px;border-radius:999px;background:var(--b-lagoon);color:var(--b-paper);font-weight:600}
-.h-web__send span{grid-area:1/1}
-.h-web__send-b{opacity:0}
-:root:not(.js-motion) .h-web__send-a{opacity:0}
-:root:not(.js-motion) .h-web__send-b{opacity:1}
-/* 02 CRM: the lead record and its stage */
-.h-crm__head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px}
-.h-crm__head div{flex:1;min-width:0}
-.h-crm__head b{display:block;font:700 15px/1.2 var(--b-head);letter-spacing:-.01em}
-.h-crm__head small{display:block;font-size:11.5px}
-.h-crm__head em{align-self:flex-start;padding:4px 9px;border-radius:999px;background:var(--b-paper);font:500 10.5px/1.2 var(--b-mono);font-style:normal;color:var(--b-lagoon);white-space:nowrap}
-.h-crm__av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--b-foam);color:var(--b-lagoon);font:700 12px/1 var(--b-head)}
-.h-crm__stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;margin:0;padding:0 12px 12px}
-.h-crm__stages li{padding:6px 0;border-radius:7px;background:var(--b-paper);text-align:center;font:500 10.5px/1 var(--b-mono);color:var(--b-mist);transition:background .4s,color .4s}
+.h-web__bar{display:flex;align-items:center;gap:.4em;padding:.85em 1.1em;border-bottom:1px solid var(--b-rule)}
+.h-web__bar i{width:.6em;height:.6em;border-radius:50%;background:var(--b-rule)}
+.h-web__bar span{margin-left:.6em;color:var(--b-mist);font-size:.82em}
+.h-web__form{display:grid;grid-template-columns:1fr 1fr;gap:.8em;padding:1.2em}
+.h-field{display:grid;gap:.15em;padding:.65em .9em;border-radius:.7em;background:var(--b-paper);font-weight:600}
+.h-field small{font-weight:400}
+.h-field--wide,.h-web__send{grid-column:1/-1}
+
+.h-crm{padding:1.3em}
+.h-crm__head{display:flex;align-items:center;gap:.9em}
+.h-crm__head p{flex:1;min-width:0}
+.h-crm__head b{display:block;font:700 1.35em/1.15 var(--b-head);letter-spacing:-.02em}
+.h-crm__head em{align-self:flex-start;padding:.35em .8em;border-radius:99px;background:var(--b-foam);font-style:normal;font-weight:600;font-size:.82em;white-space:nowrap}
+.h-crm__av{flex:none;display:grid;place-items:center;width:3em;height:3em;border-radius:50%;background:var(--b-lagoon);color:var(--b-paper);font-weight:700}
+.h-crm__need{margin:1em 0!important;padding:.8em 1em;border-radius:.7em;background:var(--b-paper)}
+.h-crm__stages{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;list-style:none;margin:0;padding:0}
+.h-crm__stages li{padding:.85em 0;border-radius:.6em;background:var(--b-paper);text-align:center;font-weight:600;font-size:.84em;color:var(--b-mist)}
 .h-crm__stages li.is-on{background:var(--b-current);color:var(--b-white)}
-/* 03 Automation: what went out, with nobody typing */
-.h-node--auto .h-card{display:grid;padding:4px 12px}
-.h-auto__row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--b-rule)}
-.h-auto__row:last-child{border-bottom:0}
-.h-auto__row>span:last-child{font-size:12px;color:color-mix(in srgb,var(--b-ink) 75%,transparent)}
-.h-auto__row b{display:block;font-size:12.5px;color:var(--b-ink)}
-.h-ico{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px}
-.h-ico svg{width:17px;height:17px}
-.h-ico--wa{background:var(--b-wa)}
-.h-ico--wa svg{fill:var(--b-white)}
-.h-ico--mail,.h-ico--time{background:var(--b-lagoon)}
-.h-ico--mail svg,.h-ico--time svg{fill:none;stroke:var(--b-paper);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* 04 AI: a summary and a drafted reply, waiting for a person */
-.h-node--ai .h-card{padding:12px;background:linear-gradient(160deg,var(--b-white) 55%,color-mix(in srgb,var(--b-foam) 28%,var(--b-white)))}
-.h-ai__label{display:flex;align-items:center;gap:7px;font:500 10.5px/1 var(--b-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--b-current)}
-.h-ai__label span{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--b-lagoon);color:var(--b-foam);letter-spacing:0}
-.h-ai__text{margin:8px 0 10px!important;font-size:13px;line-height:1.45}
-.h-ai__btns{display:flex;gap:6px}
-.h-ai__btns span{padding:7px 12px;border-radius:999px;border:1px solid var(--b-rule);font-weight:600;font-size:12px}
-.h-ai__btns .is-primary{border-color:var(--b-lagoon);background:var(--b-lagoon);color:var(--b-paper)}
-@media (max-width:560px){.h-sys{padding-left:46px}.h-node:nth-child(even){margin-left:0}.h-node:nth-child(even) .h-node__tag i{left:-46px}.h-node__tag i{left:-46px;width:32px;height:32px}.h-sys__rail{left:15px}.h-crm__head em{display:none}}
+@container (max-width:420px){.h-crm__head em{display:none}}
 
-/* 2. Clients: a marquee that speeds up with the scroll. Without JS it is a plain wrapped list. */
-.h-clients{padding-block:56px;border-bottom:1px solid var(--b-line);overflow:hidden}
-.h-clients .b-eyebrow{color:var(--b-muted)}
-.h-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.h-marquee__track{display:flex;flex-wrap:wrap;gap:12px 56px;list-style:none;margin:0;padding:0 max(20px,calc((100vw - var(--b-wrap))/2))}
-.h-marquee.is-running .h-marquee__track{flex-wrap:nowrap;width:max-content;padding:0}
-.h-marquee__track li{display:flex;align-items:center;gap:56px;white-space:nowrap;font:600 clamp(1.4rem,3vw,2.4rem)/1.2 var(--b-head);letter-spacing:-.03em;color:color-mix(in srgb,var(--b-fg) 72%,transparent);transition:color .3s}
-.h-marquee__track li:hover{color:var(--b-fg)}
-.h-marquee.is-running .h-marquee__track li::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--b-current)}
+.h-msgs{display:grid;gap:.7rem}
+.h-msg{display:block;position:relative;padding:1em 1.2em 1em 3.4em;background:var(--b-lagoon);color:var(--b-paper)}
+.h-msg b{display:block;font:700 1.15em/1.25 var(--b-head);letter-spacing:-.01em}
+.h-msg::before{content:"";position:absolute;left:1.15em;top:1.3em;width:1.1em;height:1.1em;border-radius:50%;background:var(--b-signal);scale:var(--on,1)}
+.h-msg--mail{background:var(--b-current)}
+.h-msg--time{background:var(--b-foam);color:var(--b-ink)}
 
-/* 3. The problem: the paragraph lights up word by word as it scrolls through */
-.h-problem{padding-block:clamp(96px,14vw,180px)}
-.h-problem__title{max-width:18ch;margin-bottom:48px}
-.h-problem__text{max-width:30ch;font:600 clamp(1.6rem,3.6vw,3rem)/1.18 var(--b-head);letter-spacing:-.025em;color:var(--b-fg)}
-@media (min-width:900px){.h-problem__text{max-width:none;padding-left:20%}}
+.h-ai{padding:1.4em}
+.h-ai__label{font-weight:600;color:var(--b-current)}
+.h-ai__text{margin:.5em 0 1.1em!important;font:600 1.3em/1.32 var(--b-head);letter-spacing:-.015em}
+.h-ai__btns{display:flex;align-items:center;gap:1.2em}
+.h-ai__edit{font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.h-dot{display:none}
 
-/* 4. What we build: a grid without JS, a pinned horizontal run with it */
-.h-build{background:var(--b-hero);color:var(--b-on);padding-block:120px}
-.h-build__head{margin-bottom:56px}
-.h-build__head .b-eyebrow{color:var(--b-foam)}
-.h-build__head h2{max-width:16ch;font-size:clamp(2.2rem,5vw,4.4rem);letter-spacing:-.04em}
-.h-build__track{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;list-style:none;margin:0 auto;padding:0 max(20px,calc((100vw - var(--b-wrap))/2))}
-.h-build.is-horizontal{padding-block:0}
-.h-build.is-horizontal .h-build__pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--b-header) + 24px) 48px}
-.h-build.is-horizontal .h-build__pin>.b-wrap{width:100%}
-.h-build.is-horizontal .h-build__viewport{overflow:hidden}
-.h-build.is-horizontal .h-build__track{display:flex;width:max-content;gap:24px}
-.h-build.is-horizontal .h-panel{width:clamp(320px,31vw,440px)}
-.h-panel__card{position:relative;display:flex;flex-direction:column;height:100%;min-height:440px;padding:32px;border:1px solid var(--b-on-line);border-radius:24px;background:color-mix(in srgb,var(--b-paper) 3%,transparent);color:var(--b-on);text-decoration:none;overflow:hidden;transition:border-color .4s,background .4s}
-.h-panel__card:hover{border-color:color-mix(in srgb,var(--b-foam) 60%,transparent);background:color-mix(in srgb,var(--b-paper) 6%,transparent)}
-.h-panel__num{font:500 13px/1 var(--b-mono);letter-spacing:.1em;color:var(--b-foam);margin-bottom:auto}
-.h-panel__orb{position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--b-foam) 45%,transparent),transparent 65%);opacity:.5;transition:scale .9s var(--b-ease-out),opacity .6s}
-.h-panel__card:hover .h-panel__orb{scale:1.35;opacity:.8}
-.h-panel__title{font-size:clamp(1.6rem,2.4vw,2.2rem);letter-spacing:-.03em;margin:120px 0 14px;max-width:12ch}
-.h-panel__text{color:var(--b-on-soft);font-size:16px}
-.h-panel__meta{font:400 12.5px/1.3 var(--b-mono);color:var(--b-foam);margin-bottom:22px}
-.h-panel__go{font-weight:600;font-size:15px;display:inline-flex;gap:8px}
-.h-panel__go span{transition:transform .4s var(--b-ease-out)}
-.h-panel__card:hover .h-panel__go span{transform:translateX(6px)}
-.h-build__bar{height:2px;margin-top:40px;background:var(--b-on-line);border-radius:2px;overflow:hidden;display:none}
-.h-build.is-horizontal .h-build__bar{display:block}
+/* Large screens without the film (no JavaScript, reduced motion, weak machines): a two by two board */
+@media (min-width:1081px){
+ .h-scenes{display:grid;grid-template-columns:1fr 1fr}
+ .h-scene{padding:56px 56px 0;min-height:680px}
+ .h-say{font-size:3.4rem}
+ .h-word{margin-inline:-56px!important}
+ .h-scene--web{--g:var(--b-white)}
+}
+
+/* Phones and tablets: each slab holds while the next one slides over it */
+@media (max-width:1080px) and (min-height:620px){.js-motion .h-scene{position:sticky;top:0;height:100svh}}
+
+/* The film: one sticky stage. Each stop is a full-screen layer the dot opens like an iris. */
+@media (min-width:1081px){
+ /* --u is 1vw until the page stops growing, so the picture keeps its proportions on very wide screens */
+ .js-motion:not(.js-lite) .h-hero{--u:min(1vw,17.6px);height:460vh;height:460svh}
+ .js-motion:not(.js-lite) .h-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;background:var(--b-foam)}
+ .js-motion:not(.js-lite) .h-intro{position:absolute;inset:0;z-index:3;padding-block:calc(var(--b-header) + 3.4svh) 0;pointer-events:none}
+ .js-motion:not(.js-lite) .h-intro a{pointer-events:auto}
+ .js-motion:not(.js-lite) .h-title{max-width:8.8em;font-size:min(10.4*var(--u),21svh)}
+ .js-motion:not(.js-lite) .h-intro__side{max-width:min(31*var(--u),30rem);margin-top:3.6svh}
+ .js-motion:not(.js-lite) .h-flow,.js-motion:not(.js-lite) .h-scenes{position:absolute;inset:0;display:block}
+ .js-motion:not(.js-lite) .h-scene{--g:var(--b-foam);position:absolute;inset:0;display:block;min-height:0;padding:0}
+ .js-motion:not(.js-lite) .h-scene--crm{--g:var(--b-lagoon)}
+ .js-motion:not(.js-lite) .h-scene--auto{--g:var(--b-paper)}
+ .js-motion:not(.js-lite) .h-scene--ai{--g:var(--b-current)}
+ .js-motion:not(.js-lite) .h-scene:not(.h-scene--web){clip-path:circle(0 at 50% 50%);visibility:hidden}
+ .js-motion:not(.js-lite) .h-word{position:absolute;left:0;bottom:0;margin:0!important;font-size:min(30cqi,58svh)}
+ .js-motion:not(.js-lite) .h-scene--crm .h-word{font-size:min(46cqi,86svh)}
+ .js-motion:not(.js-lite) .h-scene--auto .h-word{font-size:21.4cqi}
+ .js-motion:not(.js-lite) .h-scene--ai .h-word{font-size:min(80cqi,112svh)}
+ .js-motion:not(.js-lite) .h-say{position:absolute;z-index:1;left:var(--b-gut);top:calc(var(--b-header) + 6svh);max-width:6.4em;font-size:min(5.6*var(--u),10.6svh);line-height:.92;letter-spacing:-.05em}
+ .js-motion:not(.js-lite) .h-ui{font-size:min(1.32*var(--u),2.5svh)}
+ .js-motion:not(.js-lite) .h-web{position:absolute;right:calc(var(--b-gut) + 2*var(--u));top:50%;width:min(46*var(--u),88svh);translate:0 -50%}
+ .js-motion:not(.js-lite) .h-crm{position:absolute;left:calc(var(--b-gut) + 1*var(--u));top:52%;width:min(47*var(--u),90svh);translate:0 -50%;font-size:min(1.5*var(--u),2.8svh)}
+ .js-motion:not(.js-lite) .h-scene--crm .h-say{left:auto;right:var(--b-gut);width:6em}
+ .js-motion:not(.js-lite) .h-msgs{position:absolute;right:var(--b-gut);top:50%;width:min(50*var(--u),96svh);translate:0 -42%;gap:2.2svh}
+ .js-motion:not(.js-lite) .h-msg{width:78%}
+ .js-motion:not(.js-lite) .h-msg--mail{margin-left:11%}
+ .js-motion:not(.js-lite) .h-msg--time{margin-left:22%}
+ .js-motion:not(.js-lite) .h-ai{position:absolute;right:calc(var(--b-gut) + 1*var(--u));top:54%;width:min(48*var(--u),92svh);translate:0 -50%;font-size:min(1.5*var(--u),2.8svh)}
+ .js-motion:not(.js-lite) .h-dot{display:block;position:absolute;left:0;top:0;z-index:4;width:20px;height:20px;border-radius:50%;background:var(--b-signal);visibility:hidden}
+}
+
+/* 2. Clients --------------------------------------------------------------------------------- */
+.h-clients{padding-block:clamp(48px,6vw,84px);overflow:hidden}
+.h-clients__label{margin-bottom:22px;font-weight:600}
+.h-marquee__track{display:flex;flex-wrap:wrap;gap:12px 48px;list-style:none;margin:0;padding:0 var(--b-gut)}
+.h-marquee.is-running .h-marquee__track{flex-wrap:nowrap;gap:0;width:max-content;padding:0}
+.h-marquee__track li{white-space:nowrap;font:700 clamp(1.8rem,5vw,4.6rem)/1.1 var(--b-head);letter-spacing:-.045em;color:var(--b-strong)}
+.h-marquee.is-running .h-marquee__track li{display:flex;align-items:center;padding-right:.45em}
+.h-marquee.is-running .h-marquee__track li::after{content:"";width:.2em;height:.2em;margin:.3em 0 0 .45em;border-radius:50%;background:var(--b-current)}
+
+/* 3. Work: four projects in their own colours. Each holds while the next slides over it. */
+.h-work__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-block:clamp(40px,6vw,96px) clamp(28px,4vw,56px)}
+.h-work__head h2,.h-problem__title,.h-build__head h2,.h-process__head h2,.h-products h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
+.h-work__head h2{max-width:8em}
+.h-job{position:relative;background:var(--c-bg);color:var(--b-paper);border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;overflow:clip}
+.h-job+.h-job{margin-top:calc(clamp(24px,3vw,44px)*-1)}
+.h-job__in{display:grid;gap:36px;padding-block:44px 64px}
+.h-job__copy{position:relative;z-index:1}
+.h-job__field{margin:0 0 14px;font-weight:500}
+.h-job__name{margin:0 0 .32em;font-size:clamp(3rem,15vw,8.6rem);line-height:.86;letter-spacing:-.055em;color:var(--c-on)}
+.h-job__lede{max-width:34em;margin:0 0 26px}
+.h-job__go{border-color:currentColor;color:var(--b-paper)}
+.h-job__go::before{background:var(--b-paper)}
+.h-job__go:hover{color:var(--c-bg)}
+.h-job__screens{position:relative;padding-bottom:12%}
+.h-job__desk,.h-job__phone{position:relative;overflow:hidden;background:#111}
+.h-job__desk{border-radius:12px}
+.h-job__desk img,.h-job__desk video,.h-job__phone img,.h-job__phone video{display:block;width:100%;height:auto}
+.h-job__desk video,.h-job__phone video{position:absolute;left:0;bottom:0;object-fit:cover}
+.h-job__phone video{height:100%}
+.h-job__bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--b-white);color:var(--b-mist);font-size:12px}
+.h-job__bar i{width:8px;height:8px;border-radius:50%;background:var(--b-rule)}
+.h-job__bar b{margin-left:8px;font-weight:500}
+.h-job__phone{position:absolute;right:4%;bottom:0;width:26%;aspect-ratio:390/844;border-radius:22px;outline:7px solid var(--c-bg)}
+@media (min-width:1081px){
+ .h-job{min-height:min(1100px,100svh)}
+ .h-job__in{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:4vw;min-height:inherit;padding-block:64px}
+ .h-job__name{font-size:min(8.2vw,17svh,9.4rem)}
+ .h-job__screens{margin-right:calc(var(--b-gut)*-1 - 5vw);padding-bottom:0}
+ .h-job__phone{right:17%;bottom:-11%;width:19%}
+}
+@media (min-height:620px){.js-motion .h-job{position:sticky;top:0}}
+@media (min-height:620px) and (max-width:1080px){.js-motion .h-job{min-height:100svh}}
+
+/* 4. The problem: loose scraps the scroll tidies into one list ------------------------------- */
+.h-problem{position:relative;z-index:1;background:var(--b-bg);padding-block:clamp(96px,12vw,190px)}
+.h-problem__in{display:grid;gap:clamp(40px,6vw,96px)}
+.h-problem__title{max-width:10.5em}
+.h-problem__text{margin:0;font:600 clamp(1.35rem,2.5vw,2.3rem)/1.24 var(--b-head);letter-spacing:-.025em}
+.h-scraps{display:grid;gap:8px;align-content:start;padding:10px;border-radius:26px;background:var(--b-lagoon)}
+.h-scrap{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0;padding:1em 1.2em;border-radius:18px;background:var(--b-white);color:var(--b-ink);font-size:clamp(14px,1.2vw,18px);line-height:1.25}
+.h-scrap b{font:700 1.15em/1.15 var(--b-head);letter-spacing:-.015em}
+.h-scrap span{text-align:right}
+.h-scrap--chat{background:var(--b-foam)}
+.h-scrap--mail{background:var(--b-hero-soft)}
+.h-scrap--book{background:var(--b-current);color:var(--b-white)}
+@media (min-width:1000px){
+ .h-problem__in{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+ .h-problem__title{grid-column:1/-1}
+ .h-problem__text{grid-area:2/1}
+ .h-scraps{grid-area:2/2}
+}
+
+/* 5. What we build: six banks in a row. A grid without JS, a pinned sideways run with it. ---- */
+.h-build{position:relative;z-index:1;background:var(--b-hero);color:var(--b-on);padding-block:clamp(80px,10vw,140px)}
+.h-build__head{margin-bottom:clamp(28px,4vw,48px)}
+.h-build__head h2{max-width:11em}
+.h-build__track{display:grid;gap:14px;list-style:none;margin:0;padding:0 var(--b-gut)}
+.h-bank{--b-line-on:color-mix(in srgb,var(--b-paper) 18%,transparent);--b-on-field:var(--b-white)}
+.h-bank__in{display:grid;height:100%;padding:26px 26px 0;border-radius:28px;background:var(--f);color:var(--k);text-decoration:none;overflow:hidden}
+.h-bank--1{--f:var(--b-foam);--k:var(--b-ink)}
+.h-bank--2{--f:var(--b-paper);--k:var(--b-ink)}
+.h-bank--3{--f:var(--b-current);--k:var(--b-paper)}
+.h-bank--4{--f:#CFE0DB;--k:var(--b-ink)}
+.h-bank--5{--f:var(--b-paper);--k:var(--b-ink)}
+.h-bank--6{--f:var(--b-foam);--k:var(--b-ink)}
+.h-bank__title{margin:0 0 .4em;font-size:clamp(1.8rem,3.6vw,3.4rem);line-height:.94;letter-spacing:-.045em}
+.h-bank__text{max-width:30em;margin:0 0 .8em}
+.h-bank__meta{margin:0;font-weight:600}
+.h-bank__art{align-self:end;justify-self:center;width:min(100%,340px)}
+.a{display:block;width:100%;height:auto;overflow:visible}
+.a text{font-family:var(--b-head);font-weight:600}
+.a text:not([fill]){fill:var(--b-ink)}
+.h-build__bar{display:none;height:4px;margin-top:clamp(20px,3svh,36px);border-radius:4px;background:color-mix(in srgb,var(--b-paper) 16%,transparent);overflow:hidden}
 .h-build__bar span{display:block;height:100%;background:var(--b-foam);transform-origin:left;transform:scaleX(0)}
-@media (max-width:700px){.h-panel__card{min-height:0}.h-panel__title{margin-top:48px}}
+@media (min-width:760px){
+ .h-build__track{grid-template-columns:1fr 1fr;gap:20px}
+}
+.h-build.is-horizontal{padding-block:0}
+.h-build.is-horizontal .h-build__pin{height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-block:calc(var(--b-header) + 8px) 24px}
+.h-build.is-horizontal .h-build__pin>.b-wrap{width:100%}
+.h-build.is-horizontal .h-build__head h2{max-width:none;font-size:min(5.4vw,9.4svh)}
+.h-build.is-horizontal .h-build__viewport{overflow:hidden}
+.h-build.is-horizontal .h-build__track{display:flex;width:max-content;gap:18px}
+.h-build.is-horizontal .h-bank{--h:min(60svh,42vw);width:calc(var(--h)*1.72);height:var(--h)}
+/* The two rounded ends in the logo, laid in a line */
+.h-build.is-horizontal .h-bank__in{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 2%;padding:0 0 0 calc(var(--h)*.075);border-radius:28px calc(var(--h)/2) calc(var(--h)/2) 28px}
+.h-build.is-horizontal .h-bank__copy{align-self:stretch;display:flex;flex-direction:column;padding-block:calc(var(--h)*.075)}
+.h-build.is-horizontal .h-bank__title{font-size:calc(var(--h)*.112)}
+.h-build.is-horizontal .h-bank__text{margin-top:auto;font-size:clamp(15px,calc(var(--h)*.036),19px);line-height:1.45}
+.h-build.is-horizontal .h-bank__meta{font-size:clamp(14px,calc(var(--h)*.033),17px)}
+.h-build.is-horizontal .h-bank__art{align-self:center;width:calc(var(--h)*.7);margin-right:calc(var(--h)*.15)}
+.h-build.is-horizontal .h-build__bar{display:block}
 
-/* 5. Numbers */
-.h-numbers{padding-block:96px;border-bottom:1px solid var(--b-line)}
-.h-numbers__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-@media (max-width:900px){.h-numbers__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.h-stat{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:4px;padding-top:20px}
-.h-stat__rule{position:absolute;left:0;right:0;top:0;height:2px;background:var(--b-strong);transform-origin:left}
-.h-stat__num{font:700 clamp(3.2rem,6.4vw,5.4rem)/1 var(--b-head);letter-spacing:-.05em;color:var(--b-strong);font-variant-numeric:tabular-nums}
-.h-stat__plus{font:700 clamp(2rem,4vw,3rem)/1 var(--b-head);color:var(--b-current)}
-.h-stat__label{grid-column:1/-1;font:500 12.5px/1.45 var(--b-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--b-muted);margin-top:12px}
+/* 6. Numbers --------------------------------------------------------------------------------- */
+.h-numbers{position:relative;z-index:1;background:var(--b-foam);color:var(--b-lagoon);padding-block:clamp(64px,8vw,130px)}
+.h-numbers__grid{display:grid;gap:clamp(28px,5vw,72px)}
+.h-stat{display:grid;margin:0}
+.h-stat__num{font:700 clamp(4.6rem,22vw,9rem)/.8 var(--b-head);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.h-stat__label{margin-top:1.4em;max-width:20em;font-weight:600;line-height:1.35}
+.h-stat--big .h-stat__num{font-size:clamp(9rem,50vw,30rem);letter-spacing:-.075em;margin-left:-.05em}
+.h-numbers__rest{display:grid;gap:28px}
+.h-numbers__rest .h-stat{grid-template-columns:minmax(1.7em,auto) 1fr;align-items:end;gap:20px;padding-top:24px;border-top:3px solid var(--b-lagoon)}
+.h-numbers__rest .h-stat__label{margin:0}
+@media (min-width:1000px){
+ .h-numbers__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+ .h-stat--big .h-stat__num{font-size:min(36vw,34rem)}
+ .h-numbers__rest .h-stat__num{font-size:clamp(5rem,9.4vw,9.4rem)}
+}
+/* A digit that rolls: a strip of figures behind a one-figure window (built by home.js) */
+.h-roll{display:inline-block;height:.8em;overflow:clip;overflow-clip-margin:.08em;vertical-align:top}
+.h-roll>span{display:block}
+.h-roll i{display:block;height:1em;line-height:.8;font-style:normal}
 
-/* 6. Process: the rail fills as you read down the steps */
-.h-process{padding-block:clamp(96px,12vw,160px)}
-.h-process__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
-.h-process__head h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.04em}
-.h-process__head p{color:var(--b-muted);max-width:40ch;margin-bottom:28px}
-@media (min-width:901px){.h-process__head{position:sticky;top:calc(var(--b-header) + 40px);align-self:start}}
-@media (max-width:900px){.h-process__grid{grid-template-columns:minmax(0,1fr);gap:40px}}
-.h-steps{position:relative;padding-left:64px}
-.h-steps__rail{position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:var(--b-line)}
-.h-steps__rail span{position:absolute;inset:0;background:var(--b-strong);transform-origin:top}
+/* 7. Process: the dot runs down the rail as you read ----------------------------------------- */
+.h-process{padding-block:clamp(96px,12vw,190px)}
+.h-process__grid{display:grid;gap:clamp(48px,6vw,96px)}
+.h-process__head p{max-width:32em;margin:26px 0 28px}
+.h-steps{position:relative;padding-left:44px}
+.h-steps__rail{position:absolute;left:9px;top:14px;bottom:14px;width:4px;border-radius:4px;background:var(--b-line)}
+.h-steps__fill{position:absolute;inset:0;border-radius:inherit;background:var(--b-current);transform-origin:top}
+.h-steps__dot{position:absolute;left:-9px;bottom:-11px;width:22px;height:22px;border-radius:50%;background:var(--b-signal)}
 .h-steps__list{list-style:none;margin:0;padding:0}
-.h-step{position:relative;padding-bottom:56px}
+.h-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,48px);padding-bottom:clamp(44px,7vw,110px)}
 .h-step:last-child{padding-bottom:0}
-.h-step__dot{position:absolute;left:-64px;top:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--b-strong);background:var(--b-bg);font:600 14px/1 var(--b-mono);color:var(--b-strong);transition:background .4s,color .4s}
-.h-step.is-on .h-step__dot{background:var(--b-strong);color:var(--b-bg)}
-.h-step h3{font-size:clamp(1.4rem,2.2vw,1.9rem);margin:2px 0 10px}
-.h-step p{color:var(--b-muted);max-width:52ch}
+.h-step__num{width:.62em;font:700 clamp(4rem,10vw,9.5rem)/.74 var(--b-head);letter-spacing:-.06em;color:color-mix(in srgb,var(--b-strong) 22%,var(--b-bg));transition:color .5s}
+.h-step.is-on .h-step__num,:root:not(.js-motion) .h-step__num{color:var(--b-strong)}
+.h-step h3{margin:0 0 .35em;font-size:clamp(1.6rem,2.8vw,2.7rem);line-height:1;letter-spacing:-.035em}
+.h-step p{max-width:32em;margin:0}
+@media (min-width:1000px){
+ .h-process__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+ .h-process__head{position:sticky;top:calc(var(--b-header) + 48px);align-self:start}
+}
 
-/* 7. Products: a spotlight follows the cursor across each card */
-.h-products{padding-block:0 clamp(96px,12vw,160px)}
-.h-products h2{max-width:18ch;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.04em;margin-bottom:48px}
-.h-products__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media (max-width:900px){.h-products__grid{grid-template-columns:minmax(0,1fr)}}
-.h-product{position:relative;display:flex;flex-direction:column;min-height:300px;padding:32px;border:1px solid var(--b-line);border-radius:24px;background:radial-gradient(420px circle at var(--mx,-200px) var(--my,-200px),var(--b-glow),transparent 60%),var(--b-surface);color:var(--b-fg);text-decoration:none;box-shadow:var(--b-shadow);transition:translate .5s var(--b-ease-out),border-color .4s}
-a.h-product:hover{translate:0 -6px;border-color:var(--b-link)}
-.h-product h3{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:12px}
-.h-product p{color:var(--b-muted)}
-.h-product__go{margin-top:auto;font-weight:600;color:var(--b-link)}
+/* 8. Products -------------------------------------------------------------------------------- */
+.h-products{padding-block:0 clamp(96px,12vw,170px)}
+.h-products h2{max-width:9em;margin-bottom:clamp(32px,4vw,64px)}
+.h-products__grid{display:grid;gap:16px}
+.h-product{display:flex;flex-direction:column;padding:clamp(24px,3vw,44px);border-radius:clamp(24px,2.6vw,36px);background:var(--f);color:var(--k);text-decoration:none;overflow:hidden}
+.h-product--1{--f:var(--b-lagoon);--k:var(--b-paper)}
+.h-product--2{--f:var(--b-foam);--k:var(--b-ink)}
+.h-product--3{--f:var(--b-current);--k:var(--b-paper)}
+.h-product h3{margin:0 0 .4em;font-size:clamp(1.7rem,3.2vw,3.2rem);line-height:.96;letter-spacing:-.04em}
+.h-product p{max-width:30em;margin:0}
+.h-product__go{margin-top:auto;padding-top:28px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em;transition:text-underline-offset .3s var(--b-ease-out)}
+.h-product:hover .h-product__go{text-underline-offset:.6em}
+.h-talk{display:grid;gap:10px;margin-top:clamp(28px,4vw,56px);font-size:clamp(15px,1.2vw,18px);line-height:1.4}
+.h-talk p{padding:.8em 1.1em;border-radius:1.2em}
+.h-talk__in{justify-self:end;max-width:84%!important;background:var(--b-foam);color:var(--b-ink);border-bottom-right-radius:.3em!important}
+.h-talk__out{justify-self:start;max-width:84%!important;background:var(--b-white);color:var(--b-ink);border-bottom-left-radius:.3em!important}
+.h-talk__lead{justify-self:start;background:var(--b-current);color:var(--b-white)}
+.h-talk__lead b{margin-right:.6em}
+@media (min-width:1000px){
+ .h-products__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-auto-rows:minmax(290px,auto)}
+ .h-product--1{grid-row:span 2}
+}
 
-@media (prefers-reduced-motion:reduce){.h-node__tag i,.h-crm__stages li{transition:none}.h-panel__orb,.h-panel__go span,.h-product{transition:none}}
+/* Phones --------------------------------------------------------------------------------------- */
+@media (max-width:767px){
+ .h-scene .h-ui{font-size:15px}
+ .h-scene--ai .h-word{font-size:80cqi}
+ /* Colour runs to the edges; the words keep the 30px the rest of the page has */
+ .b-main .h-work.h-work.h-work,.b-main .h-clients.h-clients.h-clients{padding-inline:0}
+ .h-work .b-wrap,.h-clients .b-wrap{padding-inline:30px}
+ .h-job__in{align-content:center;padding-block:84px 56px}
+ .h-job__screens{margin-right:-34%}
+ .h-job__phone{right:26%}
+}
+@media (prefers-reduced-motion:reduce){.h-step__num,.h-product__go{transition:none}}

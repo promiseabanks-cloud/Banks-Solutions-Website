@@ -1,7 +1,7 @@
 <?php
 /**
  * Client reviews, quoted from the public Google reviews for Banks Solution Ltd. Shown on the
- * homepage and About. Plain markup, no motion, so it reads the same with JavaScript off.
+ * homepage and About. scenes.js opens each block as it arrives; it reads the same with JavaScript off.
  *
  * @package Banks
  */
@@ -20,8 +20,10 @@ $b_gbp = banks_detail( 'gbp' );
 ?>
 <section class="b-reviews" aria-labelledby="b-reviews-title">
 	<div class="b-wrap">
-		<p class="b-eyebrow">What clients say</p>
-		<h2 id="b-reviews-title">In their words.</h2>
+		<div class="b-reviews__head">
+			<h2 id="b-reviews-title" data-split>In their words.</h2>
+			<?php if ( $b_gbp ) : ?><a class="b-more" href="<?php echo esc_url( $b_gbp ); ?>" rel="noopener">Read all our Google reviews</a><?php endif; ?>
+		</div>
 		<div class="b-reviews__grid">
 			<?php foreach ( $b_reviews as $b_r ) : ?>
 				<figure class="b-review">
@@ -30,8 +32,5 @@ $b_gbp = banks_detail( 'gbp' );
 				</figure>
 			<?php endforeach; ?>
 		</div>
-		<?php if ( $b_gbp ) : ?>
-			<p class="b-reviews__more"><a href="<?php echo esc_url( $b_gbp ); ?>" rel="noopener">Read all our Google reviews</a></p>
-		<?php endif; ?>
 	</div>
 </section>

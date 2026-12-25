@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BANKS_VERSION', '0.17.2' );
+define( 'BANKS_VERSION', '1.0.0' );
 define( 'BANKS_GSAP', '3.13.0' );
 define( 'BANKS_LENIS', '1.3.4' );
 
@@ -167,7 +167,8 @@ add_filter(
 	function ( $classes ) {
 		$classes[] = 'b-site-' . banks_site();
 		if ( banks_scene() ) {
-			$classes[] = 'b-hero-dark';
+			// The homepage opens on Foam, so its header is dark on light; every other scene opens dark.
+			$classes[] = 'home' === banks_scene() ? 'b-hero-bright' : 'b-hero-dark';
 		}
 		return $classes;
 	}
