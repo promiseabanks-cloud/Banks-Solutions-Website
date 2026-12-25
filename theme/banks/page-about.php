@@ -21,7 +21,7 @@ $b_places = array(
 	array( 'Canada', -106, 56, 'start', 10, -10 ),
 	array( 'United Kingdom', -2, 54, 'start', 11, -6 ),
 	array( 'Kenya', 38, 0, 'start', 11, 5 ),
-	array( 'Australia', 134, -25, 'end', -4, 24 ),
+	array( 'Australia', 134, -25, 'end', -11, 4 ),
 );
 
 $b_numbers = array(
@@ -54,65 +54,46 @@ $b_faqs = array(
 	array( 'How is a small team able to take on big projects?', 'By diagnosing first, so the work is the right work, and by using AI in our own process for research, drafting, testing and checks, with people reviewing everything. That lets a focused team deliver at the pace of a much larger one.' ),
 );
 ?>
-<section class="ab-hero" data-dark data-hero>
-	<div class="ab-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap ab-inner">
-			<div class="ab-copy">
-				<p class="b-eyebrow ab-eyebrow">About Banks Solutions</p>
-				<h1 class="ab-title">A small team that builds like a big one<span class="s-dot">.</span></h1>
-				<p class="ab-lede">Banks Solutions is a Nigerian technology company based in Lagos and Ilorin, founded by Promise Banks. We design and build websites, web apps and custom solutions, automation and AI for businesses in any industry, and we use AI in our own work so a focused team can deliver at the pace of a much larger one.</p>
-				<div class="ab-actions">
-					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>
-					<a class="b-btn b-btn--line b-btn--lg" href="<?php echo esc_url( banks_route( '/work/', '/' ) ); ?>">See the work</a>
-				</div>
+<section class="ab-hero p-hero f-lagoon" data-dark data-hero>
+	<div class="b-wrap">
+		<h1 class="p-title ab-title">A small team that builds like a big one<span class="s-dot">.</span></h1>
+		<div class="ab-hero__row">
+			<p class="p-lede">Banks Solutions is a Nigerian technology company based in Lagos and Ilorin, founded by Promise Banks. We design and build websites, web apps and custom solutions, automation and AI for businesses in any industry, and we use AI in our own work so a focused team can deliver at the pace of a much larger one.</p>
+			<div class="p-actions">
+				<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>
+				<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( banks_route( '/work/', '/' ) ); ?>">See the work</a>
 			</div>
-			<figure class="ab-map">
-				<svg class="ab-map__svg" viewBox="185 70 720 280" role="img" aria-labelledby="ab-map-t">
-					<title id="ab-map-t">Banks Solutions works from Lagos and Ilorin with clients in the United States, Canada, the United Kingdom, Kenya and Australia.</title>
-					<defs>
-						<pattern id="ab-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1"></circle></pattern>
-						<radialGradient id="ab-fade" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
-						<mask id="ab-mask"><rect x="110" y="70" width="840" height="280" fill="url(#ab-fade)"></rect></mask>
-					</defs>
-					<g class="ab-map__grid" mask="url(#ab-mask)">
-						<rect x="110" y="70" width="840" height="280" fill="url(#ab-dots)"></rect>
-						<?php for ( $b_l = -150; $b_l <= 180; $b_l += 30 ) : ?>
-							<line x1="<?php echo esc_attr( ( $b_l + 180 ) / 360 * 1000 ); ?>" y1="70" x2="<?php echo esc_attr( ( $b_l + 180 ) / 360 * 1000 ); ?>" y2="350"></line>
-						<?php endfor; ?>
-						<?php for ( $b_l = -30; $b_l <= 60; $b_l += 30 ) : ?>
-							<line x1="110" y1="<?php echo esc_attr( ( 90 - $b_l ) / 180 * 500 ); ?>" x2="950" y2="<?php echo esc_attr( ( 90 - $b_l ) / 180 * 500 ); ?>"></line>
-						<?php endfor; ?>
-					</g>
-					<?php foreach ( $b_places as $b_p ) : ?>
-						<?php
-						list( $b_x, $b_y ) = $b_xy( $b_p[1], $b_p[2] );
-						// Bow each route upward from the line between home and the client.
-						$b_mx = ( $b_home[0] + $b_x ) / 2;
-						$b_my = ( $b_home[1] + $b_y ) / 2 - abs( $b_x - $b_home[0] ) * 0.28 - 18;
-						?>
-						<g class="ab-route">
-							<path class="ab-route__arc" d="<?php echo esc_attr( "M{$b_home[0]} {$b_home[1]} Q{$b_mx} {$b_my} {$b_x} {$b_y}" ); ?>"></path>
-							<circle class="ab-route__pin" cx="<?php echo esc_attr( $b_x ); ?>" cy="<?php echo esc_attr( $b_y ); ?>" r="4.2"></circle>
-							<text class="ab-route__label" x="<?php echo esc_attr( $b_x + $b_p[4] ); ?>" y="<?php echo esc_attr( $b_y + $b_p[5] ); ?>" text-anchor="<?php echo esc_attr( $b_p[3] ); ?>"><?php echo esc_html( $b_p[0] ); ?></text>
-						</g>
-					<?php endforeach; ?>
-					<g class="ab-home">
-						<circle class="ab-home__ring" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="12"></circle>
-						<circle class="ab-home__dot" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="5"></circle>
-						<text class="ab-home__label" x="<?php echo esc_attr( $b_home[0] ); ?>" y="<?php echo esc_attr( $b_home[1] + 26 ); ?>" text-anchor="middle">Lagos · Ilorin</text>
-					</g>
-				</svg>
-				<figcaption class="ab-map__cap"><span class="s-live"></span>Clients in 6 countries, from 2 offices in Nigeria</figcaption>
-			</figure>
 		</div>
 	</div>
+	<?php // The world, with a route from Lagos to every country we have clients in. The dot flies each one. Land: Natural Earth, public domain. ?>
+	<figure class="ab-map">
+		<svg class="ab-map__svg" viewBox="140 76 820 258" role="img" aria-labelledby="ab-map-t">
+			<title id="ab-map-t">Banks Solutions works from Lagos and Ilorin with clients in the United States, Canada, the United Kingdom, Kenya and Australia.</title>
+			<path class="ab-map__land" d="<?php echo esc_attr( trim( file_get_contents( get_template_directory() . '/assets/img/land.txt' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme's own. ?>"/>
+			<?php foreach ( $b_places as $b_p ) : ?>
+				<?php
+				list( $b_x, $b_y ) = $b_xy( $b_p[1], $b_p[2] );
+				// Bow each route upward from the line between home and the client.
+				$b_mx = ( $b_home[0] + $b_x ) / 2;
+				$b_my = ( $b_home[1] + $b_y ) / 2 - abs( $b_x - $b_home[0] ) * 0.24 - 14;
+				?>
+				<g class="ab-route">
+					<path class="ab-route__arc" pathLength="1" d="<?php echo esc_attr( "M{$b_home[0]} {$b_home[1]} Q{$b_mx} {$b_my} {$b_x} {$b_y}" ); ?>"></path>
+					<circle class="ab-route__pin" cx="<?php echo esc_attr( $b_x ); ?>" cy="<?php echo esc_attr( $b_y ); ?>" r="5"></circle>
+					<text class="ab-route__label" x="<?php echo esc_attr( $b_x + $b_p[4] ); ?>" y="<?php echo esc_attr( $b_y + $b_p[5] ); ?>" text-anchor="<?php echo esc_attr( $b_p[3] ); ?>"><?php echo esc_html( $b_p[0] ); ?></text>
+				</g>
+			<?php endforeach; ?>
+			<text class="ab-route__label ab-home__label" x="<?php echo esc_attr( $b_home[0] ); ?>" y="<?php echo esc_attr( $b_home[1] + 27 ); ?>" text-anchor="middle">Lagos and Ilorin</text>
+			<circle class="ab-home" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="8"></circle>
+			<circle class="ab-dot" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="8"></circle>
+		</svg>
+	</figure>
 </section>
 
 <section class="ab-numbers" aria-label="Banks Solutions in numbers">
 	<dl class="b-wrap ab-numbers__grid">
 		<?php foreach ( $b_numbers as $b_n ) : ?>
-			<div class="ab-num" data-reveal>
+			<div class="ab-num">
 				<dt><?php echo esc_html( $b_n[2] ); ?></dt>
 				<dd><span data-count="<?php echo esc_attr( $b_n[0] ); ?>"<?php echo $b_n[1] ? ' data-decimals="' . esc_attr( $b_n[1] ) . '"' : ''; ?>><?php echo esc_html( $b_n[0] ); ?></span><?php echo esc_html( $b_n[3] ?? '' ); ?></dd>
 			</div>
@@ -120,73 +101,64 @@ $b_faqs = array(
 	</dl>
 </section>
 
-<section class="ab-story">
-	<div class="b-wrap ab-story__grid">
-		<p class="b-eyebrow">Why we exist</p>
-		<div class="ab-story__text">
-			<p class="ab-story__big" data-scrub>Most businesses don’t need more software. They need the few things slowing them down fixed properly, by people who explain what they’re doing and stay around after launch.</p>
+<section class="p-say ab-story">
+	<div class="b-wrap">
+		<p class="p-say__text" data-scrub-words>Most businesses don’t need more software. They need the few things slowing them down fixed properly, by people who explain what they’re doing and stay around after launch.</p>
+		<div class="p-say__note">
 			<p>That is the job Banks Solutions was set up to do, for any business in any field. A hotel that needs bookings to arrive on their own. A bank that needs a site customers trust. A salon, a law firm, a fashion label or a foundation that needs to be found, and to turn visitors into customers.</p>
 			<p>We are not built around one product. We build what the business needs, whether that is a website, a web app, an automation or an AI assistant, and we price it before we start.</p>
 		</div>
 	</div>
 </section>
 
-<section class="ab-ways" data-dark>
-	<div class="b-wrap">
-		<div class="ab-head ab-head--dark">
-			<p class="b-eyebrow">How we work</p>
-			<h2 data-split>Four habits behind every project.</h2>
-		</div>
-		<ol class="ab-ways__stack">
-			<?php foreach ( $b_ways as $b_i => $b_w ) : ?>
-				<li class="ab-way" style="--i:<?php echo esc_attr( $b_i ); ?>">
-					<div class="ab-way__in">
-						<span class="ab-way__n"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
-						<h3><?php echo esc_html( $b_w[0] ); ?></h3>
-						<p><?php echo esc_html( $b_w[1] ); ?></p>
-					</div>
-				</li>
-			<?php endforeach; ?>
-		</ol>
-	</div>
+<section class="ab-ways" aria-labelledby="ab-ways-h">
+	<div class="b-wrap"><h2 class="p-h2" id="ab-ways-h" data-split>Four habits behind every project.</h2></div>
+	<?php $b_grounds = array( 'lagoon', 'foam', 'current', 'ink' ); ?>
+	<ol class="ab-ways__stack">
+		<?php foreach ( $b_ways as $b_i => $b_w ) : ?>
+			<li class="ab-way f-<?php echo esc_attr( $b_grounds[ $b_i ] ); ?>"<?php echo 'foam' === $b_grounds[ $b_i ] ? '' : ' data-dark'; ?>>
+				<div class="b-wrap ab-way__in">
+					<h3><?php echo esc_html( $b_w[0] ); ?></h3>
+					<p><?php echo esc_html( $b_w[1] ); ?></p>
+					<?php get_template_part( 'template-parts/habit', null, array( 'i' => $b_i ) ); ?>
+				</div>
+			</li>
+		<?php endforeach; ?>
+	</ol>
 </section>
 
 <section class="ab-founder">
 	<div class="b-wrap ab-founder__grid">
-		<figure class="ab-portrait" data-tilt>
+		<figure class="ab-portrait">
 			<?php if ( file_exists( get_template_directory() . '/assets/img/founder.jpg' ) ) : ?>
 				<img src="<?php echo esc_url( banks_img( 'founder.jpg' ) ); ?>" alt="Promise Banks, founder of Banks Solutions" loading="lazy" decoding="async" width="800" height="1000">
 			<?php else : ?>
-				<span class="ab-portrait__mark" aria-hidden="true"><span>PB<span class="s-dot">.</span></span></span>
+				<span class="ab-portrait__mark" aria-hidden="true">PB<i></i></span>
 			<?php endif; ?>
 		</figure>
 		<div class="ab-founder__copy">
-			<p class="b-eyebrow">The founder</p>
-			<h2 data-split>Promise Banks</h2>
+			<h2 class="p-h2" data-split>Promise Banks</h2>
 			<p class="ab-founder__role">Founder, Banks Solutions</p>
-			<p>Promise Banks founded Banks Solutions to give businesses in any field a technology partner that diagnoses first, prices honestly and builds in the open.</p>
+			<p class="ab-founder__text">Promise Banks founded Banks Solutions to give businesses in any field a technology partner that diagnoses first, prices honestly and builds in the open.</p>
 			<p class="ab-founder__links">
 				<?php if ( $b_li ) : ?>
-					<a href="<?php echo esc_url( $b_li ); ?>" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true"> ↗</span><span class="b-sr"> (opens in a new tab)</span></a>
+					<a class="b-more" href="<?php echo esc_url( $b_li ); ?>" target="_blank" rel="noopener">LinkedIn<span class="b-sr"> (opens in a new tab)</span></a>
 				<?php endif; ?>
-				<a href="mailto:<?php echo esc_attr( $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>
+				<a class="b-more" href="mailto:<?php echo esc_attr( $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>
 			</p>
 		</div>
 	</div>
 </section>
 
-<section class="ab-facts">
-	<div class="b-wrap ab-facts__grid">
-		<div class="ab-head">
-			<p class="b-eyebrow">Company facts</p>
-			<h2 data-split>The details, in one place.</h2>
-		</div>
+<section class="ab-facts f-soft">
+	<div class="b-wrap">
+		<h2 class="p-h2" data-split>The details, in one place.</h2>
 		<dl class="ab-facts__list">
 			<?php foreach ( $b_facts as $b_k => $b_v ) : ?>
-				<div class="ab-fact" data-reveal><dt><?php echo esc_html( $b_k ); ?></dt><dd><?php echo esc_html( $b_v ); ?></dd></div>
+				<div class="ab-fact"><dt><?php echo esc_html( $b_k ); ?></dt><dd><?php echo esc_html( $b_v ); ?></dd></div>
 			<?php endforeach; ?>
-			<div class="ab-fact" data-reveal><dt>Email</dt><dd><a href="mailto:<?php echo esc_attr( $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a></dd></div>
-			</dl>
+			<div class="ab-fact"><dt>Email</dt><dd><a href="mailto:<?php echo esc_attr( $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a></dd></div>
+		</dl>
 	</div>
 </section>
 
@@ -195,7 +167,6 @@ $b_faqs = array(
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>About us, answered.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -209,12 +180,11 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Let’s see what’s slowing you down<span class="s-dot">.</span></h2>
 		<p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start the brief</a>
 	</div>
 </section>
 

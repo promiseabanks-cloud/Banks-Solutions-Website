@@ -261,6 +261,7 @@ function banks_hero_tone() {
 		'solutions' => 'plain',
 		'work'      => 'dark',
 		'labs'      => 'bright',
+		'start'     => 'bright',
 		'shop'      => 'bright',
 	);
 	if ( 'industry' === $scene ) {
