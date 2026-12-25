@@ -1,7 +1,7 @@
 <?php
 /*
- * Glossary term, built as scenes: the word huge on a dark stage with its definition as a
- * statement card, then why it matters, where we use it, the terms either side of it and the
+ * Glossary term, built as scenes: the word as large as the screen with its definition as a
+ * statement under it, then why it matters, where we use it, the terms either side of it and the
  * rest of the glossary, closing call. Text lives in the old site's custom fields
  * (bs_definition, bs_why_html, bs_related_html, bs_short_label, bs_entry_num, bs_read_time).
  */
@@ -47,23 +47,19 @@ while ( have_posts() ) :
 	$b_nxt   = $b_count > 1 ? $b_all[ ( $b_at + 1 ) % $b_count ] : null;
 	?>
 	<article <?php post_class( 'tm' ); ?>>
-		<header class="tm-hero" data-dark data-hero>
-			<div class="s-glow" aria-hidden="true"></div>
-			<div class="b-wrap tm-inner">
-				<nav class="rd-crumbs" aria-label="Breadcrumb">
+		<header class="tm-hero p-hero f-foam" data-hero>
+			<div class="b-wrap">
+				<nav class="p-crumbs" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( $b_hub ); ?>">Glossary</a>
 					<span aria-hidden="true">/</span>
-					<span><?php echo esc_html( sprintf( 'No. %02d of %d', $b_at + 1, max( 1, $b_count ) ) ); ?></span>
+					<span><?php echo esc_html( sprintf( '%d of %d', $b_at + 1, max( 1, $b_count ) ) ); ?></span>
 				</nav>
-				<h1 class="tm-title"><?php echo esc_html( $b_title ); ?><span class="s-dot">.</span></h1>
+				<h1 class="tm-title"<?php echo strlen( $b_title ) > 11 ? ' data-long' : ''; ?>><?php echo esc_html( $b_title ); ?><span class="s-dot">.</span></h1>
 				<?php if ( $b_label && false === stripos( $b_title, $b_label ) ) : ?>
 					<p class="tm-label"><?php echo esc_html( $b_label ); ?></p>
 				<?php endif; ?>
 				<?php if ( $b_def ) : ?>
-					<figure class="tm-def">
-						<figcaption class="tm-def__label"><span>Definition</span><?php echo $b_read ? '<span>' . esc_html( $b_read ) . '</span>' : ''; ?></figcaption>
-						<p class="tm-def__text"><?php echo esc_html( $b_def ); ?></p>
-					</figure>
+					<p class="tm-def__text"><?php echo esc_html( $b_def ); ?></p>
 				<?php endif; ?>
 			</div>
 		</header>
@@ -71,7 +67,7 @@ while ( have_posts() ) :
 		<div class="b-wrap tm-body">
 			<div class="tm-why">
 				<?php if ( $b_why ) : ?>
-					<p class="b-eyebrow">Why it matters to you</p>
+					<h2 class="p-h2" data-split>Why it matters to you.</h2>
 					<div class="b-prose tm-prose"><?php echo wp_kses_post( $b_why ); ?></div>
 				<?php elseif ( ! $b_def ) : ?>
 					<div class="b-prose tm-prose"><?php the_content(); ?></div>
@@ -79,14 +75,14 @@ while ( have_posts() ) :
 			</div>
 			<aside class="tm-side">
 				<?php if ( $b_uses ) : ?>
-					<p class="rd-label">Where we use it</p>
+					<h2 class="rd-label">Where we use it</h2>
 					<ul class="tm-uses">
 						<?php foreach ( $b_uses as $b_u ) : ?>
-							<li><a href="<?php echo esc_url( $b_u[0] ); ?>"><?php echo esc_html( $b_u[1] ); ?><span aria-hidden="true">→</span></a></li>
+							<li><a href="<?php echo esc_url( $b_u[0] ); ?>"><?php echo esc_html( $b_u[1] ); ?></a></li>
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
-				<div class="tm-ask" data-dark>
+				<div class="tm-ask f-lagoon" data-dark>
 					<p>Not sure whether <?php echo esc_html( $b_title ); ?> matters for your business? Ask us. We’ll tell you honestly.</p>
 					<a class="b-btn b-btn--signal" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Ask us</a>
 				</div>
@@ -94,13 +90,13 @@ while ( have_posts() ) :
 		</div>
 
 		<?php if ( $b_prev && $b_nxt ) : ?>
-			<nav class="b-wrap tm-pn" aria-label="Neighbouring terms">
-				<a class="tm-pn__link" href="<?php echo esc_url( get_permalink( $b_prev ) ); ?>" rel="prev">
-					<span class="rd-label">← Previous term</span>
+			<nav class="tm-pn" aria-label="Neighbouring terms">
+				<a class="tm-pn__link f-soft" href="<?php echo esc_url( get_permalink( $b_prev ) ); ?>" rel="prev">
+					<span class="rd-label">Previous term</span>
 					<span class="tm-pn__t"><?php echo esc_html( get_the_title( $b_prev ) ); ?></span>
 				</a>
-				<a class="tm-pn__link tm-pn__link--next" href="<?php echo esc_url( get_permalink( $b_nxt ) ); ?>" rel="next">
-					<span class="rd-label">Next term →</span>
+				<a class="tm-pn__link tm-pn__link--next f-current" data-dark href="<?php echo esc_url( get_permalink( $b_nxt ) ); ?>" rel="next">
+					<span class="rd-label">Next term</span>
 					<span class="tm-pn__t"><?php echo esc_html( get_the_title( $b_nxt ) ); ?></span>
 				</a>
 			</nav>
@@ -111,11 +107,8 @@ while ( have_posts() ) :
 		<section class="tm-all">
 			<div class="b-wrap">
 				<div class="rd-more__head">
-					<div>
-						<p class="b-eyebrow">The glossary</p>
-						<h2 data-split>Every term, A to Z.</h2>
-					</div>
-					<a class="b-btn b-btn--line" href="<?php echo esc_url( $b_hub ); ?>">Open the glossary</a>
+					<h2 class="p-h2" data-split>Every term, A to Z.</h2>
+					<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_hub ); ?>">Open the glossary</a>
 				</div>
 				<ul class="tm-terms">
 					<?php foreach ( $b_all as $b_t ) : ?>
@@ -126,12 +119,11 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<section class="s-cta" data-dark>
-		<div class="s-glow" aria-hidden="true"></div>
+	<section class="s-cta">
 		<div class="b-wrap s-cta__inner">
-			<h2 class="s-cta__title" data-split>Heard a word you didn’t know<span class="s-dot">?</span></h2>
+			<h2 class="s-cta__title" data-split>Heard a word you didn’t know?</h2>
 			<p>Ask us. We’ll explain it, and tell you honestly whether it matters for your business.</p>
-			<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Start a brief</a>
+			<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
 		</div>
 	</section>
 

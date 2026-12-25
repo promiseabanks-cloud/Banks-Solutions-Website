@@ -15,7 +15,6 @@ get_template_part(
 	null,
 	array(
 		'path'     => '/terms/',
-		'eyebrow'  => 'Legal · Terms',
 		'h1'       => 'Terms of service',
 		'lede'     => 'The terms for using bankssolution.ng and for working with Banks Solutions: quotes, projects, payments, ownership and the software licences we sell.',
 		'updated'  => '2026-10-28',

@@ -78,7 +78,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-nav' ), true ) ) {
+		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-nav' ), true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 		return $tag;
@@ -183,6 +183,9 @@ function banks_scene() {
 	if ( is_front_page() ) {
 		return 'home';
 	}
+	if ( is_404() ) {
+		return 'lost';
+	}
 	if ( is_singular( 'banks_work' ) ) {
 		return 'case';
 	}
@@ -262,6 +265,9 @@ function banks_hero_tone() {
 		'work'      => 'dark',
 		'labs'      => 'bright',
 		'start'     => 'bright',
+		'glossary'  => 'bright',
+		'read'      => 'bright',
+		'legal'     => 'bright',
 		'shop'      => 'bright',
 	);
 	if ( 'industry' === $scene ) {
@@ -514,7 +520,8 @@ add_filter(
 		if ( ! $scene || 'main' !== banks_site() ) {
 			return $template;
 		}
-		if ( 'case' === $scene ) {
+		// Articles, glossary terms and case studies are single posts: never swap in the page that shares their slug.
+		if ( in_array( $scene, array( 'case', 'read', 'lost' ), true ) ) {
 			return $template;
 		}
 		if ( 'industry' === $scene ) {

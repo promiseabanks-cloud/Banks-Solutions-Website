@@ -1,7 +1,7 @@
 <?php
 /*
- * Glossary (/glossary/), every term on one page, built as scenes: a definition card that
- * cycles through terms in the hero, an A to Z bar that follows you down, the terms grouped
+ * Glossary (/glossary/), every term on one page, built as scenes: a band under the headline
+ * that translates one term after another, an A to Z bar that follows you down, the terms grouped
  * by letter with a search (added by JS; without it everything shows), closing call. Terms
  * keep the old site's fields (bs_definition, bs_short_label). Motion lives in glossary.js.
  */
@@ -45,27 +45,25 @@ foreach ( $b_groups as $b_list ) {
 $b_first = $b_cycle ? $b_cycle[0] : null;
 $b_brief = banks_route( '/start/', '/contact/' );
 ?>
-<section class="gl-hero" data-dark data-hero>
-	<div class="gl-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap gl-inner">
-			<div class="gl-copy">
-				<p class="b-eyebrow gl-eyebrow">Glossary · <?php echo esc_html( count( $b_terms ) ); ?> terms</p>
-				<h1 class="gl-title">The jargon, translated<span class="s-dot">.</span></h1>
-				<p class="gl-lede">The words developers, agencies and software sellers use, each explained in plain English for Nigerian business owners, with why it matters to you.</p>
-				<a class="b-btn b-btn--signal b-btn--lg" href="#terms" data-magnetic>Browse A to Z</a>
-			</div>
-			<?php if ( $b_first ) : ?>
-				<figure class="gl-card" aria-label="An example definition">
-					<p class="gl-card__label"><span>Definition</span><span class="gl-card__count"><span class="gl-card__i">01</span> / <?php echo esc_html( sprintf( '%02d', count( $b_cycle ) ) ); ?></span></p>
-					<p class="gl-card__term"><?php echo esc_html( $b_first['title'] ); ?></p>
-					<p class="gl-card__def"><?php echo esc_html( $b_first['def'] ); ?></p>
-					<a class="gl-card__go" href="<?php echo esc_url( $b_first['url'] ); ?>">Why it matters <span aria-hidden="true">→</span></a>
-					<script type="application/json" class="gl-card__data"><?php echo wp_json_encode( $b_cycle, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
-				</figure>
-			<?php endif; ?>
+<section class="gl-hero p-hero f-foam" data-hero>
+	<div class="b-wrap">
+		<h1 class="p-title gl-title">The jargon, translated<span class="s-dot">.</span></h1>
+		<div class="gl-hero__row">
+			<p class="p-lede">The words developers, agencies and software sellers use, each explained in plain English for Nigerian business owners, with why it matters to you.</p>
+			<a class="b-btn b-btn--signal b-btn--lg" href="#terms" data-magnetic>Browse all <?php echo esc_html( count( $b_terms ) ); ?> terms</a>
 		</div>
 	</div>
+	<?php if ( $b_first ) : ?>
+		<figure class="gl-card f-ink" aria-label="An example definition">
+			<p class="gl-card__term" style="--n:<?php echo esc_attr( max( array_map( 'strlen', explode( ' ', $b_first['title'] ) ) ) ); ?>"><?php echo esc_html( $b_first['title'] ); ?></p>
+			<div class="gl-card__say">
+				<p class="gl-card__def"><?php echo esc_html( $b_first['def'] ); ?></p>
+				<a class="gl-card__go" href="<?php echo esc_url( $b_first['url'] ); ?>">Why it matters</a>
+			</div>
+			<span class="gl-card__bar" aria-hidden="true"><i></i></span>
+			<script type="application/json" class="gl-card__data"><?php echo wp_json_encode( $b_cycle, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
+		</figure>
+	<?php endif; ?>
 </section>
 
 <section class="gl-body" id="terms">
@@ -89,13 +87,13 @@ $b_brief = banks_route( '/start/', '/contact/' );
 				<h2 class="gl-letter" id="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>-h"><?php echo esc_html( $b_k ); ?></h2>
 				<ul class="gl-list">
 					<?php foreach ( $b_list as $b_i ) : ?>
-						<li class="gl-item" data-text="<?php echo esc_attr( strtolower( $b_i['title'] . ' ' . $b_i['short'] . ' ' . $b_i['def'] ) ); ?>">
-							<a class="gl-term" href="<?php echo esc_url( $b_i['url'] ); ?>">
-								<span class="gl-term__name"><?php echo esc_html( $b_i['title'] ); ?></span>
+						<li class="gl-item p-row" data-text="<?php echo esc_attr( strtolower( $b_i['title'] . ' ' . $b_i['short'] . ' ' . $b_i['def'] ) ); ?>">
+							<a class="gl-term p-row__in" href="<?php echo esc_url( $b_i['url'] ); ?>">
+								<span class="p-row__name"><?php echo esc_html( $b_i['title'] ); ?></span>
 								<?php if ( $b_i['def'] ) : ?>
-									<span class="gl-term__def"><?php echo esc_html( $b_i['def'] ); ?></span>
+									<span class="p-row__text"><?php echo esc_html( $b_i['def'] ); ?></span>
 								<?php endif; ?>
-								<span class="gl-term__go" aria-hidden="true">→</span>
+								<span class="p-row__go" aria-hidden="true"></span>
 							</a>
 						</li>
 					<?php endforeach; ?>
@@ -106,12 +104,11 @@ $b_brief = banks_route( '/start/', '/contact/' );
 	</div>
 </section>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Heard a word you didn’t know<span class="s-dot">?</span></h2>
+		<h2 class="s-cta__title" data-split>Heard a word you didn’t know?</h2>
 		<p>Ask us. We’ll explain it, and tell you honestly whether it matters for your business.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Start a brief</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
 	</div>
 </section>
 
