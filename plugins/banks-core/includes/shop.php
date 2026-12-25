@@ -31,7 +31,7 @@ function banks_core_products() {
 			'kind'     => 'AI assistant and lead CRM',
 			'status'   => 'available',
 			'summary'  => 'Answers every website enquiry in real time, qualifies the visitor, books them in and sends you a ready lead with WhatsApp alerts, payment links and a CRM.',
-			'features' => array( 'AI assistant on your site', 'Bookings and CRM', 'WhatsApp and payments', 'Automations and insights' ),
+			'features' => array( 'AI assistant on your site', 'Bookings and CRM', 'WhatsApp and online payments', 'Automations and insights' ),
 			'price'    => 'Priced on scope, monthly licence per site',
 			'version'  => '0.12',
 			'url'      => '/banks-business-engine/',
