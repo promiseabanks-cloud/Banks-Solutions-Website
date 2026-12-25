@@ -35,6 +35,7 @@
 .sh-product__sum{max-width:34em;margin:0;font-size:clamp(1rem,1.25vw,1.3rem)}
 .sh-product__feats{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:24px 0;padding:0}
 .sh-product__feats li{padding:9px 16px;border-radius:99px;background:color-mix(in srgb,var(--k) 12%,var(--f));font-weight:600}
+.f-current .sh-product__feats li{background:color-mix(in srgb,var(--b-ink) 18%,var(--f))}
 .sh-product__price{margin:0 0 20px;font-weight:600}
 .sh-art{display:grid;align-content:center;gap:.8em;font-size:clamp(15px,1.45vw,24px);line-height:1.35;color:var(--b-ink)}
 .sh-art p{margin:0}

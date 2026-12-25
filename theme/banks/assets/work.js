@@ -83,7 +83,12 @@
         gsap.fromTo(flood, { autoAlpha: 1, clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + Math.round(Math.hypot(window.innerWidth, hero.offsetHeight)) + 'px at ' + x + 'px ' + y + 'px)', duration: 1.2, ease: 'power2.inOut', onComplete: settle, onCompleteParams: [c] });
       };
       var settle = function (c) { ground.style.background = c; hero.style.setProperty('--ground', c); gsap.set(flood, { autoAlpha: 0 }); };
+      // Fetch a project's pictures one turn ahead of time.
+      var fetchNext = function (i) { screens.forEach(function (s) { s.querySelectorAll('.wk-view')[i % total].classList.remove('is-later'); }); };
+      gsap.delayedCall(2.5, fetchNext, [1]);
       var next = function (to) {
+        fetchNext(to);
+        fetchNext(to + 1);
         if (to !== at) {
           colour(to);
           names.forEach(function (n, k) { n.classList.toggle('is-on', k === to); });

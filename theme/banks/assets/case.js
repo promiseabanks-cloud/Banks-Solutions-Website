@@ -73,6 +73,7 @@
   var words = document.querySelector('[data-words]');
   if (words && window.SplitText) {
     var w = window.SplitText.create(words, { type: 'words', aria: 'auto' }).words;
+    B.relabel(words);
     if (B.lite) {
       gsap.from(w, { opacity: 0.15, duration: 0.6, stagger: 0.02, scrollTrigger: { trigger: words, start: 'top 80%', once: true } });
     } else {

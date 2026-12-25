@@ -82,4 +82,5 @@
 .ab-fact{display:grid;gap:4px clamp(24px,3vw,56px);padding:clamp(16px,1.6vw,28px) 0;border-top:2px solid var(--kl)}
 .ab-fact dd{margin:0;font:700 clamp(1.25rem,2.1vw,2.3rem)/1.12 var(--b-head);letter-spacing:-.04em}
 .ab-fact dt{font-weight:600}
+.ab-fact a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
 @media (min-width:760px){.ab-fact{grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:baseline}}

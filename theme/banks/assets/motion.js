@@ -207,10 +207,22 @@
     return function () { job.off = true; };
   };
 
+  /* SplitText names what it splits with aria-label, which only headings may carry: anything else
+     gets a hidden copy of its text to read instead */
+  B.relabel = function (el) {
+    if (!el.hasAttribute('aria-label') || /^H[1-6]$/.test(el.tagName)) return;
+    var copy = document.createElement('span');
+    copy.className = 'b-sr';
+    copy.textContent = el.getAttribute('aria-label');
+    el.removeAttribute('aria-label');
+    el.insertBefore(copy, el.firstChild);
+  };
+
   /* Split a heading into masked words; SplitText keeps the original text for screen readers */
   B.split = function (el, type) {
     if (!window.SplitText) return [el];
     var s = window.SplitText.create(el, { type: type === 'chars' ? 'words,chars' : type || 'words', mask: type || 'words', wordsClass: 'b-split-word', linesClass: 'b-split-line', charsClass: 'b-split-char', aria: 'auto' });
+    B.relabel(el);
     return type === 'lines' ? s.lines : type === 'chars' ? s.chars : s.words;
   };
 

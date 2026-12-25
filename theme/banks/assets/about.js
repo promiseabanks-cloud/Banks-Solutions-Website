@@ -50,11 +50,12 @@
       var r = routes[i];
       var o = { p: 0 };
       var t = gsap.timeline();
-      var far = Math.min(1.5, 0.75 + r.len / 700);
+      // The first tour is quick, so every country is named within a few seconds.
+      var far = Math.min(1.5, 0.75 + r.len / 700) * (first ? 0.6 : 1);
       t.to(o, { p: 1, duration: far, ease: 'power2.inOut', onUpdate: function () { put(r, o.p); if (first) r.arc.style.strokeDashoffset = 1 - o.p; } });
       if (first) t.to(r.pin, { scale: 1, duration: 0.5, ease: 'back.out(3)' }, '-=0.1').fromTo(r.label, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '<');
       t.fromTo(dot, { scale: 1.5 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', immediateRender: false }, '<')
-        .to(o, { p: 0, duration: far * 0.6, ease: 'power2.inOut', onUpdate: function () { put(r, o.p); } }, '+=0.15');
+        .to(o, { p: 0, duration: far * 0.6, ease: 'power2.inOut', onUpdate: function () { put(r, o.p); } }, first ? '-=0.25' : '+=0.15');
       return t;
     };
     if (B.lite) {

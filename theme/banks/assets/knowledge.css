@@ -14,7 +14,7 @@
 .kn-fan__card img{display:block;width:100%;height:100%;object-fit:cover}
 .kn-fan__cap{position:absolute;inset:auto 0 0;padding:1.1em 1.2em 1.3em;background:var(--b-ink);font:600 clamp(.95rem,1.15vw,1.3rem)/1.16 var(--b-head);letter-spacing:-.025em;translate:0 101%;transition:translate .5s var(--b-ease-out)}
 .kn-fan__card a:is(:hover,:focus-visible) .kn-fan__cap{translate:none}
-@media (hover:none){.kn-fan__cap{display:none}}
+@media (hover:none){.kn-fan__cap{inset:0;translate:none;opacity:0}}
 @media (max-width:767px){.kn-hero{min-height:0;--w:48vw;--r:172vw;--step:14deg}.kn-fan__card:nth-child(n+6){display:none}}
 
 /* An article, wherever it is listed */
