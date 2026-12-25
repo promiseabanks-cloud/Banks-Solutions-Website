@@ -31,43 +31,39 @@
 
   if (!gsap || B.reduce) return;
 
-  /* ---------- Short version (projects without a written study) ---------- */
-  var title = document.querySelector('.cs-title');
-  if (title) {
-    var tl = gsap.timeline({ delay: 0.15 });
-    if (B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.3, ease: 'expo.out', stagger: 0.1 });
-    tl.from('.cs-eyebrow, .cs-lede, .cs-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.07 }, '-=1')
-      .from('.cs-rig', { y: 140, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0.35);
-    var rig = document.querySelector('.cs-rig');
-    if (rig && ST) {
-      var scrub = { trigger: rig, start: 'top 95%', end: 'center 55%', scrub: 0.8 };
-      gsap.fromTo('.cs-rig__laptop', { rotationX: 34, scale: 0.86 }, { rotationX: 0, scale: 1, ease: 'none', scrollTrigger: scrub });
-      gsap.fromTo('.cs-rig__phone', { xPercent: 60, yPercent: 10, rotationY: -40, opacity: 0.3, transformPerspective: 1200 }, { xPercent: 0, yPercent: 0, rotationY: 0, opacity: 1, ease: 'none', transformPerspective: 1200, scrollTrigger: scrub });
-    }
-  }
-
-  /* ---------- The written study ---------- */
+  /* The opening: the name rises letter by letter, its full stop drops in, then the promise */
   var open = document.querySelector('.cx-open');
   if (open) {
-    /* The opening: the name rises letter by letter out of a mask, then the promise, then the frame */
-    var name = open.querySelector('.cx-name');
-    var intro = gsap.timeline({ delay: 0.1, defaults: { ease: 'expo.out' } });
-    if (name && window.SplitText) {
-      var chars = window.SplitText.create(name, { type: 'chars', mask: 'chars', charsClass: 'b-split-char', aria: 'auto' }).chars;
-      intro.from(chars, { yPercent: 115, duration: 1.4, stagger: 0.035 });
-    }
-    intro.from(open.querySelectorAll('.cx-kicker'), { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.2)
-      .from(open.querySelectorAll('.cx-lede, .cx-open__act > *, .cx-role li'), { y: 26, opacity: 0, duration: 1, stagger: 0.05 }, 0.55)
-      .from('.cx-film__frame', { y: 120, opacity: 0, duration: 1.6 }, 0.45)
-      .from('.cx-film__phone', { y: 160, opacity: 0, rotation: 6, duration: 1.6 }, 0.8);
+    var intro = B.heroIn(open.querySelector('.cx-name'), 0.1, 'chars');
+    intro.from(open.querySelectorAll('.p-crumbs > *'), { y: 16, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.2)
+      .from(open.querySelectorAll('.cx-lede, .cx-open__act > *'), { y: 28, opacity: 0, duration: 1, stagger: 0.07 }, 0.45);
+    var film = open.querySelector('.cx-film');
+    var rig = open.querySelector('.cs-rig');
 
+    /* A written study: the live site in a frame that opens to the full width of the screen as you
+       scroll, with the phone rising past it */
+    if (film) {
+      intro.from('.cx-film__frame', { yPercent: 40, duration: 1.5, ease: 'expo.out' }, 0.35)
+        .from('.cx-film__phone', { y: 260, rotation: 10, duration: 1.4, ease: 'back.out(1.2)' }, 0.75);
+      if (ST && !B.lite) {
+        gsap.fromTo('.cx-film__frame',
+          { clipPath: 'inset(0% 10% 0% 10% round 32px)' },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: film, start: 'top 85%', end: 'top 10%', scrub: 0.6 } });
+        gsap.to('.cx-film__phone', { yPercent: -34, ease: 'none', scrollTrigger: { trigger: film, start: 'top 85%', end: 'bottom top', scrub: 0.6 } });
+      }
+    }
+    /* The rest: the laptop opens up as you scroll and the phone swings in beside it */
+    if (rig) {
+      intro.from(rig, { y: 200, duration: 1.5, ease: 'expo.out' }, 0.35);
+      if (ST) {
+        var scrub = { trigger: rig, start: 'top 95%', end: 'center 60%', scrub: 0.8 };
+        gsap.fromTo('.cs-rig__laptop .wk-device__body', { rotationX: 46, transformPerspective: 1800, transformOrigin: '50% 100%' }, { rotationX: 0, ease: 'none', scrollTrigger: scrub });
+        gsap.fromTo('.cs-rig__phone', { xPercent: 70, rotationY: -50, transformPerspective: 1200 }, { xPercent: 0, rotationY: 0, ease: 'none', scrollTrigger: scrub });
+      }
+    }
+    /* Leaving: the letters of the name spread apart */
     if (ST && !B.lite) {
-      /* The frame opens from a framed picture to the full width of the screen as you scroll */
-      gsap.fromTo('.cx-film__frame',
-        { clipPath: 'inset(0% 12% 0% 12% round 22px)' },
-        { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '.cx-film', start: 'top 85%', end: 'top 10%', scrub: 0.6 } });
-      gsap.to('.cx-film__phone', { yPercent: -34, ease: 'none', scrollTrigger: { trigger: '.cx-film', start: 'top 85%', end: 'bottom top', scrub: 0.6 } });
-      gsap.to('.cx-name', { yPercent: -18, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: open, start: 'top top', end: 'center top', scrub: 0.6 } });
+      gsap.to('.cx-name', { letterSpacing: '.02em', ease: 'none', scrollTrigger: { trigger: open, start: 'top top', end: 'top+=700 top', scrub: 0.6 } });
     }
   }
 
@@ -84,29 +80,36 @@
     }
   }
 
-  /* The problem cards rise in; once stacked, each one shrinks back a little under the next */
+  var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
+
+  /* The problem slabs: the words rise, the figure climbs behind them, and each slab sinks back a
+     little as the next slides over it */
   gsap.utils.toArray('.cx-card').forEach(function (card, i, all) {
-    gsap.from(card, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 92%', once: true } });
-    if (!B.lite && all[i + 1]) {
-      gsap.to(card, { scale: 0.92, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 90%', end: 'top 25%', scrub: 0.5 } });
-    }
+    B.near(card, function () {
+      gsap.from(B.split(card.querySelector('h3')), { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.06, scrollTrigger: once(card, 'top 68%') });
+      gsap.from(card.querySelector('p'), { y: 40, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(card, 'top 48%') });
+      if (B.lite) return;
+      gsap.fromTo(card.querySelector('.cx-card__n'), { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: card, start: 'top 90%', end: 'top top', scrub: true } });
+      if (all[i + 1] && window.innerWidth >= 1000) gsap.fromTo(card.querySelector('.cx-card__in'), { scale: 1, opacity: 1 }, { scale: 0.93, opacity: 0.3, transformOrigin: '50% 20%', ease: 'none', immediateRender: false, scrollTrigger: { trigger: all[i + 1], start: 'top 90%', end: 'top top', scrub: true } });
+    });
   });
 
   /* The turn: each word comes up from below the line, then the line settles */
   var turn = document.querySelector('[data-turn]');
-  if (turn && B.split) {
-    gsap.from(B.split(turn, 'words'), { yPercent: 120, rotate: 3, duration: 1.2, ease: 'expo.out', stagger: 0.06, scrollTrigger: { trigger: turn, start: 'top 80%', once: true } });
+  if (turn) {
+    B.near(turn, function () { gsap.from(B.split(turn, 'words'), { yPercent: 120, rotate: 3, duration: 1.2, ease: 'expo.out', stagger: 0.06, scrollTrigger: once(turn) }); });
   }
 
-  /* What we built: the number draws in, the card drops into place and its steps start moving */
-  gsap.utils.toArray('.cx-mod').forEach(function (mod) {
-    var go = { trigger: mod, start: 'top 80%', once: true };
-    gsap.from(mod.querySelector('.cx-mod__n'), { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: go });
-    gsap.from(mod.querySelectorAll('.cx-mod__copy > *'), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: go });
+  /* What we built: the words rise, the card swings into place and its steps start moving */
+  gsap.utils.toArray('.cx-mod').forEach(function (mod, i) {
+   B.near(mod, function () {
+    var go = once(mod, 'top 76%');
+    gsap.from(B.split(mod.querySelector('h3')), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.04, scrollTrigger: go });
+    gsap.from(mod.querySelector('.cx-mod__copy > p'), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.2, scrollTrigger: go });
     var ui = mod.querySelector('.cs-ui');
     if (ui) {
-      gsap.from(ui, { y: 70, rotation: 0, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: go });
-      gsap.from(ui.querySelectorAll('p, li'), { x: -14, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 0.3, scrollTrigger: go });
+      gsap.from(ui, { x: i % 2 ? -140 : 140, rotation: i % 2 ? -9 : 9, scale: 0.86, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: go });
+      gsap.from(ui.querySelectorAll('p, li'), { x: 30, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08, delay: 0.35, scrollTrigger: go });
     }
     var steps = mod.querySelectorAll('[data-steps] li');
     if (steps.length > 1 && !B.lite) {
@@ -126,6 +129,7 @@
         }
       });
     }
+   });
   });
 
   /* The gallery pins and slides sideways with the scroll; the counter follows the scene in view */
@@ -135,7 +139,7 @@
     var track = gal.querySelector('.cs-gallery__track');
     var shots = track.children;
     var now = gal.querySelector('[data-gallery-now]');
-    var dist = function () { return Math.max(0, track.scrollWidth - rail.clientWidth + 48); };
+    var dist = function () { return Math.max(0, track.scrollWidth + 2 * track.offsetLeft - rail.clientWidth); };
     if (dist() > 0) {
       gal.classList.add('is-pinned');
       gsap.to(track, {
@@ -145,7 +149,7 @@
           onUpdate: function (self) {
             if (!now) return;
             var n = Math.min(shots.length, Math.round(self.progress * (shots.length - 1)) + 1);
-            now.textContent = (n < 10 ? '0' : '') + n;
+            now.textContent = n;
           }
         }
       });
@@ -158,20 +162,26 @@
     if (!B.lite) gsap.to(ph, { y: -40 * parseFloat(ph.getAttribute('data-speed') || 1), ease: 'none', scrollTrigger: { trigger: ph, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
   });
 
-  /* A day in use: the line fills as the day goes by */
-  var line = document.querySelector('.cx-timeline__line i');
-  if (line) {
-    gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.cx-timeline', start: 'top 70%', end: 'bottom 60%', scrub: B.lite ? true : 0.5 } });
-  }
+  /* In use: the dot hops through the day, and each part of it lights as it lands */
+  var day = document.querySelector('.cx-timeline');
+  if (day && !B.lite) B.near(day, function () { B.hop(day, '.cx-step', '.cx-step__t', '.cx-timeline__ball', 1000); });
 
   /* After: the ticks pop in one by one */
-  gsap.from('.cx-after__list i', { scale: 0, duration: 0.6, ease: 'back.out(2.4)', stagger: 0.12, scrollTrigger: { trigger: '.cx-after__list', start: 'top 80%', once: true } });
+  gsap.utils.toArray('.cx-after__list li').forEach(function (li) {
+    B.near(li, function () {
+      gsap.timeline({ scrollTrigger: once(li, 'top 90%') })
+        .from(li, { x: 80, opacity: 0, duration: 1, ease: 'expo.out' })
+        .from(li.firstElementChild, { scale: 0, rotation: -120, duration: 0.7, ease: 'back.out(2.2)' }, 0.25);
+    });
+  });
 
-  /* Next project: the name and the device rise as the band arrives */
+  /* Next project: the name rises letter by letter and its laptop opens as the band arrives */
   var next = document.querySelector('.cs-next');
   if (next) {
-    // The copy moves as one block: the name has its own CSS hover slide, which a GSAP transform on it would fight.
-    gsap.from(next.querySelector('.cs-next__copy'), { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
-    gsap.from(next.querySelector('.cs-next__rig'), { y: 90, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: next, start: 'top 80%', once: true } });
+    B.near(next, function () {
+      gsap.from(B.split(next.querySelector('.cs-next__name'), 'chars'), { yPercent: 118, duration: 1.1, ease: 'expo.out', stagger: 0.025, scrollTrigger: once(next, 'top 62%') });
+      gsap.from(next.querySelectorAll('.cs-next__label, .cs-next__field'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(next, 'top 62%') });
+      gsap.fromTo(next.querySelector('.wk-device__body'), { rotationX: 58, transformPerspective: 1800, transformOrigin: '50% 100%' }, { rotationX: 0, ease: 'none', scrollTrigger: { trigger: next, start: 'top 70%', end: 'top 10%', scrub: 0.5 } });
+    });
   }
 })();

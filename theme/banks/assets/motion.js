@@ -210,8 +210,8 @@
   /* Split a heading into masked words; SplitText keeps the original text for screen readers */
   B.split = function (el, type) {
     if (!window.SplitText) return [el];
-    var s = window.SplitText.create(el, { type: type || 'words', mask: type || 'words', wordsClass: 'b-split-word', linesClass: 'b-split-line', aria: 'auto' });
-    return type === 'lines' ? s.lines : s.words;
+    var s = window.SplitText.create(el, { type: type === 'chars' ? 'words,chars' : type || 'words', mask: type || 'words', wordsClass: 'b-split-word', linesClass: 'b-split-line', charsClass: 'b-split-char', aria: 'auto' });
+    return type === 'lines' ? s.lines : type === 'chars' ? s.chars : s.words;
   };
 
   /* Magnetic buttons */

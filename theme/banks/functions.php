@@ -314,6 +314,12 @@ function banks_work_items() {
 	return function_exists( 'banks_core_work_items' ) ? banks_core_work_items() : array();
 }
 
+/** How many characters the longest line of a project's name holds, so the page can set it as large as fits. */
+function banks_work_fit( $name ) {
+	$len = mb_strlen( $name );
+	return max( 9, $len > 16 ? (int) ceil( $len / 2 ) + 3 : $len );
+}
+
 /** The flat colour a project stands on: its own, from its case study, or one of the brand's. */
 function banks_work_ground( $item, $n = 0 ) {
 	$study = function_exists( 'banks_core_case_study' ) && ! empty( $item['domain'] ) ? banks_core_case_study( $item['domain'] ) : null;

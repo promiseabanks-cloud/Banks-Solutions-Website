@@ -46,8 +46,9 @@
   }
 
   /* How every page opens: the headline rises line by line, then the full stop drops in from above,
-     squashes, and settles at the end of the sentence. Returns the timeline for the page to build on. */
-  B.heroIn = function (title, delay) {
+     squashes, and settles at the end of the sentence. Returns the timeline for the page to build on.
+     by: 'chars' raises the headline letter by letter instead (a name on its own line). */
+  B.heroIn = function (title, delay, by) {
     var tl = gsap.timeline({ delay: delay === undefined ? 0.1 : delay });
     if (!title) return tl;
     var host = title.closest('[data-hero]');
@@ -64,7 +65,8 @@
       fall = r.bottom - h.top + 20;
       host.appendChild(ball);
     }
-    tl.from(B.split(title, 'lines'), { yPercent: 112, rotate: 2, duration: 1.15, ease: 'expo.out', stagger: 0.09 }, 0);
+    if (by) tl.from(B.split(title, by), { yPercent: 118, duration: 1.2, ease: 'expo.out', stagger: 0.03 }, 0);
+    else tl.from(B.split(title, 'lines'), { yPercent: 112, rotate: 2, duration: 1.15, ease: 'expo.out', stagger: 0.09 }, 0);
     if (ball) {
       stop = title.querySelector('.s-dot');
       gsap.set(stop, { opacity: 0 });
