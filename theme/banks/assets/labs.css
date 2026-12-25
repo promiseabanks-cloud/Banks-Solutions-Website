@@ -28,13 +28,7 @@
 
 /* 3. Docs and support */
 .lb-support{padding-block:clamp(88px,10vw,170px)}
-.lb-help{display:grid;gap:40px clamp(24px,3.4vw,64px)}
-.lb-help__one{border-top:4px solid var(--k);padding-top:18px}
-.lb-help__one h3{margin:0 0 .5em;font-size:clamp(1.5rem,2.5vw,2.7rem);line-height:1;letter-spacing:-.045em}
-.lb-help__one p{max-width:30em;margin:0}
-.lb-help__one .b-btn{margin-top:24px}
-@media (min-width:900px){.lb-help{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
+@media (min-width:900px){
 /* 4. How we build: the dot falls through four gates, and each one closes behind it with a tick */
 .lb-how{padding-block:clamp(88px,10vw,170px)}
 .lb-gates{position:relative;--g:clamp(44px,6.4vw,104px)}

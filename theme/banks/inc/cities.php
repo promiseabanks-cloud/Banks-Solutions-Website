@@ -20,6 +20,7 @@ function banks_cities() {
 	$areas = array( 'Nigeria', 'United States', 'United Kingdom', 'Canada', 'Kenya', 'Australia' );
 	return array(
 		'web-design-lagos'    => array(
+			'field'  => 'lagoon',
 			'name'   => 'Lagos',
 			'h1'     => 'Website design and web apps in Lagos',
 			'answer' => 'Banks Solutions is a Lagos web design and development company. We build business websites from ₦380,000, online stores from ₦450,000, and web apps, CRM and AI tools priced from a written spec, for businesses in Lagos and across Nigeria.',
@@ -52,6 +53,7 @@ function banks_cities() {
 			),
 		),
 		'web-developer-ilorin' => array(
+			'field'  => 'soft',
 			'name'   => 'Ilorin',
 			'h1'     => 'Web developer and software company in Ilorin',
 			'answer' => 'Banks Solutions has a team in Ilorin, Kwara State. We build business websites from ₦380,000, online stores from ₦450,000, and web apps, CRM and AI tools priced from a written spec, for Ilorin businesses, schools, clinics and organisations.',

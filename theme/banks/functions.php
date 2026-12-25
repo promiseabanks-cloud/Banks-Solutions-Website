@@ -263,6 +263,10 @@ function banks_hero_tone() {
 		'labs'      => 'bright',
 		'shop'      => 'bright',
 	);
+	if ( 'industry' === $scene ) {
+		$b_page = banks_city() ?? banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ];
+		return in_array( $b_page['field'], array( 'foam', 'soft' ), true ) ? 'bright' : 'dark';
+	}
 	if ( 'product' === $scene ) {
 		$b_lab = banks_lab_product( get_post_field( 'post_name', get_queried_object_id() ) );
 		return $b_lab && 'foam' === $b_lab['field'] ? 'bright' : 'dark';

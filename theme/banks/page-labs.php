@@ -96,16 +96,16 @@ $b_faqs = array(
 <section class="lb-support f-soft" id="support">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Help from the people who wrote the code.</h2>
-		<div class="lb-help">
-			<article class="lb-help__one">
+		<div class="p-cols">
+			<article class="p-col">
 				<h3>Setup guide</h3>
 				<p>Every product comes with a guide written for your business, handed over when we set it up. Public documentation is being written and will live here.</p>
 			</article>
-			<article class="lb-help__one">
+			<article class="p-col">
 				<h3>Updates and release notes</h3>
 				<p>New versions reach your website as they’re released, with notes on what changed. Each one is tested before it ships.</p>
 			</article>
-			<article class="lb-help__one">
+			<article class="p-col">
 				<h3>Talk to us</h3>
 				<p>Questions, bugs or ideas go straight to the team that built it. Included for as long as your licence is active.</p>
 				<?php if ( $b_email ) : ?>

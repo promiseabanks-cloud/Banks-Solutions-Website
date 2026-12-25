@@ -161,6 +161,7 @@
   each('.p-steps', function (el) { if (!B.lite) B.hop(el, '.p-step', '.p-step__num', '.p-steps__ball', 1000); });
   each('.p-say__note', function (el) { gsap.from(el, { y: 34, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(el, 'top 88%') }); });
   each('.p-head p', function (el) { gsap.from(el, { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.25, scrollTrigger: once(el, 'top 92%') }); });
+  each('.p-cols', function (el) { gsap.from(el.children, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: once(el, 'top 86%') }); });
   each('.p-orbit', function (el) {
     var rings = el.querySelectorAll('.p-orbit__ring');
     gsap.from(rings, { scale: 0, duration: 1.5, ease: 'expo.out', stagger: 0.12, scrollTrigger: once(el, 'top 78%') });

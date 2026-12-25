@@ -8,95 +8,52 @@ get_header();
 $b_slug = get_post_field( 'post_name', get_queried_object_id() );
 $b_all  = banks_cities();
 $b      = $b_all[ $b_slug ];
-$b_sols = banks_industry_solutions();
 $b_hub  = banks_main_url( '/industries/' );
 $b_url  = banks_main_url( '/' . $b_slug . '/' );
 $b_go   = banks_route( '/start/', '/contact/' );
 ?>
-<section class="in-hero" data-dark data-hero>
-	<div class="in-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap in-inner">
-			<div class="in-copy">
-				<nav class="in-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/' ) ); ?>">Home</a><span aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $b['name'] ); ?></span></nav>
-				<h1 class="in-title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
-				<p class="in-lede"><?php echo esc_html( $b['answer'] ); ?></p>
-				<div class="in-actions">
-					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_go ); ?>" data-magnetic>Start a project</a>
-					<a class="b-btn b-btn--line b-btn--lg" href="#in-builds">What we build</a>
-				</div>
-			</div>
-			<div class="in-feed" aria-label="<?php echo esc_attr( 'Examples of what a system for a ' . $b['name'] . ' business handles' ); ?>">
-				<p class="in-feed__head"><span class="s-live" aria-hidden="true"></span>Today, handled for you</p>
-				<ol class="in-feed__list">
-					<?php foreach ( $b['feed'] as $b_n => $b_f ) : ?>
-						<li class="in-note">
-							<span class="in-note__mark" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $b_n + 1 ) ); ?></span>
-							<span class="in-note__body"><strong><?php echo esc_html( $b_f[0] ); ?></strong><?php echo esc_html( $b_f[1] ); ?></span>
-							<span class="in-note__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-				<p class="in-feed__foot">No one had to type, chase or forward any of it.</p>
-			</div>
-		</div>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/field-hero',
+	null,
+	array(
+		'key'        => $b_slug,
+		'field'      => $b['field'],
+		'crumbs'     => array( 'Home', banks_main_url( '/' ), $b['name'] ),
+		'title'      => $b['h1'],
+		'answer'     => $b['answer'],
+		'go'         => $b_go,
+		'feed'       => $b['feed'],
+		'feed_label' => 'Examples of what a system for a ' . $b['name'] . ' business handles',
+	)
+);
+get_template_part(
+	'template-parts/field-scenes',
+	null,
+	array(
+		'scene' => 'pains',
+		'title' => 'What gets in the way for ' . $b['name'] . ' businesses.',
+		'text'  => 'We hear these from ' . $b['name'] . ' business owners more than anything else. Each one has a fix that doesn’t mean changing how you work.',
+		'items' => $b['pains'],
+	)
+);
+get_template_part(
+	'template-parts/field-scenes',
+	null,
+	array(
+		'scene' => 'builds',
+		'title' => 'What we build in ' . $b['name'] . '.',
+		'items' => $b['builds'],
+	)
+);
+?>
 
-<section class="in-pains">
-	<div class="b-wrap in-pains__grid">
-		<div class="in-pains__head">
-			<p class="b-eyebrow">Sound familiar?</p>
-			<h2 data-split>What gets in the way for <?php echo esc_html( $b['name'] ); ?> businesses.</h2>
-			<p>We hear these from <?php echo esc_html( $b['name'] ); ?> business owners more than anything else. Each one has a fix that doesn’t mean changing how you work.</p>
-		</div>
-		<ol class="in-pains__list">
-			<?php foreach ( $b['pains'] as $b_n => $b_p ) : ?>
-				<li class="in-pain">
-					<span class="in-pain__n"><?php echo esc_html( sprintf( '%02d', $b_n + 1 ) ); ?></span>
-					<h3><?php echo esc_html( $b_p[0] ); ?></h3>
-					<p><?php echo esc_html( $b_p[1] ); ?></p>
-				</li>
-			<?php endforeach; ?>
-		</ol>
-	</div>
-</section>
-
-<section class="in-builds" id="in-builds" data-dark>
+<section class="in-care f-soft">
 	<div class="b-wrap">
-		<div class="in-builds__head">
-			<p class="b-eyebrow">What we build</p>
-			<h2 data-split>What we build in <?php echo esc_html( $b['name'] ); ?>.</h2>
-		</div>
-		<ul class="in-builds__grid">
-			<?php foreach ( $b['builds'] as $b_n => $b_x ) : ?>
-				<?php $b_link = banks_route( '/solutions/' . $b_x[0] . '/', '/solutions/' ); ?>
-				<li>
-					<a class="in-build" href="<?php echo esc_url( $b_link ); ?>" data-tilt>
-						<span class="in-build__tag"><?php echo esc_html( $b_sols[ $b_x[0] ] ); ?></span>
-						<span class="in-build__n" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $b_n + 1 ) ); ?></span>
-						<span class="in-build__title"><?php echo esc_html( $b_x[1] ); ?></span>
-						<span class="in-build__text"><?php echo esc_html( $b_x[2] ); ?></span>
-						<span class="in-build__go">How it works <span aria-hidden="true">→</span></span>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
-</section>
-
-<section class="in-care">
-	<div class="b-wrap">
-		<div class="in-care__head">
-			<p class="b-eyebrow">Handled carefully</p>
-			<h2 data-split>How we work with <?php echo esc_html( $b['name'] ); ?> businesses.</h2>
-		</div>
-		<ul class="in-care__list">
+		<h2 class="p-h2" data-split>How we work with <?php echo esc_html( $b['name'] ); ?> businesses.</h2>
+		<ul class="p-cols">
 			<?php foreach ( $b['care'] as $b_c ) : ?>
-				<li class="in-care__item">
-					<h3><?php echo esc_html( $b_c[0] ); ?></h3>
-					<p><?php echo esc_html( $b_c[1] ); ?></p>
-				</li>
+				<li class="p-col"><h3><?php echo esc_html( $b_c[0] ); ?></h3><p><?php echo esc_html( $b_c[1] ); ?></p></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>
@@ -105,7 +62,6 @@ $b_go   = banks_route( '/start/', '/contact/' );
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>What <?php echo esc_html( $b['name'] ); ?> businesses ask us.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -121,7 +77,7 @@ $b_go   = banks_route( '/start/', '/contact/' );
 
 <nav class="in-others" aria-label="Related pages">
 	<div class="b-wrap">
-		<p class="b-eyebrow">Also see</p>
+		<p class="in-others__h">Also see</p>
 		<ul>
 			<?php foreach ( $b_all as $b_k => $b_o ) : ?>
 				<?php
@@ -138,12 +94,11 @@ $b_go   = banks_route( '/start/', '/contact/' );
 	</div>
 </nav>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Tell us how your business runs<span class="s-dot">.</span></h2>
 		<p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_go ); ?>" data-magnetic>Start a brief</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_go ); ?>" data-magnetic="0.45">Start a brief</a>
 	</div>
 </section>
 

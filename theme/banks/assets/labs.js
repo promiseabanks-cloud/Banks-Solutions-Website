@@ -80,12 +80,6 @@
   if (!ST) return;
   B.part(title);
 
-  /* 3. Help: three columns rise in, each under its own rule */
-  var help = $('.lb-help');
-  if (help) B.near(help, function () {
-    gsap.from(help.children, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: help, start: 'top 86%', once: true } });
-  });
-
   /* 4. Four rules: the dot falls through the gates with the scroll, closing each one behind it */
   var gates = $('.lb-gates');
   if (gates) B.near(gates, function () {

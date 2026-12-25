@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function banks_industries() {
 	$list = array(
 		'finance'     => array(
+			'field'   => 'lagoon',
 			'name'    => 'Finance',
 			'label'   => 'Finance and microfinance',
 			'short'   => 'Banks, microfinance banks, cooperatives, lenders and investment firms.',
@@ -56,6 +57,7 @@ function banks_industries() {
 			'seo'     => array( 'Websites & Web Apps for Banks and Microfinance in Nigeria | Banks Solutions', 'Websites, loan and account-opening flows, customer portals and internal tools for banks, microfinance banks and lenders in Nigeria. Websites from ₦380,000.', 'microfinance bank website Nigeria' ),
 		),
 		'legal'       => array(
+			'field'   => 'soft',
 			'name'    => 'Legal',
 			'label'   => 'Law firms',
 			'short'   => 'Law firms, chambers and legal practitioners, in Nigeria and abroad.',
@@ -93,6 +95,7 @@ function banks_industries() {
 			'seo'     => array( 'Law Firm Websites & Client Portals in Nigeria | Banks Solutions', 'Websites, client intake and secure client portals for law firms and chambers in Nigeria and abroad. Websites from ₦380,000.', 'law firm website Nigeria' ),
 		),
 		'hospitality' => array(
+			'field'   => 'current',
 			'name'    => 'Hospitality',
 			'label'   => 'Hotels and hospitality',
 			'short'   => 'Hotels, short-lets, restaurants, lounges and service businesses.',
@@ -130,6 +133,7 @@ function banks_industries() {
 			'seo'     => array( 'Hotel Websites & Direct Booking Systems in Nigeria | Banks Solutions', 'Hotel and hospitality websites with direct booking, online payments and automated guest messages, built in Nigeria. Websites from ₦380,000.', 'hotel website Nigeria' ),
 		),
 		'education'   => array(
+			'field'   => 'foam',
 			'name'    => 'Education',
 			'label'   => 'Education',
 			'short'   => 'Schools, training providers, tutors, coaches and course creators.',
@@ -167,6 +171,7 @@ function banks_industries() {
 			'seo'     => array( 'School Websites, Admission Portals & Course Platforms in Nigeria | Banks Solutions', 'Websites, online admission and fee payment, and course platforms for schools, training providers and coaches in Nigeria. Websites from ₦380,000.', 'school website Nigeria' ),
 		),
 		'health'      => array(
+			'field'   => 'ink',
 			'name'    => 'Health',
 			'label'   => 'Health',
 			'short'   => 'Clinics, hospitals, pharmacies, labs and wellness practices.',
@@ -204,6 +209,7 @@ function banks_industries() {
 			'seo'     => array( 'Clinic & Hospital Websites and Appointment Booking in Nigeria | Banks Solutions', 'Websites, online appointment booking, patient intake and reminders for clinics, hospitals, pharmacies and labs in Nigeria. Websites from ₦380,000.', 'clinic website Nigeria' ),
 		),
 		'non-profit'  => array(
+			'field'   => 'foam',
 			'name'    => 'Non-profit',
 			'label'   => 'Non-profits and foundations',
 			'short'   => 'Foundations, NGOs, charities, churches and community groups.',
@@ -241,6 +247,7 @@ function banks_industries() {
 			'seo'     => array( 'NGO & Foundation Websites with Online Donations in Nigeria | Banks Solutions', 'Websites, online donations, volunteer sign-up and grant applications for foundations, NGOs and charities in Nigeria. Websites from ₦380,000.', 'NGO website Nigeria' ),
 		),
 		'fashion'     => array(
+			'field'   => 'current',
 			'name'    => 'Fashion',
 			'label'   => 'Fashion and beauty',
 			'short'   => 'Fashion designers, clothing brands, salons and beauty businesses.',
