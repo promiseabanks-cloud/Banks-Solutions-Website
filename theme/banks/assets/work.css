@@ -1,107 +1,122 @@
-/* Work (/work/). Colours come from the tokens in main.css, so both themes work.
-   The device frames themselves are in devices.css. */
+/* Work (/work/). The opening takes each client's own colour in turn; the rest is the brand's tokens.
+   The device frames themselves are in devices.css. Phone sizes are set by hand. */
 
-/* 1. Hero: the claim on the left, a laptop and a phone cycling through projects on the right */
-.wk-hero{background:var(--b-bg)}
-.wk-stage{position:relative;overflow:hidden;min-height:100svh;display:grid;align-items:center;background:var(--b-hero);color:var(--b-on);padding-block:calc(var(--b-header) + 40px) 80px;will-change:clip-path}
-.wk-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--b-on-line) 1px,transparent 1px),linear-gradient(90deg,var(--b-on-line) 1px,transparent 1px);background-size:88px 88px;-webkit-mask-image:radial-gradient(ellipse at 70% 50%,#000 0,transparent 66%);mask-image:radial-gradient(ellipse at 70% 50%,#000 0,transparent 66%);opacity:.4}
-.wk-inner{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:center}
-@media (max-width:1080px){.wk-inner{grid-template-columns:minmax(0,1fr);gap:56px}}
-.wk-eyebrow{color:var(--b-foam)}
-.wk-title{font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:.96;letter-spacing:-.045em;max-width:10ch;margin-bottom:26px}
-.wk-lede{max-width:50ch;font-size:clamp(1.02rem,1.3vw,1.15rem);color:var(--b-on-soft);margin-bottom:36px}
-.wk-actions{display:flex;flex-wrap:wrap;gap:14px}
-.wk-stats{display:flex;gap:clamp(28px,4vw,56px);margin:44px 0 0;padding-top:26px;border-top:1px solid var(--b-on-line)}
-.wk-stats dt{font:500 11px/1.2 var(--b-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--b-on-soft);margin-bottom:8px}
-.wk-stats dd{margin:0;font:700 clamp(1.9rem,3vw,2.6rem)/1 var(--b-head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-
-.wk-show{position:relative;perspective:1800px}
-.wk-show__rig{position:relative;padding:0 9% 7% 0;transform-style:preserve-3d}
-.wk-show__rig > .wk-device--phone{position:absolute;right:0;bottom:0;width:22%}
-.wk-show__now{display:flex;align-items:center;margin:22px 0 0;font:400 11.5px/1.3 var(--b-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--b-on-soft)}
-.wk-show__now strong{margin-left:.6em;font-weight:500;color:var(--b-on)}
-@media (max-width:1080px){.wk-show{max-width:680px}}
-
-/* Section heads */
-.wk-head{max-width:640px;margin-bottom:48px}
-.wk-head h2{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.035em}
-.wk-head p:not(.b-eyebrow){color:var(--b-muted);max-width:52ch}
-
-/* 2. The reel. Without JavaScript, and on phones, it is a list of projects. */
-.wk-reel{position:relative;background:var(--b-hero);color:var(--b-on);padding-block:clamp(96px,12vw,150px);overflow:hidden}
-.wk-reel__head{margin-bottom:64px}
-.wk-reel__head .b-eyebrow{color:var(--b-foam)}
-.wk-reel__head h2{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.035em;max-width:14ch}
-.wk-reel__count{display:none;font:500 13px/1 var(--b-mono);letter-spacing:.1em;color:var(--b-on-soft)}
-.wk-reel__now{color:var(--b-on)}
-.wk-reel__track{display:grid;gap:clamp(72px,10vw,120px);list-style:none;margin:0 auto;padding:0 max(20px,calc((100% - var(--b-wrap)) / 2 + 20px))}
-.wk-slide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,72px);align-items:center}
-.wk-slide__rig{position:relative;padding:0 8% 6% 0}
-.wk-slide__rig > .wk-device--phone{position:absolute;right:0;bottom:0;width:21%}
-.wk-slide__meta{display:flex;gap:14px;margin:0 0 12px;font:500 12px/1.3 var(--b-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--b-foam)}
-.wk-slide__meta span{color:var(--b-on-soft)}
-.wk-slide__name{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1;letter-spacing:-.04em;margin:0 0 16px}
-.wk-slide__name a{color:inherit;text-decoration:none}
-.wk-slide__name a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.wk-slide__line{color:var(--b-on-soft);max-width:40ch;margin:0 0 20px}
-.wk-slide__links{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;font-weight:600;font-size:15px}
-.wk-slide__links a{color:var(--b-foam);text-decoration:none}
-.wk-slide__links a:hover{text-decoration:underline}
-.wk-slide__links .wk-slide__live{font:500 13px/1.6 var(--b-mono);color:var(--b-on-soft)}
-.wk-reel__bar{display:none}
-
-/* Phones and tablets: a row you swipe, one project at a time (work.js adds the turn) */
-@media (max-width:1023px){
-  .wk-reel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
-  .wk-reel.is-swipe .wk-reel__count{display:block;flex:none}
-  .wk-reel__track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc((100% - min(84vw,620px)) / 2)) 10px;scrollbar-width:none;overscroll-behavior-x:contain}
-  .wk-reel__track::-webkit-scrollbar{display:none}
-  .wk-slide{flex:0 0 min(84vw,620px);grid-template-columns:minmax(0,1fr);gap:26px;align-items:start;scroll-snap-align:center}
-  .wk-slide__rig{transform-origin:50% 50%}
+/* 1. Opening: one line, a laptop and a phone standing on it, and the dot rolling along it as the
+   playhead. Each name it reaches takes the screens and floods the page with that client's colour. */
+.wk-hero{--k:var(--b-paper);--f:var(--ground);--t:11.6vw;display:flex;flex-direction:column;min-height:max(100svh,680px);overflow:clip;background:var(--ground,var(--b-lagoon));color:var(--k)}
+.wk-ground{position:absolute;inset:0;background:var(--ground)}
+.wk-hero__copy{position:relative;z-index:2;width:100%;margin-inline:auto;pointer-events:none}
+.wk-hero__copy a{pointer-events:auto}
+.wk-hero__title{max-width:7.2em}
+.wk-hero__lede{max-width:27em}
+.wk-show{position:absolute;z-index:1;right:calc(var(--b-gut) + 1vw);bottom:82px;width:min(50vw,calc((100svh - 330px)*1.5),980px);padding-right:7%}
+.wk-hero .wk-device{--dv:var(--b-soft);--dv-2:var(--b-white)}
+.wk-show > .wk-device--phone{position:absolute;right:0;bottom:0;width:20%}
+.wk-desk{position:relative;z-index:3;margin-top:auto;border-top:2px solid var(--b-paper)}
+.wk-desk__names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0 150px 0 var(--b-gut)}
+.wk-desk__names button{width:100%;padding:22px 0 0;height:80px;border:0;background:none;color:inherit;text-align:left;font:600 17px/1.2 var(--b-body);opacity:.62;cursor:pointer;transition:opacity .4s}
+.wk-desk__names .is-on button,.wk-desk__names button:hover{opacity:1}
+.wk-desk__ball{position:absolute;left:var(--b-gut);bottom:100%;width:26px;height:26px;border-radius:50%;background:var(--b-signal)}
+.js-lite .wk-desk__ball{display:none}
+@media (min-width:1000px) and (max-width:1240px){.wk-show{width:min(44vw,calc((100svh - 330px)*1.5))}.wk-hero__lede{max-width:23em}}
+@media (max-width:999px){
+ .wk-hero{min-height:0}
+ .wk-show{position:relative;right:auto;bottom:auto;width:min(86vw,680px);margin:44px auto 0}
+ .wk-desk__names{display:block;position:relative;height:74px;padding:0}
+ .wk-desk__names li{position:absolute;inset:0;padding-inline:var(--b-gut);visibility:hidden}
+ .wk-desk__names li.is-on{visibility:visible}
 }
+@media (max-width:767px){.wk-hero{--tm:14.4vw}.b-main .wk-hero.wk-hero .wk-desk{padding-inline:0}}
 
-/* The reel in 3D (set by work.js on wide screens): pinned, the projects turn past like a carousel */
-.wk-reel.is-3d{padding:0}
-.wk-reel.is-3d .wk-reel__pin{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100svh;padding-block:calc(var(--b-header) + 18px) 34px}
-.wk-reel.is-3d .wk-reel__head{display:flex;width:100%;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:0}
-.wk-reel.is-3d .wk-reel__head h2{font-size:clamp(1.7rem,2.8vw,2.5rem);margin:0}
-.wk-reel.is-3d .wk-reel__head .b-eyebrow{margin-bottom:10px}
-.wk-reel.is-3d .wk-reel__count{display:block}
-.wk-reel.is-3d .wk-reel__track{position:relative;display:block;padding:0;perspective:2200px;transform-style:preserve-3d}
-.wk-reel.is-3d .wk-slide{position:absolute;left:50%;top:41%;display:block;width:min(44vw,740px,calc((100svh - 470px) * 1.32));transform-style:preserve-3d;will-change:transform}
-.wk-reel.is-3d .wk-screen::after{content:"";position:absolute;inset:0;z-index:4;background:var(--b-hero);opacity:var(--dim,0);pointer-events:none}
-.wk-reel.is-3d .wk-slide__copy{position:absolute;left:-10%;right:-10%;top:100%;padding-top:22px;text-align:center}
-.wk-reel.is-3d .wk-slide__meta,.wk-reel.is-3d .wk-slide__links{justify-content:center}
-.wk-reel.is-3d .wk-slide__name{font-size:clamp(1.7rem,2.6vw,2.4rem);margin-bottom:10px}
-.wk-reel.is-3d .wk-slide__line{margin-inline:auto;margin-bottom:12px;font-size:15px}
-.wk-reel.is-3d .wk-reel__bar{display:block;width:min(var(--b-wrap),calc(100% - 40px));height:2px;margin:0 auto;background:var(--b-on-line)}
-.wk-reel.is-3d .wk-reel__bar span{display:block;height:100%;background:var(--b-foam);transform-origin:0 50%;transform:scaleX(0)}
+/* 2. The reel. Without JavaScript it is a list of projects; on phones, a row you swipe. */
+.wk-reel{padding-block:clamp(96px,12vw,190px) clamp(72px,9vw,140px);overflow:clip}
+.wk-reel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,5vw,80px)}
+.wk-reel__head h2{max-width:8em}
+.wk-reel__count{display:none;margin:0;flex:none;font-weight:600}
+.wk-reel__track{display:grid;gap:clamp(72px,9vw,140px);list-style:none;margin:0;padding:0 var(--b-gut)}
+.wk-slide{position:relative}
+.wk-slide__rig{position:relative;padding:0 8% 0 0}
+.wk-slide__rig > .wk-device--phone{position:absolute;right:0;bottom:0;width:20%}
+.wk-slide__name{margin:0;font-size:clamp(2.2rem,5vw,5rem);line-height:.92;letter-spacing:-.055em;font-weight:700}
+.wk-slide__name a{color:inherit;text-decoration:none}
+.wk-slide__text{margin-top:20px}
+.wk-slide__field{margin:0 0 6px;font-weight:600}
+.wk-slide__line{max-width:36em;margin:0;color:var(--b-muted)}
+.wk-slide__links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:22px 0 0}
+.wk-reel__bar{display:none}
+@media (min-width:1024px){.wk-slide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,90px);align-items:center}}
+
+@media (max-width:1023px){
+ .wk-reel.is-swipe .wk-reel__count{display:block}
+ .wk-reel__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc((100% - min(86vw,640px)) / 2)) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .wk-reel__track::-webkit-scrollbar{display:none}
+ .wk-slide{flex:0 0 min(86vw,640px);display:flex;flex-direction:column;gap:26px;scroll-snap-align:center}
+ .wk-slide__name{font-size:min(10vw,3.4rem,calc(168vw / var(--n)))}
+}
+@media (max-width:767px){.b-main .wk-reel.wk-reel.wk-reel{padding-inline:0}.wk-reel__head{padding-inline:30px}}
+
+/* Wide screens (set by work.js): the screen holds still. The names roll past like a counter, very
+   large; the machines wait in a line on the right, step up to the middle and leave to the left. */
+.wk-reel.is-3d{padding-bottom:0}
+.wk-reel.is-3d .wk-reel__head{margin-bottom:0}
+.wk-reel.is-3d .wk-reel__pin{position:relative;height:100svh;overflow:hidden}
+.wk-reel.is-3d .wk-reel__track{position:absolute;inset:0;display:block;padding:0}
+.wk-reel.is-3d .wk-slide{position:absolute;inset:0;display:block;perspective:2200px;perspective-origin:58% 56%;pointer-events:none}
+.wk-reel.is-3d .wk-slide__rig{position:absolute;left:58%;top:calc(54% + 24px);width:min(52vw,calc((100svh - 330px) * 1.5));pointer-events:auto;will-change:transform}
+.wk-reel.is-3d .wk-screen::after{content:"";position:absolute;inset:0;z-index:4;background:var(--b-bg);opacity:var(--dim,0);pointer-events:none}
+.wk-reel.is-3d .wk-slide__copy{position:absolute;inset:0}
+.wk-reel.is-3d .wk-slide__name{position:absolute;left:var(--b-gut);top:calc(var(--b-header) + 8px);overflow:clip;overflow-clip-margin:0;padding:.06em .06em .16em 0;font-size:min(11vw,19svh,calc(176vw / var(--n)));line-height:.94;letter-spacing:-.06em;white-space:nowrap}
+.wk-reel.is-3d .wk-slide__name a{display:block;will-change:transform}
+.wk-reel.is-3d .is-active :is(.wk-slide__name a,.wk-slide__text){pointer-events:auto}
+.wk-reel.is-3d .wk-slide__text{position:absolute;left:var(--b-gut);bottom:104px;width:min(24vw,24em);margin:0}
+.wk-reel.is-3d .wk-slide__links{flex-direction:column;align-items:flex-start}
+.wk-reel.is-3d .wk-reel__bar{position:absolute;left:var(--b-gut);right:calc(var(--b-gut) + 170px);bottom:46px;display:block;height:2px;background:var(--b-line);z-index:120}
+.wk-reel.is-3d .wk-reel__bar span{position:absolute;left:0;bottom:2px;width:24px;height:24px;border-radius:50%;background:var(--b-signal)}
 
 /* 3. Every project, by field */
-.wk-index{position:relative;padding-block:clamp(96px,12vw,150px)}
-.wk-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.wk-index{position:relative;padding-block:clamp(88px,11vw,170px) clamp(64px,8vw,120px)}
+.wk-index__head{display:grid;gap:20px;margin-bottom:clamp(28px,3.6vw,56px)}
+.wk-index__head p{max-width:30em;margin:0}
+@media (min-width:1000px){.wk-index__head{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end;gap:60px}}
+.wk-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,3.4vw,52px)}
 .wk-chips[hidden]{display:none}
-.wk-chip{padding:10px 16px;border:1px solid var(--b-line);border-radius:99px;background:transparent;color:var(--b-fg);font:500 12px/1 var(--b-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color var(--b-dur),color var(--b-dur),border-color var(--b-dur)}
-.wk-chip sup{margin-left:3px;font-size:9.5px;color:var(--b-muted);vertical-align:4px}
-.wk-chip:hover{border-color:var(--b-strong)}
-.wk-chip.is-on{background:var(--b-strong);border-color:var(--b-strong);color:var(--b-bg)}
-.wk-chip.is-on sup{color:inherit;opacity:.7}
-.wk-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--b-line)}
-.wk-row{border-bottom:1px solid var(--b-line)}
+.wk-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid var(--b-ink);border-radius:999px;background:transparent;color:var(--b-ink);font:600 16px/1 var(--b-body);cursor:pointer;transition:background-color .3s,color .3s}
+.wk-chip span{opacity:.7;font-variant-numeric:tabular-nums}
+.wk-chip:hover{background:color-mix(in srgb,var(--b-ink) 12%,transparent)}
+.wk-chip.is-on{background:var(--b-ink);color:var(--b-paper)}
+.wk-list{list-style:none;margin:0;padding:0}
+.wk-row{position:relative;isolation:isolate;border-top:2px solid var(--kl)}
+.wk-row:last-child{border-bottom:2px solid var(--kl)}
 .wk-row[hidden]{display:none}
-.wk-row__link{display:grid;grid-template-columns:56px minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) 36px;align-items:center;gap:20px;padding:26px 0;color:var(--b-fg);text-decoration:none}
-.wk-row__n{font:500 13px/1 var(--b-mono);color:var(--b-link)}
-.wk-row__name{font:600 clamp(1.4rem,2.6vw,2.3rem)/1.1 var(--b-head);letter-spacing:-.03em;transition:transform .6s var(--b-ease-out),color var(--b-dur)}
-.wk-row__field{color:var(--b-muted);font-size:15.5px}
-.wk-row__domain{font:400 13px/1.3 var(--b-mono);color:var(--b-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wk-row__arrow{justify-self:end;font-size:20px;color:var(--b-link);transform:rotate(-45deg);transition:transform .5s var(--b-ease-out)}
-.wk-row__link:hover .wk-row__name,.wk-row__link:focus-visible .wk-row__name{transform:translateX(12px);color:var(--b-link)}
-.wk-row__link:hover .wk-row__arrow,.wk-row__link:focus-visible .wk-row__arrow{transform:rotate(0)}
-@media (max-width:760px){.wk-row__link{grid-template-columns:36px minmax(0,1fr) 24px;row-gap:6px;padding:22px 0}.wk-row__field{grid-column:2;grid-row:2}.wk-row__domain{display:none}.wk-row__arrow{grid-column:3;grid-row:1}}
+.wk-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--b-lagoon);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
+.wk-row__link{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 52px;align-items:center;gap:24px;padding-block:clamp(16px,1.7vw,28px);color:var(--b-ink);text-decoration:none;transition:color .3s}
+.wk-row__name{font:700 clamp(1.75rem,4.3vw,5rem)/1 var(--b-head);letter-spacing:-.055em;transition:translate .6s var(--b-ease-out)}
+.wk-row__field{font-size:clamp(1rem,1.25vw,1.3rem)}
+.wk-row__arrow{position:relative;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--b-ink) 12%,transparent);transition:background .3s,color .3s,rotate .6s var(--b-ease-out)}
+.wk-row__arrow::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-7px 0 0 -9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:-45deg}
+.wk-row:is(:hover,:focus-within)::before{transform:none}
+.wk-row__link:is(:hover,:focus-visible){color:var(--b-paper)}
+.wk-row__link:is(:hover,:focus-visible) .wk-row__name{translate:.3em 0}
+.wk-row__link:is(:hover,:focus-visible) .wk-row__arrow{background:var(--b-signal);color:var(--b-ink)}
+@media (max-width:767px){
+ .b-main .wk-index.wk-index.wk-index{padding-inline:0}
+ .wk-index .b-wrap{padding-inline:30px}
+ .wk-row__link{grid-template-columns:minmax(0,1fr) 40px;row-gap:4px;padding-block:18px}
+ .wk-row__name{font-size:1.85rem}
+ .wk-row__field{grid-column:1;grid-row:2}
+ .wk-row__arrow{grid-column:2;grid-row:1/3;width:40px;height:40px}
+ .wk-chips{gap:8px}
+ .wk-chip{min-height:44px;padding-inline:16px;font-size:15px}
+}
+.wk-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px;margin:clamp(56px,7vw,120px) 0 0}
+.wk-stats div{display:flex;flex-direction:column-reverse;gap:10px}
+.wk-stats dt{font-weight:600}
+.wk-stats dd{margin:0;font:700 clamp(4.4rem,15vw,17rem)/.8 var(--b-head);letter-spacing:-.075em;font-variant-numeric:tabular-nums}
+@media (max-width:767px){.wk-stats dd{font-size:21vw}.wk-stats dt{font-size:15px}}
 
 /* The preview that follows the cursor over the list (fine pointers only, set by work.js) */
 .wk-peek{display:none}
-.wk-index.js-peek .wk-peek{position:fixed;left:0;top:0;z-index:40;display:grid;width:min(360px,28vw);pointer-events:none}
+.wk-index.js-peek .wk-peek{position:fixed;left:0;top:0;z-index:40;display:grid;width:min(460px,30vw);pointer-events:none}
 .wk-peek__item{grid-area:1/1}
 
-@media (prefers-reduced-motion:reduce){.wk-row__name,.wk-row__arrow,.wk-chip{transition:none}}
+@media (prefers-reduced-motion:reduce){.wk-row::before,.wk-row__name,.wk-row__arrow,.wk-chip{transition:none}}

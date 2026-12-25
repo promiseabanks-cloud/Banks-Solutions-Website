@@ -34,34 +34,30 @@
 
   if (!gsap || B.reduce) return;
 
-  /* 1. Hero: the headline rises, the devices tip up out of the dark */
-  var title = document.querySelector('.wk-title');
-  var tl = gsap.timeline({ delay: 0.15 });
-  if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.25, ease: 'expo.out', stagger: 0.1 });
-  tl.from('.wk-eyebrow, .wk-lede, .wk-actions > *, .wk-stats > div', { y: 28, opacity: 0, duration: 1, stagger: 0.07 }, '-=0.95')
-    .from('.wk-show .wk-device--laptop', { y: 120, rotationX: 38, rotationY: -18, opacity: 0, duration: 1.8, ease: 'expo.out', transformPerspective: 1600, transformOrigin: '50% 100%' }, 0.25)
-    .from('.wk-show .wk-device--phone', { y: 160, rotationY: 30, opacity: 0, duration: 1.6, ease: 'expo.out', transformPerspective: 1200 }, 0.55)
-    .from('.wk-show__now', { opacity: 0, duration: 0.8 }, 1.2);
+  /* 1. Hero: the headline rises and its full stop drops in, the line draws itself, and the laptop
+     opens up from lying flat on it with the phone landing beside it */
+  var hero = document.querySelector('.wk-hero');
+  var tl = B.heroIn(document.querySelector('.wk-hero__title'));
+  tl.from('.wk-hero .p-lede, .wk-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.35)
+    .from('.wk-desk', { clipPath: 'inset(-40px 100% 0px 0px)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.2)
+    .from('.wk-show .wk-device--laptop .wk-device__body', { rotationX: -88, duration: 1.5, ease: 'expo.out', transformPerspective: 1800, transformOrigin: '50% 100%', clearProps: 'transform' }, 0.6)
+    .from('.wk-show .wk-device__base', { scaleX: 0, duration: 0.8, ease: 'expo.out' }, 0.45)
+    .from('.wk-show .wk-device--phone', { y: -160, rotation: 9, opacity: 0, duration: 0.9, ease: 'bounce.out', transformOrigin: '50% 100%' }, 0.95);
 
-  // The rig leans toward the cursor, and the phone drifts on its own.
-  var rig = document.querySelector('.wk-show__rig');
-  if (rig && fine) {
-    var ry = gsap.quickTo(rig, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-    var rx = gsap.quickTo(rig, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-    document.querySelector('.wk-hero').addEventListener('mousemove', function (e) {
-      ry((e.clientX / window.innerWidth - 0.5) * 14);
-      rx(-(e.clientY / window.innerHeight - 0.5) * 9);
-    });
-  }
-  if (!B.lite) gsap.to('.wk-show .wk-device--phone', { y: -14, rotation: 1.5, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2 });
-
-  // Every few seconds both screens wipe to the next project, together.
+  // The dot rolls along the line. At each name both screens wipe to that project, and the page
+  // floods with the client's colour from the spot where the dot is.
   var show = document.querySelector('.wk-show');
   if (show) {
     var screens = Array.prototype.slice.call(show.querySelectorAll('[data-screen]'));
     var bar = show.querySelector('.wk-bar em');
-    var now = show.querySelector('.wk-show__now strong');
-    var names = Array.prototype.map.call(document.querySelectorAll('.wk-slide__name a'), function (a) { return a.textContent; });
+    var desk = document.querySelector('.wk-desk');
+    var ball = desk.querySelector('.wk-desk__ball');
+    var names = Array.prototype.slice.call(desk.querySelectorAll('li'));
+    var ground = document.querySelector('.wk-ground');
+    var flood = ground.cloneNode(false);
+    ground.parentNode.insertBefore(flood, ground.nextSibling);
+    gsap.set(flood, { autoAlpha: 0 });
+    var HOLD = B.lite ? 6 : 5;
     var total = screens[0] ? screens[0].querySelectorAll('.wk-view').length : 0;
     var at = 0;
     var inView = true;
@@ -73,9 +69,24 @@
         gsap.set(views[0], { autoAlpha: 1, zIndex: 1 });
         views[0].classList.add('is-on');
       });
-      var next = function () {
-        if (inView && !document.hidden) {
-          var to = (at + 1) % total;
+      var mark = function (i) {
+        if (window.innerWidth < 1000) return (window.innerWidth - ball.offsetWidth) * i / total;
+        return names[i] ? names[i].offsetLeft : window.innerWidth;
+      };
+      var colour = function (to) {
+        var c = names[to].querySelector('button').getAttribute('data-ground');
+        var x = ball.getBoundingClientRect().left + ball.offsetWidth / 2;
+        var y = desk.offsetTop;
+        flood.style.background = c;
+        gsap.killTweensOf(flood);
+        if (B.lite) { gsap.fromTo(flood, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, onComplete: settle, onCompleteParams: [c] }); return; }
+        gsap.fromTo(flood, { autoAlpha: 1, clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + Math.round(Math.hypot(window.innerWidth, hero.offsetHeight)) + 'px at ' + x + 'px ' + y + 'px)', duration: 1.2, ease: 'power2.inOut', onComplete: settle, onCompleteParams: [c] });
+      };
+      var settle = function (c) { ground.style.background = c; hero.style.setProperty('--ground', c); gsap.set(flood, { autoAlpha: 0 }); };
+      var next = function (to) {
+        if (to !== at) {
+          colour(to);
+          names.forEach(function (n, k) { n.classList.toggle('is-on', k === to); });
           screens.forEach(function (s, k) {
             var views = s.querySelectorAll('.wk-view');
             var from = views[at];
@@ -90,27 +101,36 @@
             wake(s);
           });
           if (bar) bar.textContent = screens[0].querySelectorAll('.wk-view')[to].getAttribute('data-domain');
-          if (now && names[to]) {
-            gsap.to(now, { opacity: 0, y: -6, duration: 0.25, onComplete: function () { now.textContent = names[to]; gsap.to(now, { opacity: 1, y: 0, duration: 0.4 }); } });
-          }
           at = to;
         }
-        gsap.delayedCall(B.lite ? 6 : 4.6, next);
+        roll();
       };
-      gsap.delayedCall(5, next);
-      if (ST) ST.create({ trigger: show, start: 'top bottom', end: 'bottom top', onToggle: function (self) { inView = self.isActive; } });
+      // From where it is to the next name; after the last one it hops back to the first.
+      var ride = null;
+      var roll = function () {
+        if (ride) ride.kill();
+        var last = at === total - 1;
+        ride = gsap.timeline({ paused: !inView, onComplete: function () { next((at + 1) % total); } });
+        ride.fromTo(ball, { x: function () { return mark(at) - (window.innerWidth < 1000 ? 0 : mark(0)); }, y: 0 }, { x: function () { return mark(last ? total : at + 1) - (window.innerWidth < 1000 ? 0 : mark(0)); }, rotation: '+=360', duration: HOLD, ease: 'none' });
+        if (last) ride.to(ball, { x: 0, duration: 0.9, ease: 'power1.inOut' }).to(ball, { keyframes: { y: [0, -150, 0], easeEach: 'sine.inOut' }, duration: 0.9 }, '<');
+      };
+      if (window.innerWidth < 1000) ball.style.left = '0px';
+      names.forEach(function (n, k) { n.firstChild.addEventListener('click', function () { if (k !== at) next(k); }); });
+      tl.from(ball, { y: -420, duration: 0.9, ease: 'bounce.out' }, 1.1).add(roll);
+      var pause = function () { if (ride) ride[inView && !document.hidden ? 'resume' : 'pause'](); };
+      document.addEventListener('visibilitychange', pause);
+      if (ST) ST.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: function (self) { inView = self.isActive; pause(); } });
     }
   }
 
   if (!ST) return;
   var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 85%', once: true }; };
 
-  /* Hero exit: the frame pulls in and rounds off */
+  /* Hero exit: the lines of the headline part ways while the machines stay on their line */
   if (!B.lite) {
-    var scrub = { trigger: '.wk-hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.fromTo('.wk-stage', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 2.5% 6% 2.5% round 32px)', ease: 'none', scrollTrigger: scrub });
-    gsap.to('.wk-copy', { yPercent: -14, opacity: 0.15, ease: 'none', scrollTrigger: scrub });
-    gsap.to('.wk-show__rig', { yPercent: 10, ease: 'none', scrollTrigger: scrub });
+    document.querySelectorAll('.wk-hero__title .b-split-line').forEach(function (l, i) {
+      gsap.to(l.parentNode, { x: function () { return (i % 2 ? 1 : -1) * window.innerWidth * 0.09; }, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    });
   }
 
   /* 2. The reel */
@@ -119,51 +139,71 @@
   if (reel && slides.length) {
     var mm = gsap.matchMedia();
 
-    // Wide screens: pinned, every project on a curved track, turning past as you scroll.
+    // Wide screens: held still. Names roll past like a counter; the machines wait in a line on the
+    // right, step up to the middle and leave to the left.
     mm.add('(min-width: 1024px) and (min-height: 640px)', function () {
       var n = slides.length;
       var track = reel.querySelector('.wk-reel__track');
-      var count = reel.querySelector('.wk-reel__now');
-      var fill = reel.querySelector('.wk-reel__bar span');
+      var pin = reel.querySelector('.wk-reel__pin');
+      var bar = reel.querySelector('.wk-reel__bar');
+      var dot = bar.querySelector('span');
       var active = -1;
+      var tilt = { x: 0, y: 0 };
+      var at = 0;
       reel.classList.add('is-3d');
-      slides.forEach(function (s) { s._screens = s.querySelectorAll('[data-screen]'); s._copy = s.querySelector('.wk-slide__copy'); s._phone = s.querySelector('.wk-device--phone'); });
+      slides.forEach(function (s) {
+        s._screens = s.querySelectorAll('[data-screen]');
+        s._rig = s.querySelector('.wk-slide__rig');
+        s._name = s.querySelector('.wk-slide__name a');
+        s._text = s.querySelector('.wk-slide__text');
+        s._phone = s.querySelector('.wk-device--phone');
+      });
 
       var place = function (p) {
-        var w = slides[0].offsetWidth;
+        var w = slides[0]._rig.offsetWidth;
+        at = p;
         slides.forEach(function (s, i) {
           var d = i - p;
           var ad = Math.abs(d);
-          var c = Math.max(-2.4, Math.min(2.4, d));
-          gsap.set(s, {
+          var gone = d < 0;
+          var far = gone ? ad > 1.05 : ad > 3.2;
+          s.style.visibility = far ? 'hidden' : '';
+          if (far) return;
+          s.style.zIndex = 100 - Math.round(ad * 10);
+          gsap.set(s._rig, {
             xPercent: -50, yPercent: -50,
-            x: c * w * 0.72 + (d - c) * w * 0.2,
-            z: -Math.min(ad, 3) * 380,
-            rotationY: -c * 30,
-            opacity: ad > 2.2 ? Math.max(0, 1 - (ad - 2.2) * 2) : 1,
-            zIndex: 100 - Math.round(ad * 10),
-            '--dim': Math.min(0.62, ad * 0.42)
+            x: gone ? d * w * 1.5 : d * w * 0.78,
+            y: gone ? ad * w * 0.06 : 0,
+            z: gone ? ad * 260 : -ad * 420,
+            rotationZ: gone ? d * 8 : 0,
+            rotationY: (gone ? ad * 34 : -Math.min(ad, 2) * 26) + tilt.y,
+            rotationX: tilt.x,
+            opacity: gone ? Math.min(1, (1.05 - ad) * 3) : Math.min(1, 3.2 - ad),
+            '--dim': gone ? 0 : Math.min(0.7, ad * 0.45)
           });
-          gsap.set(s._phone, { opacity: Math.max(0, 1 - ad * 1.6) });
-          gsap.set(s._copy, { opacity: Math.max(0, 1 - ad * 2.4), y: ad * 20 });
+          gsap.set(s._phone, { yPercent: gone ? 0 : Math.min(1, ad * 1.4) * 40, opacity: gone ? 1 : Math.max(0, 1 - ad * 1.6) });
+          // Names hand over in the middle of the move, one pushing the other out.
+          var roll = gsap.utils.clamp(-1, 1, d);
+          var ease = Math.sign(roll) * gsap.parseEase('power2.inOut')(Math.abs(roll));
+          gsap.set(s._name, { yPercent: ease * 118 });
+          gsap.set(s._text, { opacity: Math.max(0, 1 - ad * 2.6), y: d * 60 });
         });
         var a = Math.round(p);
         if (a !== active) {
           active = a;
-          if (count) count.textContent = (a < 9 ? '0' : '') + (a + 1);
           slides.forEach(function (s, i) {
             s.classList.toggle('is-active', i === a);
             s._screens.forEach(function (sc) { hold(sc, i !== a); });
           });
         }
-        if (fill) gsap.set(fill, { scaleX: n > 1 ? p / (n - 1) : 1 });
+        gsap.set(dot, { x: (bar.offsetWidth - dot.offsetWidth) * (n > 1 ? p / (n - 1) : 1) });
       };
 
       var st = ST.create({
-        trigger: reel,
+        trigger: pin,
         start: 'top top',
-        end: '+=' + Math.round((n - 1) * window.innerHeight * 0.55),
-        pin: reel.querySelector('.wk-reel__pin'),
+        end: '+=' + Math.round((n - 1) * window.innerHeight * 0.6),
+        pin: pin,
         scrub: 0.6,
         snap: n > 1 ? { snapTo: 1 / (n - 1), duration: { min: 0.25, max: 0.7 }, ease: 'power2.inOut', delay: 0.08 } : false,
         invalidateOnRefresh: true,
@@ -172,10 +212,10 @@
       });
       place(0);
 
-      // The whole track leans a little toward the cursor.
-      var ty = gsap.quickTo(track, 'rotationY', { duration: 1, ease: 'power3.out' });
-      var tx = gsap.quickTo(track, 'rotationX', { duration: 1, ease: 'power3.out' });
-      var lean = function (e) { ty((e.clientX / window.innerWidth - 0.5) * 6); tx(-(e.clientY / window.innerHeight - 0.5) * 4); };
+      // The machines lean a little toward the cursor.
+      var lean = function (e) {
+        gsap.to(tilt, { y: (e.clientX / window.innerWidth - 0.5) * 9, x: -(e.clientY / window.innerHeight - 0.5) * 6, duration: 1, ease: 'power3.out', overwrite: true, onUpdate: function () { place(at); } });
+      };
       if (fine) reel.addEventListener('mousemove', lean);
 
       // A side project is one click (or one Tab) away: scroll it to the front instead of opening it.
@@ -202,9 +242,8 @@
         reel.removeEventListener('mousemove', lean);
         track.removeEventListener('click', onClick);
         track.removeEventListener('focusin', onFocus);
-        gsap.set(slides, { clearProps: 'all' });
-        gsap.set(track, { clearProps: 'transform' });
-        slides.forEach(function (s) { gsap.set([s._copy, s._phone], { clearProps: 'all' }); s.classList.remove('is-active'); s._screens.forEach(function (sc) { hold(sc, false); }); });
+        gsap.killTweensOf(tilt);
+        slides.forEach(function (s) { s.style.visibility = s.style.zIndex = ''; gsap.set([s._rig, s._name, s._text, s._phone], { clearProps: 'all' }); s.classList.remove('is-active'); s._screens.forEach(function (sc) { hold(sc, false); }); });
       };
     });
 
@@ -223,10 +262,10 @@
           var c = Math.max(-1, Math.min(1, d));
           gsap.set(s.querySelector('.wk-slide__rig'), { rotationY: -c * 26, scale: 1 - Math.abs(c) * 0.08, transformPerspective: 1000 });
         });
-        var a = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / (slides[0].offsetWidth + 18))));
+        var a = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / (slides[0].offsetWidth + 20))));
         if (a !== active) {
           active = a;
-          if (count) count.textContent = (a < 9 ? '0' : '') + (a + 1);
+          if (count) count.textContent = a + 1;
           slides.forEach(function (s, i) { s.querySelectorAll('[data-screen]').forEach(function (sc) { hold(sc, i !== a); }); });
         }
       };
@@ -252,11 +291,18 @@
     });
   }
 
-  /* 3. The index: rows slide in; on a mouse, a live preview follows the cursor */
-  if (rows.length) {
-    gsap.set(rows, { x: -24, opacity: 0 });
-    ST.batch(rows, { start: 'top 92%', once: true, onEnter: function (b) { gsap.to(b, { x: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.05, clearProps: 'transform,opacity' }); } });
-  }
+  /* 3. The index: names rise out of their lines; on a mouse, a live preview follows the cursor and
+     the row fills from the side the cursor came in */
+  rows.forEach(function (r) {
+    B.near(r, function () {
+      gsap.from(r.querySelectorAll('.wk-row__link > *'), { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity', scrollTrigger: once(r, 'top 94%') });
+    });
+    if (fine) {
+      var side = function (e) { var b = r.getBoundingClientRect(); r.style.setProperty('--from', e.clientY < b.top + b.height / 2 ? '0%' : '100%'); };
+      r.addEventListener('mouseenter', side);
+      r.addEventListener('mouseleave', side);
+    }
+  });
   var index = document.querySelector('.wk-index');
   var peek = document.querySelector('.wk-peek');
   if (index && peek && fine) {

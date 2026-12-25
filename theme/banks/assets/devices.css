@@ -1,9 +1,11 @@
 /* Device frames for Work and the case studies: a laptop and a phone, drawn in CSS, with the
-   project's recording, poster or a drawn stand-in on the screen. Sizes inside a screen are in
+   project's recording, poster or a drawn stand-in on the screen. Flat: one colour for the body
+   (--dv), one for the base (--dv-2), both set by whatever the device stands on. Sizes inside a screen are in
    container units, so a frame can be any width. Mock colours use the fixed brand tokens. */
 
-.wk-device{position:relative}
-.wk-device__body{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--b-ink) 88%,var(--b-paper)),var(--b-ink) 60%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--b-paper) 16%,transparent),0 60px 110px -50px rgba(0,0,0,.75)}
+.wk-device{--dv:var(--b-ink);--dv-2:var(--b-mist);position:relative}
+[data-theme="dark"] .wk-device,[data-dark] .wk-device{--dv:var(--b-soft);--dv-2:var(--b-white)}
+.wk-device__body{position:relative;background:var(--dv)}
 .wk-screen{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;overflow:hidden;background:var(--b-paper);container-type:inline-size;isolation:isolate}
 .wk-view{position:relative;grid-row:2;grid-column:1;overflow:hidden;min-height:0}
 .wk-view + .wk-view{visibility:hidden}
@@ -11,17 +13,17 @@
 
 /* Laptop: lid, screen, and the base with its thumb notch */
 .wk-device--laptop .wk-device__body{aspect-ratio:16/10.6;padding:1.9% 1.9% 2.6%;border-radius:3.4% 3.4% 1.2% 1.2% / 5.2% 5.2% 1.8% 1.8%}
-.wk-device--laptop .wk-device__body::before{content:"";position:absolute;top:.75%;left:50%;width:.7%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--b-paper) 22%,var(--b-ink));transform:translateX(-50%)}
+.wk-device--laptop .wk-device__body::before{content:"";position:absolute;top:.75%;left:50%;width:.7%;aspect-ratio:1;border-radius:50%;background:var(--dv-2);transform:translateX(-50%)}
 .wk-device--laptop .wk-screen{border-radius:.6%/1%}
-.wk-device__base{position:relative;width:114%;margin-left:-7%;aspect-ratio:100/3.4;border-radius:0 0 50% 50% / 0 0 100% 100%;background:linear-gradient(color-mix(in srgb,var(--b-paper) 72%,var(--b-mist)),color-mix(in srgb,var(--b-mist) 70%,var(--b-ink)));box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
-.wk-device__base::before{content:"";position:absolute;top:0;left:50%;width:15%;height:42%;border-radius:0 0 10px 10px;background:color-mix(in srgb,var(--b-mist) 60%,var(--b-ink));transform:translateX(-50%)}
+.wk-device__base{position:relative;width:114%;margin-left:-7%;aspect-ratio:100/3.4;border-radius:0 0 50% 50% / 0 0 100% 100%;background:var(--dv-2)}
+.wk-device__base::before{content:"";position:absolute;top:0;left:50%;width:15%;height:42%;border-radius:0 0 10px 10px;background:var(--dv);transform:translateX(-50%)}
 .wk-bar{grid-row:1;grid-column:1;display:flex;align-items:center;gap:.9cqw;height:3.6cqw;padding:0 1.6cqw;background:color-mix(in srgb,var(--b-ink) 6%,var(--b-paper));border-bottom:1px solid color-mix(in srgb,var(--b-ink) 10%,transparent)}
 .wk-bar span{width:1cqw;height:1cqw;border-radius:50%;background:color-mix(in srgb,var(--b-ink) 22%,var(--b-paper))}
-.wk-bar em{margin:0 auto;padding:.5cqw 4cqw;border-radius:99px;background:color-mix(in srgb,var(--b-ink) 7%,var(--b-paper));font:400 1.35cqw/1 var(--b-mono);font-style:normal;color:var(--b-mist);white-space:nowrap}
+.wk-bar em{margin:0 auto;padding:.5cqw 4cqw;border-radius:99px;background:color-mix(in srgb,var(--b-ink) 7%,var(--b-paper));font:500 1.5cqw/1 var(--b-body);font-style:normal;color:var(--b-mist);white-space:nowrap}
 
 /* Phone: rounded slab, island, no address bar */
-.wk-device--phone .wk-device__body{aspect-ratio:9/19.2;padding:3.4%;border-radius:15% / 7%}
-.wk-device--phone .wk-screen{grid-template-rows:minmax(0,1fr);border-radius:12% / 5.6%}
+.wk-device--phone .wk-device__body{aspect-ratio:9/17.4;padding:3.4%;border-radius:15% / 7.8%}
+.wk-device--phone .wk-screen{grid-template-rows:minmax(0,1fr);border-radius:12% / 6.2%}
 .wk-device--phone .wk-view{grid-row:1}
 .wk-island{position:absolute;z-index:3;top:2.4%;left:50%;width:30%;height:2.6%;border-radius:99px;background:var(--b-ink);transform:translateX(-50%)}
 
@@ -41,7 +43,7 @@
 .wk-mock__nav i{width:6cqw;height:.8cqw}
 .wk-mock__nav span,.wk-mock__hero span{display:block;width:11cqw;height:3.6cqw;border-radius:99px;background:var(--m-ac)}
 .wk-mock__hero{padding:7cqw 0 8cqw}
-.wk-mock__hero small{display:block;font:500 1.5cqw/1 var(--b-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--m-ac)}
+.wk-mock__hero small{display:block;font:600 1.8cqw/1 var(--b-body);color:var(--m-ac)}
 .wk-mock__hero strong{display:block;max-width:12ch;margin:1.6cqw 0 3cqw;font:700 7.4cqw/.95 var(--b-head);letter-spacing:-.045em;overflow-wrap:anywhere}
 .wk-mock__hero i{width:46cqw;height:1.1cqw;margin-bottom:1.4cqw}
 .wk-mock__hero i + i{width:32cqw}

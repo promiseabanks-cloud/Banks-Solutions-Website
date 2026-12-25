@@ -1,8 +1,9 @@
 <?php
 /*
- * Work (/work/), built as scenes: a showreel hero with a laptop and a phone cycling through live
- * projects, the reel (a pinned 3D carousel on desktop, a list on phones), every project by field
- * with a preview that follows the cursor, questions, closing call. Projects come from Banks Core
+ * Work (/work/), built as scenes: a showreel hero (a laptop and a phone standing on one line, the
+ * dot rolling along it from client to client), the reel (every project, held still while its name
+ * and machines roll past; a row to swipe on phones), every project by field with a preview that
+ * follows the cursor, questions, closing call. Projects come from Banks Core
  * (Dashboard > Work). Motion lives in work.js; with JavaScript off the reel is a plain list.
  */
 get_header();
@@ -10,6 +11,7 @@ get_header();
 $b_start = banks_route( '/start/', '/contact/' );
 $b_items = banks_work_items();
 $b_count = count( $b_items );
+$b_show  = array_slice( $b_items, 0, 5 );
 $b_tags  = array();
 foreach ( $b_items as $b_i ) {
 	$b_tags += banks_work_tags( $b_i['industry'] );
@@ -22,77 +24,69 @@ $b_faqs = array(
 	array( 'How much would a site like these cost?', 'Business websites start at ₦380,000 and online stores at ₦450,000. Web apps and custom solutions are priced from a written spec. Every quote is fixed before work starts.' ),
 );
 ?>
-<section class="wk-hero" data-dark data-hero>
-	<div class="wk-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap wk-inner">
-			<div class="wk-copy">
-				<p class="b-eyebrow wk-eyebrow">Selected work</p>
-				<h1 class="wk-title">Built for real businesses<span class="s-dot">.</span></h1>
-				<p class="wk-lede">
-					<?php if ( $b_count ) : ?>
-						<?php echo esc_html( sprintf( '%d websites and platforms Banks Solutions has built for businesses in %d fields, from hotels and a bank to salons, a law firm and a foundation. Every one is live. Scroll through them, then open any project for the full story.', $b_count, count( $b_tags ) ) ); ?>
-					<?php else : ?>
-						Websites, web apps and custom solutions Banks Solutions has built for businesses in many fields. Case studies are on their way.
-					<?php endif; ?>
-				</p>
-				<div class="wk-actions">
-					<?php if ( $b_count ) : ?>
-						<a class="b-btn b-btn--signal b-btn--lg" href="#wk-reel" data-magnetic>Watch the reel</a>
-					<?php endif; ?>
-					<a class="b-btn b-btn--line b-btn--lg" href="<?php echo esc_url( $b_start ); ?>">Start a project</a>
-				</div>
-				<?php if ( $b_count ) : ?>
-					<dl class="wk-stats">
-						<div><dt>Live builds</dt><dd data-count="<?php echo esc_attr( $b_count ); ?>"><?php echo esc_html( $b_count ); ?></dd></div>
-						<div><dt>Fields</dt><dd data-count="<?php echo esc_attr( count( $b_tags ) ); ?>"><?php echo esc_html( count( $b_tags ) ); ?></dd></div>
-						<div><dt>Client rating</dt><dd data-count="9.0" data-decimals="1">9.0</dd></div>
-					</dl>
-				<?php endif; ?>
-			</div>
+<section class="wk-hero p-hero" data-dark data-hero<?php echo $b_show ? ' style="--ground:' . esc_attr( banks_work_ground( $b_show[0], 0 ) ) . '"' : ''; ?>>
+	<div class="wk-ground" aria-hidden="true"></div>
+	<div class="b-wrap wk-hero__copy">
+		<h1 class="p-title wk-hero__title">Built for real businesses<span class="s-dot">.</span></h1>
+		<p class="p-lede wk-hero__lede">
 			<?php if ( $b_count ) : ?>
-				<?php $b_show = array_slice( $b_items, 0, 5 ); ?>
-				<div class="wk-show" aria-hidden="true">
-					<div class="wk-show__rig">
-						<?php get_template_part( 'template-parts/work-device', null, array( 'items' => $b_show, 'form' => 'laptop', 'eager' => true ) ); ?>
-						<?php get_template_part( 'template-parts/work-device', null, array( 'items' => $b_show, 'form' => 'phone', 'tone' => 1 ) ); ?>
-					</div>
-					<p class="wk-show__now"><span class="s-live"></span>Now showing <strong><?php echo esc_html( $b_show[0]['title'] ); ?></strong></p>
-				</div>
+				<?php echo esc_html( sprintf( '%d websites and platforms Banks Solutions has built for businesses in %d fields, from hotels and a bank to salons, a law firm and a foundation. Every one is live. Scroll through them, then open any project for the full story.', $b_count, count( $b_tags ) ) ); ?>
+			<?php else : ?>
+				Websites, web apps and custom solutions Banks Solutions has built for businesses in many fields. Case studies are on their way.
 			<?php endif; ?>
+		</p>
+		<div class="p-actions">
+			<?php if ( $b_count ) : ?>
+				<a class="b-btn b-btn--signal b-btn--lg" href="#wk-reel" data-magnetic>See every project</a>
+			<?php endif; ?>
+			<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_start ); ?>">Start a project</a>
 		</div>
 	</div>
+	<?php if ( $b_show ) : ?>
+		<?php // A laptop and a phone standing on one line. The dot rolls along the line; each name it reaches takes the screens, and the page takes that client's colour. ?>
+		<div class="wk-show" aria-hidden="true">
+			<?php get_template_part( 'template-parts/work-device', null, array( 'items' => $b_show, 'form' => 'laptop', 'eager' => true ) ); ?>
+			<?php get_template_part( 'template-parts/work-device', null, array( 'items' => $b_show, 'form' => 'phone', 'tone' => 1 ) ); ?>
+		</div>
+		<div class="wk-desk" aria-hidden="true">
+			<span class="wk-desk__ball"></span>
+			<ul class="wk-desk__names">
+				<?php foreach ( $b_show as $b_n => $b_i ) : ?>
+					<li<?php echo $b_n ? '' : ' class="is-on"'; ?>><button type="button" tabindex="-1" data-ground="<?php echo esc_attr( banks_work_ground( $b_i, $b_n ) ); ?>"><?php echo esc_html( $b_i['title'] ); ?></button></li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+	<?php endif; ?>
 </section>
 
 <?php if ( $b_count ) : ?>
-	<section class="wk-reel" id="wk-reel" data-dark>
+	<section class="wk-reel" id="wk-reel">
+		<div class="b-wrap wk-reel__head">
+			<h2 class="p-h2" data-split>Scroll through every build.</h2>
+			<p class="wk-reel__count" aria-hidden="true"><span class="wk-reel__now">1</span> of <?php echo esc_html( $b_count ); ?></p>
+		</div>
 		<div class="wk-reel__pin">
-			<div class="b-wrap wk-reel__head">
-				<div>
-					<p class="b-eyebrow">The reel</p>
-					<h2 data-split>Scroll through every build.</h2>
-				</div>
-				<p class="wk-reel__count" aria-hidden="true"><span class="wk-reel__now">01</span> / <?php echo esc_html( sprintf( '%02d', $b_count ) ); ?></p>
-			</div>
 			<ol class="wk-reel__track">
 				<?php foreach ( $b_items as $b_n => $b_i ) : ?>
-					<li class="wk-slide">
+					<li class="wk-slide" style="--n:<?php echo esc_attr( max( 9, mb_strlen( $b_i['title'] ) ) ); ?>">
 						<div class="wk-slide__rig">
 							<?php get_template_part( 'template-parts/work-device', null, array( 'item' => $b_i, 'form' => 'laptop', 'tone' => $b_n % 4 + 1 ) ); ?>
 							<?php get_template_part( 'template-parts/work-device', null, array( 'item' => $b_i, 'form' => 'phone', 'tone' => ( $b_n + 1 ) % 4 + 1 ) ); ?>
 						</div>
 						<div class="wk-slide__copy">
-							<p class="wk-slide__meta"><span><?php echo esc_html( sprintf( '%02d', $b_n + 1 ) ); ?></span><?php echo esc_html( $b_i['industry'] ); ?></p>
 							<h3 class="wk-slide__name"><a href="<?php echo esc_url( $b_i['link'] ); ?>"><?php echo esc_html( $b_i['title'] ); ?></a></h3>
-							<?php if ( $b_i['excerpt'] ) : ?>
-								<p class="wk-slide__line"><?php echo esc_html( $b_i['excerpt'] ); ?></p>
-							<?php endif; ?>
-							<p class="wk-slide__links">
-								<a class="wk-slide__case" href="<?php echo esc_url( $b_i['link'] ); ?>">Case study<span aria-hidden="true"> →</span></a>
-								<?php if ( $b_i['url'] ) : ?>
-									<a class="wk-slide__live" href="<?php echo esc_url( $b_i['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $b_i['domain'] ); ?><span aria-hidden="true"> ↗</span><span class="b-sr"> (opens in a new tab)</span></a>
+							<div class="wk-slide__text">
+								<p class="wk-slide__field"><?php echo esc_html( $b_i['industry'] ); ?></p>
+								<?php if ( $b_i['excerpt'] ) : ?>
+									<p class="wk-slide__line"><?php echo esc_html( $b_i['excerpt'] ); ?></p>
 								<?php endif; ?>
-							</p>
+								<p class="wk-slide__links">
+									<a class="b-btn b-btn--signal wk-slide__case" href="<?php echo esc_url( $b_i['link'] ); ?>">Read the story<span class="b-sr"> of <?php echo esc_html( $b_i['title'] ); ?></span></a>
+									<?php if ( $b_i['url'] ) : ?>
+										<a class="b-more wk-slide__live" href="<?php echo esc_url( $b_i['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $b_i['domain'] ); ?><span aria-hidden="true"> ↗</span><span class="b-sr"> (opens in a new tab)</span></a>
+									<?php endif; ?>
+								</p>
+							</div>
 						</div>
 					</li>
 				<?php endforeach; ?>
@@ -101,35 +95,39 @@ $b_faqs = array(
 		</div>
 	</section>
 
-	<section class="wk-index">
+	<section class="wk-index f-foam">
 		<div class="b-wrap">
-			<div class="wk-head">
-				<p class="b-eyebrow">Every project</p>
-				<h2 data-split>Find your field.</h2>
-				<p>Pick a field to see what we built for it. Each project opens its case study.</p>
+			<div class="wk-index__head">
+				<h2 class="p-h2" data-split>Find your field.</h2>
+				<p>Pick a field to see what we built for it. Each project opens its full story.</p>
 			</div>
 			<?php if ( count( $b_tags ) > 1 ) : ?>
 				<div class="wk-chips" role="group" aria-label="Filter by field" hidden>
-					<button type="button" class="wk-chip is-on" data-tag="" aria-pressed="true">All <sup><?php echo esc_html( $b_count ); ?></sup></button>
+					<button type="button" class="wk-chip is-on" data-tag="" aria-pressed="true">All <span><?php echo esc_html( $b_count ); ?></span></button>
 					<?php foreach ( $b_tags as $b_slug => $b_label ) : ?>
 						<?php $b_has = count( array_filter( $b_items, function ( $i ) use ( $b_slug ) { return isset( banks_work_tags( $i['industry'] )[ $b_slug ] ); } ) ); ?>
-						<button type="button" class="wk-chip" data-tag="<?php echo esc_attr( $b_slug ); ?>" aria-pressed="false"><?php echo esc_html( $b_label ); ?> <sup><?php echo esc_html( $b_has ); ?></sup></button>
+						<button type="button" class="wk-chip" data-tag="<?php echo esc_attr( $b_slug ); ?>" aria-pressed="false"><?php echo esc_html( $b_label ); ?> <span><?php echo esc_html( $b_has ); ?></span></button>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
-			<ol class="wk-list">
-				<?php foreach ( $b_items as $b_n => $b_i ) : ?>
-					<li class="wk-row" data-tags="<?php echo esc_attr( implode( ' ', array_keys( banks_work_tags( $b_i['industry'] ) ) ) ); ?>" data-peek="<?php echo esc_attr( $b_n ); ?>">
-						<a class="wk-row__link" href="<?php echo esc_url( $b_i['link'] ); ?>">
-							<span class="wk-row__n"><?php echo esc_html( sprintf( '%02d', $b_n + 1 ) ); ?></span>
-							<span class="wk-row__name"><?php echo esc_html( $b_i['title'] ); ?></span>
-							<span class="wk-row__field"><?php echo esc_html( $b_i['industry'] ); ?></span>
-							<span class="wk-row__domain"><?php echo esc_html( $b_i['domain'] ); ?></span>
-							<span class="wk-row__arrow" aria-hidden="true">→</span>
-						</a>
-					</li>
-				<?php endforeach; ?>
-			</ol>
+		</div>
+		<ol class="wk-list">
+			<?php foreach ( $b_items as $b_n => $b_i ) : ?>
+				<li class="wk-row" data-tags="<?php echo esc_attr( implode( ' ', array_keys( banks_work_tags( $b_i['industry'] ) ) ) ); ?>" data-peek="<?php echo esc_attr( $b_n ); ?>">
+					<a class="b-wrap wk-row__link" href="<?php echo esc_url( $b_i['link'] ); ?>">
+						<span class="wk-row__name"><?php echo esc_html( $b_i['title'] ); ?></span>
+						<span class="wk-row__field"><?php echo esc_html( $b_i['industry'] ); ?></span>
+						<span class="wk-row__arrow" aria-hidden="true"></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+		<div class="b-wrap">
+			<dl class="wk-stats">
+				<div><dt>Live builds</dt><dd data-count="<?php echo esc_attr( $b_count ); ?>"><?php echo esc_html( $b_count ); ?></dd></div>
+				<div><dt>Fields</dt><dd data-count="<?php echo esc_attr( count( $b_tags ) ); ?>"><?php echo esc_html( count( $b_tags ) ); ?></dd></div>
+				<div><dt>Client rating</dt><dd data-count="9.0" data-decimals="1">9.0</dd></div>
+			</dl>
 		</div>
 		<div class="wk-peek" aria-hidden="true">
 			<?php foreach ( $b_items as $b_n => $b_i ) : ?>
@@ -142,7 +140,6 @@ $b_faqs = array(
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>About the work.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -156,12 +153,11 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split>Your business could be next<span class="s-dot">.</span></h2>
 		<p>Tell us what you’re building. Within two working days you’ll have what we’d make, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start a project</a>
 	</div>
 </section>
 

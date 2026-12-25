@@ -259,6 +259,7 @@ function banks_hero_tone() {
 	$tones = array(
 		'home'      => 'bright',
 		'solutions' => 'plain',
+		'work'      => 'dark',
 	);
 	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }
@@ -311,6 +312,16 @@ function banks_portal_url( $path = '/' ) {
 /** Projects for /work/ and the case studies, from Banks Core. Empty while the plugin is off. */
 function banks_work_items() {
 	return function_exists( 'banks_core_work_items' ) ? banks_core_work_items() : array();
+}
+
+/** The flat colour a project stands on: its own, from its case study, or one of the brand's. */
+function banks_work_ground( $item, $n = 0 ) {
+	$study = function_exists( 'banks_core_case_study' ) && ! empty( $item['domain'] ) ? banks_core_case_study( $item['domain'] ) : null;
+	if ( $study && ! empty( $study['theme'][0] ) ) {
+		return $study['theme'][0];
+	}
+	$own = array( 'var(--b-lagoon)', 'var(--b-current)', 'var(--b-ink)' );
+	return $own[ $n % 3 ];
 }
 
 /** The shop catalogue from Banks Core, or nothing when the plugin is off. */
