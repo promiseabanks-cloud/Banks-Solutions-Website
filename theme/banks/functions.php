@@ -13,6 +13,7 @@ require_once __DIR__ . '/inc/nav.php';
 require_once __DIR__ . '/inc/mobile-type.php';
 require_once __DIR__ . '/inc/lab-products.php';
 require_once __DIR__ . '/inc/managed.php';
+require_once __DIR__ . '/inc/pictures.php';
 
 add_action(
 	'after_setup_theme',
@@ -99,8 +100,9 @@ add_action(
 
 /**
  * Mark the page as animated before paint; fall back to static if the scripts never arrive.
- * js-lite marks weak phones and data saver (the same test as Banks.lite in motion.js), so a
- * style that depends on it, such as the footer's moving light, is right from the first paint.
+ * js-lite marks weak phones and data saver (the same test as Banks.lite in motion.js), js-still a phone held
+ * on its side, and js-film everything else, where a page may lay itself out for a scroll film. Set here so
+ * the first paint is right.
  */
 add_action(
 	'wp_head',
@@ -108,7 +110,7 @@ add_action(
 		if ( 'main' !== banks_site() ) {
 			return;
 		}
-		echo "<script>(function(d){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');var n=navigator;if((n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('js-lite');setTimeout(function(){if(!window.__banksReady)d.classList.remove('js-motion')},4000)})(document.documentElement);</script>\n";
+		echo "<script>(function(d){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=d.classList,n=navigator;c.add('js-motion',(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency||8)<=2||(n.connection&&n.connection.saveData)?'js-lite':window.matchMedia('(max-height:480px)').matches?'js-still':'js-film');setTimeout(function(){if(!window.__banksReady)c.remove('js-motion','js-film')},4000)})(document.documentElement);</script>\n";
 	},
 	1
 );
@@ -133,8 +135,8 @@ add_action(
 		$img = get_template_directory_uri() . '/assets/img/';
 		echo '<link rel="icon" href="' . esc_url( $img . 'favicon.ico' ) . '" sizes="any">' . "\n";
 		echo '<link rel="apple-touch-icon" href="' . esc_url( $img . 'banks-solutions-icon-180.png' ) . '">' . "\n";
-		echo '<meta name="theme-color" content="#0B3B40" media="(prefers-color-scheme: light)">' . "\n";
-		echo '<meta name="theme-color" content="#071719" media="(prefers-color-scheme: dark)">' . "\n";
+		echo '<meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">' . "\n";
+		echo '<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">' . "\n";
 	},
 	2
 );
@@ -142,7 +144,8 @@ add_action(
 /**
  * Fonts are self-hosted (assets/fonts/), so nothing is fetched from Google. The @font-face
  * rules are inlined in the head — no render-blocking stylesheet and no third-party round-trip
- * before first paint — and the two weights the hero paints with are preloaded. Only the Latin
+ * before first paint — and the two files every page paints with are preloaded. Familjen Grotesk and
+ * Public Sans are variable fonts: one file carries every weight. Only the Latin
  * and Latin-ext subsets are shipped; Latin-ext carries the ₦ glyph. Keeps the brand fonts
  * exactly (Familjen Grotesk, Public Sans, IBM Plex Mono) and matches the "no CDN" rule.
  */
@@ -150,7 +153,7 @@ add_action(
 	'wp_head',
 	function () {
 		$uri = get_template_directory_uri() . '/assets/';
-		foreach ( array( 'familjen-grotesk-700-latin.woff2', 'public-sans-400-latin.woff2' ) as $f ) {
+		foreach ( array( 'familjen-grotesk-latin.woff2', 'public-sans-latin.woff2' ) as $f ) {
 			echo '<link rel="preload" as="font" type="font/woff2" href="' . esc_url( $uri . 'fonts/' . $f ) . '" crossorigin>' . "\n";
 		}
 		$css = @file_get_contents( get_template_directory() . '/assets/fonts.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -162,7 +165,7 @@ add_action(
 	1
 );
 
-/** Body classes: pages that open on a Lagoon hero get the transparent light-on-dark header. */
+/** Body classes: how the transparent header sits on the page's opening (dark, bright or plain). */
 add_filter(
 	'body_class',
 	function ( $classes ) {
@@ -238,14 +241,14 @@ function banks_scene() {
 /** Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. */
 function banks_solution_field( $slug ) {
 	$fields = array(
-		'websites'       => 'foam',
-		'web-apps'       => 'lagoon',
-		'automation-crm' => 'current',
+		'websites'       => 'silver',
+		'web-apps'       => 'black',
+		'automation-crm' => 'graphite',
 		'ai'             => 'ink',
-		'care-plans'     => 'soft',
+		'care-plans'     => 'cloud',
 		'seo-aeo'        => 'white',
 	);
-	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'lagoon';
+	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'black';
 }
 
 /**
@@ -257,14 +260,14 @@ function banks_hero_tone() {
 	if ( 'solution' === $scene ) {
 		$field = banks_solution_field( get_post_field( 'post_name', get_queried_object_id() ) );
 		$tones = array(
-			'foam'  => 'bright',
-			'soft'  => 'bright',
+			'silver'  => 'bright',
+			'cloud'  => 'bright',
 			'white' => 'plain',
 		);
 		return isset( $tones[ $field ] ) ? $tones[ $field ] : 'dark';
 	}
 	$tones = array(
-		'home'      => 'bright',
+		'home'      => 'plain',
 		'solutions' => 'plain',
 		'work'      => 'dark',
 		'labs'      => 'bright',
@@ -280,11 +283,11 @@ function banks_hero_tone() {
 	}
 	if ( 'industry' === $scene ) {
 		$b_page = banks_city() ?? banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ];
-		return in_array( $b_page['field'], array( 'foam', 'soft' ), true ) ? 'bright' : 'dark';
+		return in_array( $b_page['field'], array( 'silver', 'cloud' ), true ) ? 'bright' : 'dark';
 	}
 	if ( 'product' === $scene ) {
 		$b_lab = banks_lab_product( get_post_field( 'post_name', get_queried_object_id() ) );
-		return $b_lab && 'foam' === $b_lab['field'] ? 'bright' : 'dark';
+		return $b_lab && 'silver' === $b_lab['field'] ? 'bright' : 'dark';
 	}
 	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }
@@ -351,7 +354,7 @@ function banks_work_ground( $item, $n = 0 ) {
 	if ( $study && ! empty( $study['theme'][0] ) ) {
 		return $study['theme'][0];
 	}
-	$own = array( 'var(--b-lagoon)', 'var(--b-current)', 'var(--b-ink)' );
+	$own = array( 'var(--b-black)', 'var(--b-graphite)', 'var(--b-ink)' );
 	return $own[ $n % 3 ];
 }
 
@@ -444,7 +447,7 @@ add_filter(
 	}
 );
 
-function banks_brand( $variant = 'lagoon' ) {
+function banks_brand( $variant = 'black' ) {
 	$a = '<a class="b-brand" href="' . esc_url( banks_main_url( '/' ) ) . '">';
 	$i = '<img class="b-brand__img%s" src="%s" width="239" height="36" alt="%s">';
 	if ( 'auto' === $variant ) {

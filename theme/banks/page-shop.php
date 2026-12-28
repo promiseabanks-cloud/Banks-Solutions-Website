@@ -34,7 +34,7 @@ $b_faqs = array(
 	array( 'Can you build something that isn’t in the shop?', 'Yes. Most of what we build is custom: web apps and custom solutions shaped around how your business works, priced from a spec.' ),
 );
 ?>
-<section class="sh-hero p-hero f-soft" data-hero>
+<section class="sh-hero p-hero f-cloud" data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title sh-title">Ready-made tools for your website<span class="s-dot">.</span></h1>
 		<div class="sh-hero__row">
@@ -44,7 +44,7 @@ $b_faqs = array(
 	</div>
 
 	<?php // A licence being issued: the dot rolls along the key, setting each part as it passes, and ends as the light that says it is active. An example. ?>
-	<figure class="sh-key f-lagoon" aria-label="An example licence key, active on one website">
+	<figure class="sh-key f-black" aria-label="An example licence key, active on one website">
 		<p class="sh-key__top"><span>Banks Business Engine, licence for one website</span><span class="sh-key__state"><i class="sh-lamp" aria-hidden="true"></i><span class="sh-key__t">Active on yourbusiness.ng</span></span></p>
 		<p class="sh-key__code"><span class="b-sr">Licence key <?php echo esc_html( implode( '-', $b_key ) ); ?></span><?php foreach ( $b_key as $b_i => $b_seg ) : ?><?php echo $b_i ? '<i aria-hidden="true"></i>' : ''; ?><span class="sh-seg" aria-hidden="true"><?php echo esc_html( $b_seg ); ?></span><?php endforeach; ?></p>
 		<p class="sh-notice"><span>A new version is ready</span><b>Updates included</b></p>
@@ -64,7 +64,7 @@ $b_faqs = array(
 				$b_live = 'available' === $b_p['status'];
 				$b_page = $b_p['url'] ? banks_route( $b_p['url'] ) : '';
 				?>
-				<article class="sh-product sh-product--<?php echo esc_attr( $b_live ? 'live f-current' : 'soon f-soft' ); ?>"<?php echo $b_live ? ' data-dark' : ''; ?>>
+				<article class="sh-product sh-product--<?php echo esc_attr( $b_live ? 'live f-graphite' : 'soon f-cloud' ); ?>"<?php echo $b_live ? ' data-dark' : ''; ?>>
 					<div class="sh-product__body">
 						<p class="sh-product__kind"><?php echo esc_html( $b_p['kind'] . ', ' . ( $b_live ? 'available now' : 'in the works' ) ); ?></p>
 						<h3 class="sh-product__name"><?php echo esc_html( $b_p['name'] ); ?></h3>
@@ -95,7 +95,7 @@ $b_faqs = array(
 					<?php endif; ?>
 				</article>
 			<?php endforeach; ?>
-			<a class="sh-custom f-foam" href="<?php echo esc_url( $b_custom ); ?>">
+			<a class="sh-custom f-silver" href="<?php echo esc_url( $b_custom ); ?>">
 				<span class="sh-custom__label">Not on the shelf?</span>
 				<span class="sh-custom__title">We build web apps and custom solutions around how your business works.</span>
 				<span class="sh-custom__foot"><span>Priced from a spec</span><span class="p-row__go" aria-hidden="true"></span></span>

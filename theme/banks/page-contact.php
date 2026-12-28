@@ -42,7 +42,7 @@ $b_faqs = array(
 	array( 'Where is Banks Solutions based?', 'In Nigeria, with offices in Lagos and Ilorin. We work with businesses across Nigeria and in the United States, the United Kingdom, Canada, Kenya and Australia.' ),
 );
 ?>
-<section class="ct-hero p-hero f-current" data-dark data-hero>
+<section class="ct-hero p-hero f-graphite" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title ct-title">Talk to a person<span class="s-dot">.</span></h1>
 		<div class="ct-hero__row">
@@ -80,7 +80,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="ct-where f-soft">
+<section class="ct-where f-cloud">
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>Two offices, clients in six countries.</h2>

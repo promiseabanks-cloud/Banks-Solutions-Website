@@ -48,7 +48,7 @@ get_template_part(
 );
 ?>
 
-<section class="in-care f-soft">
+<section class="in-care f-cloud">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>How we work with <?php echo esc_html( $b['name'] ); ?> businesses.</h2>
 		<ul class="p-cols">

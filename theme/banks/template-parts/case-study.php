@@ -180,7 +180,7 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 </section>
 
 <?php if ( ! empty( $b_s['phones'] ) ) : ?>
-	<section class="cs-phones f-soft">
+	<section class="cs-phones f-cloud">
 		<div class="b-wrap cs-phones__grid">
 			<div class="cs-phones__copy">
 				<h2 class="p-h2" data-split>Built for the phone in your hand.</h2>

@@ -41,7 +41,7 @@ $b_step = function ( $n, $title, $hint ) {
 	echo '</legend>';
 };
 ?>
-<section class="st-hero p-hero f-foam" data-hero id="brief">
+<section class="st-hero p-hero f-silver" data-hero id="brief">
 	<div class="b-wrap st-inner">
 		<div class="st-copy">
 			<h1 class="p-title st-title">Tell us what you’re building<span class="s-dot">.</span></h1>

@@ -82,7 +82,7 @@
   label();
 
   if (!gsap) {
-    doc.classList.remove('js-motion');
+    doc.classList.remove('js-motion', 'js-film');
     done();
     return;
   }

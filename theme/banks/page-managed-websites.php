@@ -109,7 +109,7 @@ $b_choose = function ( $key ) {
 };
 ?>
 <div class="mw" data-mw="<?php echo esc_attr( wp_json_encode( $b_js ) ); ?>">
-<section class="mw-hero p-hero p-show f-current" data-dark data-hero>
+<section class="mw-hero p-hero p-show f-graphite" data-dark data-hero>
 	<div class="b-wrap">
 		<nav class="p-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/solutions/' ) ); ?>">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">Managed websites</span></nav>
 		<h1 class="p-title mw-hero__title">A business website you pay for by the month<span class="s-dot">.</span></h1>
@@ -148,7 +148,7 @@ $b_choose = function ( $key ) {
 			foreach ( $b_plans as $b_k => $b_p ) :
 				$b_dark = 'business' === $b_k;
 				?>
-				<article class="mw-plan f-<?php echo $b_dark ? 'lagoon' : 'foam'; ?><?php echo $b_k === $b_pick ? ' is-picked' : ''; ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-plan-card="<?php echo esc_attr( $b_k ); ?>">
+				<article class="mw-plan f-<?php echo $b_dark ? 'black' : 'silver'; ?><?php echo $b_k === $b_pick ? ' is-picked' : ''; ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-plan-card="<?php echo esc_attr( $b_k ); ?>">
 					<div class="mw-plan__top">
 						<h3><?php echo esc_html( $b_p['name'] ); ?></h3>
 						<p><?php echo esc_html( $b_p['line'] ); ?></p>
@@ -187,7 +187,7 @@ $b_choose = function ( $key ) {
 	</div>
 </section>
 
-<section class="mw-steps f-soft">
+<section class="mw-steps f-cloud">
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>What happens after you book.</h2>
@@ -197,7 +197,7 @@ $b_choose = function ( $key ) {
 	</div>
 </section>
 
-<section class="mw-money f-lagoon" id="payments" data-dark>
+<section class="mw-money f-black" id="payments" data-dark>
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>What you pay, and when.</h2>
@@ -258,7 +258,7 @@ $b_choose = function ( $key ) {
 			<p>Send a change through Project Desk whenever you need one. Launch covers up to 30 minutes of edits a month and Business up to 60.</p>
 		</div>
 		<div class="mw-edits__grid">
-			<div class="mw-edits__col f-foam">
+			<div class="mw-edits__col f-silver">
 				<h3>In your plan</h3>
 				<ul class="mw-tick"><?php foreach ( $b_in_plan as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 			</div>

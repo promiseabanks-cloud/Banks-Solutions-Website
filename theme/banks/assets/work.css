@@ -3,14 +3,14 @@
 
 /* 1. Opening: one line, a laptop and a phone standing on it, and the dot rolling along it as the
    playhead. Each name it reaches takes the screens and floods the page with that client's colour. */
-.wk-hero{--k:var(--b-paper);--f:var(--ground);--t:11.6vw;display:flex;flex-direction:column;min-height:max(100svh,680px);overflow:clip;background:var(--ground,var(--b-lagoon));color:var(--k)}
+.wk-hero{--k:var(--b-paper);--f:var(--ground);--t:11.6vw;display:flex;flex-direction:column;min-height:max(100svh,680px);overflow:clip;background:var(--ground,var(--b-black));color:var(--k)}
 .wk-ground{position:absolute;inset:0;background:var(--ground)}
 .wk-hero__copy{position:relative;z-index:2;width:100%;margin-inline:auto;pointer-events:none}
 .wk-hero__copy a{pointer-events:auto}
 .wk-hero__title{max-width:7.2em}
 .wk-hero__lede{max-width:27em}
 .wk-show{position:absolute;z-index:1;right:calc(var(--b-gut) + 1vw);bottom:82px;width:min(50vw,calc((100svh - 330px)*1.5),980px);padding-right:7%}
-.wk-hero .wk-device{--dv:var(--b-soft);--dv-2:var(--b-white)}
+.wk-hero .wk-device{--dv:var(--b-cloud);--dv-2:var(--b-white)}
 .wk-show > .wk-device--phone{position:absolute;right:0;bottom:0;width:20%}
 .wk-desk{position:relative;z-index:3;margin-top:auto;border-top:2px solid var(--b-paper)}
 .wk-desk__names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0 150px 0 var(--b-gut)}
@@ -88,7 +88,7 @@
 .wk-row{position:relative;isolation:isolate;border-top:2px solid var(--kl)}
 .wk-row:last-child{border-bottom:2px solid var(--kl)}
 .wk-row[hidden]{display:none}
-.wk-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--b-lagoon);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
+.wk-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--b-black);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
 .wk-row__link{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 52px;align-items:center;gap:24px;padding-block:clamp(16px,1.7vw,28px);color:var(--b-ink);text-decoration:none;transition:color .3s}
 .wk-row__name{font:700 clamp(1.75rem,4.3vw,5rem)/1 var(--b-head);letter-spacing:-.055em;transition:translate .6s var(--b-ease-out)}
 .wk-row__field{font-size:clamp(1rem,1.25vw,1.3rem)}

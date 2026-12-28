@@ -4,7 +4,7 @@
  */
 get_header();
 ?>
-<section class="lo-hero p-hero f-lagoon" data-dark data-hero>
+<section class="lo-hero p-hero f-black" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title lo-title">This page went off course<span class="s-dot">.</span></h1>
 		<p class="p-lede">The link may be old, or the page moved when we rebuilt the site.</p>

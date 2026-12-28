@@ -34,7 +34,7 @@ $b_objs = array(
 	array( 'How long will it take?', 'The Starter website is ready in 5 to 7 days from when we have your business details, logo and photos. Growth takes about 14 days and Max 2 to 3 weeks. We confirm the date in writing before you pay anything.' ),
 );
 ?>
-<section class="of-hero p-hero f-lagoon" data-dark data-hero id="start">
+<section class="of-hero p-hero f-black" data-dark data-hero id="start">
 	<div class="b-wrap of-inner">
 		<div class="of-copy">
 			<p class="of-when"><?php echo $b_active ? esc_html( 'Year-end offer, until ' . $b_end_tx ) : 'Year-end offer, now ended'; ?></p>
@@ -125,7 +125,7 @@ $b_objs = array(
 	</div>
 </section>
 
-<section class="of-incl f-foam">
+<section class="of-incl f-silver">
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>Everything to get found and get replies.</h2>
@@ -144,8 +144,8 @@ $b_objs = array(
 		<h2 class="p-h2" data-split>Bigger builds are on offer too.</h2>
 		<ul class="of-plans__grid">
 			<?php foreach ( $b_plans as $b_k => $b_p ) : ?>
-				<?php $b_ground = array( 'lagoon', 'current', 'soft' ); ?>
-				<li class="of-plan f-<?php echo esc_attr( $b_ground[ $b_k ] ); ?>"<?php echo 'soft' === $b_ground[ $b_k ] ? '' : ' data-dark'; ?>>
+				<?php $b_ground = array( 'black', 'graphite', 'cloud' ); ?>
+				<li class="of-plan f-<?php echo esc_attr( $b_ground[ $b_k ] ); ?>"<?php echo 'cloud' === $b_ground[ $b_k ] ? '' : ' data-dark'; ?>>
 					<h3><?php echo esc_html( $b_p[1] ); ?></h3>
 					<?php $b_show = $b_active ? $b_p[2] : $b_p[3]; ?>
 					<p class="of-plan__price"><?php echo 0 === strpos( $b_show, '₦' ) ? '<small>Fixed at</small>' : '<small>' . esc_html( ucfirst( trim( strtok( $b_show, '₦' ) ) ) ) . '</small>'; ?><?php echo esc_html( mb_substr( $b_show, mb_strpos( $b_show, '₦' ) ) ); ?></p>

@@ -2,9 +2,9 @@
    drawing (template-parts/field-hero.php). Phone sizes are set by hand. */
 
 /* 1. Opening: the promise, the drawing on the bottom edge, and the day's jobs being handled */
-.in-hero{--t:7vw;--tm:11.4vw;--fa:var(--b-foam);--fb:var(--b-current);--fc:var(--b-paper);display:flex;flex-direction:column;min-height:100svh;overflow:clip}
-.in-hero:is(.f-foam,.f-soft){--fa:var(--b-lagoon);--fb:var(--b-current);--fc:var(--b-white)}
-.in-hero.f-current{--fb:var(--b-lagoon)}
+.in-hero{--t:7vw;--tm:11.4vw;--fa:var(--b-silver);--fb:var(--b-graphite);--fc:var(--b-paper);display:flex;flex-direction:column;min-height:100svh;overflow:clip}
+.in-hero:is(.f-silver,.f-cloud){--fa:var(--b-black);--fb:var(--b-graphite);--fc:var(--b-white)}
+.in-hero.f-graphite{--fb:var(--b-black)}
 .in-hero > .b-wrap{width:100%;position:relative;z-index:2}
 .in-hero .p-title{max-width:12.4em}
 .in-hero__row{display:grid;gap:36px}
@@ -15,9 +15,9 @@
 .in-note{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.1em;padding:1.15em 1.4em;border-radius:1.7em;background:var(--b-white);color:var(--b-ink)}
 .in-note strong{display:block;font:700 1.65em/1.05 var(--b-head);letter-spacing:-.045em}
 .in-note__tick,.in-feed__ball{width:2.5em;height:2.5em;border-radius:50%}
-.in-note__tick{position:relative;background:var(--b-foam)}
+.in-note__tick{position:relative;background:var(--b-silver)}
 .in-note__tick::after{content:"";position:absolute;left:39%;top:23%;width:22%;height:42%;border:solid var(--b-ink);border-width:0 .2em .2em 0;rotate:45deg}
-.in-note.is-open .in-note__tick{background:var(--b-soft)}
+.in-note.is-open .in-note__tick{background:var(--b-cloud)}
 .in-note.is-open .in-note__tick::after{opacity:0}
 .in-feed__ball{position:absolute;left:0;top:0;z-index:3;background:var(--b-signal);visibility:hidden}
 .fd{display:block;position:relative;z-index:1;align-self:center;width:min(100% - 40px,440px);height:auto;margin-top:auto;overflow:visible}

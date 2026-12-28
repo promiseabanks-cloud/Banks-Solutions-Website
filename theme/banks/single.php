@@ -84,7 +84,7 @@ while ( have_posts() ) :
 	?>
 	<div class="rd-progress" aria-hidden="true" hidden><span></span><i></i></div>
 	<article <?php post_class( 'rd' ); ?>>
-		<header class="rd-hero p-hero f-soft" data-hero>
+		<header class="rd-hero p-hero f-cloud" data-hero>
 			<div class="b-wrap rd-head">
 				<nav class="p-crumbs" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( $b_hub ); ?>">Knowledge</a>
@@ -161,7 +161,7 @@ while ( have_posts() ) :
 					</section>
 				<?php endif; ?>
 
-				<aside class="rd-note f-lagoon" data-dark>
+				<aside class="rd-note f-black" data-dark>
 					<div>
 						<p class="rd-note__by">Written by Banks Solutions<span class="s-dot">.</span></p>
 						<p>We build websites, web apps and custom solutions for businesses in Nigeria and abroad. If this raised a question about your own setup, ask us. You’ll get a straight answer.</p>

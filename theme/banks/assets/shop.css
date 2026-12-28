@@ -14,9 +14,9 @@
 .sh-lamp{width:16px;height:16px;border-radius:50%;background:var(--b-signal)}
 .sh-key__code{display:flex;align-items:center;justify-content:space-between;font:700 min(9.4vw,26svh)/.9 var(--b-head);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .sh-seg{display:inline-block;min-width:1.7em}
-.sh-key__code i{flex:none;width:.2em;height:.2em;border-radius:50%;background:var(--b-current)}
+.sh-key__code i{flex:none;width:.2em;height:.2em;border-radius:50%;background:var(--b-graphite)}
 .sh-ball{position:absolute;left:0;top:0;z-index:2;width:min(1.98vw,5.2svh);aspect-ratio:1;border-radius:50%;background:var(--b-signal);visibility:hidden}
-.sh-key.is-pending .sh-lamp{background:var(--b-current)}
+.sh-key.is-pending .sh-lamp{background:var(--b-graphite)}
 @media (max-width:767px){
  .b-main .sh-hero .sh-key.sh-key{padding-inline:20px}
  .sh-key{gap:26px}
@@ -35,14 +35,14 @@
 .sh-product__sum{max-width:34em;margin:0;font-size:clamp(1rem,1.25vw,1.3rem)}
 .sh-product__feats{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:24px 0;padding:0}
 .sh-product__feats li{padding:9px 16px;border-radius:99px;background:color-mix(in srgb,var(--k) 12%,var(--f));font-weight:600}
-.f-current .sh-product__feats li{background:color-mix(in srgb,var(--b-ink) 18%,var(--f))}
+.f-graphite .sh-product__feats li{background:color-mix(in srgb,var(--b-ink) 18%,var(--f))}
 .sh-product__price{margin:0 0 20px;font-weight:600}
 .sh-art{display:grid;align-content:center;gap:.8em;font-size:clamp(15px,1.45vw,24px);line-height:1.35;color:var(--b-ink)}
 .sh-art p{margin:0}
 .sh-art__msg{max-width:19em;padding:.9em 1.3em;border-radius:1.5em;background:var(--b-white)}
-.sh-art__msg--in{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-foam)}
+.sh-art__msg--in{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-silver)}
 .sh-art__msg--out{justify-self:start;border-bottom-left-radius:.4em}
-.sh-art__lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:.6em;padding:1.4em 1.6em;border-radius:1.6em;background:var(--b-lagoon);color:var(--b-paper)}
+.sh-art__lead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;margin-top:.6em;padding:1.4em 1.6em;border-radius:1.6em;background:var(--b-black);color:var(--b-paper)}
 .sh-art__lead strong{font:700 1.7em/1.1 var(--b-head);letter-spacing:-.04em}
 .sh-art__lead > :not(b){grid-column:1}
 .sh-art__lead b{grid-column:2;grid-row:1/4;font:700 4.6em/.8 var(--b-head);letter-spacing:-.075em}

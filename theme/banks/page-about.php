@@ -54,7 +54,7 @@ $b_faqs = array(
 	array( 'How is a small team able to take on big projects?', 'By diagnosing first, so the work is the right work, and by using AI in our own process for research, drafting, testing and checks, with people reviewing everything. That lets a focused team deliver at the pace of a much larger one.' ),
 );
 ?>
-<section class="ab-hero p-hero p-show f-lagoon" data-dark data-hero>
+<section class="ab-hero p-hero p-show f-black" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title ab-title">A small team that builds like a big one<span class="s-dot">.</span></h1>
 		<div class="ab-hero__row p-un">
@@ -113,10 +113,10 @@ $b_faqs = array(
 
 <section class="ab-ways" aria-labelledby="ab-ways-h">
 	<div class="b-wrap"><h2 class="p-h2" id="ab-ways-h" data-split>Four habits behind every project.</h2></div>
-	<?php $b_grounds = array( 'lagoon', 'foam', 'current', 'ink' ); ?>
+	<?php $b_grounds = array( 'black', 'silver', 'graphite', 'ink' ); ?>
 	<ol class="ab-ways__stack">
 		<?php foreach ( $b_ways as $b_i => $b_w ) : ?>
-			<li class="ab-way f-<?php echo esc_attr( $b_grounds[ $b_i ] ); ?>"<?php echo 'foam' === $b_grounds[ $b_i ] ? '' : ' data-dark'; ?>>
+			<li class="ab-way f-<?php echo esc_attr( $b_grounds[ $b_i ] ); ?>"<?php echo 'silver' === $b_grounds[ $b_i ] ? '' : ' data-dark'; ?>>
 				<div class="b-wrap ab-way__in">
 					<h3><?php echo esc_html( $b_w[0] ); ?></h3>
 					<p><?php echo esc_html( $b_w[1] ); ?></p>
@@ -150,7 +150,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="ab-facts f-soft">
+<section class="ab-facts f-cloud">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>The details, in one place.</h2>
 		<dl class="ab-facts__list">

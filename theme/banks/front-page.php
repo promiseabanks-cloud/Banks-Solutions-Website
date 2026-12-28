@@ -96,75 +96,7 @@ $b_scraps = array(
 	array( 'head', 'Ask Tunde', 'He remembers the price' ),
 );
 ?>
-<section class="h-hero" data-hero>
-	<div class="h-stage">
-		<div class="h-intro">
-			<div class="b-wrap h-intro__in">
-				<h1 class="h-title">Make every customer enquiry count<span class="h-stop">.</span></h1>
-				<div class="h-intro__side">
-					<p class="h-lede">We build the websites and connected business systems that help your business attract the right customers, respond faster, keep follow-ups moving, and manage work without relying on scattered tools or someone’s memory.</p>
-					<div class="h-actions">
-						<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start with a Digital Systems Audit</a>
-						<a class="b-btn b-btn--ghost b-btn--lg" href="<?php echo esc_url( banks_route( '/solutions/', '/services/' ) ); ?>">See what we build</a>
-					</div>
-					<p class="h-assure">A clear diagnosis first. The right solution next. No pressure to buy everything.</p>
-				</div>
-			</div>
-		</div>
-
-		<?php // One enquiry carried through a connected system by the yellow dot. Sample data only, no real customers. ?>
-		<figure class="h-flow">
-			<figcaption class="b-sr">Example: an enquiry from your website becomes a lead in your CRM, automation tells your team and the customer, and AI prepares the next step for a person to approve.</figcaption>
-			<ol class="h-scenes" aria-hidden="true">
-				<li class="h-scene h-scene--web">
-					<p class="b-sr">Website</p>
-					<p class="h-word" aria-hidden="true" data-word="Website"></p>
-					<p class="h-say">The enquiry arrives.</p>
-					<div class="h-ui h-web">
-						<div class="h-web__bar"><i></i><i></i><i></i><span>yourbusiness.com/quote</span></div>
-						<div class="h-web__form">
-							<p class="h-field"><small>Name</small><span data-type>Daniel Okafor</span></p>
-							<p class="h-field"><small>Location</small><span data-type>Toronto, Canada</span></p>
-							<p class="h-field h-field--wide"><small>What do you need?</small><span data-type>Fit-out for a 3-floor office, start in March</span></p>
-							<p class="h-press h-web__send"><span class="h-press__a">Send enquiry</span><span class="h-press__b">Sent</span></p>
-						</div>
-					</div>
-				</li>
-				<li class="h-scene h-scene--crm">
-					<p class="b-sr">CRM</p>
-					<p class="h-word" aria-hidden="true" data-word="CRM"></p>
-					<p class="h-say">It becomes a lead with an owner.</p>
-					<div class="h-ui h-crm">
-						<div class="h-crm__head"><span class="h-crm__av">DO</span><p><b>Daniel Okafor</b><small>From your website, Toronto</small></p><em>Owner: Sade</em></div>
-						<p class="h-crm__need">Office fit-out, 3 floors, start in March</p>
-						<ol class="h-crm__stages"><li>New</li><li class="is-on">Qualified</li><li>Proposal</li><li>Won</li></ol>
-					</div>
-				</li>
-				<li class="h-scene h-scene--auto">
-					<p class="b-sr">Automation</p>
-					<p class="h-word" aria-hidden="true" data-word="Automation"></p>
-					<p class="h-say">Your team and your customer both hear straight away.</p>
-					<div class="h-msgs">
-						<p class="h-ui h-msg h-msg--wa"><b>WhatsApp to Sade</b>New lead assigned to you: Daniel Okafor</p>
-						<p class="h-ui h-msg h-msg--mail"><b>Email to Daniel</b>We have your enquiry. Here is a link to book a call.</p>
-						<p class="h-ui h-msg h-msg--time"><b>Follow-up set</b>Sade gets a reminder if there is no reply in 2 days</p>
-					</div>
-				</li>
-				<li class="h-scene h-scene--ai">
-					<p class="b-sr">AI</p>
-					<p class="h-word" aria-hidden="true" data-word="AI"></p>
-					<p class="h-say">A reply is drafted. A person approves it.</p>
-					<div class="h-ui h-ai">
-						<p class="h-ai__label">Summary for Sade</p>
-						<p class="h-ai__text">Daniel needs a 3-floor office fit-out from March and prefers a call. A reply offering three times this week is ready.</p>
-						<div class="h-ai__btns"><p class="h-press"><span class="h-press__a">Approve and send</span><span class="h-press__b">Sent</span></p><p class="h-ai__edit">Edit first</p></div>
-					</div>
-				</li>
-			</ol>
-		</figure>
-		<span class="h-dot" aria-hidden="true"></span>
-	</div>
-</section>
+<?php get_template_part( 'template-parts/home-hero' ); ?>
 
 <section class="h-clients" id="h-clients" aria-label="Clients">
 	<p class="b-wrap h-clients__label">Trusted by businesses in 6 countries</p>
@@ -261,7 +193,7 @@ $b_scraps = array(
 		<div class="h-process__head">
 			<h2 data-split>How a project runs.</h2>
 			<p>From the first brief to launch day, everything lives in your client portal: progress, files, approvals and payments.</p>
-			<a class="b-btn b-btn--lagoon b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
+			<a class="b-btn b-btn--black b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
 		</div>
 		<div class="h-steps">
 			<span class="h-steps__rail" aria-hidden="true"><span class="h-steps__fill"></span><span class="h-steps__dot"></span></span>

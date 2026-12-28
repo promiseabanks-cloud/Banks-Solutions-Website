@@ -95,7 +95,7 @@ $b_faqs = array(
 		</div>
 	</section>
 
-	<section class="wk-index f-foam">
+	<section class="wk-index f-silver">
 		<div class="b-wrap">
 			<div class="wk-index__head">
 				<h2 class="p-h2" data-split>Find your field.</h2>

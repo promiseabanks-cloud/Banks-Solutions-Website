@@ -10,8 +10,8 @@
 @media (min-width:1000px){.ab-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end}.ab-hero .p-lede{margin:0}}
 .ab-map{position:relative;margin:clamp(28px,4.6vw,96px) 0 0}
 .ab-map__svg{display:block;width:100%;height:auto;overflow:visible}
-.ab-map__land{fill:color-mix(in srgb,var(--b-current) 46%,var(--b-lagoon));stroke:color-mix(in srgb,var(--b-current) 46%,var(--b-lagoon));stroke-width:2;stroke-linejoin:round}
-.ab-route__arc{fill:none;stroke:var(--b-foam);stroke-width:2.4;stroke-linecap:round}
+.ab-map__land{fill:color-mix(in srgb,var(--b-graphite) 46%,var(--b-black));stroke:color-mix(in srgb,var(--b-graphite) 46%,var(--b-black));stroke-width:2;stroke-linejoin:round}
+.ab-route__arc{fill:none;stroke:var(--b-silver);stroke-width:2.4;stroke-linecap:round}
 .ab-route__pin,.ab-home{fill:var(--b-paper)}
 .ab-route__label{fill:var(--b-paper);font:600 9.6px/1 var(--b-body)}
 .ab-dot{fill:var(--b-signal)}
@@ -42,18 +42,18 @@
 .ab-way h3{max-width:5.6em;margin:0;font-size:max(3.6rem,min(9.6vw,21svh));line-height:.84;letter-spacing:-.065em;font-weight:700}
 .ab-way p{align-self:end;max-width:27em;margin:0;font-size:clamp(1.05rem,1.5vw,1.65rem);line-height:1.42}
 .ab-draw{grid-area:1/2/3/3;place-self:end;width:100%;height:auto;max-height:66svh;overflow:visible}
-.ab-draw .d-mid{fill:var(--b-current)}
+.ab-draw .d-mid{fill:var(--b-graphite)}
 .ab-draw .d-paper{fill:var(--b-paper)}
-.ab-draw :is(.d-soft,.d-softfill){fill:var(--b-soft)}
-.ab-draw .d-deep{fill:var(--b-lagoon)}
-.ab-draw .d-foam{fill:var(--b-foam)}
+.ab-draw :is(.d-soft,.d-softfill){fill:var(--b-cloud)}
+.ab-draw .d-deep{fill:var(--b-black)}
+.ab-draw .d-foam{fill:var(--b-silver)}
 .ab-draw .d-dot{fill:var(--b-signal)}
 .ab-draw path,.ab-draw .d-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ab-draw .d-line{stroke:var(--b-foam)}
+.ab-draw .d-line{stroke:var(--b-silver)}
 .ab-draw .d-ink{stroke:var(--b-ink)}
-.ab-draw .d-softline{stroke:var(--b-soft)}
-.ab-draw .d-foamline{stroke:var(--b-foam)}
-.ab-draw .d-track{stroke:var(--b-lagoon)}
+.ab-draw .d-softline{stroke:var(--b-cloud)}
+.ab-draw .d-foamline{stroke:var(--b-silver)}
+.ab-draw .d-track{stroke:var(--b-black)}
 @media (max-width:767px){
  .b-main .ab-ways.ab-ways.ab-ways{padding-inline:0}
  .b-main .ab-ways > .b-wrap,.b-main .ab-way .ab-way__in{padding-inline:30px}
@@ -65,7 +65,7 @@
 /* 5. The founder */
 .ab-founder{padding-block:clamp(96px,12vw,190px)}
 .ab-founder__grid{display:grid;gap:36px clamp(36px,6vw,110px);align-items:end}
-.ab-portrait{margin:0;border-radius:clamp(24px,2.6vw,36px);overflow:clip;background:var(--b-foam);color:var(--b-lagoon)}
+.ab-portrait{margin:0;border-radius:clamp(24px,2.6vw,36px);overflow:clip;background:var(--b-silver);color:var(--b-black)}
 .ab-portrait img{display:block;width:100%;height:auto}
 .ab-portrait__mark{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:5/4.6;container-type:inline-size;font:700 62cqi/.74 var(--b-head);letter-spacing:-.08em}
 .ab-portrait__mark{font-size:clamp(9rem,25vw,30rem)}

@@ -12,7 +12,7 @@ $b_results = array(
 );
 ?>
 <div class="so-vis vs" data-visual="seo-aeo" aria-hidden="true">
-	<div class="vs-chat v-panel f-lagoon">
+	<div class="vs-chat v-panel f-black">
 		<div class="v-bar"><i></i><i></i><i></i><span>AI assistant</span><em><span class="s-live"></span><span data-vs-cited>Cited 7 of 10</span></em></div>
 		<div class="vs-thread">
 			<p class="vs-ask" data-vs-ask>Who are good corporate lawyers in Lagos?</p>
@@ -26,7 +26,7 @@ $b_results = array(
 			</div>
 		</div>
 	</div>
-	<div class="vs-serp v-card f-foam">
+	<div class="vs-serp v-card f-silver">
 		<p class="vs-serp__q"><span class="vs-serp__g">G</span><span data-vs-q>corporate lawyers lagos</span></p>
 		<ol class="vs-serp__list">
 			<?php foreach ( $b_results as $b_r ) : ?>

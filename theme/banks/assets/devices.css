@@ -3,8 +3,8 @@
    (--dv), one for the base (--dv-2), both set by whatever the device stands on. Sizes inside a screen are in
    container units, so a frame can be any width. Mock colours use the fixed brand tokens. */
 
-.wk-device{--dv:var(--b-ink);--dv-2:var(--b-mist);position:relative}
-[data-theme="dark"] .wk-device,[data-dark] .wk-device{--dv:var(--b-soft);--dv-2:var(--b-white)}
+.wk-device{--dv:var(--b-ink);--dv-2:var(--b-grey);position:relative}
+[data-theme="dark"] .wk-device,[data-dark] .wk-device{--dv:var(--b-cloud);--dv-2:var(--b-white)}
 .wk-device__body{position:relative;background:var(--dv)}
 .wk-screen{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;overflow:hidden;background:var(--b-paper);container-type:inline-size;isolation:isolate}
 .wk-view{position:relative;grid-row:2;grid-column:1;overflow:hidden;min-height:0}
@@ -34,10 +34,10 @@
 .wk-vid.is-playing{opacity:1}
 
 /* The stand-in: a drawn page in the project's name, tall enough to scroll */
-.wk-mock{--m-bg:var(--b-lagoon);--m-fg:var(--b-paper);--m-ac:var(--b-foam);min-height:100%;padding:0 5cqw 4cqw;background:var(--m-bg);color:var(--m-fg);font-family:var(--b-head)}
-.wk-mock[data-tone="2"]{--m-bg:var(--b-paper);--m-fg:var(--b-ink);--m-ac:var(--b-current)}
-.wk-mock[data-tone="3"]{--m-bg:var(--b-ink);--m-fg:var(--b-paper);--m-ac:var(--b-foam)}
-.wk-mock[data-tone="4"]{--m-bg:var(--b-current);--m-fg:var(--b-paper);--m-ac:var(--b-paper)}
+.wk-mock{--m-bg:var(--b-black);--m-fg:var(--b-paper);--m-ac:var(--b-silver);min-height:100%;padding:0 5cqw 4cqw;background:var(--m-bg);color:var(--m-fg);font-family:var(--b-head)}
+.wk-mock[data-tone="2"]{--m-bg:var(--b-paper);--m-fg:var(--b-ink);--m-ac:var(--b-graphite)}
+.wk-mock[data-tone="3"]{--m-bg:var(--b-ink);--m-fg:var(--b-paper);--m-ac:var(--b-silver)}
+.wk-mock[data-tone="4"]{--m-bg:var(--b-graphite);--m-fg:var(--b-paper);--m-ac:var(--b-paper)}
 .wk-mock i{display:block;border-radius:99px;background:color-mix(in srgb,var(--m-fg) 30%,transparent)}
 .wk-mock__nav{display:flex;align-items:center;gap:3cqw;height:8.4cqw}
 .wk-mock__nav b{display:grid;place-items:center;width:4.2cqw;aspect-ratio:1;margin-right:auto;border-radius:1cqw;background:var(--m-ac);color:var(--m-bg);font:700 2.4cqw/1 var(--b-head)}

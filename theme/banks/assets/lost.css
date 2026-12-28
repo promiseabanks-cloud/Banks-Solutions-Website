@@ -4,7 +4,7 @@
 .lo-title{max-width:6.6em}
 .lo-hero .p-actions{margin-bottom:clamp(30px,4vw,60px)}
 .lo-road{display:block;width:100%;height:auto;margin-top:auto;overflow:visible}
-.lo-road path{fill:none;stroke:var(--b-current);stroke-width:26;stroke-linecap:round}
+.lo-road path{fill:none;stroke:var(--b-graphite);stroke-width:26;stroke-linecap:round}
 .lo-road .lo-gap{stroke-dasharray:1 58;opacity:.7}
 .lo-road circle{fill:var(--b-signal)}
 @media (max-width:767px){.lo-road{width:170%}}

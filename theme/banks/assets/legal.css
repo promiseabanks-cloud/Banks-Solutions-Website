@@ -2,7 +2,7 @@
    articles. Phone sizes are set by hand. */
 .rd-progress{position:fixed;inset:0 0 auto;z-index:60;height:5px;pointer-events:none}
 .rd-progress[hidden]{display:none}
-.rd-progress span{display:block;height:100%;background:var(--b-current);transform-origin:left;transform:scaleX(var(--p,0))}
+.rd-progress span{display:block;height:100%;background:var(--b-graphite);transform-origin:left;transform:scaleX(var(--p,0))}
 .rd-progress i{position:absolute;left:calc(var(--p,0)*100%);top:-4px;width:14px;height:14px;margin-left:-14px;border-radius:50%;background:var(--b-signal)}
 
 .lg-hero{--t:12vw;--tm:16vw;padding-bottom:clamp(36px,4.4vw,80px)}
@@ -23,7 +23,7 @@
 @media (max-width:999px){.lg-toc{padding:22px 24px;border-radius:24px;background:var(--b-surface)}}
 
 .lg-doc{max-width:46rem}
-.lg-summary{padding:clamp(26px,3vw,48px);border-radius:clamp(24px,2.6vw,36px);background:var(--b-foam);color:var(--b-ink)}
+.lg-summary{padding:clamp(26px,3vw,48px);border-radius:clamp(24px,2.6vw,36px);background:var(--b-silver);color:var(--b-ink)}
 .lg-summary__label{margin:0 0 18px;font:700 clamp(1.7rem,2.8vw,3rem)/.98 var(--b-head);letter-spacing:-.05em}
 .lg-summary ul{display:grid;gap:12px;list-style:none;margin:0;padding:0}
 .lg-summary li{position:relative;padding-left:30px;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.5}

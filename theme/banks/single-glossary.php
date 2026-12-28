@@ -47,7 +47,7 @@ while ( have_posts() ) :
 	$b_nxt   = $b_count > 1 ? $b_all[ ( $b_at + 1 ) % $b_count ] : null;
 	?>
 	<article <?php post_class( 'tm' ); ?>>
-		<header class="tm-hero p-hero f-foam" data-hero>
+		<header class="tm-hero p-hero f-silver" data-hero>
 			<div class="b-wrap">
 				<nav class="p-crumbs" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( $b_hub ); ?>">Glossary</a>
@@ -82,7 +82,7 @@ while ( have_posts() ) :
 						<?php endforeach; ?>
 					</ul>
 				<?php endif; ?>
-				<div class="tm-ask f-lagoon" data-dark>
+				<div class="tm-ask f-black" data-dark>
 					<p>Not sure whether <?php echo esc_html( $b_title ); ?> matters for your business? Ask us. We’ll tell you honestly.</p>
 					<a class="b-btn b-btn--signal" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Ask us</a>
 				</div>
@@ -91,11 +91,11 @@ while ( have_posts() ) :
 
 		<?php if ( $b_prev && $b_nxt ) : ?>
 			<nav class="tm-pn" aria-label="Neighbouring terms">
-				<a class="tm-pn__link f-soft" href="<?php echo esc_url( get_permalink( $b_prev ) ); ?>" rel="prev">
+				<a class="tm-pn__link f-cloud" href="<?php echo esc_url( get_permalink( $b_prev ) ); ?>" rel="prev">
 					<span class="rd-label">Previous term</span>
 					<span class="tm-pn__t"><?php echo esc_html( get_the_title( $b_prev ) ); ?></span>
 				</a>
-				<a class="tm-pn__link tm-pn__link--next f-current" data-dark href="<?php echo esc_url( get_permalink( $b_nxt ) ); ?>" rel="next">
+				<a class="tm-pn__link tm-pn__link--next f-graphite" data-dark href="<?php echo esc_url( get_permalink( $b_nxt ) ); ?>" rel="next">
 					<span class="rd-label">Next term</span>
 					<span class="tm-pn__t"><?php echo esc_html( get_the_title( $b_nxt ) ); ?></span>
 				</a>

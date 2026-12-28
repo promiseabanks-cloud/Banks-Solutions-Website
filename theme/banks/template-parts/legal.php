@@ -17,7 +17,7 @@ $b_allow = array(
 	'strong' => array(),
 );
 ?>
-<section class="lg-hero p-hero f-soft" data-hero>
+<section class="lg-hero p-hero f-cloud" data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title lg-title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
 		<p class="p-lede"><?php echo wp_kses( $b['lede'], $b_allow ); ?></p>

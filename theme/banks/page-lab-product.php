@@ -15,7 +15,7 @@ if ( ! $b_p ) {
 }
 $b_labs = banks_route( '/labs/' );
 ?>
-<section class="lp-hero p-hero p-show f-<?php echo esc_attr( $b_p['field'] ); ?>" data-hero<?php echo 'foam' === $b_p['field'] ? '' : ' data-dark'; ?>>
+<section class="lp-hero p-hero p-show f-<?php echo esc_attr( $b_p['field'] ); ?>" data-hero<?php echo 'silver' === $b_p['field'] ? '' : ' data-dark'; ?>>
 	<div class="b-wrap">
 		<?php if ( $b_labs ) : ?><p class="p-crumbs"><a href="<?php echo esc_url( $b_labs ); ?>">Banks Labs</a><span aria-hidden="true">/</span><span><?php echo esc_html( $b_p['name'] ); ?></span></p><?php endif; ?>
 		<h1 class="p-title"><?php echo esc_html( $b_p['title'] ); ?><span class="s-dot">.</span></h1>
@@ -52,7 +52,7 @@ $b_labs = banks_route( '/labs/' );
 	</div>
 </section>
 
-<section class="lp-flow f-lagoon" data-dark>
+<section class="lp-flow f-black" data-dark>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split><?php echo esc_html( $b_p['flow']['title'] ); ?></h2>
 		<?php get_template_part( 'template-parts/steps', null, array( 'steps' => $b_p['flow']['steps'] ) ); ?>
@@ -61,7 +61,7 @@ $b_labs = banks_route( '/labs/' );
 
 <?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => $b_p['name'], 'groups' => $b_p['groups'] ) ); ?>
 
-<section class="lp-trust f-soft">
+<section class="lp-trust f-cloud">
 	<div class="b-wrap lp-trust__grid">
 		<div class="p-orbit" aria-hidden="true">
 			<span class="p-orbit__ring"></span><span class="p-orbit__ring"></span><span class="p-orbit__ring"></span>

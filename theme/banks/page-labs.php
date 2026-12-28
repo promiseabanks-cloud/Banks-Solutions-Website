@@ -37,7 +37,7 @@ $b_faqs = array(
 	array( 'Can you build software for my business?', 'Yes. Most of what we build is custom: web apps and custom solutions shaped around how a business works, priced from a spec. Start a brief and we come back within two working days.' ),
 );
 ?>
-<section class="lb-hero p-hero f-foam" data-hero>
+<section class="lb-hero p-hero f-silver" data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title lb-title">Where we build the tools<span class="s-dot">.</span></h1>
 		<div class="lb-hero__row">
@@ -93,7 +93,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="lb-support f-soft" id="support">
+<section class="lb-support f-cloud" id="support">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Help from the people who wrote the code.</h2>
 		<div class="p-cols">
@@ -116,7 +116,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="lb-how f-lagoon" data-dark>
+<section class="lb-how f-black" data-dark>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Four rules every release has to pass.</h2>
 		<div class="lb-gates">

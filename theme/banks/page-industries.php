@@ -26,7 +26,7 @@ $b_faqs = array(
 	array( 'Do you work with businesses outside Nigeria?', 'Yes. We work with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia.' ),
 );
 ?>
-<section class="ix-hero p-hero p-show f-lagoon" data-dark data-hero>
+<section class="ix-hero p-hero p-show f-black" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="ix-title">
 			<span class="ix-title__line">Technology built for</span>
@@ -87,7 +87,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="ix-same f-foam">
+<section class="ix-same f-silver">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Different problems. Same standard.</h2>
 		<ul class="p-cols">

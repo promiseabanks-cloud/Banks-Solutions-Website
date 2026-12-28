@@ -15,6 +15,11 @@
 
   var form = document.querySelector('.st-form');
   if (!form) return;
+  // The business name typed in the homepage's opening comes along.
+  try {
+    var named = sessionStorage.getItem('banks-name');
+    if (named && !form.elements.business.value) form.elements.business.value = named;
+  } catch (err) {}
   var card = form.closest('.st-card');
   var wrap = form.querySelector('.st-steps');
   var steps = Array.prototype.slice.call(form.querySelectorAll('.st-step'));

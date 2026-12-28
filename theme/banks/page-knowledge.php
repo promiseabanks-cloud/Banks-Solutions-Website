@@ -123,7 +123,7 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 	<?php
 };
 ?>
-<section class="kn-hero p-hero p-show f-current" data-dark data-hero>
+<section class="kn-hero p-hero p-show f-graphite" data-dark data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title kn-title">We’d rather you understood it<span class="s-dot">.</span></h1>
 		<div class="kn-hero__row p-un">
@@ -188,13 +188,13 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 				<li class="kn-grid__item" data-topic="<?php echo esc_attr( $b_i['cat'] ); ?>" data-text="<?php echo esc_attr( strtolower( $b_i['title'] . ' ' . $b_i['sum'] . ' ' . $b_i['catn'] ) ); ?>"><?php $b_card( $b_i ); ?></li>
 			<?php endforeach; ?>
 		</ul>
-		<p class="kn-more" hidden><button type="button" class="b-btn b-btn--lagoon">Show all <?php echo esc_html( count( $b_items ) ); ?> guides</button></p>
+		<p class="kn-more" hidden><button type="button" class="b-btn b-btn--black">Show all <?php echo esc_html( count( $b_items ) ); ?> guides</button></p>
 		<p class="kn-empty" hidden>No guide matches that yet. <a href="<?php echo esc_url( $b_brief ); ?>">Ask us instead</a>, and it might become the next one.</p>
 	</div>
 </section>
 
 <?php if ( $b_terms ) : ?>
-	<section class="kn-gloss f-foam">
+	<section class="kn-gloss f-silver">
 		<div class="b-wrap">
 			<div class="p-head">
 				<h2 class="p-h2" data-split>The jargon, translated.</h2>

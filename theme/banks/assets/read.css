@@ -3,7 +3,7 @@
 /* Reading progress, shown by read.js and legal.js: the dot rides the end of the line */
 .rd-progress{position:fixed;inset:0 0 auto;z-index:60;height:5px;pointer-events:none}
 .rd-progress[hidden]{display:none}
-.rd-progress span{display:block;height:100%;background:var(--b-current);transform-origin:left;transform:scaleX(var(--p,0))}
+.rd-progress span{display:block;height:100%;background:var(--b-graphite);transform-origin:left;transform:scaleX(var(--p,0))}
 .rd-progress i{position:absolute;left:calc(var(--p,0)*100%);top:-4px;width:14px;height:14px;margin-left:-14px;border-radius:50%;background:var(--b-signal)}
 
 /* 1. Masthead, then the cover, as wide as the screen */
@@ -14,7 +14,7 @@
 .rd-lead{max-width:38em;margin:0 0 24px;font-size:clamp(1.1rem,1.6vw,1.75rem);line-height:1.42}
 .rd-meta{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none;margin:0;padding:0;font-weight:600}
 .rd-cover{margin:0;padding-inline:clamp(10px,1.2vw,20px);background:linear-gradient(var(--f) 50%,var(--b-bg) 0)}
-.rd-cover__frame{display:block;overflow:clip;min-height:0;aspect-ratio:2.1;max-height:88svh;width:100%;border-radius:clamp(24px,2.6vw,36px);background:var(--b-current)}
+.rd-cover__frame{display:block;overflow:clip;min-height:0;aspect-ratio:2.1;max-height:88svh;width:100%;border-radius:clamp(24px,2.6vw,36px);background:var(--b-graphite)}
 .rd-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 @media (max-width:700px){.rd-cover__frame{aspect-ratio:1.15}}
 
@@ -36,7 +36,7 @@
 .rd-share{margin-top:34px}
 .rd-share ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .rd-share :is(a,button){display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:0;border-radius:99px;background:var(--b-surface);color:var(--b-fg);font:600 15px/1 var(--b-body);text-decoration:none;cursor:pointer;transition:background-color .3s,color .3s}
-.rd-share :is(a,button):hover{background:var(--b-foam);color:var(--b-ink)}
+.rd-share :is(a,button):hover{background:var(--b-silver);color:var(--b-ink)}
 @media (max-width:1099px){.rd-share{display:none}}
 
 /* Prose */
@@ -87,7 +87,7 @@
 @media (max-width:1000px){.rd-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.rd-cards{grid-template-columns:minmax(0,1fr)}}
 .rd-card{display:flex;flex-direction:column;gap:10px;height:100%;color:var(--b-fg);text-decoration:none}
-.rd-card__img{display:block;aspect-ratio:4/3;min-height:0;overflow:clip;margin-bottom:10px;border-radius:clamp(20px,2vw,28px);background:var(--b-foam)}
+.rd-card__img{display:block;aspect-ratio:4/3;min-height:0;overflow:clip;margin-bottom:10px;border-radius:clamp(20px,2vw,28px);background:var(--b-silver)}
 .rd-card__img img{display:block;width:100%;height:100%;object-fit:cover;transition:scale 1s var(--b-ease-out)}
 .rd-card:is(:hover,:focus-visible) .rd-card__img img{scale:1.06}
 .rd-card__title{font:700 clamp(1.35rem,1.8vw,2rem)/1.06 var(--b-head);letter-spacing:-.04em;text-wrap:balance}

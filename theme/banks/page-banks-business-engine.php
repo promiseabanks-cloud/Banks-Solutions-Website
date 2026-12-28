@@ -184,7 +184,7 @@ $b_faqs = array(
 
 	<?php // Two halves of the screen: the chat on the website, the dashboard behind it. When the visitor is done, the dot carries the enquiry across and fills in the lead. Example data. ?>
 	<figure class="en-console" aria-label="An example: a website enquiry becomes a lead and a booking">
-		<div class="en-console__chat f-lagoon">
+		<div class="en-console__chat f-black">
 			<p class="en-console__label">On your website</p>
 			<ol class="en-chat">
 				<?php foreach ( $b_chat as $b_m ) : ?>
@@ -192,7 +192,7 @@ $b_faqs = array(
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="en-console__lead f-foam">
+		<div class="en-console__lead f-silver">
 			<p class="en-console__label">In your dashboard</p>
 			<div class="en-lead">
 				<dl class="en-lead__fields">
@@ -264,7 +264,7 @@ $b_faqs = array(
 
 <?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => 'Banks Business Engine', 'groups' => $b_caps ) ); ?>
 
-<section class="lp-trust f-soft">
+<section class="lp-trust f-cloud">
 	<div class="b-wrap lp-trust__grid">
 		<div class="p-orbit" aria-hidden="true">
 			<span class="p-orbit__ring"></span><span class="p-orbit__ring"></span><span class="p-orbit__ring"></span>

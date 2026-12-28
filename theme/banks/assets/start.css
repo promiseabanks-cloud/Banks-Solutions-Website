@@ -25,7 +25,7 @@
 /* How far along you are: the dot rolls along a line of six */
 .st-bar{display:none;--p:.1667;position:relative;height:6px;margin:8px 11px clamp(28px,2.8vw,44px);border-radius:6px;background:var(--b-line)}
 .js-brief .st-bar{display:block}
-.st-bar span{position:absolute;inset:0;border-radius:inherit;background:var(--b-current);transform-origin:0 50%;transform:scaleX(var(--p))}
+.st-bar span{position:absolute;inset:0;border-radius:inherit;background:var(--b-graphite);transform-origin:0 50%;transform:scaleX(var(--p))}
 .st-bar i{position:absolute;left:calc(var(--p)*100%);top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--b-signal)}
 .st-alert{margin:0 0 22px;padding:14px 18px;border-radius:18px;background:var(--b-signal);color:var(--b-ink);font-weight:600}
 .st-alert[hidden]{display:none}
@@ -46,8 +46,8 @@
 .st-tile span{display:flex;align-items:center;gap:14px;height:100%;min-height:64px;padding:14px 20px;border-radius:20px;background:color-mix(in srgb,var(--b-fg) 6%,var(--b-surface));font-weight:600;line-height:1.25;transition:background-color .3s,color .3s}
 .st-tile span::before{content:"";flex:none;width:24px;height:24px;border:2px solid var(--b-muted);border-radius:8px;background:no-repeat center/14px;transition:background-color .3s,border-color .3s}
 .st-tile input[type="radio"]+span::before{border-radius:50%}
-.st-tile:hover span{background:var(--b-soft);color:var(--b-ink)}
-.st-tile input:checked+span{background:var(--b-foam);color:var(--b-ink)}
+.st-tile:hover span{background:var(--b-cloud);color:var(--b-ink)}
+.st-tile input:checked+span{background:var(--b-silver);color:var(--b-ink)}
 .st-tile input:checked+span::before{border-color:var(--b-ink);background-color:var(--b-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .st-tile input:focus-visible+span{outline:3px solid var(--b-link);outline-offset:3px}
 
@@ -63,7 +63,7 @@
 .st-field input:focus,.st-field select:focus,.st-field textarea:focus{outline:0;border-color:var(--b-link)}
 .st-field ::placeholder{color:var(--b-muted);opacity:1}
 .st-check{display:flex;gap:14px;align-items:flex-start;margin:6px 0 26px;line-height:1.45;color:var(--b-muted);cursor:pointer}
-.st-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--b-current)}
+.st-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--b-graphite)}
 .is-wrong .st-tile span,.st-field.is-wrong input,.st-field.is-wrong select,.st-field.is-wrong textarea{box-shadow:inset 0 0 0 3px var(--b-signal)}
 .st-check.is-wrong{color:var(--b-fg);text-decoration:underline;text-decoration-color:var(--b-signal);text-decoration-thickness:3px;text-underline-offset:.3em}
 

@@ -229,7 +229,7 @@ $b_faqs = array(
 		<h2 class="p-h2" data-split>Six systems, each built to do one job well.</h2>
 	</div>
 	<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
-		<article class="sl-card f-<?php echo esc_attr( $b_s['field'] ); ?>" id="sl-<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo in_array( $b_s['field'], array( 'lagoon', 'current', 'ink' ), true ) ? ' data-dark' : ''; ?>>
+		<article class="sl-card f-<?php echo esc_attr( $b_s['field'] ); ?>" id="sl-<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo in_array( $b_s['field'], array( 'black', 'graphite', 'ink' ), true ) ? ' data-dark' : ''; ?>>
 			<div class="b-wrap sl-card__in">
 				<h3 class="sl-card__title"><?php echo esc_html( $b_s['title'] ); ?></h3>
 				<div class="sl-card__main">
@@ -276,7 +276,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="sl-fields f-lagoon" data-dark>
+<section class="sl-fields f-black" data-dark>
 	<div class="b-wrap sl-fields__head">
 		<h2 class="p-h2" data-split>Built for businesses in any field.</h2>
 		<p>Banks Solutions, a technology company based in Lagos and Ilorin, Nigeria, has built for businesses in 6 countries. Projects run through the client portal, so distance never slows the work.</p>

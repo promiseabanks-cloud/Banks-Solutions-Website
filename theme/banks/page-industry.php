@@ -94,7 +94,7 @@ get_template_part(
 	</div>
 </section>
 
-<section class="in-care f-soft">
+<section class="in-care f-cloud">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>The parts that matter more in <?php echo esc_html( strtolower( $b['name'] ) ); ?>.</h2>
 		<ul class="p-cols">

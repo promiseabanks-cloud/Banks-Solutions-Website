@@ -9,7 +9,7 @@
  * @package Banks
  */
 
-$b_dark = ! in_array( $args['field'], array( 'foam', 'soft' ), true );
+$b_dark = ! in_array( $args['field'], array( 'silver', 'cloud' ), true );
 ?>
 <section class="in-hero p-hero p-show f-<?php echo esc_attr( $args['field'] ); ?>" data-hero<?php echo $b_dark ? ' data-dark' : ''; ?>>
 	<div class="b-wrap">

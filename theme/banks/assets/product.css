@@ -76,7 +76,7 @@
 /* ---------- Opening drawings: flat, sized in em, one yellow dot in each ---------- */
 .lv{--ln:color-mix(in srgb,var(--b-ink) 14%,var(--b-white));position:relative;margin:0;font-size:clamp(13px,1.16vw,20px);line-height:1.35;color:var(--b-ink)}
 .lv p{margin:0}
-.lv-tag{font-weight:600;color:var(--b-lagoon)}
+.lv-tag{font-weight:600;color:var(--b-black)}
 .lv-ball{position:absolute;left:0;top:0;z-index:6;width:1.7em;height:1.7em;border-radius:50%;background:var(--b-signal);visibility:hidden}
 .lv-tick{position:relative;flex:none;display:block;width:1.7em;height:1.7em;border-radius:50%;background:var(--b-signal)}
 .lv-tick::after{content:"";position:absolute;left:38%;top:22%;width:24%;height:42%;border:solid var(--b-ink);border-width:0 2.5px 2.5px 0;rotate:45deg}
@@ -84,8 +84,8 @@
 .lv-phone{position:relative;width:20.5em;padding:.75em;border-radius:3.3em;background:var(--b-ink)}
 .lv-phone__screen{display:flex;flex-direction:column;gap:.9em;padding:1.9em 1.2em 1.3em;border-radius:2.6em;background:var(--b-white);overflow:hidden}
 .lv-app__hi{font:700 1.7em/1 var(--b-head);letter-spacing:-.045em}
-.lv-card{padding:1.1em 1.2em;border-radius:1.5em;background:var(--b-soft)}
-.lv-tabs{display:flex;justify-content:space-between;padding:.3em .5em 0;font-size:.88em;color:var(--b-mist)}
+.lv-card{padding:1.1em 1.2em;border-radius:1.5em;background:var(--b-cloud)}
+.lv-tabs{display:flex;justify-content:space-between;padding:.3em .5em 0;font-size:.88em;color:var(--b-grey)}
 .lv-tabs .is-on{color:var(--b-ink);font-weight:600}
 .lv-toast{padding:1em 1.3em;border-radius:1.5em;background:var(--b-ink);color:var(--b-paper)}
 .lv-toast b{display:block;font:700 1.15em/1.2 var(--b-head);letter-spacing:-.02em}
@@ -93,26 +93,26 @@
 /* Project Desk: the client's phone in front, the studio's desk behind it */
 .lv--pd{display:grid;grid-template-columns:20.5em minmax(0,1fr);align-items:end}
 .lv--pd .lv-phone{grid-area:1/1;z-index:2;margin-bottom:-2.6em}
-.lv-desk{grid-area:1/1/2/3;align-self:end;margin-left:9em;padding:2.3em 2.4em 3.4em 14.2em;border-radius:2.4em 2.4em 0 0;background:var(--b-lagoon);color:var(--b-paper);min-height:31em}
+.lv-desk{grid-area:1/1/2/3;align-self:end;margin-left:9em;padding:2.3em 2.4em 3.4em 14.2em;border-radius:2.4em 2.4em 0 0;background:var(--b-black);color:var(--b-paper);min-height:31em}
 .lv-desk__label{font-weight:600}
 .lv-desk__big{margin:.12em 0 .3em!important;font:700 3.6em/.9 var(--b-head);letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lv-mini{display:flex;align-items:flex-end;gap:.45em;height:9em;margin:1.8em 0 1.4em}
-.lv-mini span{flex:1;height:var(--h);border-radius:.6em;background:var(--b-current);transform-origin:50% 100%}
-.lv-mini span:last-child{background:var(--b-foam)}
-.lv-desk__row{display:flex;justify-content:space-between;gap:1em;padding:.75em 0;border-top:2px solid color-mix(in srgb,var(--b-paper) 20%,var(--b-lagoon))}
+.lv-mini span{flex:1;height:var(--h);border-radius:.6em;background:var(--b-graphite);transform-origin:50% 100%}
+.lv-mini span:last-child{background:var(--b-silver)}
+.lv-desk__row{display:flex;justify-content:space-between;gap:1em;padding:.75em 0;border-top:2px solid color-mix(in srgb,var(--b-paper) 20%,var(--b-black))}
 .lv-desk__row b{text-align:right}
 .lv-card__title{margin:.1em 0 .7em!important;font:700 1.35em/1.1 var(--b-head);letter-spacing:-.035em}
 .lv-progress{height:.75em;border-radius:99px;background:var(--b-white);overflow:hidden}
-.lv-progress span{display:block;height:100%;border-radius:inherit;background:var(--b-current);transform-origin:0 50%;transform:scaleX(var(--p))}
+.lv-progress span{display:block;height:100%;border-radius:inherit;background:var(--b-graphite);transform-origin:0 50%;transform:scaleX(var(--p))}
 .lv-card__meta{display:flex;justify-content:space-between;margin-top:.55em!important}
 .lv-phases{display:grid;gap:.1em;list-style:none;margin:0;padding:0 .3em}
-.lv-phase{display:flex;align-items:center;gap:.7em;padding:.24em 0;color:var(--b-mist)}
+.lv-phase{display:flex;align-items:center;gap:.7em;padding:.24em 0;color:var(--b-grey)}
 .lv-phase i{flex:none;position:relative;width:1.1em;height:1.1em;border-radius:50%;background:var(--ln);transition:background .4s}
-.lv-phase--done i{background:var(--b-current)}
+.lv-phase--done i{background:var(--b-graphite)}
 .lv-phase--done i::after{content:"";position:absolute;left:38%;top:20%;width:24%;height:44%;border:solid var(--b-white);border-width:0 2px 2px 0;rotate:45deg}
 .lv-phase--now{font-weight:600;color:var(--b-ink)}
 .lv-phase--now i{background:var(--b-ink)}
-.lv-card--wait{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.7em;background:var(--b-foam);font-weight:600;line-height:1.2}
+.lv-card--wait{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.7em;background:var(--b-silver);font-weight:600;line-height:1.2}
 .lv-btn{position:relative;display:grid;place-items:center;height:2.6em;min-width:5.6em;padding:0 1em;border-radius:99px;background:var(--b-ink);color:var(--b-paper);font-weight:600}
 .lv-card--wait .lv-tick{position:absolute;opacity:0}
 
@@ -124,7 +124,7 @@
 .lv-paper__no{text-align:right}
 .lv-paper__no b{display:block;white-space:nowrap}
 .lv-lines{width:100%;margin:.4em 0 .6em;border-collapse:collapse}
-.lv-lines th{padding:.7em 0 .4em;font-weight:600;color:var(--b-mist);text-align:left}
+.lv-lines th{padding:.7em 0 .4em;font-weight:600;color:var(--b-grey);text-align:left}
 .lv-lines td{padding:.6em 0;border-top:2px solid var(--ln)}
 .lv-lines :is(th,td):nth-child(2){width:3em;text-align:center}
 .lv-lines :is(th,td):last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -132,11 +132,11 @@
 .lv-totals div{display:flex;justify-content:space-between;padding:.25em 0}
 .lv-totals dd{margin:0;font-variant-numeric:tabular-nums}
 .lv-totals__sum{margin-top:.4em;border-top:3px solid var(--b-ink);font:700 1.55em/1.3 var(--b-head);letter-spacing:-.04em}
-.lv-words{margin:1.1em 0!important;color:var(--b-mist)}
-.lv-bank{padding:.9em 1.1em;border-radius:1em;background:var(--b-soft)}
+.lv-words{margin:1.1em 0!important;color:var(--b-grey)}
+.lv-bank{padding:.9em 1.1em;border-radius:1em;background:var(--b-cloud)}
 .lv-bank b{display:block}
 .lv-stamp{position:absolute;left:1.1em;bottom:6.9em;display:grid;place-items:center;width:3.9em;height:3.9em;border-radius:50%;background:var(--b-signal);color:var(--b-ink);font:700 2.1em/1 var(--b-head);letter-spacing:-.05em;rotate:-12deg}
-.lv-rcpt{position:absolute;z-index:1;left:-5em;bottom:8em;width:16.6em;padding:1.5em 1.4em 3.4em;border-radius:1.4em;background:var(--b-foam);rotate:-5deg}
+.lv-rcpt{position:absolute;z-index:1;left:-5em;bottom:8em;width:16.6em;padding:1.5em 1.4em 3.4em;border-radius:1.4em;background:var(--b-silver);rotate:-5deg}
 .lv-rcpt b{display:block;font:700 1.5em/1.05 var(--b-head);letter-spacing:-.04em;margin-bottom:.35em}
 
 /* 1904 Car Wash: the car rolls up beside the phone it was booked on, and gets its foam */
@@ -146,15 +146,15 @@
 .lv-wallet{font:700 2.9em/1 var(--b-head);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .lv-menu{display:grid;gap:.5em;list-style:none;margin:0;padding:0}
 .lv-menu li{display:flex;justify-content:space-between;gap:.6em;padding:.75em 1em;border-radius:1.1em;background:color-mix(in srgb,var(--b-ink) 6%,var(--b-white));transition:background .3s}
-.lv-menu li.is-on{background:var(--b-foam);font-weight:600}
+.lv-menu li.is-on{background:var(--b-silver);font-weight:600}
 .lv-menu b{font-variant-numeric:tabular-nums}
 .lv-card--booked{display:flex;align-items:center;gap:.9em;background:var(--b-ink);color:var(--b-paper);line-height:1.25}
 .lv-card--booked p{font-weight:600}
-.lv--cw .lv-toast{position:absolute;z-index:3;right:20.6em;top:15%;width:15em;background:var(--b-foam);color:var(--b-ink)}
+.lv--cw .lv-toast{position:absolute;z-index:3;right:20.6em;top:15%;width:15em;background:var(--b-silver);color:var(--b-ink)}
 .lv-car{position:absolute;z-index:1;right:calc(100% - 13em);bottom:0;width:41em}
 .lv-car svg{display:block;width:100%;height:auto;overflow:visible}
 .lv-car__suds i{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:var(--b-white);transform:scale(0)}
-.lv-car__suds i:nth-child(3n){background:var(--b-foam)}
+.lv-car__suds i:nth-child(3n){background:var(--b-silver)}
 @media (max-width:999px){
  .lv{font-size:clamp(13px,3.7vw,20px)}
  .lv--pd{display:block}

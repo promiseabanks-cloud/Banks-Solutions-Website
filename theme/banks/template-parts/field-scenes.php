@@ -32,7 +32,7 @@ endif;
 
 $b_sols = banks_industry_solutions();
 ?>
-<section class="in-builds f-lagoon" id="in-builds" data-dark>
+<section class="in-builds f-black" id="in-builds" data-dark>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split><?php echo esc_html( $args['title'] ); ?></h2>
 		<ul class="p-rows">

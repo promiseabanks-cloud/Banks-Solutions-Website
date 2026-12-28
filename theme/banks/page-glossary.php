@@ -45,7 +45,7 @@ foreach ( $b_groups as $b_list ) {
 $b_first = $b_cycle ? $b_cycle[0] : null;
 $b_brief = banks_route( '/start/', '/contact/' );
 ?>
-<section class="gl-hero p-hero f-foam" data-hero>
+<section class="gl-hero p-hero f-silver" data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title gl-title">The jargon, translated<span class="s-dot">.</span></h1>
 		<div class="gl-hero__row">

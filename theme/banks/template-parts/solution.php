@@ -9,8 +9,8 @@
 $b       = $args;
 $b_slug  = $b['slug'];
 $b_field = banks_solution_field( $b_slug );
-$b_dark  = in_array( $b_field, array( 'lagoon', 'current', 'ink' ), true );
-$b_tones = array( 'lagoon', 'foam', 'current' );
+$b_dark  = in_array( $b_field, array( 'black', 'graphite', 'ink' ), true );
+$b_tones = array( 'black', 'silver', 'graphite' );
 ?>
 <section class="so-hero p-hero p-show so--<?php echo esc_attr( $b_slug ); ?> f-<?php echo esc_attr( $b_field ); ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-hero>
 	<div class="b-wrap">
@@ -53,7 +53,7 @@ $b_tones = array( 'lagoon', 'foam', 'current' );
 	</div>
 </section>
 
-<section class="so-say f-<?php echo esc_attr( 'white' === $b_field ? 'lagoon' : $b_field ); ?>"<?php echo $b_dark || 'white' === $b_field ? ' data-dark' : ''; ?>>
+<section class="so-say f-<?php echo esc_attr( 'white' === $b_field ? 'black' : $b_field ); ?>"<?php echo $b_dark || 'white' === $b_field ? ' data-dark' : ''; ?>>
 	<div class="b-wrap">
 		<p class="so-say__label"><?php echo esc_html( $b['say_label'] ); ?></p>
 		<p class="so-say__big" data-scrub-words><?php echo esc_html( $b['say'] ); ?></p>
@@ -73,7 +73,7 @@ $b_tones = array( 'lagoon', 'foam', 'current' );
 		</div>
 		<div class="so-inc__groups">
 			<?php foreach ( $b['included'] as $b_i => $b_g ) : ?>
-				<div class="so-group f-<?php echo esc_attr( $b_tones[ $b_i % 3 ] ); ?>"<?php echo 'foam' === $b_tones[ $b_i % 3 ] ? '' : ' data-dark'; ?>>
+				<div class="so-group f-<?php echo esc_attr( $b_tones[ $b_i % 3 ] ); ?>"<?php echo 'silver' === $b_tones[ $b_i % 3 ] ? '' : ' data-dark'; ?>>
 					<div class="so-group__in">
 						<p class="so-group__head"><?php echo esc_html( $b_g['title'] ); ?></p>
 						<div class="so-group__items">
@@ -121,7 +121,7 @@ $b_tones = array( 'lagoon', 'foam', 'current' );
 		<p>We would rather turn work down than take on a job that was never going to succeed.</p>
 	</div>
 	<div class="so-fit__grid">
-		<div class="so-fit__col so-fit__col--yes f-foam">
+		<div class="so-fit__col so-fit__col--yes f-silver">
 			<h3>This is for you if</h3>
 			<ul><?php foreach ( $b['fit_yes'] as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 		</div>
@@ -140,7 +140,7 @@ $b_tones = array( 'lagoon', 'foam', 'current' );
 		</div>
 		<div class="so-plans__grid">
 			<?php foreach ( $b['plans'] as $b_p ) : ?>
-				<div class="so-plan <?php echo ! empty( $b_p['featured'] ) ? 'so-plan--featured f-lagoon' : 'f-white'; ?>"<?php echo ! empty( $b_p['featured'] ) ? ' data-dark' : ''; ?>>
+				<div class="so-plan <?php echo ! empty( $b_p['featured'] ) ? 'so-plan--featured f-black' : 'f-white'; ?>"<?php echo ! empty( $b_p['featured'] ) ? ' data-dark' : ''; ?>>
 					<h3><?php echo esc_html( $b_p['name'] ); ?></h3>
 					<p class="so-plan__price">
 						<?php if ( ! empty( $b_p['from'] ) ) : ?><small>From</small><?php endif; ?>

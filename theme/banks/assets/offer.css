@@ -8,15 +8,15 @@
 .of-title{max-width:9em;line-height:.92}
 .of-when{margin:0 0 clamp(14px,2.4svh,26px);font-weight:600}
 .of-price{margin:0 0 18px}
-.of-price__was{display:inline-block;position:relative;font:700 clamp(1.7rem,3vw,3.4rem)/1 var(--b-head);letter-spacing:-.05em;color:var(--b-foam)}
+.of-price__was{display:inline-block;position:relative;font:700 clamp(1.7rem,3vw,3.4rem)/1 var(--b-head);letter-spacing:-.05em;color:var(--b-silver)}
 .of-price__was::after{content:"";position:absolute;left:-.1em;right:-.1em;top:52%;height:.09em;border-radius:1em;background:currentColor;transform:scaleX(var(--cut,1));transform-origin:0 50%}
 .of-price__now{display:block;font:700 clamp(4.4rem,11.4vw,14rem)/.86 var(--b-head);letter-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .of-count{margin:0 0 6px;font-weight:600}
 .of-slots{max-width:32em;margin:0}
 .of-chat{display:grid;gap:.6em;max-width:36em;margin:clamp(30px,3.4vw,60px) 0 0;font-size:clamp(15px,1.14vw,19px);line-height:1.36}
 .of-msg{width:fit-content;max-width:86%;margin:0;padding:.8em 1.2em;border-radius:1.5em}
-.of-msg--in{justify-self:start;border-bottom-left-radius:.4em;background:var(--b-current);color:var(--b-paper)}
-.of-msg--out{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-foam);color:var(--b-ink)}
+.of-msg--in{justify-self:start;border-bottom-left-radius:.4em;background:var(--b-graphite);color:var(--b-paper)}
+.of-msg--out{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-silver);color:var(--b-ink)}
 .of-chat__foot{margin:.4em 0 0;justify-self:end}
 @media (max-width:999px){.of-chat{display:none}}
 @media (max-width:767px){.of-price__now{font-size:21.6vw}}
@@ -36,7 +36,7 @@
 .of-field input:focus{outline:0;border-color:var(--b-link)}
 .of-field input.is-bad{box-shadow:inset 0 0 0 3px var(--b-signal)}
 .of-check{display:flex;gap:14px;align-items:flex-start;margin:6px 0 24px;line-height:1.42;color:var(--b-muted);cursor:pointer}
-.of-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--b-current)}
+.of-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--b-graphite)}
 .of-send{width:100%}
 .of-note{margin:16px 0 0;color:var(--b-muted)}
 .of-done p{margin:0 0 20px}

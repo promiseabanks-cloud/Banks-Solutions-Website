@@ -5,224 +5,291 @@
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
   var B = window.Banks || {};
-  if (!gsap || B.reduce) return;
-
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
-  var film = !document.documentElement.classList.contains('js-lite');
+  var root = document.documentElement;
+  var film = !!gsap && !!ST && root.classList.contains('js-film');
+  // The same two layouts as in home.css
+  var UPRIGHT = '(max-width: 899px), (max-width: 1080px) and (orientation: portrait)';
+  var WIDE = '(min-width: 1081px), (min-width: 900px) and (orientation: landscape)';
 
-  /* ---------- 1. Hero ---------- */
+  /* ---------- The visitor's own world: typing a business name fills the wall with it ----------
+     Works without motion too, only the paint then changes at once. The name stays in this browser until
+     they send the brief at /start/ (start.js picks it up there). */
+  var you = $('.h-world--you');
+  var own = you && (function () {
+    var field = $('#h-name');
+    var wall = $('.h-pic', you);
+    var big = $('.h-you span', you);
+    var paint = $('.h-paint', you);
+    var ask = $('.h-chat__q', you);
+    var index = $('.h-index');
+    var ink = 'var(--b-ink)';
+    var white = 'var(--b-white)';
+    var shades = [['#FF9EC4', ink], ['#1F4FE0', white], ['#FF6A3D', ink], ['#0B7A4B', white], ['#9AD7F5', ink], ['#B0133A', white], ['#F5B72E', ink]];
+    var shown = -1;
+    var tour = null;
+
+    var fit = function () {
+      var room = wall.clientWidth;
+      var tall = window.matchMedia(UPRIGHT).matches;
+      var text = big.textContent.replace(/\n/g, ' ');
+      // A long name goes on two lines, broken at the space nearest the middle.
+      if (text.length > (tall ? 9 : 17)) {
+        var mid = text.length / 2;
+        var gap = -1;
+        for (var k = 0; k < text.length; k++) if (text[k] === ' ' && Math.abs(k - mid) < Math.abs(gap - mid)) gap = k;
+        if (gap > 0) text = text.slice(0, gap) + '\n' + text.slice(gap + 1);
+      }
+      big.textContent = text;
+      big.style.fontSize = '100px';
+      var most = wall.clientHeight * (tall ? 0.16 : 0.27) * (text.indexOf('\n') > 0 ? (tall ? 0.78 : 0.52) : 1);
+      big.style.fontSize = Math.min(room * 0.93 / big.offsetWidth * 100, most) + 'px';
+    };
+    var dress = function (set, named) {
+      you.style.setProperty('--k', set[1]);
+      if (film) index.style.color = set[1];
+      you.classList.toggle('is-named', named);
+    };
+    var show = function (name, shade) {
+      big.textContent = name || 'Your name here';
+      fit();
+      ask.textContent = name ? 'Hi, is ' + name + ' open on Saturday?' : 'Hi, are you open on Saturday?';
+      if (shown === shade) return;
+      shown = shade;
+      var set = shades[shade] || [white, ink];
+      if (!film) { you.style.setProperty('--f', set[0]); dress(set, shade > -1); return; }
+      var from = 'circle(0% at 56% 62%)';
+      gsap.killTweensOf(paint);
+      gsap.set(paint, { '--p': set[0] });
+      gsap.fromTo(paint, { clipPath: from }, { clipPath: 'circle(80% at 56% 62%)', duration: 0.75, ease: 'power2.inOut', onComplete: function () { you.style.setProperty('--f', set[0]); gsap.set(paint, { clipPath: from }); } });
+      gsap.delayedCall(0.22, function () { if (shown === shade) dress(set, shade > -1); });
+    };
+    // Until they type, a few kinds of business show the idea.
+    var stop = function () { if (tour) { tour.kill(); tour = null; } };
+    var start = function () {
+      if (tour || field.value) return;
+      tour = gsap.timeline({ onComplete: function () { show('', -1); } });
+      ['bakery', 'law firm', 'salon', 'clinic'].forEach(function (s, i) {
+        tour.add(function () { show('your ' + s, i); big.textContent = 'Your ' + s; fit(); }, i * 1.9 + 0.3);
+      });
+      tour.to({}, { duration: 1.9 });
+    };
+    field.addEventListener('focus', function () { stop(); if (!field.value) show('', -1); });
+    field.addEventListener('input', function () {
+      stop();
+      var name = field.value.replace(/\s+/g, ' ').trim();
+      show(name, name ? name.toUpperCase().charCodeAt(0) % shades.length : -1);
+    });
+    field.form.addEventListener('submit', function () { try { sessionStorage.setItem('banks-name', field.value.trim()); } catch (err) {} });
+    return { fit: fit, start: start, stop: stop };
+  })();
+
+  if (!gsap || B.reduce) return;
+
+  var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
+
+  /* ---------- 1. Hero: he walks from world to world ---------- */
   var hero = $('.h-hero');
   var stage = $('.h-stage');
-  var stop = $('.h-stop');
-  var dot = $('.h-dot');
-  var web = $('.h-web');
-  var typed = $$('[data-type]', web);
-
-  /* The headline is there from the first paint and never hides. The dot drops onto its last word and
-     the letters it hits jump. */
-  var chars = window.SplitText ? window.SplitText.create('.h-title', { type: 'words,chars', aria: 'auto' }).chars.filter(function (c) { return !c.closest('.h-stop'); }) : [];
-  stop = $('.h-stop');
-  var tail = chars.slice(-12).reverse();
-  var drop = gsap.timeline({ delay: 0.15 })
-    .fromTo(stop, { y: function () { return -stop.getBoundingClientRect().bottom - 40; } }, { y: 0, duration: 0.75, ease: 'power2.in' })
-    .to(stop, { scaleX: 1.5, scaleY: 0.6, yPercent: 20, duration: 0.09 })
-    .to(tail, { y: function (i) { return -(30 - i * 2.4) * (stop.offsetWidth / 26); }, duration: 0.2, ease: 'power2.out', stagger: 0.022 }, '<')
-    .to(stop, { scaleX: 1, scaleY: 1, yPercent: 0, duration: 0.7, ease: 'elastic.out(1.2, 0.4)' })
-    .to(tail, { y: 0, duration: 0.7, ease: 'bounce.out', stagger: 0.022 }, '-=0.62');
-
-  /* The form fills itself in once, so the first screen is already doing something */
-  var fill = function () {
-    var tl = gsap.timeline({ delay: 0.5 });
-    typed.forEach(function (el) {
-      var text = el.textContent;
-      var o = { n: 0 };
-      el.style.minHeight = el.offsetHeight + 'px';
-      el.textContent = '';
-      tl.to(o, { n: text.length, duration: text.length * 0.032, ease: 'none', onUpdate: function () { el.textContent = text.slice(0, Math.round(o.n)); }, onComplete: function () { el.textContent = text; } });
-    });
-    return tl;
-  };
-
-  var press = function (tl, el, at) {
-    tl.to(el, { '--p': 1, duration: 0.22, ease: 'power2.out' }, at)
-      .to($('.h-press__a', el), { opacity: 0, duration: 0.08 }, at + 0.04)
-      .to($('.h-press__b', el), { opacity: 1, duration: 0.08 }, at + 0.08)
-      .to(el, { scale: 0.94, duration: 0.06 }, at).to(el, { scale: 1, duration: 0.14 }, at + 0.06);
-  };
-  var stages = $$('.h-crm__stages li');
-  var stageAt = function (n) { stages.forEach(function (s, i) { s.classList.toggle('is-on', i === n); }); };
-  var msgs = $$('.h-msg');
-  var presses = $$('.h-press');
-  var hold = function () {
-    gsap.set(presses, { '--p': 0 });
-    gsap.set('.h-press__a', { opacity: 1 });
-    gsap.set('.h-press__b', { opacity: 0 });
-    gsap.set(msgs, { '--on': 0 });
-    stageAt(0);
-  };
-  var settle = function () {
-    gsap.set(presses.concat($$('.h-press__a, .h-press__b'), msgs), { clearProps: 'all' });
-    stageAt(1);
-  };
-
+  var man = $('.h-man');
+  var worlds = $$('.h-world');
   var mm = gsap.matchMedia();
-  if (ST && film) {
-    mm.add('(min-width: 1081px)', function () {
-      var typing = fill();
-      var scenes = { crm: $('.h-scene--crm'), auto: $('.h-scene--auto'), ai: $('.h-scene--ai') };
-      var intro = $('.h-intro');
-      var says = $$('.h-say');
-      var words = $$('.h-word');
-      var ctx = null;
 
-      // Centre of an element inside the stage, with every running transform included.
-      var at = function (el, fx, fy) {
-        var s = stage.getBoundingClientRect();
-        var r = el.getBoundingClientRect();
-        return { x: r.left - s.left + r.width * (fx === undefined ? 0.5 : fx), y: r.top - s.top + r.height * (fy === undefined ? 0.5 : fy) };
-      };
-
-      var build = function () {
-        if (ctx) ctx.revert();
-        ctx = gsap.context(function () {
-          hold();
-          drop.progress(1);
-          var W = stage.clientWidth;
-          var H = stage.clientHeight;
-          var home = at(stop);
-          var size = stop.offsetWidth;
-          var small = Math.max(18, size * 0.72);
-
-          /* Where the dot has to be. Read with every scene at rest, before anything is moved. */
-          var send = at($('.h-web__send'));
-          var s0 = at(stages[0], 0.5, 0);
-          var s1 = at(stages[1], 0.5, 0);
-          var marks = msgs.map(function (m) { var c = getComputedStyle(m, '::before'); var p = at(m, 0, 0); return { x: p.x + parseFloat(c.left) + parseFloat(c.width) / 2, y: p.y + parseFloat(c.top) + parseFloat(c.height) / 2 }; });
-          var yes = at(presses[1]);
-          var wr = web.getBoundingClientRect();
-          var sr = stage.getBoundingClientRect();
-          var introBottom = $('.h-intro__side').getBoundingClientRect().bottom - sr.top;
-          var titleSide = at(stop, 1, 1);
-
-          /* At rest the form waits under the headline, or beside its last word when there is room */
-          var title = stop.closest('.h-title').getBoundingClientRect();
-          // The chat button lives in the bottom right corner, so the form rests to the left of it.
-          var startX = Math.min(W * 0.02, W - 148 - (wr.right - sr.left));
-          var clear = titleSide.x + W * 0.03 < wr.left - sr.left + startX;
-          var startY = title.bottom - sr.top + (clear ? -title.height * 0.3 : H * 0.03) - (wr.top - sr.top);
-          var from = { y: startY, x: startX };
-
-          gsap.set(web, { x: from.x, y: from.y });
-          gsap.set(words[0], { yPercent: 110 });
-          gsap.set(says[0], { y: H * 0.9 });
-          gsap.set(dot, { width: size, height: size, xPercent: -50, yPercent: -50, x: home.x, y: home.y, autoAlpha: 0 });
-
-          var tl = gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.7 }
-          });
-          var move = function (p, t, d, lift) {
-            // x runs evenly, y arcs: the dot is thrown, not dragged.
-            tl.to(dot, { x: p.x, duration: d, ease: 'sine.inOut' }, t);
-            if (lift) {
-              tl.to(dot, { y: '-=' + lift, duration: d * 0.42, ease: 'sine.out' }, t).to(dot, { y: p.y, duration: d * 0.58, ease: 'sine.in' }, t + d * 0.42);
-            } else tl.to(dot, { y: p.y, duration: d, ease: 'power1.inOut' }, t);
-          };
-          var squash = function (t) {
-            tl.to(dot, { scaleX: 1.45, scaleY: 0.65, duration: 0.06 }, t).to(dot, { scaleX: 1, scaleY: 1, duration: 0.14 }, t + 0.06);
-          };
-          // The next stop opens as a circle from wherever the dot is.
-          var iris = function (scene, p, t) {
-            var far = Math.hypot(Math.max(p.x, W - p.x), Math.max(p.y, H - p.y)) + 10;
-            tl.set(scene, { visibility: 'visible' }, t);
-            tl.fromTo(scene, { clipPath: 'circle(0px at ' + p.x + 'px ' + p.y + 'px)' }, { clipPath: 'circle(' + far + 'px at ' + p.x + 'px ' + p.y + 'px)', duration: 0.95, ease: 'power2.in', immediateRender: false }, t);
-          };
-          var arrive = function (n, t, from) {
-            tl.from(says[n], { x: from, duration: 0.6, ease: 'power2.out' }, t)
-              .from(words[n], { xPercent: n % 2 ? 12 : -12, duration: 1.1, ease: 'power2.out' }, t);
-          };
-
-          /* Website: the headline leaves, the form takes the stage, the dot presses Send */
-          tl.set(stop, { opacity: 0 }, 0.001).set(dot, { autoAlpha: 1 }, 0.001);
-          tl.to(intro, { y: -(introBottom + 40), duration: 1, ease: 'power1.inOut' }, 0);
-          tl.to(web, { x: 0, y: 0, duration: 1, ease: 'power1.inOut' }, 0);
-          tl.to(words[0], { yPercent: 0, duration: 0.8, ease: 'power2.out' }, 0.35);
-          tl.to(says[0], { y: 0, duration: 0.75, ease: 'power2.out' }, 0.4);
-          tl.to(dot, { width: small, height: small, duration: 0.8 }, 0.1);
-          move(send, 0.05, 1.05, H * 0.06);
-          tl.set(dot, { autoAlpha: 0 }, 1.12);
-          press(tl, presses[0], 1.1);
-
-          /* CRM: opens from Send, the record slides in, the dot moves the lead along */
-          tl.set(dot, { x: send.x, y: send.y, autoAlpha: 1 }, 1.62);
-          iris(scenes.crm, send, 1.62);
-          arrive(1, 1.85, W * 0.3);
-          tl.from('.h-crm', { x: -W * 0.35, rotation: -5, duration: 0.8, ease: 'power2.out' }, 1.75);
-          move(s0, 1.7, 0.85, H * 0.12);
-          squash(2.55);
-          move(s1, 2.75, 0.4, H * 0.1);
-          tl.add(function () { stageAt(tl.time() >= 3.14 ? 1 : 0); }, 3.15);
-          squash(3.15);
-
-          /* Automation: three messages leave one after another, the dot marks each as it goes */
-          iris(scenes.auto, s1, 3.6);
-          arrive(2, 3.85, -W * 0.3);
-          tl.from(msgs, { x: W * 0.6, duration: 0.7, ease: 'power2.out', stagger: 0.3 }, 3.85);
-          move(marks[0], 3.7, 0.95, H * 0.1);
-          tl.set(msgs[0], { '--on': 1 }, 4.65);
-          squash(4.65);
-          move(marks[1], 4.75, 0.35, H * 0.05);
-          tl.set(msgs[1], { '--on': 1 }, 5.1);
-          squash(5.1);
-          move(marks[2], 5.2, 0.35, H * 0.05);
-          tl.set(msgs[2], { '--on': 1 }, 5.55);
-          squash(5.55);
-
-          /* AI: the draft is waiting. The dot is the person's approval. */
-          iris(scenes.ai, marks[2], 5.95);
-          arrive(3, 6.2, -W * 0.3);
-          tl.from('.h-ai', { y: H * 0.7, rotation: 4, duration: 0.85, ease: 'power2.out' }, 6.1);
-          tl.from('.h-ai__text', { opacity: 0, y: 20, duration: 0.3 }, 6.75);
-          tl.to(dot, { y: H * 0.12, x: W * 0.52, duration: 0.7, ease: 'sine.inOut' }, 6.05);
-          move(yes, 7, 0.4);
-          tl.set(dot, { autoAlpha: 0 }, 7.41);
-          press(tl, presses[1], 7.4);
-          tl.to({}, { duration: 0.45 }, 7.75);
-        });
-      };
-
-      build();
-      // The path is measured, so it is measured again when the window or the fonts change.
-      var w = window.innerWidth;
-      var h = window.innerHeight;
-      var wait;
-      var again = function () { clearTimeout(wait); wait = setTimeout(function () { if (Math.abs(window.innerWidth - w) < 2 && Math.abs(window.innerHeight - h) < 2) return; w = window.innerWidth; h = window.innerHeight; build(); ST.sort(); ST.refresh(); }, 180); };
-      window.addEventListener('resize', again);
-      return function () { window.removeEventListener('resize', again); typing.progress(1); if (ctx) ctx.revert(); settle(); gsap.set(stop, { clearProps: 'opacity' }); };
+  // Pictures start at card size. The full-screen ones are fetched once the page has settled, or at the first scroll.
+  var grown = false;
+  var grow = function () {
+    if (grown) return;
+    grown = true;
+    window.removeEventListener('scroll', grow);
+    $$('.h-pic picture').forEach(function (p) {
+      $$('source, img', p).forEach(function (s) { s.sizes = s.closest('.h-world--bimbo') ? '(max-width:899px) 84vw, 48vw' : s.closest('.h-world--1904') ? '(max-width:899px) 34vw, 18vw' : '100vw'; });
     });
+  };
+  if (hero) {
+    window.addEventListener('scroll', grow, { passive: true });
+    window.addEventListener('load', function () { setTimeout(grow, 2500); });
   }
 
-  /* Phones, tablets and weak machines: each slab plays its own beat as it comes up */
-  if (ST) {
-    var beat = function (scene, i) {
-      var ui = $('.h-ui', scene);
-      var tl = gsap.timeline({ scrollTrigger: { trigger: scene, start: 'top 55%', once: true } });
-      tl.from($('.h-say', scene), { y: 40, opacity: 0, duration: 0.7, ease: 'expo.out' }, 0)
-        .from($('.h-word', scene), { yPercent: 60, duration: 1, ease: 'expo.out' }, 0);
-      if (i !== 2) tl.from(ui, { y: 70, rotation: i % 2 ? -4 : 4, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.1);
-      if (i === 0) tl.add(fill(), 0.2), press(tl, presses[0], '>');
-      if (i === 1) tl.add(function () { stageAt(1); }, 1.1);
-      if (i === 2) tl.from(msgs, { x: 80, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.22 }, 0.1).to(msgs, { '--on': 1, duration: 0.4, ease: 'back.out(3)', stagger: 0.22 }, 0.45);
-      if (i === 3) press(tl, presses[1], 1.3);
+  if (hero && film) (function () {
+    var intro = $('.h-intro');
+    var index = $('.h-index');
+    var marks = $$('a', index);
+    var ask = $('.h-ask');
+    var askText = $('span', ask);
+    var stop = $('.h-stop');
+    var dot = $('.h-dot');
+    var tl = null;
+    var BEAT = 2; // one story: opening, then reading
+    var at = function (i) { return 0.15 + i * BEAT; };
+
+    /* The introduction makes way for the picture on a phone and follows the film there */
+    var more = document.createElement('div');
+    more.className = 'h-more b-wrap';
+    mm.add(UPRIGHT, function () {
+      var moved = [$('.h-lede', intro), $('.h-actions .b-more', intro), $('.h-assure', intro)];
+      var homes = moved.map(function (el) { return [el.parentNode, el.nextSibling]; });
+      moved.forEach(function (el) { more.appendChild(el); });
+      hero.after(more);
+      return function () { moved.slice().reverse().forEach(function (el, i) { var h = homes[moved.length - 1 - i]; h[0].insertBefore(el, h[1]); }); more.remove(); };
+    });
+
+    /* He steps in, the cards slide in behind him (CSS moves them, so a busy phone keeps it smooth) */
+    var enter = function () { hero.classList.add('is-in'); };
+    var face = $('img', man);
+    if (face.decode) face.decode().then(enter, enter);
+    setTimeout(enter, 1200);
+
+    /* His question waits with a dot on it. The dot jumps to the end of the headline: one more enquiry
+       that counts, and the last letters feel it land. */
+    var chars = window.SplitText ? window.SplitText.create('.h-title b', { type: 'chars', aria: 'none' }).chars.filter(function (c) { return !c.closest('.h-stop'); }).reverse() : [];
+    stop = $('.h-stop');
+    var spot = function (el, fx, fy) {
+      var s = stage.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      return { x: r.left - s.left + r.width * fx, y: r.top - s.top + r.height * fy };
     };
-    mm.add(film ? '(max-width: 1080px)' : '(min-width: 1px)', function (self) {
-      hold();
-      var off = $$('.h-scene').map(function (scene, i) { return B.near(scene, function () { self.add(function () { beat(scene, i); }); }); });
-      return function () { off.forEach(function (f) { f(); }); settle(); };
+    var lines = ['Hello, are you open today?', 'How much for 50 pieces?', 'Can I book for Friday?'];
+    var hello = gsap.timeline({ delay: 1.1 });
+    lines.forEach(function (line, n) {
+      var t = n * 4.2;
+      hello.add(function () { askText.textContent = line; }, t);
+      hello.fromTo(ask, { scale: 0.5, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.7)' }, t + 0.02);
+      hello.add(function () {
+        var size = stop.offsetWidth;
+        var a = spot(ask, 1, 0);
+        var b = spot(stop, 0.5, 0.5);
+        a.x -= size * 0.35; a.y += size * 0.25;
+        if (window.scrollY > 4) return;
+        gsap.timeline()
+          .set(dot, { width: size, height: size, xPercent: -50, yPercent: -50, x: a.x, y: a.y, scale: 0, autoAlpha: 1 })
+          .to(dot, { scale: 1, duration: 0.4, ease: 'back.out(3)' })
+          .to(dot, { x: b.x, duration: 0.72, ease: 'sine.inOut' }, 0.95)
+          .to(dot, { y: Math.min(a.y, b.y) - stage.clientHeight * 0.07, duration: 0.26, ease: 'sine.out' }, 0.95)
+          .to(dot, { y: b.y, duration: 0.46, ease: 'sine.in' }, 1.21)
+          .set(dot, { autoAlpha: 0 }, 1.67)
+          .fromTo(stop, { scaleX: 1.6, scaleY: 0.55, yPercent: 24 }, { scaleX: 1, scaleY: 1, yPercent: 0, duration: 0.8, ease: 'elastic.out(1.2, 0.4)', immediateRender: false }, 1.67)
+          .to(chars, { y: function (i) { return -(0.2 - i * 0.03) * size * 5; }, duration: 0.18, ease: 'power2.out', stagger: 0.02 }, 1.66)
+          .to(chars, { y: 0, duration: 0.6, ease: 'bounce.out', stagger: 0.02 }, 1.85);
+      }, t + 0.5);
+      if (n < lines.length - 1) hello.to(ask, { scale: 0.5, opacity: 0, duration: 0.25, ease: 'power2.in' }, t + 3.9);
     });
-  }
+
+    var build = function (wide) {
+      var W = stage.clientWidth;
+      var H = stage.clientHeight;
+      var R = parseFloat(getComputedStyle(stage).getPropertyValue('--cr')) || 20;
+      var cards = worlds.map(function (w) { var c = $('.h-card', w); return { x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }; });
+      var step = cards[1].x - cards[0].x;
+      // The next world looks in from the right edge while this one is open.
+      var edge = W - (wide ? Math.min(W * 0.045, 80) : 22);
+      var stand = wide ? [-0.055, -0.08, -0.06, 0.1] : [0, -0.02, 0, 0.02];
+      var strides = wide ? 4 : 3;
+
+      tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+
+      tl.to(intro.children, { y: -H * 0.16, opacity: 0, duration: 0.42, ease: 'power2.in', stagger: 0.035 }, 0)
+        .set(intro, { visibility: 'hidden' }, 0.62)
+        .to(ask, { opacity: 0, y: -20, duration: 0.15 }, 0.02)
+        .fromTo(index, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.85);
+
+      worlds.forEach(function (w, i) {
+        var t = at(i);
+        var c = cards[i];
+        var pic = $('.h-pic', w);
+        var scene = $('.h-scene', w);
+        var card = $('.h-card', w);
+        var say = $('.h-say', w);
+        var css = getComputedStyle(w);
+        var num = function (n) { return parseFloat(css.getPropertyValue(n)); };
+
+        gsap.set(pic, { clipPath: 'inset(' + c.y + 'px ' + (W - c.x - c.w) + 'px ' + (H - c.y - c.h) + 'px ' + c.x + 'px round ' + R + 'px)' });
+        gsap.set(scene, { x: c.x + c.w / 2 - num('--fx') * num('--fs') * W, y: c.y + c.h / 2 - num('--fy') * num('--fs') * H, scale: num('--fs'), transformOrigin: '0 0' });
+
+        // Waiting: each opening brings the next card to the edge.
+        for (var k = 0; k < i; k++) tl.to([pic, card], { x: edge + (i - k - 1) * step - c.x, duration: 0.9, ease: 'power2.inOut' }, at(k));
+
+        // Opening
+        tl.to(pic, { x: 0, clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power2.inOut' }, t)
+          .to(scene, { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut' }, t)
+          .to(card, { autoAlpha: 0, duration: 0.2 }, t + 0.02);
+
+        // He walks over: the shoulders rise and fall with each step.
+        tl.to(man, { x: W * stand[i], y: w === you ? H * (wide ? 0.08 : -0.12) : 0, scale: w === you && !wide ? 1.2 : 1, transformOrigin: '50% 0%', duration: 1, ease: 'sine.inOut' }, t);
+        for (var s = 0; s < strides; s++) {
+          var d = 1 / strides;
+          tl.to(face, { y: -H * 0.011, rotation: s % 2 ? 0.5 : -0.5, duration: d / 2, ease: 'sine.out' }, t + s * d)
+            .to(face, { y: 0, rotation: 0, duration: d / 2, ease: 'sine.in' }, t + s * d + d / 2);
+        }
+
+        // The story: who, what we built, then his question and the answer to it.
+        tl.set(say, { visibility: 'visible' }, t + 0.6);
+        var who = $('.h-say__who', w);
+        if (who) tl.from(who, { y: 26, opacity: 0, duration: 0.3, ease: 'power2.out' }, t + 0.6);
+        tl.from(B.split($('.h-say__line', w), 'lines'), { yPercent: 112, duration: 0.42, ease: 'power3.out', stagger: 0.07 }, t + 0.62);
+        var q = $('.h-chat__q', w);
+        var a = $('.h-chat__a', w);
+        tl.from(q, { scale: 0.6, opacity: 0, transformOrigin: wide ? '100% 100%' : '0% 100%', duration: 0.24, ease: 'back.out(1.6)' }, t + 0.98)
+          .fromTo(q, { '--wait': 0 }, { '--wait': 1, duration: 0.12 }, t + 1.12)
+          .from(a, { scale: 0.6, opacity: 0, transformOrigin: wide ? '0% 100%' : '100% 100%', duration: 0.24, ease: 'back.out(1.6)' }, t + 1.3)
+          .to(q, { '--wait': 0, duration: 0.1 }, t + 1.32)
+          .from($$('.h-say__foot, .h-name', w), { opacity: 0, y: 12, duration: 0.18, stagger: 0.05 }, w === you ? t + 0.95 : t + 1.44);
+
+        tl.fromTo(marks[i], { '--p': 0 }, { '--p': 1, duration: BEAT }, i ? t : 0.15)
+          .set(index, { color: css.getPropertyValue('--k').trim() }, t + (i ? 0.55 : 0));
+      });
+      // 1904: the farm comes up last, the book and the cup turn, and the suds rise.
+      var n = worlds[1];
+      tl.from($('.n-col--farm', n), { yPercent: 100, duration: 0.7, ease: 'power2.out' }, at(1) + 0.3)
+        .to($('.n-col--kids img', n), { rotation: 9, y: -H * 0.03, duration: BEAT }, at(1))
+        .to($('.n-col--cafe img', n), { rotation: -8, y: H * 0.03, duration: BEAT }, at(1))
+        .from($$('.n-suds circle', n), { y: function (i) { return H * (0.25 + (i % 3) * 0.14); }, duration: BEAT + 0.4 }, at(1));
+      // Bimbo Mesele: the clock runs to midnight.
+      gsap.set('.m-hour, .m-min', { svgOrigin: '100 100' });
+      tl.fromTo('.m-hour', { rotation: -77 }, { rotation: 2, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1)
+        .fromTo('.m-min', { rotation: -924 }, { rotation: 24, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1);
+      tl.to({}, { duration: 0.01 }, at(worlds.length) - 0.01);
+      own.fit();
+      ST.create({ trigger: hero, start: function () { return 'top top-=' + (hero.offsetHeight - H) * (at(3) + 0.8) / tl.duration(); }, end: 'bottom center', onToggle: function (self) { if (self.isActive) own.start(); else own.stop(); } });
+    };
+
+    /* The cards and the index are the same stories: a click scrolls the film to one */
+    var goTo = function (i) {
+      var travel = hero.offsetHeight - stage.offsetHeight;
+      B.scrollTo(hero.getBoundingClientRect().top + window.scrollY + travel * (at(i) + 1.55) / tl.duration());
+    };
+    var link = function (els) { els.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); goTo(i); }); }); };
+    link(worlds.map(function (w) { return $('.h-card', w); }));
+    link(marks);
+
+    [true, false].forEach(function (wide) {
+      mm.add(wide ? WIDE : UPRIGHT, function () {
+        var ctx = null;
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        var wait;
+        var make = function () {
+          if (ctx) ctx.revert();
+          // A phone turned on its side has no height for a film: it gets the plain panels.
+          var low = window.innerHeight <= 480 && window.innerWidth > window.innerHeight;
+          root.classList.toggle('js-film', !low);
+          ctx = low ? null : gsap.context(function () { build(wide); });
+        };
+        var again = function () {
+          clearTimeout(wait);
+          // A phone's address bar changes the height all the time: only a real change is measured again.
+          wait = setTimeout(function () { if (Math.abs(window.innerWidth - w) < 2 && (!wide || Math.abs(window.innerHeight - h) < 2)) return; w = window.innerWidth; h = window.innerHeight; make(); ST.sort(); ST.refresh(); }, 180);
+        };
+        make();
+        window.addEventListener('resize', again);
+        return function () { window.removeEventListener('resize', again); clearTimeout(wait); if (ctx) ctx.revert(); };
+      });
+    });
+    // Line breaks move when the web font arrives.
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { window.dispatchEvent(new Event('resize')); });
+
+    ST.create({ trigger: hero, start: 'top top-=4', end: 'max', onEnter: function () { hello.pause(); gsap.set(dot, { autoAlpha: 0 }); }, onLeaveBack: function () { hello.play(); } });
+  })();
 
   if (!ST) return;
 
