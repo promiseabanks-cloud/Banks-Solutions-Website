@@ -103,6 +103,7 @@
     grown = true;
     window.removeEventListener('scroll', grow);
     $$('.h-pic picture').forEach(function (p) {
+      $('img', p).decoding = 'sync'; // the small one stays up until the large one can be painted
       $$('source, img', p).forEach(function (s) { s.sizes = s.closest('.h-world--bimbo') ? '(max-width:899px) 84vw, 48vw' : s.closest('.h-world--1904') ? '(max-width:899px) 34vw, 18vw' : '100vw'; });
     });
   };
