@@ -15,10 +15,12 @@
 
   var form = document.querySelector('.st-form');
   if (!form) return;
-  // The business name typed in the homepage's opening comes along.
+  // The business name typed in the homepage's opening comes along, and so does what they wrote in a closing call.
   try {
     var named = sessionStorage.getItem('banks-name');
+    var slow = sessionStorage.getItem('banks-problem');
     if (named && !form.elements.business.value) form.elements.business.value = named;
+    if (slow && !form.elements.problem.value) form.elements.problem.value = slow;
   } catch (err) {}
   var card = form.closest('.st-card');
   var wrap = form.querySelector('.st-steps');

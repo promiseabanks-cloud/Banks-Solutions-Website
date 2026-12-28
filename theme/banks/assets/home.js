@@ -85,6 +85,69 @@
     return { fit: fit, start: start, stop: stop };
   })();
 
+  /* ---------- The clocks: the time in each country now, kept up to date ---------- */
+  var numbers = $('.h-numbers');
+  var times = numbers && window.Intl && (function () {
+    var list = $$('.h-clock', numbers);
+    var read = function (c) {
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', { timeZone: c.getAttribute('data-zone'), hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = +x.value; });
+      return { h: p.hour, m: p.minute, hour: (p.hour % 12) * 30 + p.minute / 2, minute: p.minute * 6 };
+    };
+    var set = function () {
+      list.forEach(function (c) {
+        var t = read(c);
+        $('.is-h', c).style.transform = 'rotate(' + t.hour + 'deg)';
+        $('.is-m', c).style.transform = 'rotate(' + t.minute + 'deg)';
+        $('.h-clock__time', c).textContent = (t.h % 12 || 12) + ':' + (t.m < 10 ? '0' : '') + t.m + (t.h < 12 ? ' am' : ' pm');
+        c.classList.toggle('is-night', t.h < 6 || t.h > 18);
+      });
+      setTimeout(set, 60050 - Date.now() % 60000);
+    };
+    try { read(list[0]); } catch (err) { return null; }
+    $$('.is-s', numbers).forEach(function (s) { s.style.animationDelay = '-' + (Date.now() % 60000) / 1000 + 's'; });
+    set();
+    numbers.classList.add('is-ticking');
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { numbers.classList.toggle('is-near', e[0].isIntersecting); }).observe(numbers);
+    return { read: read };
+  })();
+
+  /* ---------- The assistant's card: ask it one of three things. All of it is written in the page ---------- */
+  var talk = $('.h-talk');
+  var chat = talk && (function () {
+    var log = $('.h-talk__log', talk);
+    var asks = $('.h-talk__asks', talk);
+    var buttons = $$('button', asks);
+    var calm = !gsap || B.reduce;
+    var next = null;
+    var say = function (kind, text, label) {
+      var p = document.createElement('p');
+      p.className = 'h-talk__' + kind;
+      if (label) { var b = document.createElement('b'); b.textContent = label; p.appendChild(b); }
+      p.appendChild(document.createTextNode(text));
+      log.appendChild(p);
+      if (!calm) gsap.from(p, { scale: 0.5, opacity: 0, duration: 0.5, ease: 'back.out(1.8)' });
+      return p;
+    };
+    var play = function (b) {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      clearTimeout(next);
+      log.textContent = '';
+      say('in', b.textContent);
+      var answer = function () { say('out', b.getAttribute('data-a')); };
+      var land = function () { say('lead', b.getAttribute('data-n'), b.getAttribute('data-t')); };
+      if (calm) { answer(); land(); return; }
+      next = setTimeout(function () {
+        var dots = say('out h-talk__wait', '');
+        next = setTimeout(function () { dots.remove(); answer(); next = setTimeout(land, 900); }, 1000);
+      }, 400);
+    };
+    buttons.forEach(function (b) { b.addEventListener('click', function () { play(b); }); });
+    asks.hidden = false;
+    log.setAttribute('role', 'log');
+    return { log: log, first: function () { play(buttons[0]); } };
+  })();
+
   if (!gsap || B.reduce) return;
 
   var once = function (trigger, start) { return { trigger: trigger, start: start || 'top 82%', once: true }; };
@@ -200,7 +263,16 @@
       if (n < lines.length - 1) hello.to(ask, { scale: 0.5, opacity: 0, duration: 0.25, ease: 'power2.in' }, t + 3.9);
     });
 
+    /* Setting the whole film up in one go would hold a weak phone up for half a second just after it loads. So
+       the cards are put in place first, and the rest is added in small pieces, one per task. Whoever scrolls
+       before that is done gets the remainder at once. */
+    var jobs = [];
+    var pump = 0;
+    var finish = function () { while (jobs.length) jobs.shift()(); };
+    var spread = function () { if (!jobs.length) return; jobs.shift()(); pump = setTimeout(spread, 0); };
+
     var build = function (wide) {
+      var later = function (fn) { var c = gsap.context(function () {}); jobs.push(function () { c.add(fn); }); return c; };
       var W = stage.clientWidth;
       var H = stage.clientHeight;
       var R = parseFloat(getComputedStyle(stage).getPropertyValue('--cr')) || 20;
@@ -215,7 +287,7 @@
       var to = wide ? { x: W * 0.386 - from.x, y: H * 1.09 - size - from.y } : { x: 0, y: 0 };
       var strides = wide ? 4 : 3;
 
-      tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+      tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true });
 
       // The words scroll away like any page. He stays.
       gsap.set(tags.slice(1), { yPercent: 100, visibility: 'visible' });
@@ -225,76 +297,99 @@
         .to(ask, { opacity: 0, y: -20, duration: 0.15 }, 0.02)
         .fromTo(index, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.85);
 
+      var looks = worlds.map(function (w) {
+        var css = getComputedStyle(w);
+        var num = function (n) { return parseFloat(css.getPropertyValue(n)); };
+        return { x: num('--fx'), y: num('--fy'), s: num('--fs'), k: css.getPropertyValue('--k').trim() };
+      });
       worlds.forEach(function (w, i) {
         var t = at(i);
         var c = cards[i];
+        var look = looks[i];
         var pic = $('.h-pic', w);
         var scene = $('.h-scene', w);
         var card = $('.h-card', w);
         var say = $('.h-say', w);
-        var css = getComputedStyle(w);
-        var num = function (n) { return parseFloat(css.getPropertyValue(n)); };
 
         gsap.set(pic, { clipPath: 'inset(' + c.y + 'px ' + (W - c.x - c.w) + 'px ' + (H - c.y - c.h) + 'px ' + c.x + 'px round ' + R + 'px)' });
-        gsap.set(scene, { x: c.x + c.w / 2 - num('--fx') * num('--fs') * W, y: c.y + c.h / 2 - num('--fy') * num('--fs') * H, scale: num('--fs'), transformOrigin: '0 0' });
+        gsap.set(scene, { x: c.x + c.w / 2 - look.x * look.s * W, y: c.y + c.h / 2 - look.y * look.s * H, scale: look.s, transformOrigin: '0 0' });
 
         // Waiting: each opening brings the next card to the edge.
-        for (var k = 0; k < i; k++) tl.to([pic, card], { x: edge + (i - k - 1) * step - c.x, duration: 0.9, ease: 'power2.inOut' }, at(k));
+        later(function () {
+          for (var k = 0; k < i; k++) tl.to([pic, card], { x: edge + (i - k - 1) * step - c.x, duration: 0.9, ease: 'power2.inOut' }, at(k));
 
-        // Opening
-        tl.to(pic, { x: 0, clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power2.inOut' }, t)
-          .to(scene, { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut' }, t)
-          .to(card, { autoAlpha: 0, duration: 0.2 }, t + 0.02);
+          // Opening
+          tl.to(pic, { x: 0, clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power2.inOut' }, t)
+            .to(scene, { x: 0, y: 0, scale: 1, duration: 1, ease: 'power2.inOut' }, t)
+            .to(card, { autoAlpha: 0, duration: 0.2 }, t + 0.02);
+        });
 
         // He walks over: the shoulders rise and fall with each step.
-        var grown = size / from.h * (w === you && !wide ? 1.06 : 1);
-        tl.to(man, { x: to.x + W * stand[i], y: to.y + (w === you ? H * (wide ? 0.08 : -0.135) : 0), scale: grown, transformOrigin: '0% 0%', duration: 1, ease: 'sine.inOut' }, t)
-          // His sticker turns over: a new customer every time.
-          .to(tags[i], { yPercent: -100, duration: 0.2, ease: 'power2.in' }, t + 0.3)
-          .to(tags[i + 1], { yPercent: 0, duration: 0.26, ease: 'back.out(1.4)' }, t + 0.42);
-        for (var s = 0; s < strides; s++) {
-          var d = 1 / strides;
-          tl.to(face, { y: -H * 0.011, rotation: s % 2 ? 0.5 : -0.5, duration: d / 2, ease: 'sine.out' }, t + s * d)
-            .to(face, { y: 0, rotation: 0, duration: d / 2, ease: 'sine.in' }, t + s * d + d / 2);
-        }
+        later(function () {
+          var grown = size / from.h * (w === you && !wide ? 1.06 : 1);
+          tl.to(man, { x: to.x + W * stand[i], y: to.y + (w === you ? H * (wide ? 0.08 : -0.135) : 0), scale: grown, transformOrigin: '0% 0%', duration: 1, ease: 'sine.inOut' }, t)
+            // His sticker turns over: a new customer every time.
+            .to(tags[i], { yPercent: -100, duration: 0.2, ease: 'power2.in' }, t + 0.3)
+            .to(tags[i + 1], { yPercent: 0, duration: 0.26, ease: 'back.out(1.4)' }, t + 0.42);
+          for (var s = 0; s < strides; s++) {
+            var d = 1 / strides;
+            tl.to(face, { y: -H * 0.011, rotation: s % 2 ? 0.5 : -0.5, duration: d / 2, ease: 'sine.out' }, t + s * d)
+              .to(face, { y: 0, rotation: 0, duration: d / 2, ease: 'sine.in' }, t + s * d + d / 2);
+          }
+        });
 
         // The story: who, what we built, then his question and the answer to it.
-        tl.set(say, { visibility: 'visible' }, t + 0.6);
-        var who = $('.h-say__who', w);
-        if (who) tl.from(who, { y: 26, opacity: 0, duration: 0.3, ease: 'power2.out' }, t + 0.6);
-        tl.from(B.split($('.h-say__line', w), 'lines'), { yPercent: 112, duration: 0.42, ease: 'power3.out', stagger: 0.07 }, t + 0.62);
-        var q = $('.h-chat__q', w);
-        var a = $('.h-chat__a', w);
-        tl.from(q, { scale: 0.6, opacity: 0, transformOrigin: wide ? '100% 100%' : '0% 100%', duration: 0.24, ease: 'back.out(1.6)' }, t + 0.98)
-          .fromTo(q, { '--wait': 0 }, { '--wait': 1, duration: 0.12 }, t + 1.12)
-          .from(a, { scale: 0.6, opacity: 0, transformOrigin: wide ? '0% 100%' : '100% 100%', duration: 0.24, ease: 'back.out(1.6)' }, t + 1.3)
-          .to(q, { '--wait': 0, duration: 0.1 }, t + 1.32)
-          .from($$('.h-say__foot, .h-name', w), { opacity: 0, y: 12, duration: 0.18, stagger: 0.05 }, w === you ? t + 0.95 : t + 1.44);
+        later(function () {
+          tl.set(say, { visibility: 'visible' }, t + 0.6);
+          var who = $('.h-say__who', w);
+          if (who) tl.from(who, { y: 26, opacity: 0, duration: 0.3, ease: 'power2.out' }, t + 0.6);
+          tl.from(B.split($('.h-say__line', w)), { yPercent: 112, duration: 0.42, ease: 'power3.out', stagger: 0.025 }, t + 0.62);
+        });
+        later(function () {
+          var q = $('.h-chat__q', w);
+          var a = $('.h-chat__a', w);
+          tl.from(q, { scale: 0.6, opacity: 0, transformOrigin: wide ? '100% 100%' : '0% 100%', duration: 0.24, ease: 'back.out(1.6)' }, t + 0.98)
+            .fromTo(q, { '--wait': 0 }, { '--wait': 1, duration: 0.12 }, t + 1.12)
+            .from(a, { scale: 0.6, opacity: 0, transformOrigin: wide ? '0% 100%' : '100% 100%', duration: 0.24, ease: 'back.out(1.6)' }, t + 1.3)
+            .to(q, { '--wait': 0, duration: 0.1 }, t + 1.32)
+            .from($$('.h-say__foot, .h-name', w), { opacity: 0, y: 12, duration: 0.18, stagger: 0.05 }, w === you ? t + 0.95 : t + 1.44);
 
-        tl.fromTo(marks[i], { '--p': 0 }, { '--p': 1, duration: BEAT }, i ? t : 0.15)
-          .set(index, { color: css.getPropertyValue('--k').trim() }, t + (i ? 0.55 : 0));
+          tl.fromTo(marks[i], { '--p': 0 }, { '--p': 1, duration: BEAT }, i ? t : 0.15)
+            .set(index, { color: look.k }, t + (i ? 0.55 : 0));
+        });
       });
       // 1904: the farm comes up last, the book and the cup turn, and the suds blow up one by one.
       var n = worlds[1];
-      tl.from($('.n-col--farm', n), { yPercent: 100, duration: 0.7, ease: 'power2.out' }, at(1) + 0.3)
-        .to($('.n-col--kids img', n), { rotation: 9, y: -H * 0.03, duration: BEAT }, at(1))
-        .to($('.n-col--cafe img', n), { rotation: -8, y: H * 0.03, duration: BEAT }, at(1))
-        .from($$('.n-suds circle', n), { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.8)', stagger: 0.09 }, at(1) + 0.75)
-        .to($$('.n-suds circle', n), { y: function (i) { return -H * (0.02 + (i % 3) * 0.02); }, duration: 1.2 }, at(1) + 0.9);
-      // The visitor's own: a blank card, until it opens on a wall with room for a name.
-      tl.from($('.h-you span'), { opacity: 0, duration: 0.3 }, at(3) + 0.35);
-      // Bimbo Mesele: the clock comes in once her card is open, and runs to midnight.
-      tl.from('.m-clock', { opacity: 0, duration: 0.4 }, at(2) + 0.3);
-      gsap.set('.m-hour, .m-min', { svgOrigin: '100 100' });
-      tl.fromTo('.m-hour', { rotation: -77 }, { rotation: 2, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1)
-        .fromTo('.m-min', { rotation: -924 }, { rotation: 24, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1);
-      tl.to({}, { duration: 0.01 }, at(worlds.length) - 0.01);
-      own.fit();
-      ST.create({ trigger: hero, start: function () { return 'top top-=' + (hero.offsetHeight - H) * (at(3) + 0.8) / tl.duration(); }, end: 'bottom center', onToggle: function (self) { if (self.isActive) own.start(); else own.stop(); } });
+      later(function () {
+        tl.from($('.n-col--farm', n), { yPercent: 100, duration: 0.7, ease: 'power2.out' }, at(1) + 0.3)
+          .to($('.n-col--kids img', n), { rotation: 9, y: -H * 0.03, duration: BEAT }, at(1))
+          .to($('.n-col--cafe img', n), { rotation: -8, y: H * 0.03, duration: BEAT }, at(1))
+          .from($$('.n-suds circle', n), { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.8)', stagger: 0.09 }, at(1) + 0.75)
+          .to($$('.n-suds circle', n), { y: function (i) { return -H * (0.02 + (i % 3) * 0.02); }, duration: 1.2 }, at(1) + 0.9);
+      });
+      later(function () {
+        // The visitor's own: a blank card, until it opens on a wall with room for a name.
+        tl.from($('.h-you span'), { opacity: 0, duration: 0.3 }, at(3) + 0.35);
+        // Bimbo Mesele: the clock comes in once her card is open, and runs to midnight.
+        tl.from('.m-clock', { opacity: 0, duration: 0.4 }, at(2) + 0.3);
+        gsap.set('.m-hour, .m-min', { svgOrigin: '100 100' });
+        tl.fromTo('.m-hour', { rotation: -77 }, { rotation: 2, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1)
+          .fromTo('.m-min', { rotation: -924 }, { rotation: 24, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1);
+        tl.to({}, { duration: 0.01 }, at(worlds.length) - 0.01);
+      });
+      later(own.fit);
+      later(function () {
+        ST.create({ animation: tl, trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6 });
+        ST.create({ trigger: hero, start: function () { return 'top top-=' + (hero.offsetHeight - H) * (at(3) + 0.8) / tl.duration(); }, end: 'bottom center', onToggle: function (self) { if (self.isActive) own.start(); else own.stop(); } });
+        ST.sort();
+      });
+      if (window.scrollY > 4) finish(); else pump = setTimeout(spread, 60);
     };
+    window.addEventListener('scroll', finish, { once: true, passive: true });
 
     /* The cards and the index are the same stories: a click scrolls the film to one */
     var goTo = function (i) {
+      finish();
       var travel = hero.offsetHeight - stage.offsetHeight;
       B.scrollTo(hero.getBoundingClientRect().top + window.scrollY + travel * (at(i) + 1.55) / tl.duration());
     };
@@ -309,6 +404,8 @@
         var h = window.innerHeight;
         var wait;
         var make = function () {
+          clearTimeout(pump);
+          jobs = [];
           if (ctx) ctx.revert();
           // A phone turned on its side has no height for a film: it gets the plain panels.
           var low = window.innerHeight <= 480 && window.innerWidth > window.innerHeight;
@@ -322,7 +419,7 @@
         };
         make();
         window.addEventListener('resize', again);
-        return function () { window.removeEventListener('resize', again); clearTimeout(wait); if (ctx) ctx.revert(); };
+        return function () { window.removeEventListener('resize', again); clearTimeout(wait); clearTimeout(pump); jobs = []; if (ctx) ctx.revert(); };
       });
     });
     // Line breaks move when the web font arrives.
@@ -745,7 +842,7 @@
     });
   });
 
-  /* ---------- 5. Six banks: pinned, scrolls sideways on large screens ---------- */
+  /* ---------- 6. Six ways: pinned, runs sideways on large screens; the cards swing in ---------- */
   var section = $('.h-build');
   // What each drawing does as its panel arrives.
   var play = function (bank) {
@@ -772,17 +869,18 @@
       if (B.lite) return;
       section.classList.add('is-horizontal');
       var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-      var span = { trigger: section, start: 'top top', end: function () { return '+=' + dist(); }, invalidateOnRefresh: true };
+      var span = { trigger: section, start: 'top top', end: function () { return '+=' + dist() * 0.8; }, invalidateOnRefresh: true };
       var run = gsap.to(track, { x: function () { return -dist(); }, ease: 'none', scrollTrigger: Object.assign({ pin: true, scrub: 0.8, anticipatePin: 1 }, span) });
       gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: Object.assign({ scrub: true }, span) });
       banks.forEach(function (bank, i) {
         var tl = play(bank);
         if (i < 2) ST.create({ trigger: section, start: 'top 55%', once: true, onEnter: function () { gsap.delayedCall(i * 0.25, function () { tl.play(); }); } });
         else ST.create({ trigger: bank, containerAnimation: run, start: 'left 82%', once: true, onEnter: function () { tl.play(); } });
+        if (i > 1) gsap.fromTo($('.h-bank__in', bank), { rotation: 7, y: function () { return window.innerHeight * 0.09; }, transformOrigin: '0% 100%' }, { rotation: 0, y: 0, ease: 'none', scrollTrigger: { trigger: bank, containerAnimation: run, start: 'left 104%', end: 'left 58%', scrub: true } });
         // The drawing drifts against the run for depth.
         gsap.fromTo($('.h-bank__art', bank), { xPercent: 9 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: bank, containerAnimation: run, start: 'left right', end: 'right left', scrub: true } });
       });
-      gsap.from(track, { xPercent: 14, duration: 1.5, ease: 'expo.out', scrollTrigger: once(section, 'top 60%') });
+      gsap.from(banks.slice(0, 2).map(function (b) { return $('.h-bank__in', b); }), { rotation: 7, y: 160, transformOrigin: '0% 100%', duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: once(section, 'top 60%') });
       return function () { section.classList.remove('is-horizontal'); gsap.set(track, { clearProps: 'transform' }); };
     });
     mm.add(B.lite ? '(min-width: 1px)' : '(max-width: 980px)', function (self) {
@@ -798,7 +896,7 @@
     });
   }
 
-  /* ---------- 6. Numbers roll like a counter ---------- */
+  /* ---------- 7. Numbers roll like a counter ---------- */
   $$('[data-roll]').forEach(function (el, n) { B.near(el, function () {
     var text = el.textContent.trim();
     el.setAttribute('aria-label', text);
@@ -825,24 +923,131 @@
   window.addEventListener('resize', function () {
     $$('.h-roll > span').forEach(function (s) { if (parseFloat(gsap.getProperty(s, 'y')) < -4) gsap.set(s, { y: -(s.children.length - 1) * s.firstChild.offsetHeight }); });
   });
-
-  /* ---------- 7. Process: the dot runs down the rail, each number lights as it passes ---------- */
-  var rail = $('.h-steps__rail');
-  if (rail) B.near($('.h-process'), function () {
-    var way = { trigger: '.h-steps', start: 'top 58%', end: 'bottom 62%', scrub: 0.4, invalidateOnRefresh: true };
-    gsap.fromTo('.h-steps__fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: way });
-    gsap.fromTo('.h-steps__dot', { y: function () { return -rail.offsetHeight; } }, { y: 0, ease: 'none', scrollTrigger: Object.assign({}, way) });
-    $$('.h-step').forEach(function (step) {
-      ST.create({ trigger: step, start: 'top 58%', end: 'max', onToggle: function (self) { step.classList.toggle('is-on', self.isActive || self.progress > 0); } });
-      gsap.from(step.children[1].children, { x: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: once(step, 'top 80%') });
-      gsap.from($('.h-step__num', step), { yPercent: 50, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(step, 'top 82%') });
+  if (times) B.near(numbers, function () {
+    $$('.h-clock').forEach(function (c, i) {
+      var now = times.read(c);
+      var tl = gsap.timeline({ scrollTrigger: once('.h-clocks', 'top 84%'), delay: i * 0.08 });
+      tl.from($('.h-clock__face', c), { scale: 0, duration: 0.9, ease: 'back.out(1.5)' }, 0)
+        .fromTo($('.is-h', c), { rotation: 0 }, { rotation: 360 + now.hour, duration: 2, ease: 'expo.inOut' }, 0)
+        .fromTo($('.is-m', c), { rotation: 0 }, { rotation: 1080 + now.minute, duration: 2, ease: 'expo.inOut' }, 0)
+        .from(c.children[1], { y: 18, opacity: 0, duration: 0.7, ease: 'expo.out' }, 0.35)
+        .from(c.children[2], { opacity: 0, duration: 0.7 }, 0.5);
     });
-    gsap.from('.h-process__head > :not(h2)', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: once('.h-process', 'top 70%') });
   });
 
-  /* ---------- 8. Products: the blocks swing up, then the assistant has its conversation ---------- */
-  B.near($('.h-products'), function () {
-    gsap.from('.h-product', { y: 120, rotation: function (i) { return [-3, 4, -4][i]; }, duration: 1.3, ease: 'expo.out', stagger: 0.12, clearProps: 'transform', scrollTrigger: once('.h-products__grid', 'top 88%') });
-    gsap.from('.h-talk p', { y: 24, scale: 0.8, opacity: 0, transformOrigin: function (i) { return i ? '0% 100%' : '100% 100%'; }, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.75, delay: 0.5, scrollTrigger: once('.h-talk', 'top 82%') });
+  /* ---------- 8. How a project runs: the dot jumps from step to step, and the next screen opens out of it ---------- */
+  var steps = $('.h-steps');
+  if (steps) B.near(steps, function () {
+    var rows = $$('.h-step', steps);
+    var orb = $('.h-steps__ball', steps);
+    var shots = $$('.h-shot', steps);
+    // What happens on each screen the first time it is seen.
+    var acts = shots.map(function (shot, i) {
+      var card = $('.o-ui', shot);
+      var tl = gsap.timeline({ paused: true });
+      tl.from(card, { y: 90, rotation: [-5, 4, -4, 0][i], duration: 1.1, ease: 'expo.out' }, 0);
+      if (i === 0) {
+        var ticks = $$('.q-tiles li', shot);
+        tl.from($('.q-bar i', shot), { width: '4%', duration: 0.9, ease: 'expo.inOut' }, 0.5).from(ticks, { scale: 0.7, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', stagger: 0.07 }, 0.2);
+        ticks.forEach(function (t, n) {
+          if (!t.classList.contains('is-on')) return;
+          tl.set(t, { className: '' }, 0).set(t, { className: 'is-on' }, 0.95 + n * 0.22).to(t, { scale: 0.93, duration: 0.08 }, 0.95 + n * 0.22).to(t, { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 1.03 + n * 0.22);
+        });
+      }
+      if (i === 1) tl.from($$('.q-find li', shot), { x: 50, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.16 }, 0.35);
+      if (i === 2) {
+        var pct = $('[data-pct]', shot);
+        var end = +pct.textContent;
+        var o = { n: 0 };
+        var ok = $('.o-press', shot);
+        tl.to(o, { n: end, duration: 1.5, ease: 'expo.inOut', onUpdate: function () { pct.textContent = Math.round(o.n); } }, 0.3)
+          .from($('.q-track i', shot), { scaleX: 0, transformOrigin: '0 50%', duration: 1.5, ease: 'expo.inOut' }, 0.3)
+          .from($$('.q-portal li', shot), { y: 26, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.1 }, 0.7)
+          .fromTo(ok, { '--p': 0 }, { '--p': 1, duration: 0.3, ease: 'power2.out' }, 2.2)
+          .fromTo($('.o-press__a', ok), { opacity: 1 }, { opacity: 0, duration: 0.1 }, 2.25)
+          .fromTo($('.o-press__b', ok), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.3)
+          .to(ok, { scale: 0.92, duration: 0.07 }, 2.2).to(ok, { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 2.27);
+      }
+      if (i === 3) {
+        var bits = $$('.q-party i', shot);
+        tl.from(bits, {
+          x: function (n, el) { return shot.clientWidth / 2 - el.offsetLeft; }, y: function (n, el) { return shot.clientHeight * 0.5 - el.offsetTop; },
+          scale: 0, rotation: function (n) { return n % 2 ? 260 : -260; }, duration: 1.5, ease: 'expo.out', stagger: { each: 0.012, from: 'random' }
+        }, 0.35).from($$('.q-live li', shot), { x: 40, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.12 }, 0.5);
+        if (!B.lite) tl.to(bits, { y: function (n) { return n % 2 ? 16 : -16; }, rotation: function (n) { return n % 2 ? '+=24' : '-=24'; }, duration: 2.6, ease: 'sine.inOut', stagger: { each: 0.09, repeat: 5, yoyo: true } }, 1.9);
+      }
+      return tl;
+    });
+
+    mm.add('(min-width: 1000px)', function () {
+      if (B.lite) return;
+      steps.classList.add('is-stage');
+      var now = -1;
+      var spot = function (i) { // the full stop after figure i
+        var t = steps.getBoundingClientRect();
+        var r = $('.h-step__num', rows[i]).getBoundingClientRect();
+        return { x: r.right - t.left + orb.offsetWidth * 0.12, y: r.bottom - t.top - orb.offsetHeight };
+      };
+      var go = function (i, still) {
+        var from = now;
+        now = i;
+        rows.forEach(function (r, n) { r.classList.toggle('is-on', n <= i); r.classList.toggle('is-now', n === i); });
+        var to = spot(i);
+        gsap.killTweensOf(orb);
+        if (still) { gsap.set(orb, { x: to.x, y: to.y, scaleX: 1, scaleY: 1 }); return; }
+        var at = +gsap.getProperty(orb, 'y');
+        var top = Math.min(at, to.y) - window.innerHeight * 0.16;
+        gsap.timeline()
+          .to(orb, { x: to.x, duration: 0.62, ease: 'power1.inOut' }, 0)
+          .to(orb, { y: top, duration: 0.24, ease: 'power2.out' }, 0)
+          .to(orb, { y: to.y, duration: 0.38, ease: 'power2.in' }, 0.24)
+          .to(orb, { scaleX: 1.4, scaleY: 0.62, duration: 0.07, transformOrigin: '50% 100%' }, 0.62)
+          .to(orb, { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.5)' }, 0.69);
+        gsap.delayedCall(i > from ? 0.45 : 0, function () { if (now === i) acts[i].play(); });
+      };
+      gsap.set(orb, { transformOrigin: '50% 100%' });
+      go(0, true);
+      rows.forEach(function (r, i) {
+        var words = $('.h-step__text', r);
+        if (i) ST.create({ trigger: words, start: 'top 42%', onEnter: function () { go(i); }, onLeaveBack: function () { go(i - 1); } });
+        gsap.from([$('h3', r), $('p', r)], { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: once(r.querySelector('h3'), 'top 86%') });
+      });
+      ST.create({ trigger: steps, start: 'top 62%', once: true, onEnter: function () { acts[0].play(); } });
+      gsap.from(shots[0], { clipPath: 'circle(0% at 50% 60%)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: once(steps, 'top 84%') });
+      ST.addEventListener('refresh', rest);
+      function rest() { go(now, true); }
+      return function () {
+        ST.removeEventListener('refresh', rest);
+        steps.classList.remove('is-stage');
+        rows.forEach(function (r) { r.classList.remove('is-on', 'is-now'); });
+        gsap.set(orb, { clearProps: 'all' });
+      };
+    });
+    mm.add(B.lite ? '(min-width: 1px)' : '(max-width: 999px)', function () {
+      rows.forEach(function (r, i) {
+        gsap.from($('.h-step__num', r), { yPercent: 40, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: once($('.h-step__text', r), 'top 90%') });
+        ST.create({ trigger: shots[i], start: 'top 62%', once: true, onEnter: function () { acts[i].play(); } });
+      });
+    });
   });
+
+  /* ---------- 9. Products: the cards swing up, the assistant can be asked, the needle swings to fast ---------- */
+  var products = $('.h-products');
+  if (products) B.near(products, function () {
+    gsap.from('.h-product', { y: 120, rotation: function (i) { return [-3, 4, -4][i]; }, duration: 1.3, ease: 'expo.out', stagger: 0.12, clearProps: 'transform', scrollTrigger: once('.h-products__grid', 'top 88%') });
+    gsap.from('.x-box', { y: 90, rotation: function (i) { return [-14, 12, 20][i]; }, transformOrigin: '50% 100%', opacity: 0, duration: 1, ease: 'back.out(1.4)', stagger: 0.12, delay: 0.35, clearProps: 'transform,opacity', scrollTrigger: once('.h-product--2', 'top 72%') });
+    if (chat) {
+      gsap.set(chat.log.children, { opacity: 0 });
+      ST.create({ trigger: chat.log, start: 'top 78%', once: true, onEnter: chat.first });
+    }
+    var needle = $('.x-needle', products);
+    if (needle) {
+      gsap.set(needle, { svgOrigin: '210 162' });
+      var swing = gsap.timeline({ paused: true }).fromTo(needle, { rotation: -118 }, { rotation: 14, duration: 1.1, ease: 'power3.inOut' }).to(needle, { rotation: 0, duration: 1.4, ease: 'elastic.out(1, 0.35)' });
+      gsap.set(needle, { rotation: -118 });
+      ST.create({ trigger: '.h-product--3', start: 'top 70%', once: true, onEnter: function () { swing.play(); } });
+      $('.h-product--3').addEventListener('mouseenter', function () { if (!swing.isActive()) swing.restart(); });
+    }
+  });
+
 })();

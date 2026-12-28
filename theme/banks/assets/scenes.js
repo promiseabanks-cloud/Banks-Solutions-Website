@@ -15,12 +15,41 @@
     s.addEventListener('click', function (e) {
       e.preventDefault();
       if (d.open) {
-        gsap.to(a, { height: 0, duration: 0.45, ease: 'power2.inOut', onComplete: function () { d.open = false; gsap.set(a, { clearProps: 'height' }); } });
+        d.classList.add('is-shut');
+        gsap.to(a, { height: 0, duration: 0.45, ease: 'power2.inOut', onComplete: function () { d.open = false; d.classList.remove('is-shut'); gsap.set(a, { clearProps: 'height' }); } });
       } else {
         d.open = true;
         gsap.from(a, { height: 0, duration: 0.55, ease: 'power3.out', clearProps: 'height' });
       }
     });
+  });
+
+  /* Closing call: what they type is kept for the brief at /start/, and he notices that somebody is writing.
+     Until then the field shows, letter by letter, what other businesses say. */
+  document.querySelectorAll('.s-ask').forEach(function (form) {
+    var box = form.querySelector('.s-ask__field');
+    var field = box && box.querySelector('input');
+    if (!field) return;
+    var cta = form.closest('.s-cta');
+    var hints = field.getAttribute('data-hints').split('|');
+    box.hidden = false;
+    field.placeholder = hints[0];
+    var heard = function () { cta.classList.toggle('is-heard', !!field.value.trim()); };
+    field.addEventListener('input', heard);
+    form.addEventListener('submit', function () { try { if (field.value.trim()) sessionStorage.setItem('banks-problem', field.value.trim()); } catch (err) {} });
+    if (!gsap || B.reduce || !window.IntersectionObserver) return;
+    var n = 0;
+    var tour = null;
+    var hint = function () {
+      var o = { n: 0 };
+      var text = hints[n++ % hints.length];
+      tour = gsap.timeline({ onComplete: n < hints.length + 1 ? hint : null })
+        .to(o, { n: text.length, duration: text.length * 0.045, ease: 'none', onUpdate: function () { field.placeholder = text.slice(0, Math.round(o.n)) || ' '; } })
+        .to({}, { duration: 1.7 });
+    };
+    var halt = function () { if (tour) tour.kill(); tour = null; field.placeholder = hints[0]; };
+    field.addEventListener('focus', halt);
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting && !tour && !field.value && document.activeElement !== field) { n = 0; hint(); } else if (!e[0].isIntersecting) halt(); }, { threshold: 0.6 }).observe(field);
   });
 
   if (!gsap || B.reduce) return;
@@ -233,11 +262,13 @@
       .from(list.querySelectorAll('.s-qa__icon'), { scale: 0, rotate: -180, duration: 0.8, ease: 'back.out(1.8)', stagger: 0.08 }, 0.2);
   });
 
-  // Reviews: each block opens like a shutter, alternating sides, and its words follow.
-  each('.b-review', function (r, i) {
-    gsap.timeline({ scrollTrigger: once(r, 'top 86%') })
-      .from(r, { clipPath: i % 2 ? 'inset(0% 0% 0% 100% round 36px)' : 'inset(0% 100% 0% 0% round 36px)', duration: 1.1, ease: 'expo.inOut', clearProps: 'clipPath' })
-      .from(r.children, { y: 34, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08 }, 0.6);
+  // Reviews: each bubble pops out of its own corner, then its words and its name.
+  each('.b-review', function (r) {
+    var p = r.querySelector('p');
+    gsap.timeline({ scrollTrigger: once(r, 'top 84%') })
+      .from(r.querySelector('blockquote'), { scale: 0, duration: 0.95, ease: 'back.out(1.35)' })
+      .from(p, { opacity: 0, y: 26, duration: 0.7, ease: 'expo.out' }, 0.32)
+      .from(r.querySelector('figcaption').children, { opacity: 0, y: 18, duration: 0.7, ease: 'expo.out', stagger: 0.07 }, 0.45);
   });
 
   // Closing call: the dot grows from a point until it is the whole section. Words and button are
@@ -251,7 +282,15 @@
     }
     if (title) gsap.from(B.split(title), { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.04, scrollTrigger: once(cta, 'top 48%') });
     gsap.timeline({ scrollTrigger: once(cta, 'top 45%') })
-      .from(cta.querySelectorAll('.s-cta__inner > p'), { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.25)
+      .from(cta.querySelectorAll('.s-cta__inner > p, .s-cta__say > p'), { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.35)
+      .from(cta.querySelectorAll('.s-ask'), { y: 60, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.2)
       .from(cta.querySelectorAll('.s-cta__inner > .b-btn'), { scale: 0.6, opacity: 0, duration: 1.1, ease: 'elastic.out(1, 0.55)', clearProps: 'opacity' }, 0.4);
+    // He walks up from below, and the sticker is slapped on his back.
+    var man = cta.querySelector('.s-man');
+    if (!man) return;
+    gsap.timeline({ scrollTrigger: once(man, 'top 88%') })
+      .from(man.querySelector('picture'), { yPercent: 100, y: 120, duration: 1.3, ease: 'expo.out' }, 0.1)
+      .from(man.querySelector('.s-tag'), { scale: 2.4, opacity: 0, rotation: 24, duration: 0.45, ease: 'power4.in' }, 0.85)
+      .to(man, { y: 7, duration: 0.07, yoyo: true, repeat: 1 }, 1.3);
   });
 })();

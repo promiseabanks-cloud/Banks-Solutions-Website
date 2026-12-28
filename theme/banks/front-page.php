@@ -1,14 +1,14 @@
 <?php
 /*
- * Homepage, built as scenes: hero (a yellow dot carries one enquiry through a connected system), clients,
- * four projects that stack, the problem, what we build (pinned horizontal run), numbers, how a project runs,
- * products, reviews, questions, closing call.
+ * Homepage, built as scenes: the hero (your next customer walks from one client's world to the next), clients,
+ * the client wheel, the messy desk, one enquiry followed, six ways (pinned sideways run), numbers with a clock
+ * for each country, how a project runs, products, reviews, questions, closing call. The larger scenes are in
+ * template-parts/home-*.php.
  * Copy: "Banks Solutions website: sitemap and copy" doc. Motion lives in home.js;
  * everything here reads in full with JavaScript off.
  */
 get_header();
 
-$b_start = banks_route( '/start/', '/contact/' );
 
 $b_clients = array( 'Cedrus Microfinance Bank', 'Peakstone Law', 'AUA Legal', 'Legacy Legal', 'Amor Hotels', '67BC Academy', 'Stanley Jegede Foundation', 'Dr. Bimbo Mesele' );
 
@@ -50,20 +50,6 @@ $b_build = array(
 		'url'   => banks_route( '/solutions/seo-aeo/', '/aeo/' ),
 	),
 );
-
-$b_steps = array(
-	array( 'Brief', 'You answer a short guided brief. It takes about 10 minutes.' ),
-	array( 'Diagnose', 'We look at your market, your customers and what you already have, then recommend what the problem calls for.' ),
-	array( 'Build', 'You watch progress live in your client portal, upload files there and pay in stages: in full, or half now and half on delivery.' ),
-	array( 'Launch and stay', 'We launch, test, and keep it running on a care plan if you want one.' ),
-);
-
-$b_products = array(
-	array( 'Banks Business Engine', 'An AI assistant and lead dashboard that answers, qualifies and follows up every enquiry.', 'See the product', banks_route( '/banks-business-engine/', '/services/ai-custom-solutions/' ) ),
-	array( 'Shop', 'Ready-made software for businesses, starting with Banks Business Engine, with a booking platform coming next.', 'Browse the shop', banks_route( '/shop/' ) ),
-	array( 'Labs', 'Free tools: a website cost calculator in naira, a speed check for Nigerian networks and an AI-search check.', 'Try a tool', banks_route( '/labs/' ) ),
-);
-
 
 $b_faqs = array(
 	array( 'What does Banks Solutions do?', 'Banks Solutions is a Nigerian technology company based in Lagos and Ilorin that designs and builds websites, web apps and custom solutions, automation and AI systems. We work with businesses in any industry, in Nigeria and abroad, and also sell our own software, starting with the Banks Business Engine AI assistant.' ),
@@ -151,65 +137,12 @@ $b_mess = array(
 	</div>
 </section>
 
-<section class="h-numbers" aria-label="Banks Solutions in numbers">
-	<div class="b-wrap h-numbers__grid">
-		<p class="h-stat h-stat--big"><span class="h-stat__num" data-roll>9.0</span><span class="h-stat__label">client rating out of 10</span></p>
-		<div class="h-numbers__rest">
-			<p class="h-stat"><span class="h-stat__num" data-roll>7+</span><span class="h-stat__label">brands built</span></p>
-			<p class="h-stat"><span class="h-stat__num" data-roll>6</span><span class="h-stat__label">countries: Nigeria, US, UK, Canada, Kenya, Australia</span></p>
-			<p class="h-stat"><span class="h-stat__num" data-roll>5</span><span class="h-stat__label">weeks to a live website</span></p>
-		</div>
-	</div>
-</section>
-
-<section class="h-process">
-	<div class="b-wrap h-process__grid">
-		<div class="h-process__head">
-			<h2 data-split>How a project runs.</h2>
-			<p>From the first brief to launch day, everything lives in your client portal: progress, files, approvals and payments.</p>
-			<a class="b-btn b-btn--black b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
-		</div>
-		<div class="h-steps">
-			<span class="h-steps__rail" aria-hidden="true"><span class="h-steps__fill"></span><span class="h-steps__dot"></span></span>
-			<ol class="h-steps__list">
-			<?php foreach ( $b_steps as $b_i => $b_s ) : ?>
-				<li class="h-step">
-					<span class="h-step__num" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
-					<div>
-						<h3><?php echo esc_html( $b_s[0] ); ?></h3>
-						<p><?php echo esc_html( $b_s[1] ); ?></p>
-					</div>
-				</li>
-			<?php endforeach; ?>
-			</ol>
-		</div>
-	</div>
-</section>
-
-<section class="h-products">
-	<div class="b-wrap">
-		<h2 data-split>Things we’ve built for everyone.</h2>
-		<div class="h-products__grid">
-			<?php foreach ( $b_products as $b_i => $b_p ) : ?>
-				<?php $b_tag = $b_p[3] ? 'a' : 'div'; ?>
-				<<?php echo esc_attr( $b_tag ); ?> class="h-product h-product--<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo $b_p[3] ? ' href="' . esc_url( $b_p[3] ) . '"' : ''; ?>>
-					<h3><?php echo esc_html( $b_p[0] ); ?></h3>
-					<p><?php echo esc_html( $b_p[1] ); ?></p>
-					<?php if ( 0 === $b_i ) : ?>
-						<div class="h-talk" aria-hidden="true">
-							<p class="h-talk__in">Do you deliver to Abuja, and how much for 50 pieces?</p>
-							<p class="h-talk__out">Yes, in 3 working days. I can send a quote for 50 now. What name should I put on it?</p>
-							<p class="h-talk__lead"><b>New lead</b>50 pieces, Abuja, ready to buy</p>
-						</div>
-					<?php endif; ?>
-					<span class="h-product__go"><?php echo esc_html( $b_p[3] ? $b_p[2] : 'Coming soon' ); ?></span>
-				</<?php echo esc_attr( $b_tag ); ?>>
-			<?php endforeach; ?>
-		</div>
-	</div>
-</section>
-
-<?php get_template_part( 'template-parts/testimonials' ); ?>
+<?php
+get_template_part( 'template-parts/home-numbers' );
+get_template_part( 'template-parts/home-process' );
+get_template_part( 'template-parts/home-products' );
+get_template_part( 'template-parts/testimonials' );
+?>
 
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
@@ -227,13 +160,7 @@ $b_mess = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title">Tell us what’s slowing the business down<span class="s-dot">.</span></h2>
-		<p>Ten minutes on the brief, and we’ll come back within two working days with what we’d build, how long it takes and what it costs.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start a project</a>
-	</div>
-</section>
+<?php get_template_part( 'template-parts/closing' ); ?>
 
 <script type="application/ld+json">
 <?php
