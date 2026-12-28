@@ -352,6 +352,7 @@ function banks_hero_tone() {
 		'read'      => 'bright',
 		'legal'     => 'bright',
 		'shop'      => 'bright',
+		'managed'   => 'bright',
 	);
 	// Project Desk's payment pages at the same address open on the page's own colour.
 	if ( 'managed' === $scene && ( isset( $_GET['confirm'] ) || isset( $_GET['pay'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.

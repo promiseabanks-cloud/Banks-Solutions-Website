@@ -52,13 +52,14 @@
     new IntersectionObserver(function (e) { if (e[0].isIntersecting && !tour && !field.value && document.activeElement !== field) { n = 0; hint(); } else if (!e[0].isIntersecting) halt(); }, { threshold: 0.6 }).observe(field);
   });
 
-  /* Dress parts of an opening, and the header over it, in a colour field: { name, deep }, its f- class and whether
-     it needs light text. */
+  /* Dress parts of a section in a colour field: { name, deep }, its f- class and whether it needs light text.
+     In the page's opening, the header over it goes along. */
   B.wear = function (els, f) {
     els.forEach(function (el) {
       el.className = el.className.replace(/(^|\s)f-[a-z]+(?=\s|$)/g, '').trim() + ' f-' + f.name;
       el.toggleAttribute('data-dark', f.deep);
     });
+    if (!els[0].closest('[data-hero]')) return;
     document.body.classList.toggle('b-hero-dark', f.deep);
     document.body.classList.toggle('b-hero-bright', !f.deep);
   };

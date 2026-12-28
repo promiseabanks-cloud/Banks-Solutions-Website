@@ -118,7 +118,7 @@
 :is(.f-signal,.f-clay){--dot:var(--b-white)}
 /* The layer that floods an opening with its next colour, and the boxes that change tone with it (B.wall) */
 .s-wall{position:absolute;inset:0;z-index:0}
-[data-hero] > .s-tone{background:none}
+.s-tone.s-tone{background:none}
 
 /* The flat drawings of template-parts/field-drawing.php: three colours from the page, ink, and the dot */
 .fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--fd,var(--b-signal))}
