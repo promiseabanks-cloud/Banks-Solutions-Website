@@ -21,10 +21,6 @@
 .ix-art{position:absolute;z-index:1;right:calc(var(--b-gut) + 84px);bottom:0;display:grid;width:min(25vw,42svh);overflow:clip;overflow-clip-margin:content-box}
 .fd{grid-area:1/1;display:block;width:100%;height:auto;align-self:end;overflow:visible;visibility:hidden}
 .fd.is-on{visibility:visible}
-.fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--fd,var(--b-signal))}
-.fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
-.fd-pulse{stroke:var(--fa);stroke-width:12}
 @media (min-width:1000px){.ix-hero__row{grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;max-width:62%}}
 @media (min-width:768px) and (max-width:999px){.ix-art{right:var(--b-gut);width:36vw}.ix-hero__row{max-width:52%}}
 @media (max-width:767px){

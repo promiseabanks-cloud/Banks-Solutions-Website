@@ -1,31 +1,61 @@
 /* Contact (/contact/). The time in Lagos, and a conversation. Phone sizes are set by hand. */
 
-/* 1. Opening */
-.ct-hero{--t:13.2vw;--tm:18.4vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
-.ct-hero > .b-wrap{width:100%}
+/* 1. Opening: a day over Lagos. --t is the time as a share of it: midnight at both edges, noon at the top. */
+.ct-hero{--t:13.2vw;--tm:18.4vw;--top:max(150px,17svh);--rise:54svh;--sun:clamp(96px,13vw,210px);display:flex;flex-direction:column;min-height:100svh;overflow:clip}
+.ct-sky{position:absolute;inset:0;z-index:1}
+.ct-sky__path{position:absolute;left:0;top:var(--top);width:100%;height:var(--rise);overflow:visible}
+.ct-sky__path path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:.01 13;vector-effect:non-scaling-stroke;opacity:.4}
+.ct-sun,.ct-tip{--at:.23;--y:calc(var(--top) + var(--rise)*(1 - sin(var(--at)*180deg)));position:absolute;left:0;top:0;translate:calc(var(--at)*100vw - 50%) calc(var(--y) - 50%)}
+.ct-sun{width:var(--sun);height:var(--sun)}
+.ct-sun i{display:block;height:100%;border-radius:50%;background:var(--dot,var(--b-signal));transition:background-color .4s}
+/* At night the dot is a blue moon, so white words stay readable where it passes behind them */
+.ct-sky.f-black .ct-sun i{background:var(--b-cobalt)}
+.is-live .ct-sun{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.is-held .ct-sun{cursor:grabbing}
+.ct-tip{z-index:3;translate:clamp(12px,var(--at)*100vw - 50%,100vw - 100% - 12px) calc(max(96px,var(--y) - var(--sun)/2 - var(--lift,12px)) - 50%);padding:11px 16px;border-radius:99px;background:var(--b-ink);color:var(--b-white);font:600 14px/1 var(--b-body);white-space:nowrap;scale:0;transition:scale .4s var(--b-ease-out);pointer-events:none}
+.ct-sky.f-black + .ct-tip{background:var(--b-white);color:var(--b-ink)}
+.ct-hero.is-new .ct-tip,.ct-sky:has(.ct-sun:hover) + .ct-tip{scale:1}
+.ct-hero.is-held .ct-sky + .ct-tip{scale:0}
+.ct-hero > :is(.ct-top,.ct-desk){position:relative;z-index:2;width:100%;pointer-events:none}
+.ct-hero > :is(.ct-top,.ct-desk) :is(a,button,.ct-msg){pointer-events:auto}
 .ct-title{font-size:max(3.2rem,min(var(--t),30svh,250px))}
 .ct-hero__row{display:grid;margin-bottom:clamp(36px,5svh,60px)}
 .ct-hero .p-lede{max-width:44em}
 .ct-hero .p-lede a{color:inherit;font-weight:600;text-underline-offset:.25em}
 @media (min-width:1000px){.ct-title{white-space:nowrap}.ct-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end}.ct-hero .p-lede{margin:0}}
-.ct-desk{flex:1;display:grid;gap:34px;padding:clamp(28px,3vw,56px) var(--b-gut) clamp(32px,3.4vw,64px)}
+.ct-desk{flex:1;display:grid;gap:34px;padding:clamp(12px,1.4vw,28px) var(--b-gut) clamp(32px,3.4vw,64px)}
 .ct-desk p{margin:0}
 .ct-clock__time{display:flex;align-items:center;font:700 min(17.4vw,34svh)/.8 var(--b-head);letter-spacing:-.075em;font-variant-numeric:tabular-nums}
 .ct-clock__time i{position:relative;width:.13em;height:.46em;margin-inline:.1em .06em}
-.ct-clock__time i::before,.ct-clock__time i::after{content:"";position:absolute;left:0;width:.13em;height:.13em;border-radius:50%;background:var(--b-signal)}
+.ct-clock__time i::before,.ct-clock__time i::after{content:"";position:absolute;left:0;width:.13em;height:.13em;border-radius:50%;background:currentColor}
 .ct-clock__time i::after{bottom:0}
 .js-motion .ct-clock__time i::before,.js-motion .ct-clock__time i::after{animation:ct-tick 2s steps(1) infinite}
 @keyframes ct-tick{50%{opacity:.25}}
-.ct-clock__label{margin-top:22px!important;font-weight:600}
+.ct-clock__label{max-width:26em;margin-top:22px!important;font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.4}
+.ct-clock__label :is(b,span){display:block;text-wrap:balance}
 .ct-chat{margin:0;font-size:clamp(15px,1.24vw,21px);line-height:1.38}
 .ct-chat__log{display:grid;gap:.7em;align-content:start;list-style:none;margin:0;padding:0}
-.ct-msg{max-width:min(88%,29em);padding:.85em 1.25em;border-radius:1.5em;text-wrap:pretty;color:var(--b-ink)}
-.ct-msg--in{justify-self:start;border-bottom-left-radius:.4em;background:var(--b-cloud)}
-.ct-msg--out{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-silver)}
+.ct-msg{max-width:min(88%,29em);padding:.85em 1.25em;border-radius:1.5em;text-wrap:pretty}
+.ct-msg--in{justify-self:start;border-bottom-left-radius:.4em;background:var(--b-white);color:var(--b-ink)}
+.ct-msg--out{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-ink);color:var(--b-white);transition:background .5s,color .5s}
+.ct-desk[data-dark] .ct-msg--out{background:var(--b-lilac);color:var(--b-ink)}
 .ct-typing{display:inline-flex;gap:.4em;padding:1.2em 1.4em}
-.ct-typing i{width:.5em;height:.5em;border-radius:50%;background:var(--b-graphite)}
-@media (min-width:1000px){.ct-desk{grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:center}.ct-chat{justify-self:end;width:min(100%,38em)}}
-@media (max-width:767px){.ct-title{font-size:var(--tm)}.b-main .ct-hero .ct-desk.ct-desk{padding-inline:20px}.ct-clock__time{font-size:37vw}}
+.ct-typing i{width:.5em;height:.5em;border-radius:50%;background:currentColor;opacity:.7}
+@media (min-width:1000px){.ct-desk{grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,6vw,120px);align-items:end}.ct-chat{justify-self:end;width:min(100%,38em)}}
+@media (min-width:1000px) and (max-height:760px){.ct-desk{align-items:start}}
+@media (max-width:999px){.ct-hero{--top:24svh;--rise:34svh}}
+/* Phones: headline, buttons and the clock under its sky share the first screen; the words and the chat follow */
+@media (max-width:767px){
+ .ct-hero{--top:max(150px,20svh);--rise:max(290px,37svh);--lift:46px;padding-bottom:44px}
+ .ct-hero > :is(.ct-top,.ct-desk),.ct-hero__row{display:contents}
+ .ct-hero > .ct-top > .ct-title,.ct-hero__row > *,.ct-hero > .ct-desk > *{position:relative;z-index:2;margin-inline:20px}
+ .ct-title{font-size:var(--tm);margin-bottom:26px}
+ .ct-hero .p-actions{order:1}
+ .ct-clock{order:2;margin-top:clamp(34px,6svh,60px)}
+ .ct-clock__time{font-size:37vw}
+ .ct-hero .p-lede{order:3;margin-block:34px 30px}
+ .ct-chat{order:4}
+}
 
 /* 2. Two ways in */
 .ct-ways{padding-block:clamp(96px,12vw,190px)}
@@ -34,12 +64,16 @@
 .ct-ways .p-row__text b{display:block}
 @media (max-width:767px){.ct-ways .p-row__name{font-size:min(6.5vw,1.8rem)}}
 
-/* 3. Where we are: the two cities, as large as the screen */
+/* 3. Where we are: a band for each city in its own colour, its name as large as the screen */
 .ct-where{padding-top:clamp(88px,10vw,170px);overflow:clip}
-.ct-cities{display:grid;list-style:none;margin:0;padding:0 var(--b-gut) clamp(40px,5vw,90px)}
-.ct-city{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.ct-city + .ct-city{flex-direction:row-reverse}
-.ct-city__name{font:700 clamp(5.4rem,27vw,34rem)/.86 var(--b-head);letter-spacing:-.08em;margin-left:-.04em;color:var(--b-black)}
-.ct-city + .ct-city .ct-city__name{color:var(--b-graphite)}
-.ct-city__meta{padding-bottom:2vw;font-weight:600}
-@media (max-width:767px){.b-main .ct-where.ct-where.ct-where{padding-inline:0}.b-main .ct-where > .b-wrap{padding-inline:30px}.ct-cities{padding-inline:26px}.ct-city{display:block}.ct-city + .ct-city{text-align:right}.ct-city__name{display:block;font-size:32vw}.ct-city__meta{display:block;padding:0 0 26px}}
+.ct-cities{list-style:none;margin:0;padding:0}
+.ct-city{position:relative;display:grid;align-content:space-between;min-height:min(35vw,86svh);padding:clamp(22px,2.4vw,44px) var(--b-gut) 0;overflow:clip}
+.ct-city__meta{order:-1;font-weight:600}
+.ct-city__name{margin:0 0 .17em -.05em;font:700 clamp(5.4rem,min(25vw,56svh),30rem)/.8 var(--b-head);letter-spacing:-.08em;white-space:nowrap}
+.ct-city .fd{position:absolute;right:var(--b-gut);bottom:0;display:block;width:min(36vw,620px);height:auto;overflow:visible}
+.ct-city + .ct-city{justify-items:end;text-align:right}
+.ct-city + .ct-city .fd{right:auto;left:var(--b-gut)}
+.ct-copy{margin:26px 0 0}
+.ct-copy[hidden]{display:none}
+.ct-copy button{border:0;border-bottom:2px solid currentColor;padding:0;background:none;color:inherit;font:600 1em/1.4 var(--b-body);cursor:pointer}
+@media (max-width:767px){.b-main .ct-where.ct-where.ct-where{padding-inline:0}.b-main .ct-where > .b-wrap{padding-inline:30px}.ct-city{min-height:86vw;padding-inline:26px;align-content:start;gap:16px}.ct-city__name{font-size:33vw}.ct-city .fd{width:78vw;right:20px}.ct-city + .ct-city .fd{left:20px}}

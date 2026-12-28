@@ -346,6 +346,7 @@ function banks_hero_tone() {
 		'home'      => 'bright',
 		'solutions' => 'plain',
 		'labs'      => 'bright',
+		'contact'   => 'bright',
 		'start'     => 'bright',
 		'glossary'  => 'bright',
 		'read'      => 'bright',

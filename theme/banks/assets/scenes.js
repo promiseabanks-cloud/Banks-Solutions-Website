@@ -52,6 +52,17 @@
     new IntersectionObserver(function (e) { if (e[0].isIntersecting && !tour && !field.value && document.activeElement !== field) { n = 0; hint(); } else if (!e[0].isIntersecting) halt(); }, { threshold: 0.6 }).observe(field);
   });
 
+  /* Dress parts of an opening, and the header over it, in a colour field: { name, deep }, its f- class and whether
+     it needs light text. */
+  B.wear = function (els, f) {
+    els.forEach(function (el) {
+      el.className = el.className.replace(/(^|\s)f-[a-z]+(?=\s|$)/g, '').trim() + ' f-' + f.name;
+      el.toggleAttribute('data-dark', f.deep);
+    });
+    document.body.classList.toggle('b-hero-dark', f.deep);
+    document.body.classList.toggle('b-hero-bright', !f.deep);
+  };
+
   if (!gsap || B.reduce) return;
 
   if (fine) {
@@ -120,40 +131,31 @@
     });
   };
 
-  /* An opening takes another colour. It floods out from a point in the window, and the boxes standing on it
-     change tone as the edge passes them. A field is { name, deep }: its f- class, and whether it needs light text. */
+  /* An opening takes another colour. It floods out from a point in the window, and the boxes standing on it change
+     tone as the edge passes them. Asked again halfway through, the next colour opens on top of the one on its way. */
   B.wall = function (hero, boxes) {
-    var wall = document.createElement('i');
-    var on = null;
-    var run = null;
-    wall.className = 's-wall';
-    wall.setAttribute('aria-hidden', 'true');
-    hero.insertBefore(wall, hero.firstChild);
+    var layers = [];
     boxes.forEach(function (b) { b.classList.add('s-tone'); });
-    var wear = function (el, f) {
-      el.className = el.className.replace(/(^|\s)f-[a-z]+(?=\s|$)/g, '').trim() + ' f-' + f.name;
-      el.toggleAttribute('data-dark', f.deep);
-    };
-    var tone = function (f) {
-      boxes.forEach(function (b) { wear(b, f); });
-      document.body.classList.toggle('b-hero-dark', f.deep);
-      document.body.classList.toggle('b-hero-bright', !f.deep);
-    };
-    var settle = function () { wear(hero, on); wall.style.visibility = 'hidden'; on = null; };
     return function (f, x, y) {
-      // Asked again halfway through: the colour on its way is taken as arrived.
-      if (on) { run.kill(); tone(on); settle(); }
-      on = f;
-      if (B.lite) { tone(f); settle(); return; }
+      if (B.lite) { B.wear(boxes.concat(hero), f); return; }
       var h = hero.getBoundingClientRect();
       var px = x - h.left;
       var py = y - h.top;
       var far = Math.ceil(Math.hypot(Math.max(px, h.width - px), Math.max(py, h.height - py))) + 4;
+      var wall = document.createElement('i');
+      wall.className = 's-wall';
+      wall.setAttribute('aria-hidden', 'true');
       wall.style.background = 'var(--b-' + f.name + ')';
-      wall.style.visibility = 'visible';
-      run = gsap.timeline({ onComplete: settle })
-        .fromTo(wall, { clipPath: 'circle(0px at ' + px + 'px ' + py + 'px)' }, { clipPath: 'circle(' + far + 'px at ' + px + 'px ' + py + 'px)', duration: 0.95, ease: 'power3.inOut' }, 0)
-        .add(function () { tone(f); }, 0.42);
+      hero.insertBefore(wall, layers.length ? layers[layers.length - 1].nextSibling : hero.firstChild);
+      layers.push(wall);
+      gsap.timeline({
+        // Arrived: the section itself wears the colour, and this layer and whatever it covered can go.
+        onComplete: function () {
+          B.wear([hero], f);
+          layers.splice(0, layers.indexOf(wall) + 1).forEach(function (l) { l.parentNode.removeChild(l); });
+        }
+      }).fromTo(wall, { clipPath: 'circle(0px at ' + px + 'px ' + py + 'px)' }, { clipPath: 'circle(' + far + 'px at ' + px + 'px ' + py + 'px)', duration: 0.95, ease: 'power3.inOut' }, 0)
+        .add(function () { if (layers[layers.length - 1] === wall) B.wear(boxes, f); }, 0.42);
     };
   };
 

@@ -117,8 +117,14 @@
 :is(.f-black,.f-graphite,.f-ink,.f-cobalt,.f-pine){--b-act:var(--b-white);--b-act-on:var(--b-ink)}
 :is(.f-signal,.f-clay){--dot:var(--b-white)}
 /* The layer that floods an opening with its next colour, and the boxes that change tone with it (B.wall) */
-.s-wall{position:absolute;inset:0;z-index:0;visibility:hidden}
+.s-wall{position:absolute;inset:0;z-index:0}
 [data-hero] > .s-tone{background:none}
+
+/* The flat drawings of template-parts/field-drawing.php: three colours from the page, ink, and the dot */
+.fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--fd,var(--b-signal))}
+.fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
+.fd-pulse{stroke:var(--fa);stroke-width:12}
 
 /* Page openings: one colour, one very large headline, and the full stop is the dot itself */
 .p-hero{position:relative;z-index:1;padding-top:calc(var(--b-header) + clamp(28px,5.6svh,64px))}
