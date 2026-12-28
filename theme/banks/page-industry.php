@@ -76,7 +76,7 @@ get_template_part(
 			<ul class="in-work__list">
 				<?php foreach ( $b_work as $b_n => $b_i ) : ?>
 					<li>
-						<a class="in-proj" href="<?php echo esc_url( $b_i['link'] ); ?>" style="--g:<?php echo esc_attr( banks_work_ground( $b_i, $b_n ) ); ?>" data-dark>
+						<a <?php echo banks_field_attr( banks_work_wall( $b_i ), 'in-proj' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> href="<?php echo esc_url( $b_i['link'] ); ?>">
 							<span class="in-proj__info">
 								<span class="in-proj__field"><?php echo esc_html( $b_i['industry'] . ( $b_i['place'] ? ', ' . $b_i['place'] : '' ) ); ?></span>
 								<span class="in-proj__name"><?php echo esc_html( $b_i['title'] ); ?></span>

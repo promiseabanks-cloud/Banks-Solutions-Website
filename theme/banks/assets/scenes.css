@@ -95,14 +95,15 @@
 
 /* Colour fields. Any section, block or page opening picks one; everything inside reads --k (text),
    --ks (quiet text) and --kl (hairlines), so a field never needs its own overrides. */
-.f-silver,.f-cloud,.f-black,.f-graphite,.f-ink,.f-white,.f-paper,.f-sky,.f-coral,.f-lilac,.f-cobalt,.f-pine,.f-signal{background:var(--f);color:var(--k)}
+.f-silver,.f-cloud,.f-black,.f-graphite,.f-ink,.f-white,.f-paper,.f-sky,.f-coral,.f-lilac,.f-clay,.f-cobalt,.f-pine,.f-signal{background:var(--f);color:var(--k)}
 .f-sky{--f:var(--b-sky)}
 .f-coral{--f:var(--b-coral)}
 .f-lilac{--f:var(--b-lilac)}
+.f-clay{--f:var(--b-clay)}
 .f-signal{--f:var(--b-signal)}
 .f-cobalt{--f:var(--b-cobalt)}
 .f-pine{--f:var(--b-pine)}
-.f-sky,.f-coral,.f-lilac,.f-signal{--k:var(--b-ink);--ks:var(--b-ink);--kl:color-mix(in srgb,var(--b-ink) 22%,var(--f))}
+.f-sky,.f-coral,.f-lilac,.f-clay,.f-signal{--k:var(--b-ink);--ks:var(--b-ink);--kl:color-mix(in srgb,var(--b-ink) 22%,var(--f))}
 .f-cobalt,.f-pine{--k:var(--b-white);--ks:var(--b-white);--kl:color-mix(in srgb,var(--b-white) 30%,var(--f))}
 .f-silver{--f:var(--b-silver);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 86%,var(--b-silver));--kl:color-mix(in srgb,var(--b-ink) 18%,var(--b-silver))}
 .f-cloud{--f:var(--b-cloud);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 80%,var(--b-cloud));--kl:color-mix(in srgb,var(--b-ink) 16%,var(--b-cloud))}
@@ -111,10 +112,13 @@
 .f-ink{--f:var(--b-ink);--k:var(--b-paper);--ks:var(--b-cloud);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-ink))}
 .f-white{--f:var(--b-surface);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
 .f-paper{--f:var(--b-bg);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
-/* The main button turns white on a deep field, and the dot turns white on its own yellow */
-:is(.f-sky,.f-coral,.f-lilac,.f-signal,.f-silver,.f-cloud){--b-act:var(--b-ink);--b-act-on:var(--b-white)}
+/* The main button turns white on a deep field, and the dot turns white where its yellow would sink in */
+:is(.f-sky,.f-coral,.f-lilac,.f-clay,.f-signal,.f-silver,.f-cloud){--b-act:var(--b-ink);--b-act-on:var(--b-white)}
 :is(.f-black,.f-graphite,.f-ink,.f-cobalt,.f-pine){--b-act:var(--b-white);--b-act-on:var(--b-ink)}
-.f-signal{--dot:var(--b-white)}
+:is(.f-signal,.f-clay){--dot:var(--b-white)}
+/* The layer that floods an opening with its next colour, and the boxes that change tone with it (B.wall) */
+.s-wall{position:absolute;inset:0;z-index:0;visibility:hidden}
+[data-hero] > .s-tone{background:none}
 
 /* Page openings: one colour, one very large headline, and the full stop is the dot itself */
 .p-hero{position:relative;z-index:1;padding-top:calc(var(--b-header) + clamp(28px,5.6svh,64px))}

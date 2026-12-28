@@ -36,7 +36,6 @@ $b_faqs = array(
 );
 ?>
 <section <?php echo banks_field_attr( banks_field_look( 'finance' )['field'], 'ix-hero p-hero p-show' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
-	<span class="ix-wall" aria-hidden="true"></span>
 	<div class="b-wrap">
 		<h1 class="ix-title">
 			<span class="ix-title__line">Technology built for</span>

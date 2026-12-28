@@ -56,31 +56,11 @@
       .from('.ix-hero .p-lede, .ix-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.45);
 
     // The wall takes the next field's colour from where the dot lands. The text changes tone halfway through.
-    var wall = $('.ix-wall');
-    var body = $('.ix-hero > .b-wrap');
+    var wall = B.wall(hero, [$('.ix-hero > .b-wrap')]);
     var fields = words.map(function (w) { return { name: w.getAttribute('data-field'), deep: w.hasAttribute('data-deep') }; });
-    var tone = function (f) {
-      body.className = 'b-wrap ix-tone f-' + f.name;
-      document.body.classList.toggle('b-hero-dark', f.deep);
-      document.body.classList.toggle('b-hero-bright', !f.deep);
-    };
-    var settle = function (f) {
-      hero.className = hero.className.replace(/\bf-[a-z]+\b/, 'f-' + f.name);
-      hero.toggleAttribute('data-dark', f.deep);
-      wall.style.visibility = 'hidden';
-    };
     var flood = function (i) {
-      var f = fields[i];
-      if (B.lite) { tone(f); settle(f); return; }
-      var h = hero.getBoundingClientRect();
       var b = ball.getBoundingClientRect();
-      var x = b.left - h.left + b.width / 2;
-      var y = b.top - h.top + b.height / 2;
-      var far = Math.ceil(Math.hypot(Math.max(x, h.width - x), Math.max(y, h.height - y))) + 4;
-      wall.style.background = 'var(--b-' + f.name + ')';
-      gsap.set(wall, { visibility: 'visible' });
-      gsap.fromTo(wall, { clipPath: 'circle(0px at ' + x + 'px ' + y + 'px)' }, { clipPath: 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)', duration: 0.95, ease: 'power3.inOut', onComplete: settle, onCompleteParams: [f] });
-      gsap.delayedCall(0.42, tone, [f]);
+      wall(fields[i], b.left + b.width / 2, b.top + b.height / 2);
     };
 
     // The drawing sinks and the next field's rises in its place.

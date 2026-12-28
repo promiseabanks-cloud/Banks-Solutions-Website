@@ -330,6 +330,11 @@ function banks_hero_tone() {
 		$field = banks_field_look( $slug )['field'];
 	} elseif ( 'product' === $scene ) {
 		$field = banks_lab_product( $slug )['field'];
+	} elseif ( 'case' === $scene ) {
+		$field = banks_work_wall( banks_core_work_item( get_queried_object() ) );
+	} elseif ( 'work' === $scene ) {
+		$items = banks_work_items();
+		$field = $items ? banks_work_wall( $items[0] ) : 'cobalt';
 	}
 	if ( $field ) {
 		if ( banks_field_dark( $field ) ) {
@@ -340,7 +345,6 @@ function banks_hero_tone() {
 	$tones = array(
 		'home'      => 'bright',
 		'solutions' => 'plain',
-		'work'      => 'dark',
 		'labs'      => 'bright',
 		'start'     => 'bright',
 		'glossary'  => 'bright',
@@ -411,14 +415,25 @@ function banks_work_fit( $name ) {
 	return max( 9, $len > 16 ? (int) ceil( $len / 2 ) + 3 : $len );
 }
 
-/** The flat colour a project stands on: its own, from its case study, or one of the brand's. */
-function banks_work_ground( $item, $n = 0 ) {
-	$study = function_exists( 'banks_core_case_study' ) && ! empty( $item['domain'] ) ? banks_core_case_study( $item['domain'] ) : null;
-	if ( $study && ! empty( $study['theme'][0] ) ) {
-		return $study['theme'][0];
+/** The wall a project stands on, everywhere on the site: one flat colour that goes with the client's own. */
+function banks_work_wall( $item ) {
+	$walls = array(
+		'1904solutions.com'              => 'cobalt',
+		'67bc.org'                       => 'signal',
+		'bimbomesele.com'                => 'sky',
+		'peakstonelaw.ca'                => 'pine',
+		'umihairbraids.com'              => 'coral',
+		'ejshairworld.com'               => 'black',
+		'cedrusmfb.com'                  => 'white',
+		'kuupsy.com'                     => 'clay',
+		'thestanleyjegedefoundation.org' => 'lilac',
+		'theamorhotels.com'              => 'silver',
+	);
+	if ( ! empty( $item['domain'] ) && isset( $walls[ $item['domain'] ] ) ) {
+		return $walls[ $item['domain'] ];
 	}
-	$own = array( 'var(--b-black)', 'var(--b-graphite)', 'var(--b-ink)' );
-	return $own[ $n % 3 ];
+	$turn = array( 'sky', 'coral', 'pine', 'lilac', 'signal', 'cobalt' );
+	return $turn[ abs( crc32( $item['title'] ) ) % count( $turn ) ];
 }
 
 /** The shop catalogue from Banks Core, or nothing when the plugin is off. */

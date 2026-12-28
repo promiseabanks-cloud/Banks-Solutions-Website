@@ -1,10 +1,11 @@
 <?php
 /*
  * Work (/work/), built as scenes: a showreel hero (a laptop and a phone standing on one line, the
- * dot rolling along it from client to client), the reel (every project, held still while its name
- * and machines roll past; a row to swipe on phones), every project by field with a preview that
- * follows the cursor, questions, closing call. Projects come from Banks Core
- * (Dashboard > Work). Motion lives in work.js; with JavaScript off the reel is a plain list.
+ * dot rolling along it from client to client, or rolled by hand), the reel (every project in a room
+ * of its own colour, walked past with the scroll; swiped on phones), every project by field with a
+ * preview that follows the cursor, questions, closing call. Projects come from Banks Core
+ * (Dashboard > Work), their colours from banks_work_wall(). Motion lives in work.js; with JavaScript
+ * off the rooms are bands, one under the other.
  */
 get_header();
 
@@ -24,8 +25,7 @@ $b_faqs = array(
 	array( 'How much would a site like these cost?', 'Business websites start at ₦380,000 and online stores at ₦450,000. Web apps and custom solutions are priced from a written spec. Every quote is fixed before work starts.' ),
 );
 ?>
-<section class="wk-hero p-hero" data-dark data-hero<?php echo $b_show ? ' style="--ground:' . esc_attr( banks_work_ground( $b_show[0], 0 ) ) . '"' : ''; ?>>
-	<div class="wk-ground" aria-hidden="true"></div>
+<section <?php echo banks_field_attr( $b_show ? banks_work_wall( $b_show[0] ) : 'cobalt', 'wk-hero p-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 	<div class="b-wrap wk-hero__copy">
 		<h1 class="p-title wk-hero__title">Built for real businesses<span class="s-dot">.</span></h1>
 		<p class="p-lede wk-hero__lede">
@@ -43,7 +43,7 @@ $b_faqs = array(
 		</div>
 	</div>
 	<?php if ( $b_show ) : ?>
-		<?php // A laptop and a phone standing on one line. The dot rolls along the line; each name it reaches takes the screens, and the page takes that client's colour. ?>
+		<?php // A laptop and a phone standing on one line. The dot rolls along the line (or is rolled by hand); each name it reaches takes the screens, and the wall takes that client's colour. ?>
 		<div class="wk-show" aria-hidden="true">
 			<?php get_template_part( 'template-parts/work-device', null, array( 'items' => $b_show, 'form' => 'laptop', 'eager' => true ) ); ?>
 			<?php get_template_part( 'template-parts/work-device', null, array( 'items' => $b_show, 'form' => 'phone', 'tone' => 1 ) ); ?>
@@ -52,7 +52,8 @@ $b_faqs = array(
 			<span class="wk-desk__ball"></span>
 			<ul class="wk-desk__names">
 				<?php foreach ( $b_show as $b_n => $b_i ) : ?>
-					<li<?php echo $b_n ? '' : ' class="is-on"'; ?>><button type="button" tabindex="-1" data-ground="<?php echo esc_attr( banks_work_ground( $b_i, $b_n ) ); ?>"><?php echo esc_html( $b_i['title'] ); ?></button></li>
+					<?php $b_wall = banks_work_wall( $b_i ); ?>
+					<li<?php echo $b_n ? '' : ' class="is-on"'; ?>><button type="button" tabindex="-1" data-field="<?php echo esc_attr( $b_wall ); ?>"<?php echo banks_field_dark( $b_wall ) ? ' data-deep' : ''; ?>><?php echo esc_html( $b_i['title'] ); ?></button></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -68,7 +69,7 @@ $b_faqs = array(
 		<div class="wk-reel__pin">
 			<ol class="wk-reel__track">
 				<?php foreach ( $b_items as $b_n => $b_i ) : ?>
-					<li class="wk-slide" style="--n:<?php echo esc_attr( max( 9, mb_strlen( $b_i['title'] ) ) ); ?>">
+					<li <?php echo banks_field_attr( banks_work_wall( $b_i ), 'wk-slide' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> style="--n:<?php echo esc_attr( max( 9, mb_strlen( $b_i['title'] ) ) ); ?>">
 						<div class="wk-slide__rig">
 							<?php get_template_part( 'template-parts/work-device', null, array( 'item' => $b_i, 'form' => 'laptop', 'tone' => $b_n % 4 + 1 ) ); ?>
 							<?php get_template_part( 'template-parts/work-device', null, array( 'item' => $b_i, 'form' => 'phone', 'tone' => ( $b_n + 1 ) % 4 + 1 ) ); ?>
@@ -91,11 +92,10 @@ $b_faqs = array(
 					</li>
 				<?php endforeach; ?>
 			</ol>
-			<div class="wk-reel__bar" aria-hidden="true"><span></span></div>
 		</div>
 	</section>
 
-	<section class="wk-index f-silver">
+	<section class="wk-index f-black" data-dark>
 		<div class="b-wrap">
 			<div class="wk-index__head">
 				<h2 class="p-h2" data-split>Find your field.</h2>
@@ -113,7 +113,8 @@ $b_faqs = array(
 		</div>
 		<ol class="wk-list">
 			<?php foreach ( $b_items as $b_n => $b_i ) : ?>
-				<li class="wk-row" data-tags="<?php echo esc_attr( implode( ' ', array_keys( banks_work_tags( $b_i['industry'] ) ) ) ); ?>" data-peek="<?php echo esc_attr( $b_n ); ?>">
+				<?php $b_wall = 'black' === banks_work_wall( $b_i ) ? 'coral' : banks_work_wall( $b_i ); // Black would not show on this section. ?>
+				<li class="wk-row" style="<?php echo esc_attr( banks_row_style( $b_wall ) ); ?>" data-tags="<?php echo esc_attr( implode( ' ', array_keys( banks_work_tags( $b_i['industry'] ) ) ) ); ?>" data-peek="<?php echo esc_attr( $b_n ); ?>">
 					<a class="b-wrap wk-row__link" href="<?php echo esc_url( $b_i['link'] ); ?>">
 						<span class="wk-row__name"><?php echo esc_html( $b_i['title'] ); ?></span>
 						<span class="wk-row__field"><?php echo esc_html( $b_i['industry'] ); ?></span>
@@ -153,13 +154,21 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Your business could be next<span class="s-dot">.</span></h2>
-		<p>Tell us what you’re building. Within two working days you’ll have what we’d make, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start a project</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title' => 'Your business could be next.',
+		'text'  => 'Tell us what you’re building. Within two working days you’ll have what we’d make, how long it takes and a fixed price.',
+		'url'   => $b_start,
+		'field' => 'sky',
+		'tag'   => 'next in line',
+		'label' => 'What should we build for you?',
+		'hints' => array( 'A website for my law firm', 'A shop that books fittings', 'Bookings for my salon', 'One system for four branches' ),
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

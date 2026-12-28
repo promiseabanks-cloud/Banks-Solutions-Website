@@ -56,13 +56,13 @@
 .in-work .p-head .b-btn--on{--k:var(--b-fg);--f:var(--b-bg)}
 .in-work .p-head:last-child{margin-bottom:0}
 .in-work__list{display:grid;gap:clamp(14px,1.4vw,22px);list-style:none;margin:0;padding:0}
-.in-proj{display:grid;gap:36px;padding:clamp(28px,3.4vw,64px);border-radius:clamp(24px,2.6vw,36px);background:var(--g);color:var(--b-paper);text-decoration:none;overflow:clip}
+.in-proj{display:grid;gap:36px;padding:clamp(28px,3.4vw,64px);border-radius:clamp(24px,2.6vw,36px);text-decoration:none;overflow:clip}
 .in-proj__info{display:flex;flex-direction:column;align-items:flex-start}
 .in-proj__field,.in-proj__go{font-weight:600}
 .in-proj__name{margin:.2em 0 .3em;font:700 clamp(2.4rem,5vw,5.8rem)/.9 var(--b-head);letter-spacing:-.055em}
 .in-proj__text{max-width:32em}
 .in-proj__go{display:inline-flex;align-items:center;gap:14px;margin-top:26px}
-.in-proj:is(:hover,:focus-visible) .p-row__go{background:var(--b-signal);color:var(--b-ink)}
+.in-proj:is(:hover,:focus-visible) .p-row__go{background:var(--k);color:var(--f)}
 .in-proj__rig{position:relative;display:block;padding:0 12% 6% 5%}
 .in-proj__laptop,.in-proj__phone{display:block}
 .in-proj__phone{position:absolute;right:0;bottom:0;width:21%}

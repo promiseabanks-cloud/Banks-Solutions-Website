@@ -1,10 +1,9 @@
-/* Work (/work/). The opening takes each client's own colour in turn; the rest is the brand's tokens.
+/* Work (/work/). The walls take each client's own colour (banks_work_wall()); the rest is the brand's tokens.
    The device frames themselves are in devices.css. Phone sizes are set by hand. */
 
 /* 1. Opening: one line, a laptop and a phone standing on it, and the dot rolling along it as the
-   playhead. Each name it reaches takes the screens and floods the page with that client's colour. */
-.wk-hero{--k:var(--b-paper);--f:var(--ground);--t:11.6vw;display:flex;flex-direction:column;min-height:max(100svh,680px);overflow:clip;background:var(--ground,var(--b-black));color:var(--k)}
-.wk-ground{position:absolute;inset:0;background:var(--ground)}
+   playhead. Each name it reaches takes the screens and floods the wall with that client's colour. */
+.wk-hero{--t:11.6vw;display:flex;flex-direction:column;min-height:max(100svh,680px);overflow:clip}
 .wk-hero__copy{position:relative;z-index:2;width:100%;margin-inline:auto;pointer-events:none}
 .wk-hero__copy a{pointer-events:auto}
 .wk-hero__title{max-width:7.2em}
@@ -12,11 +11,18 @@
 .wk-show{position:absolute;z-index:1;right:calc(var(--b-gut) + 1vw);bottom:82px;width:min(50vw,calc((100svh - 330px)*1.5),980px);padding-right:7%}
 .wk-hero .wk-device{--dv:var(--b-cloud);--dv-2:var(--b-white)}
 .wk-show > .wk-device--phone{position:absolute;right:0;bottom:0;width:20%}
-.wk-desk{position:relative;z-index:3;margin-top:auto;border-top:2px solid var(--b-paper)}
+.wk-desk{position:relative;z-index:3;margin-top:auto;border-top:2px solid currentColor}
 .wk-desk__names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0 150px 0 var(--b-gut)}
-.wk-desk__names button{width:100%;padding:22px 0 0;height:80px;border:0;background:none;color:inherit;text-align:left;font:600 17px/1.2 var(--b-body);opacity:.62;cursor:pointer;transition:opacity .4s}
+.wk-desk__names button{width:100%;padding:22px 0 0;height:80px;border:0;background:none;color:inherit;text-align:left;font:600 17px/1.2 var(--b-body);opacity:.72;cursor:pointer;transition:opacity .4s}
 .wk-desk__names .is-on button,.wk-desk__names button:hover{opacity:1}
-.wk-desk__ball{position:absolute;left:var(--b-gut);bottom:100%;width:26px;height:26px;border-radius:50%;background:var(--b-signal)}
+.wk-desk__ball{position:absolute;left:var(--b-gut);bottom:100%;width:30px;height:30px;border-radius:50%;background:var(--dot,var(--b-signal))}
+/* With motion on, it can be taken and rolled */
+.wk-desk__ball.is-live{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wk-desk__ball.is-live::before{content:"";position:absolute;inset:-16px}
+.wk-desk__ball.is-live::after{content:"Roll me";position:absolute;left:0;bottom:calc(100% + 10px);padding:9px 13px;border-radius:99px;border-bottom-left-radius:3px;background:var(--b-white);color:var(--b-ink);font:600 14px/1 var(--b-body);white-space:nowrap;scale:0;transform-origin:0 100%;transition:scale .4s var(--b-ease-out);pointer-events:none}
+.wk-desk__ball.is-live:is(.is-new,:hover)::after{scale:1}
+.is-held .wk-desk__ball{cursor:grabbing}
+.is-held .wk-desk__ball.is-live::after{scale:0}
 .js-lite .wk-desk__ball{display:none}
 @media (min-width:1000px) and (max-width:1240px){.wk-show{width:min(44vw,calc((100svh - 330px)*1.5))}.wk-hero__lede{max-width:23em}}
 @media (max-width:999px){
@@ -28,50 +34,57 @@
 }
 @media (max-width:767px){.wk-hero{--tm:14.4vw}.b-main .wk-hero.wk-hero .wk-desk{padding-inline:0}}
 
-/* 2. The reel. Without JavaScript it is a list of projects; on phones, a row you swipe. */
-.wk-reel{padding-block:clamp(96px,12vw,190px) clamp(72px,9vw,140px);overflow:clip}
-.wk-reel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,5vw,80px)}
+/* 2. The reel: a room for every project, in its own colour. Without JavaScript they are bands, one under
+   the other; on phones they stand side by side, and the next one always shows at the edge. */
+.wk-reel{overflow:clip}
+.wk-reel__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-block:clamp(88px,10vw,160px) clamp(40px,5vw,80px)}
 .wk-reel__head h2{max-width:8em}
 .wk-reel__count{display:none;margin:0;flex:none;font-weight:600}
-.wk-reel__track{display:grid;gap:clamp(72px,9vw,140px);list-style:none;margin:0;padding:0 var(--b-gut)}
-.wk-slide{position:relative}
+.wk-reel__track{list-style:none;margin:0;padding:0}
+.wk-slide{position:relative;display:grid;gap:clamp(32px,5vw,90px);align-items:center;padding:clamp(56px,6.4vw,110px) var(--b-gut)}
 .wk-slide__rig{position:relative;padding:0 8% 0 0}
 .wk-slide__rig > .wk-device--phone{position:absolute;right:0;bottom:0;width:20%}
 .wk-slide__name{margin:0;font-size:clamp(2.2rem,5vw,5rem);line-height:.92;letter-spacing:-.055em;font-weight:700}
 .wk-slide__name a{color:inherit;text-decoration:none}
 .wk-slide__text{margin-top:20px}
 .wk-slide__field{margin:0 0 6px;font-weight:600}
-.wk-slide__line{max-width:36em;margin:0;color:var(--b-muted)}
+.wk-slide__line{max-width:36em;margin:0;color:var(--ks)}
 .wk-slide__links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:22px 0 0}
-.wk-reel__bar{display:none}
-@media (min-width:1024px){.wk-slide{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,90px);align-items:center}}
+.wk-slide .b-more{color:inherit}
+@media (min-width:1024px){.wk-slide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
 
 @media (max-width:1023px){
  .wk-reel.is-swipe .wk-reel__count{display:block}
- .wk-reel__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,calc((100% - min(86vw,640px)) / 2)) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .wk-reel__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
  .wk-reel__track::-webkit-scrollbar{display:none}
- .wk-slide{flex:0 0 min(86vw,640px);display:flex;flex-direction:column;gap:26px;scroll-snap-align:center}
- .wk-slide__name{font-size:min(10vw,3.4rem,calc(168vw / var(--n)))}
+ .wk-slide{flex:0 0 min(91vw,640px);display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:40px 24px 48px;scroll-snap-align:start}
+ .wk-slide:last-child{scroll-snap-align:end}
+ .wk-slide__copy{display:flex;flex-direction:column;flex:1}
+ .wk-slide__text{display:flex;flex-direction:column;flex:1;margin-top:14px}
+ .wk-slide__links{margin-top:auto;padding-top:22px}
+ .wk-slide__name{font-size:min(10.6vw,3.6rem,calc(168vw / var(--n)))}
 }
 @media (max-width:767px){.b-main .wk-reel.wk-reel.wk-reel{padding-inline:0}.wk-reel__head{padding-inline:30px}}
 
-/* Wide screens (set by work.js): the screen holds still. The names roll past like a counter, very
-   large; the machines wait in a line on the right, step up to the middle and leave to the left. */
-.wk-reel.is-3d{padding-bottom:0}
-.wk-reel.is-3d .wk-reel__head{margin-bottom:0}
+/* Wide screens (set by work.js): the screen holds still and the scroll walks past the rooms. The next wall
+   always shows as a strip at the right; it slides across behind the machines, and the name, the words and the
+   progress line change to its colours exactly where its edge is. */
 .wk-reel.is-3d .wk-reel__pin{position:relative;height:100svh;overflow:hidden}
-.wk-reel.is-3d .wk-reel__track{position:absolute;inset:0;display:block;padding:0}
-.wk-reel.is-3d .wk-slide{position:absolute;inset:0;display:block;perspective:2200px;perspective-origin:58% 56%;pointer-events:none}
+.wk-reel.is-3d .wk-reel__track{position:absolute;inset:0;isolation:isolate}
+.wk-reel.is-3d .wk-slide{position:absolute;inset:0;display:block;padding:0;background:none;pointer-events:none}
+.wk-wall{position:absolute;inset:0;background:var(--f);will-change:transform}
+.wk-reel:not(.is-3d) .wk-wall{display:none}
 .wk-reel.is-3d .wk-slide__rig{position:absolute;left:58%;top:calc(54% + 24px);width:min(52vw,calc((100svh - 330px) * 1.5));pointer-events:auto;will-change:transform}
-.wk-reel.is-3d .wk-screen::after{content:"";position:absolute;inset:0;z-index:4;background:var(--b-bg);opacity:var(--dim,0);pointer-events:none}
-.wk-reel.is-3d .wk-slide__copy{position:absolute;inset:0}
-.wk-reel.is-3d .wk-slide__name{position:absolute;left:var(--b-gut);top:calc(var(--b-header) + 8px);overflow:clip;overflow-clip-margin:0;padding:.06em .06em .16em 0;font-size:min(11vw,19svh,calc(176vw / var(--n)));line-height:.94;letter-spacing:-.06em;white-space:nowrap}
+.wk-reel.is-3d .wk-screen::after{content:"";position:absolute;inset:0;z-index:4;background:var(--b-ink);opacity:var(--dim,0);pointer-events:none}
+.wk-reel.is-3d .wk-slide__copy{position:absolute;inset:0;z-index:50}
+.wk-reel.is-3d .wk-slide__name{position:absolute;left:var(--b-gut);top:calc(var(--b-header) + 14px);font-size:min(11vw,19svh,calc(176vw / var(--n)));line-height:.94;letter-spacing:-.06em;white-space:nowrap}
 .wk-reel.is-3d .wk-slide__name a{display:block;will-change:transform}
 .wk-reel.is-3d .is-active :is(.wk-slide__name a,.wk-slide__text){pointer-events:auto}
 .wk-reel.is-3d .wk-slide__text{position:absolute;left:var(--b-gut);bottom:104px;width:min(24vw,24em);margin:0}
 .wk-reel.is-3d .wk-slide__links{flex-direction:column;align-items:flex-start}
-.wk-reel.is-3d .wk-reel__bar{position:absolute;left:var(--b-gut);right:calc(var(--b-gut) + 170px);bottom:46px;display:block;height:2px;background:var(--b-line);z-index:120}
-.wk-reel.is-3d .wk-reel__bar span{position:absolute;left:0;bottom:2px;width:24px;height:24px;border-radius:50%;background:var(--b-signal)}
+.wk-reel__bar{position:absolute;left:var(--b-gut);right:calc(var(--b-gut) + 170px);bottom:46px;height:2px;background:var(--kl)}
+.wk-reel__bar span{position:absolute;left:0;bottom:2px;width:24px;height:24px;border-radius:50%;background:var(--dot,var(--b-signal))}
+.wk-reel:not(.is-3d) .wk-reel__bar{display:none}
 
 /* 3. Every project, by field */
 .wk-index{position:relative;padding-block:clamp(88px,11vw,170px) clamp(64px,8vw,120px)}
@@ -80,24 +93,24 @@
 @media (min-width:1000px){.wk-index__head{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:end;gap:60px}}
 .wk-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,3.4vw,52px)}
 .wk-chips[hidden]{display:none}
-.wk-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid var(--b-ink);border-radius:999px;background:transparent;color:var(--b-ink);font:600 16px/1 var(--b-body);cursor:pointer;transition:background-color .3s,color .3s}
+.wk-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:600 16px/1 var(--b-body);cursor:pointer;transition:background-color .3s,color .3s}
 .wk-chip span{opacity:.7;font-variant-numeric:tabular-nums}
-.wk-chip:hover{background:color-mix(in srgb,var(--b-ink) 12%,transparent)}
-.wk-chip.is-on{background:var(--b-ink);color:var(--b-paper)}
+.wk-chip:hover{background:color-mix(in srgb,var(--k) 16%,transparent)}
+.wk-chip.is-on{background:var(--k);border-color:var(--k);color:var(--f)}
 .wk-list{list-style:none;margin:0;padding:0}
 .wk-row{position:relative;isolation:isolate;border-top:2px solid var(--kl)}
 .wk-row:last-child{border-bottom:2px solid var(--kl)}
 .wk-row[hidden]{display:none}
-.wk-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--b-black);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
-.wk-row__link{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 52px;align-items:center;gap:24px;padding-block:clamp(16px,1.7vw,28px);color:var(--b-ink);text-decoration:none;transition:color .3s}
+.wk-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--rf);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
+.wk-row__link{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 52px;align-items:center;gap:24px;padding-block:clamp(16px,1.7vw,28px);color:inherit;text-decoration:none;transition:color .3s}
 .wk-row__name{font:700 clamp(1.75rem,4.3vw,5rem)/1 var(--b-head);letter-spacing:-.055em;transition:translate .6s var(--b-ease-out)}
 .wk-row__field{font-size:clamp(1rem,1.25vw,1.3rem)}
-.wk-row__arrow{position:relative;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,var(--b-ink) 12%,transparent);transition:background .3s,color .3s,rotate .6s var(--b-ease-out)}
+.wk-row__arrow{position:relative;width:52px;height:52px;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent);transition:background .3s,color .3s,rotate .6s var(--b-ease-out)}
 .wk-row__arrow::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-7px 0 0 -9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:-45deg}
-.wk-row:is(:hover,:focus-within)::before{transform:none}
-.wk-row__link:is(:hover,:focus-visible){color:var(--b-paper)}
-.wk-row__link:is(:hover,:focus-visible) .wk-row__name{translate:.3em 0}
-.wk-row__link:is(:hover,:focus-visible) .wk-row__arrow{background:var(--b-signal);color:var(--b-ink)}
+.wk-row:is(:hover,:focus-within,.is-on)::before{transform:none}
+:is(.wk-row__link:is(:hover,:focus-visible),.is-on>.wk-row__link){color:var(--rk)}
+:is(.wk-row__link:is(:hover,:focus-visible),.is-on>.wk-row__link) .wk-row__name{translate:.3em 0}
+:is(.wk-row__link:is(:hover,:focus-visible),.is-on>.wk-row__link) .wk-row__arrow{background:var(--rk);color:var(--rf)}
 @media (max-width:767px){
  .b-main .wk-index.wk-index.wk-index{padding-inline:0}
  .wk-index .b-wrap{padding-inline:30px}
@@ -111,6 +124,9 @@
 .wk-stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px;margin:clamp(56px,7vw,120px) 0 0}
 .wk-stats div{display:flex;flex-direction:column-reverse;gap:10px}
 .wk-stats dt{font-weight:600}
+.wk-stats div:nth-child(1) dd{color:var(--b-sky)}
+.wk-stats div:nth-child(2) dd{color:var(--b-coral)}
+.wk-stats div:nth-child(3) dd{color:var(--b-lilac)}
 .wk-stats dd{margin:0;font:700 clamp(4.4rem,15vw,17rem)/.8 var(--b-head);letter-spacing:-.075em;font-variant-numeric:tabular-nums}
 @media (max-width:767px){.wk-stats dd{font-size:21vw}.wk-stats dt{font-size:15px}}
 

@@ -87,6 +87,25 @@
     return;
   }
   if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+  /* A one-time trigger ends itself the moment it fires. When several new ones are measured in one go (a jump down
+     the page, a reload part-way) that shortens the library's list while it is being read, and it stops with an
+     error. Here each one ends just after instead. */
+  if (window.ScrollTrigger) {
+    var make = window.ScrollTrigger.create;
+    window.ScrollTrigger.create = function (vars, animation) {
+      if (vars && vars.once) {
+        var enter = vars.onEnter;
+        vars = Object.assign({}, vars, {
+          once: false,
+          onEnter: function (self) {
+            setTimeout(function () { self.kill(false, true); }, 0);
+            if (enter) enter(self);
+          }
+        });
+      }
+      return make(vars, animation);
+    };
+  }
   if (window.SplitText) gsap.registerPlugin(window.SplitText);
   var ST = window.ScrollTrigger;
   gsap.defaults({ ease: 'power3.out', duration: 0.9 });

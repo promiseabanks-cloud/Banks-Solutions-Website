@@ -3,7 +3,7 @@
    frames are in devices.css, start states in case.js, and phone sizes are set by hand. */
 .cs-scope{--cs-a:var(--cs-ac,var(--b-signal));--cs-d:var(--cs-bg,var(--b-black));--cs-k:var(--b-paper);--cs-ks:color-mix(in srgb,var(--b-paper) 78%,var(--cs-d));--cs-kl:color-mix(in srgb,var(--b-paper) 22%,var(--cs-d))}
 .cs-dark{--k:var(--cs-k);--f:var(--cs-d);background:var(--cs-d);color:var(--cs-k)}
-.cs-scope :is([data-hero] h1 .s-dot,.s-ball){background:var(--cs-a)}
+.cs-scope :is([data-hero] h1 .s-dot,.s-ball){background:var(--dot,var(--cs-a))}
 .cx-label{margin:0 0 clamp(18px,2.4vw,36px);font-weight:600}
 .cx-intro{max-width:34em;margin:0;font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.5}
 .cs-dark .cx-intro{color:var(--cs-ks)}
@@ -15,7 +15,7 @@
 .cx-open__row{display:grid;gap:28px}
 .cx-lede{margin:0;max-width:27em;font:600 clamp(1.2rem,1.9vw,2rem)/1.22 var(--b-head);letter-spacing:-.025em}
 .cx-open__act{display:grid;gap:18px;justify-items:start;align-content:start}
-.cx-role{list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;max-width:26em;margin:0;padding:0;color:var(--cs-ks)}
+.cx-role{list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;max-width:26em;margin:0;padding:0}
 .cx-role li:not(:last-child)::after{content:",\00a0"}
 @media (min-width:900px){.cx-open__row{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(40px,6vw,110px)}}
 @media (max-width:767px){.cx-name{font-size:min(22vw,calc(172vw / var(--n,10)))}.cx-open__act,.cx-open__act .b-btn{width:100%}}
@@ -173,14 +173,14 @@
 .cs-stack li:not(:last-child)::after{content:",\00a0"}
 @media (min-width:1000px){.cx-after__foot{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,110px)}}
 
-/* 12. Next project: the whole band is the link, in that client's own colour ------------------------ */
-.cs-next{position:relative;overflow:clip;background:var(--ground,var(--b-black));color:var(--b-paper)}
+/* 12. Next project: the whole band is the link, on the wall its own page opens with ----------------- */
+.cs-next{position:relative;overflow:clip}
 .cs-next__link{display:block;color:inherit;text-decoration:none}
 .cs-next__inner{position:relative;display:block;min-height:min(92svh,860px);padding-block:clamp(56px,6vw,110px)}
 .cs-next__label{display:block;margin-bottom:clamp(14px,1.6vw,26px);font-weight:600}
 .cs-next__name{display:block;position:relative;z-index:1;font:700 min(13vw,24svh,calc(176vw / var(--n,10)))/.88 var(--b-head);letter-spacing:-.065em;transition:translate .7s var(--b-ease-out)}
 .cs-next__field{display:block;margin-top:18px;font-size:clamp(1rem,1.25vw,1.3rem)}
-.cs-next__rig{position:absolute;right:var(--b-gut);bottom:0;display:block;width:min(58vw,calc((92svh - 220px) * 1.5));translate:0 16%;transition:translate .9s var(--b-ease-out)}
+.cs-next__rig{position:absolute;right:var(--b-gut);bottom:0;display:block;width:min(52vw,calc((92svh - 300px) * 1.5));translate:0 14%;transition:translate .9s var(--b-ease-out)}
 .cs-next__link:is(:hover,:focus-visible) .cs-next__name{translate:.12em 0}
 .cs-next__link:is(:hover,:focus-visible) .cs-next__rig{translate:0 6%}
 .cs-next.is-long .cs-next__rig{width:min(40vw,calc((92svh - 220px) * 1.2))}

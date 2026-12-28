@@ -5,8 +5,8 @@
 :root{
  --b-black:#0A0A0A;--b-ink:#0A0A0A;--b-graphite:#2B2B2B;--b-grey:#636363;--b-silver:#D2D2D2;--b-cloud:#E9E9E9;--b-wall:#EFEFEF;--b-paper:#F7F7F7;--b-white:#FFFFFF;--b-rule:#DEDEDE;
  --b-signal:#F5B72E;
- /* Living colours. Sky, coral and lilac take Ink text; cobalt and pine take white. */
- --b-sky:#9BD0FA;--b-coral:#FF7450;--b-lilac:#C9BBFF;--b-cobalt:#2546F0;--b-pine:#0B3B40;
+ /* Living colours. Sky, coral, lilac and clay take Ink text; cobalt and pine take white. */
+ --b-sky:#9BD0FA;--b-coral:#FF7450;--b-lilac:#C9BBFF;--b-clay:#D29873;--b-cobalt:#2546F0;--b-pine:#0B3B40;
  /* Not ours: the green of a WhatsApp message, for mock-ups of one only */
  --b-wa:#25D366;
  /* Semantic tokens: page CSS uses these so light and dark themes come for free */

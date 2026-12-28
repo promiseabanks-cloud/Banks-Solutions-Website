@@ -6,7 +6,7 @@
  * changed. The words come from banks_core_case_study(); case.js adds the motion, and every scene
  * reads in full with JavaScript off and with reduced motion on.
  *
- * Args: item (banks_core_work_item()), study, at (0-based position), count, start (brief URL).
+ * Args: item (banks_core_work_item()), study, at (0-based position), count, start (brief URL), wall (its colour field).
  *
  * @package Banks
  */
@@ -21,7 +21,7 @@ $b_still  = $b_item['poster'] ? $b_item['poster'] : banks_core_case_media( $b_fo
 $b_pstill = $b_item['poster_phone'] ? $b_item['poster_phone'] : banks_core_case_media( $b_folder, 'p1.webp' );
 $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item['year'] ) );
 ?>
-<section class="cx-open cs-dark p-hero" data-dark data-hero>
+<section <?php echo banks_field_attr( $args['wall'], 'cx-open p-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 	<div class="b-wrap">
 		<p class="p-crumbs"><span><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a>, case study <?php echo esc_html( sprintf( '%d of %d', $b_at + 1, $b_count ) ); ?></span><?php if ( $b_meta ) : ?><span><?php echo esc_html( implode( ', ', $b_meta ) ); ?></span><?php endif; ?></p>
 		<h1 class="cx-name" style="--n:<?php echo esc_attr( banks_work_fit( $b_item['title'] ) ); ?>"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
@@ -166,7 +166,7 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 	</section>
 <?php endif; ?>
 
-<section class="cx-nums" aria-label="The project in numbers">
+<section <?php echo banks_field_attr( $args['wall'], 'cx-nums' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> aria-label="The project in numbers">
 	<div class="b-wrap">
 		<div class="cx-nums__row">
 			<?php foreach ( $b_s['numbers'] as $b_n ) : ?>

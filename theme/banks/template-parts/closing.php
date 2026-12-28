@@ -5,7 +5,8 @@
  * at /start/ (scenes.js, start.js); without JavaScript the field is left out and the button simply goes there.
  *
  * Args: title, text, button, url, field (a colour token without --b-: coral, sky, lilac or signal),
- * tag (what his sticker says after "Hello, I'm") and label (the question above the field, or '' for none).
+ * tag (what his sticker says after "Hello, I'm"), label (the question above the field, or '' for none) and
+ * hints (examples that type themselves into the empty field).
  *
  * @package Banks
  */
@@ -24,6 +25,7 @@ $b_c = wp_parse_args(
 		'field'  => 'coral',
 		'tag'    => 'still waiting',
 		'label'  => 'What’s slowing you down?',
+		'hints'  => array( 'We lose enquiries on WhatsApp', 'Quotes take us three days', 'Nobody knows who called back', 'The website brings nothing in', 'We copy everything twice' ),
 	)
 );
 
@@ -45,7 +47,7 @@ wp_parse_str( (string) wp_parse_url( $b_c['url'], PHP_URL_QUERY ), $b_query );
 				<?php if ( $b_c['label'] ) : ?>
 					<div class="s-ask__field" hidden>
 						<label for="s-ask"><?php echo esc_html( $b_c['label'] ); ?></label>
-						<input id="s-ask" type="text" maxlength="300" autocomplete="off" data-hints="We lose enquiries on WhatsApp|Quotes take us three days|Nobody knows who called back|The website brings nothing in|We copy everything twice">
+						<input id="s-ask" type="text" maxlength="300" autocomplete="off" data-hints="<?php echo esc_attr( implode( '|', $b_c['hints'] ) ); ?>">
 					</div>
 				<?php endif; ?>
 				<button class="b-btn b-btn--signal b-btn--lg" type="submit" data-magnetic><?php echo esc_html( $b_c['button'] ); ?></button>

@@ -1,9 +1,10 @@
 <?php
 /*
- * One case study (/work/<project>/). A project with a written study in Banks Core is told in full
- * by template-parts/case-study.php; one without gets the short version: the project in a laptop
- * and a phone, the facts and the story. Both end on the next project and the brief. Motion lives
- * in case.js, and everything reads with JavaScript off.
+ * One case study (/work/<project>/). It opens on the same wall the project has on the Work page
+ * (banks_work_wall()). A project with a written study in Banks Core is told in full by
+ * template-parts/case-study.php; one without gets the short version: the project in a laptop and
+ * a phone, the facts and the story. Both end on the next project, on its wall, and the brief.
+ * Motion lives in case.js, and everything reads with JavaScript off.
  */
 get_header();
 
@@ -39,8 +40,20 @@ if ( $b_item['domain'] ) {
 }
 $b_story = trim( get_the_content() );
 $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? banks_core_case_study( $b_item['domain'] ) : null;
+$b_wall  = banks_work_wall( $b_item );
+
+// The closing call takes a colour that neither this project nor the next one has.
+$b_turn  = array( 'coral', 'lilac', 'sky', 'signal' );
+$b_turn  = array_merge( array_slice( $b_turn, $b_at % 4 ), array_slice( $b_turn, 0, $b_at % 4 ) );
+$b_close = current( array_diff( $b_turn, array( $b_wall, $b_next ? banks_work_wall( $b_next ) : '' ) ) );
+$b_tags  = array(
+	'1904solutions.com' => 'car number 12',
+	'bimbomesele.com'   => 'listening',
+	'peakstonelaw.ca'   => 'deciding now',
+	'kuupsy.com'        => 'still browsing',
+);
 ?>
-<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . '"' : ' style="--cs-bg:' . esc_attr( banks_work_ground( $b_item, $b_at ) ) . '"'; ?>>
+<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . '"' : ''; ?>>
 <?php if ( $b_study ) : ?>
 	<?php
 	get_template_part(
@@ -52,11 +65,12 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 			'at'    => $b_at,
 			'count' => count( $b_all ),
 			'start' => $b_start,
+			'wall'  => $b_wall,
 		)
 	);
 	?>
 <?php else : ?>
-<section class="cx-open cs-dark p-hero" data-dark data-hero>
+<section <?php echo banks_field_attr( $b_wall, 'cx-open p-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 		<div class="b-wrap">
 			<p class="p-crumbs"><span><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a>, project <?php echo esc_html( sprintf( '%d of %d', $b_at + 1, max( 1, count( $b_all ) ) ) ); ?></span></p>
 			<h1 class="cx-name" style="--n:<?php echo esc_attr( banks_work_fit( $b_item['title'] ) ); ?>"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
@@ -105,7 +119,7 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 <?php endif; ?>
 
 <?php if ( $b_next ) : ?>
-	<section class="cs-next<?php echo mb_strlen( $b_next['title'] ) > 16 ? ' is-long' : ''; ?>" data-dark style="--ground:<?php echo esc_attr( banks_work_ground( $b_next, $b_at + 1 ) ); ?>;--n:<?php echo esc_attr( banks_work_fit( $b_next['title'] ) ); ?>">
+	<section <?php echo banks_field_attr( banks_work_wall( $b_next ), 'cs-next' . ( mb_strlen( $b_next['title'] ) > 16 ? ' is-long' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> style="--n:<?php echo esc_attr( banks_work_fit( $b_next['title'] ) ); ?>">
 		<a class="cs-next__link" href="<?php echo esc_url( $b_next['link'] ); ?>">
 			<span class="b-wrap cs-next__inner">
 				<span class="cs-next__copy">
@@ -119,13 +133,19 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 	</section>
 <?php endif; ?>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split><?php if ( $b_study && ! empty( $b_study['ask'] ) ) : ?><?php echo esc_html( $b_study['ask'] ); ?><?php else : ?>Want one like this<span class="s-dot">?</span><?php endif; ?></h2>
-		<p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title' => $b_study && ! empty( $b_study['ask'] ) ? $b_study['ask'] : 'Want one like this?',
+		'text'  => 'Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.',
+		'url'   => $b_start,
+		'field' => $b_close,
+		'tag'   => isset( $b_tags[ $b_item['domain'] ] ) ? $b_tags[ $b_item['domain'] ] : 'next in line',
+	)
+);
+?>
 
 </div>
 

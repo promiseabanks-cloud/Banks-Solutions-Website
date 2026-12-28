@@ -120,6 +120,43 @@
     });
   };
 
+  /* An opening takes another colour. It floods out from a point in the window, and the boxes standing on it
+     change tone as the edge passes them. A field is { name, deep }: its f- class, and whether it needs light text. */
+  B.wall = function (hero, boxes) {
+    var wall = document.createElement('i');
+    var on = null;
+    var run = null;
+    wall.className = 's-wall';
+    wall.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(wall, hero.firstChild);
+    boxes.forEach(function (b) { b.classList.add('s-tone'); });
+    var wear = function (el, f) {
+      el.className = el.className.replace(/(^|\s)f-[a-z]+(?=\s|$)/g, '').trim() + ' f-' + f.name;
+      el.toggleAttribute('data-dark', f.deep);
+    };
+    var tone = function (f) {
+      boxes.forEach(function (b) { wear(b, f); });
+      document.body.classList.toggle('b-hero-dark', f.deep);
+      document.body.classList.toggle('b-hero-bright', !f.deep);
+    };
+    var settle = function () { wear(hero, on); wall.style.visibility = 'hidden'; on = null; };
+    return function (f, x, y) {
+      // Asked again halfway through: the colour on its way is taken as arrived.
+      if (on) { run.kill(); tone(on); settle(); }
+      on = f;
+      if (B.lite) { tone(f); settle(); return; }
+      var h = hero.getBoundingClientRect();
+      var px = x - h.left;
+      var py = y - h.top;
+      var far = Math.ceil(Math.hypot(Math.max(px, h.width - px), Math.max(py, h.height - py))) + 4;
+      wall.style.background = 'var(--b-' + f.name + ')';
+      wall.style.visibility = 'visible';
+      run = gsap.timeline({ onComplete: settle })
+        .fromTo(wall, { clipPath: 'circle(0px at ' + px + 'px ' + py + 'px)' }, { clipPath: 'circle(' + far + 'px at ' + px + 'px ' + py + 'px)', duration: 0.95, ease: 'power3.inOut' }, 0)
+        .add(function () { tone(f); }, 0.42);
+    };
+  };
+
   /* A drawing leans a little towards the pointer */
   B.lean = function (el, k) {
     var host = el && el.closest('[data-hero]');
