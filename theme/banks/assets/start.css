@@ -78,7 +78,7 @@
 .st-field--select{position:relative}
 .st-field--select::after{content:"";position:absolute;right:24px;bottom:27px;width:9px;height:9px;border-right:2.5px solid var(--b-ink);border-bottom:2.5px solid var(--b-ink);transform:rotate(45deg);pointer-events:none}
 .st-field input:focus,.st-field select:focus,.st-field textarea:focus{outline:3px solid var(--k);outline-offset:3px}
-.st-field ::placeholder{color:#5F5F5F;opacity:1}
+.st-field ::placeholder{color:var(--b-grey);opacity:1}
 .st-check{display:flex;gap:14px;align-items:flex-start;margin:6px 0 26px;line-height:1.45;cursor:pointer}
 .st-check a{color:inherit}
 .st-check input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--b-signal)}

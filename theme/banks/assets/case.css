@@ -1,7 +1,7 @@
 /* A Work case study (/work/<project>/). Each one wears its client's own two colours (--cs-bg,
-   --cs-ac, set on .cs-scope); everything else is the brand's tokens. Flat colour only. The device
+   --cs-ac, and --cs-on for text on the second, set on .cs-scope); everything else is the brand's tokens. Flat colour only. The device
    frames are in devices.css, start states in case.js, and phone sizes are set by hand. */
-.cs-scope{--cs-a:var(--cs-ac,var(--b-signal));--cs-d:var(--cs-bg,var(--b-black));--cs-k:var(--b-paper);--cs-ks:color-mix(in srgb,var(--b-paper) 78%,var(--cs-d));--cs-kl:color-mix(in srgb,var(--b-paper) 22%,var(--cs-d))}
+.cs-scope{--cs-a:var(--cs-ac,var(--b-signal));--cs-d:var(--cs-bg,var(--b-black));--cs-t:var(--cs-on,var(--cs-d));--cs-k:var(--b-paper);--cs-ks:color-mix(in srgb,var(--b-paper) 78%,var(--cs-d));--cs-kl:color-mix(in srgb,var(--b-paper) 22%,var(--cs-d))}
 .cs-dark{--k:var(--cs-k);--f:var(--cs-d);background:var(--cs-d);color:var(--cs-k)}
 .cs-scope :is([data-hero] h1 .s-dot,.s-ball){background:var(--dot,var(--cs-a))}
 .cx-label{margin:0 0 clamp(18px,2.4vw,36px);font-weight:600}
@@ -40,7 +40,7 @@
 @media (max-width:767px){.cs-rig__phone{width:26%}}
 
 /* The words of the job, running in the client's accent */
-.cs-marquee{overflow:hidden;background:var(--cs-a);color:var(--cs-d);padding-block:clamp(16px,1.8vw,30px);white-space:nowrap}
+.cs-marquee{overflow:hidden;background:var(--cs-a);color:var(--cs-t);padding-block:clamp(16px,1.8vw,30px);white-space:nowrap}
 .cs-marquee__track{display:inline-flex;animation:cs-run 44s linear infinite;will-change:transform}
 .cs-marquee__set{display:inline-flex;align-items:center}
 .cs-marquee__set span{padding-inline:.42em;font:700 clamp(1.9rem,4.4vw,4.8rem)/1 var(--b-head);letter-spacing:-.05em}
@@ -71,7 +71,7 @@
 @media (min-width:1000px){.cx-weight__head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:clamp(40px,6vw,110px)}}
 .cx-cards{list-style:none;margin:0;padding:0}
 .cx-card{--g:var(--b-ink);--c:var(--b-paper);position:relative;min-height:min(100svh,900px);border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;background:var(--g);color:var(--c);overflow:clip}
-.cx-card:nth-child(4n+2){--g:var(--cs-a);--c:var(--cs-d)}
+.cx-card:nth-child(4n+2){--g:var(--cs-a);--c:var(--cs-t)}
 .cx-card:nth-child(4n+3){--g:var(--b-cloud);--c:var(--b-ink)}
 .cx-card:nth-child(4n+4){--g:var(--cs-d);--c:var(--cs-k)}
 .cx-card+.cx-card{margin-top:calc(clamp(24px,3vw,44px)*-1)}
@@ -83,7 +83,7 @@
 @media (max-width:767px){.b-main .cx-weight.cx-weight.cx-weight{padding-inline:0}.cx-weight .b-wrap{padding-inline:30px}.cx-card{min-height:440px}}
 
 /* 5. The turn: one line, edge to edge, in the client's accent ------------------------------------- */
-.cx-turn{position:relative;z-index:1;display:grid;align-items:center;min-height:min(100svh,1000px);background:var(--cs-a);color:var(--cs-d);padding-block:clamp(90px,10vw,170px);overflow:clip}
+.cx-turn{position:relative;z-index:1;display:grid;align-items:center;min-height:min(100svh,1000px);background:var(--cs-a);color:var(--cs-t);padding-block:clamp(90px,10vw,170px);overflow:clip}
 .cx-turn__text{margin:0;max-width:8.6em;font:700 clamp(3rem,min(10.6vw,20svh),12rem)/.88 var(--b-head);letter-spacing:-.065em}
 
 /* 6. What we built: the words, and the screen itself drawn beside them ----------------------------- */
@@ -103,7 +103,7 @@
 .cs-ui--receipt p{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:none;padding:.72em 0;border-top:2px solid var(--b-rule);font-weight:600}
 .cs-ui--receipt p span:first-child{color:var(--b-grey);font-weight:400}
 .cs-ui--receipt p span:last-child{text-align:right}
-.cs-ui--receipt p:last-child span:last-child{padding:.35em .9em;border-radius:99px;background:var(--cs-a);color:var(--cs-d)}
+.cs-ui--receipt p:last-child span:last-child{padding:.35em .9em;border-radius:99px;background:var(--cs-a);color:var(--cs-t)}
 .cs-ui ol{list-style:none;margin:0;padding:0}
 .cs-ui li{position:relative;display:flex;align-items:center;gap:.9em;padding:.55em 0;color:var(--b-grey);transition:color .4s}
 .cs-ui li i{flex:none;position:relative;z-index:1;width:1.15em;height:1.15em;border-radius:50%;background:var(--b-rule);transition:background-color .4s,scale .4s var(--b-ease-out)}

@@ -120,7 +120,7 @@
     if (empty) empty.hidden = shown.length > 0;
     if (more) more.hidden = cap === Infinity || items.length <= cap;
     if (quiet !== true && motion && shown.length) gsap.fromTo(shown.slice(0, 9), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.05, delay: 0.1, overwrite: true });
-    if (ST) ST.refresh();
+    if (ST && quiet !== true) ST.refresh();
   };
   if (items.length) {
     $$('.kn-tools, .kn-chips').forEach(function (el) { el.hidden = false; });
@@ -220,7 +220,9 @@
   });
 
   /* 4. Library cards rise as they arrive */
-  ST.batch(items, { start: 'top 94%', once: true, onEnter: function (els) { gsap.fromTo(els, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, clearProps: 'transform' }); } });
+  if (lib) B.near(lib, function () {
+    ST.batch(items, { start: 'top 94%', once: true, onEnter: function (els) { gsap.fromTo(els, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, clearProps: 'transform' }); } });
+  });
 
   /* 5. Glossary: the words fill the screen in coloured stripes that slide opposite ways with the scroll */
   var gloss = $('.kn-gloss');

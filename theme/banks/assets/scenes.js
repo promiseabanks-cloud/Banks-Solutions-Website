@@ -284,7 +284,7 @@
       p.appendChild(show);
       words = window.SplitText.create(show, { type: 'words', aria: 'none' }).words;
     }
-    gsap.fromTo(words, { opacity: 0.5 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 42%', scrub: true } });
+    gsap.fromTo(words, { opacity: 0.58 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 42%', scrub: true } });
   });
 
   // Naira figures count up to their value the first time they come into view.

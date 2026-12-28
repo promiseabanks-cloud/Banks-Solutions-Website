@@ -53,7 +53,7 @@ $b_tags  = array(
 	'kuupsy.com'        => 'still browsing',
 );
 ?>
-<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . '"' : ''; ?>>
+<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . ';--cs-on:' . esc_attr( banks_ink_on( $b_study['theme'][1], $b_study['theme'][0] ) ) . '"' : ''; ?>>
 <?php if ( $b_study ) : ?>
 	<?php
 	get_template_part(

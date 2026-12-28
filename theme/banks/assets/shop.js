@@ -44,7 +44,7 @@
       key.classList.add('is-pending');
       state.textContent = 'Issuing your key';
       segs.forEach(function (s, i) { s.textContent = noise(words[i].length); });
-      gsap.set(segs, { opacity: 0.35 });
+      gsap.set(segs, { opacity: 0.62 });
       gsap.set(notice, { autoAlpha: 0 });
     };
     var issue = function () {

@@ -145,6 +145,7 @@
 
 /* 5. Any field, any distance: two lines of very large words that slide past each other ------------- */
 .sl-fields{position:relative;z-index:1;padding-block:clamp(88px,11vw,170px);overflow:clip}
+.sl-fields__rows{width:max-content;min-width:100%;background:var(--f)}
 .sl-fields__row{display:flex;width:max-content;margin:0;font:700 clamp(4rem,13.6vw,15rem)/1 var(--b-head);letter-spacing:-.06em;white-space:nowrap}
 .sl-fields__row span{display:flex;align-items:center;padding-left:.28em}
 .sl-fields__row span::after{content:"";width:.16em;height:.16em;margin:.28em 0 0 .28em;border-radius:50%;background:var(--b-coral)}

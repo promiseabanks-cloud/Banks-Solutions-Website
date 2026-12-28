@@ -48,7 +48,7 @@
 .s-ask__field[hidden]{display:none}
 .s-ask label{position:absolute;left:28px;top:13px;z-index:1;font-size:14px;line-height:1.2;color:var(--b-grey);pointer-events:none}
 .s-ask input[type=text]{width:100%;height:84px;padding:26px 26px 0;border:0;border-radius:24px;background:var(--b-white);color:var(--b-ink);font:600 clamp(1.15rem,1.9vw,1.75rem)/1.2 var(--b-head);letter-spacing:-.025em;text-overflow:ellipsis}
-.s-ask input::placeholder{color:#767676;opacity:1}
+.s-ask input::placeholder{color:var(--b-grey);opacity:1}
 .s-ask input:focus-visible{outline:3px solid var(--b-ink);outline-offset:3px}
 @media (max-width:767px){.s-ask,.s-ask .b-btn{width:100%}}
 @media (min-width:768px){.s-ask:has(.s-ask__field:not([hidden])){position:relative}.s-ask__field:not([hidden])~.b-btn{position:absolute;right:12px;top:12px;height:60px}.s-ask__field:not([hidden]) input{border-radius:99px;padding-left:36px;padding-right:240px}.s-ask label{left:36px}}

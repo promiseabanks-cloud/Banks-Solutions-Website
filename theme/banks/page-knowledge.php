@@ -152,9 +152,9 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 									<span class="kn-book__front"><span class="kn-book__in">
 										<span class="kn-book__img">
 											<?php
-											$b_src = $b_i['thumb'] ? wp_get_attachment_image_url( $b_i['thumb'], 'medium_large' ) : '';
+											$b_src = $b_i['thumb'] ? wp_get_attachment_image_src( $b_i['thumb'], 'medium_large' ) : false;
 											if ( $b_src ) {
-												echo '<img alt="" ' . ( $b_k === $b_open ? 'src' : 'data-src' ) . '="' . esc_url( $b_src ) . '">';
+												echo '<img alt="" width="' . (int) $b_src[1] . '" height="' . (int) $b_src[2] . '" ' . ( $b_k === $b_open ? 'src' : 'data-src' ) . '="' . esc_url( $b_src[0] ) . '">';
 											}
 											?>
 										</span>

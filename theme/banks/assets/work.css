@@ -13,7 +13,7 @@
 .wk-show > .wk-device--phone{position:absolute;right:0;bottom:0;width:20%}
 .wk-desk{position:relative;z-index:3;margin-top:auto;border-top:2px solid currentColor}
 .wk-desk__names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:0;padding:0 150px 0 var(--b-gut)}
-.wk-desk__names button{width:100%;padding:22px 0 0;height:80px;border:0;background:none;color:inherit;text-align:left;font:600 17px/1.2 var(--b-body);opacity:.72;cursor:pointer;transition:opacity .4s}
+.wk-desk__names button{width:100%;padding:22px 0 0;height:80px;border:0;background:none;color:inherit;text-align:left;font:600 17px/1.2 var(--b-body);opacity:.84;cursor:pointer;transition:opacity .4s}
 .wk-desk__names .is-on button,.wk-desk__names button:hover{opacity:1}
 .wk-desk__ball{position:absolute;left:var(--b-gut);bottom:100%;width:30px;height:30px;border-radius:50%;background:var(--dot,var(--b-signal))}
 /* With motion on, it can be taken and rolled */

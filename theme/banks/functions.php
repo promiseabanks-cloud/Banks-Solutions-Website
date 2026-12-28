@@ -251,6 +251,28 @@ function banks_field_attr( $field, $classes = '' ) {
 	return 'class="' . esc_attr( trim( $classes . ' f-' . $field ) ) . '"' . ( banks_field_dark( $field ) ? ' data-dark' : '' );
 }
 
+/** The dark colour given, or white where that would be too faint on a client's own colour (both as #RRGGBB). */
+function banks_ink_on( $colour, $ink = '#0A0A0A' ) {
+	$light = function ( $hex ) {
+		$hex = ltrim( (string) $hex, '#' );
+		if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+			return null;
+		}
+		$sum = 0;
+		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $share ) {
+			$c    = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+			$sum += $share * ( $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 ) );
+		}
+		return $sum;
+	};
+	$on   = $light( $colour );
+	$text = $light( $ink );
+	if ( null === $on || null === $text ) {
+		return $ink;
+	}
+	return ( $on + 0.05 ) / ( $text + 0.05 ) < 4.5 ? '#FFFFFF' : $ink;
+}
+
 /** Inline colours for a row that floods when it is pointed at (.p-row in scenes.css). */
 function banks_row_style( $field ) {
 	return '--rf:var(--b-' . $field . ');--rk:var(--b-' . ( banks_field_dark( $field ) ? 'white' : 'ink' ) . ')';
