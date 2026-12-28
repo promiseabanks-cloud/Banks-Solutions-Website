@@ -28,7 +28,7 @@
 .h-world{position:relative;display:grid;align-items:center;min-height:min(48rem,100svh);overflow:clip;background:var(--f);color:var(--k)}
 .h-pic{position:absolute;inset:0;overflow:clip;container-type:size}
 .h-scene{position:absolute;inset:0;background:var(--f)}
-.h-scene__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 62%}
+.h-scene__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 47%}
 .h-say{position:relative;z-index:1;width:min(100%,calc(34rem + var(--b-gut)));padding:72px 0 72px var(--b-gut)}
 .h-say__who{margin:0 0 16px;font-size:clamp(1rem,1.15vw,1.6rem)}
 .h-say__who span::before{content:"";display:inline-block;width:2.2em;height:1.5px;margin:0 .7em 0 .4em;background:currentColor;vertical-align:.28em}
@@ -115,7 +115,7 @@
 .js-film .h-intro a{pointer-events:auto}
 .js-film .h-title{font-size:min(7.3cqw,12.4cqh)}
 .js-film .h-actions{max-width:40cqw}
-@media (max-width:1400px){.js-film .h-actions{gap:12px 22px}.js-film .h-actions .b-btn--lg{padding:17px 24px;font-size:16px}}
+@media (max-width:1400px){.js-film .h-actions{gap:12px 20px;font-size:16px}.js-film .h-actions .b-btn--lg{padding:17px 22px;font-size:15.5px}}
 .js-film .h-lede{max-width:min(25em,33cqw);margin-block:3.6cqh 3.6cqh}
 @media (max-height:760px){.js-film .h-title{font-size:min(7.3cqw,11.4cqh)}.js-film .h-lede{margin-block:2.8cqh}}
 .js-film .h-assure{position:absolute;left:var(--b-gut);bottom:5cqh;max-width:37cqw;margin:0;font-size:clamp(13px,1cqw,16px)}
@@ -177,6 +177,20 @@
  .js-film .h-name{position:absolute;left:var(--b-gut);right:var(--b-gut);top:calc(100svh - var(--b-header) - 8px - 56px - 88px);max-width:none;margin:0;pointer-events:auto}
  .js-film .h-name label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .js-film .h-world--you .h-chat{left:41cqw;right:var(--b-gut);top:calc(50svh - var(--b-header));bottom:auto;width:auto}
+}
+/* Laptops with a short window: everything in the left column a little tighter */
+@media (min-width:900px) and (max-height:700px){
+ .js-film .h-intro{padding-top:calc(var(--b-header) + 2cqh)}
+ .js-film .h-title{font-size:min(7.3cqw,10.4cqh)}
+ .js-film .h-lede{margin-block:2.3cqh;font-size:15px;line-height:1.45}
+ .js-film .h-actions .b-btn--lg{padding-block:14px}
+ .js-film .h-assure{bottom:2.8cqh;line-height:1.4}
+ .js-film .h-say{top:14cqh}
+ .js-film .h-say__who{margin-bottom:10px}
+ .js-film .h-chat{gap:6px;margin-block:14px 6px;font-size:15px;line-height:1.32}
+ .js-film :is(.h-chat__q,.h-chat__a){padding:.62em 1em}
+ .js-film .h-say__foot{gap:8px;font-size:15px}
+ .js-film .h-index{bottom:3.4cqh}
 }
 @media (max-width:380px){.h-say__by span{display:none}}
 /* Short phones: everything a little tighter, so the words end above his head */
