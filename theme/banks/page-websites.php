@@ -113,6 +113,8 @@ get_template_part(
 			),
 		),
 		'plans_note'   => 'Every quote is fixed before we start: no hourly rate that drifts, no surprises at invoice time. Pay in full, or half at the start and half on delivery, through our online payment solutions.',
+		// Hidden until the managed websites page is published.
+		'plans_more'   => array( 'Would rather not pay for it all at once? A one-page website, built and looked after for you, is ₦' . number_format( banks_managed_plans()['launch']['price'] ) . ' a month.', banks_route( '/managed-websites/' ), 'See monthly plans' ),
 		'faqs'         => array(
 			array( 'How much does a website cost in Nigeria?', 'At Banks Solutions a business website starts at ₦380,000 and an online store at ₦450,000. Larger builds with integrations are priced from a written spec. Every quote is fixed before work starts and includes copy, mobile performance, search foundations and launch support.' ),
 			array( 'How long does it take to build a website?', 'A business website takes about 5 weeks from brief to launch, and an online store about 8 weeks. The variable is usually how quickly content, photographs and feedback come back; the build itself is the predictable part.' ),

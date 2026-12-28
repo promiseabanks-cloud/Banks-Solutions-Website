@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BANKS_VERSION', '1.1.3' );
+define( 'BANKS_VERSION', '1.2.0' );
 define( 'BANKS_GSAP', '3.13.0' );
 define( 'BANKS_LENIS', '1.3.4' );
 
@@ -12,6 +12,7 @@ require_once __DIR__ . '/inc/cities.php';
 require_once __DIR__ . '/inc/nav.php';
 require_once __DIR__ . '/inc/mobile-type.php';
 require_once __DIR__ . '/inc/lab-products.php';
+require_once __DIR__ . '/inc/managed.php';
 
 add_action(
 	'after_setup_theme',
@@ -78,7 +79,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-nav' ), true ) ) {
+		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-managed', 'banks-nav' ), true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 		return $tag;
@@ -207,6 +208,9 @@ function banks_scene() {
 	if ( is_page( array( 'privacy-policy', 'terms' ) ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
 		return 'legal';
 	}
+	if ( is_page( 'managed-websites' ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return 'managed';
+	}
 	foreach ( array( 'start', 'work', 'about', 'contact', 'shop', 'labs', 'knowledge', 'glossary', 'industries' ) as $b_scene ) {
 		if ( is_page( $b_scene ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
 			return $b_scene;
@@ -270,6 +274,10 @@ function banks_hero_tone() {
 		'legal'     => 'bright',
 		'shop'      => 'bright',
 	);
+	// Project Desk's payment pages at the same address open on the page's own colour.
+	if ( 'managed' === $scene && ( isset( $_GET['confirm'] ) || isset( $_GET['pay'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		return 'plain';
+	}
 	if ( 'industry' === $scene ) {
 		$b_page = banks_city() ?? banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ];
 		return in_array( $b_page['field'], array( 'foam', 'soft' ), true ) ? 'bright' : 'dark';

@@ -157,6 +157,9 @@ $b_tones = array( 'lagoon', 'foam', 'current' );
 			<?php endforeach; ?>
 		</div>
 		<p class="so-plans__note"><?php echo esc_html( $b['plans_note'] ); ?></p>
+		<?php if ( ! empty( $b['plans_more'] ) && $b['plans_more'][1] ) : ?>
+			<p class="so-plans__note"><?php echo esc_html( $b['plans_more'][0] ); ?> <a class="b-more" href="<?php echo esc_url( $b['plans_more'][1] ); ?>"><?php echo esc_html( $b['plans_more'][2] ); ?></a></p>
+		<?php endif; ?>
 	</div>
 </section>
 
