@@ -3,7 +3,9 @@
  * Year-end website offer (/offer/). One goal: a qualified lead (name, WhatsApp, email, what the
  * business does). Built to the landing page framework in docs: headline, sub-headline, hero
  * visual, one button, a short form, three objections answered, plans and proof underneath, and
- * the fine print last. Leads are saved and followed up by Banks Core (includes/offers.php).
+ * the fine print last. The price is a tag hanging from the headline's full stop, and it can be
+ * pulled. Then the visitor picks a kind of business and watches its website answer a customer;
+ * the pick goes into the form. Leads are saved and followed up by Banks Core (includes/offers.php).
  * With JavaScript off the page reads in full and the form posts normally.
  */
 get_header();
@@ -33,32 +35,65 @@ $b_objs = array(
 	array( 'This sounds too good to be true.', 'The price is lower because this is a year-end offer with limited builds, not because the work is cut down. You see exactly what is included above. You pay a ₦50,000 deposit to start and the rest only when you are happy with the website.' ),
 	array( 'How long will it take?', 'The Starter website is ready in 5 to 7 days from when we have your business details, logo and photos. Growth takes about 14 days and Max 2 to 3 weeks. We confirm the date in writing before you pay anything.' ),
 );
+// What a customer asks, and what the website says back. The first one is in the page; offer.js plays the others.
+$b_talks = array(
+	array(
+		'name' => 'Hair salon',
+		'tone' => 'lilac',
+		'says' => array( 'Hi, how much for 20 braids and can I book Saturday?', 'Hi Ada! 20 braids is ₦25,000. Saturday 2pm is free. Shall I hold it for you?', 'Yes please', 'Done. You will get a payment link now.' ),
+		'foot' => 'Example: replied in 4 seconds, at 11:42 pm',
+	),
+	array(
+		'name' => 'Restaurant',
+		'tone' => 'signal',
+		'says' => array( 'Do you have a table for 6 tonight? It is a birthday.', 'Happy birthday! 8pm is free for 6. Shall I book it and ask about a cake?', '8pm is perfect', 'Booked. Your confirmation is on its way.' ),
+		'foot' => 'Example: replied in 3 seconds, in the middle of the dinner rush',
+	),
+	array(
+		'name' => 'Law firm',
+		'tone' => 'cobalt',
+		'says' => array( 'I need help with a tenancy agreement. Who do I talk to?', 'Our property team can help. What is your name, and which city is the property in?', 'Tunde, Ibadan', 'Thank you, Tunde. You are booked for a call on Monday at 10am.' ),
+		'foot' => 'Example: replied in 5 seconds, on a Sunday',
+	),
+	array(
+		'name' => 'Online shop',
+		'tone' => 'coral',
+		'says' => array( 'Is the black dress still there in size 12? I need it by Friday.', 'Yes, two left. Order today and it reaches Lagos on Thursday.', 'Send me the link', 'Here you go. I have kept one for you until 9pm.' ),
+		'foot' => 'Example: replied in 4 seconds, at 1:17 am',
+	),
+);
+$b_marks = array( 'signal', 'coral', 'sky', 'lilac', 'clay', 'white' );
 ?>
-<section class="of-hero p-hero f-black" data-dark data-hero id="start">
+<section class="of-hero p-hero f-coral" data-hero id="start">
 	<div class="b-wrap of-inner">
 		<div class="of-copy">
-			<p class="of-when"><?php echo $b_active ? esc_html( 'Year-end offer, until ' . $b_end_tx ) : 'Year-end offer, now ended'; ?></p>
-			<h1 class="p-title of-title">A website that answers your customers for you<span class="s-dot">.</span></h1>
-			<p class="p-lede">Live in 5 to 7 days, with your domain, hosting and Google listing included. Pay a ₦50,000 deposit to start, and the rest only when you love it.</p>
-			<p class="of-price">
-				<?php if ( $b_active ) : ?>
-					<span class="b-sr">Normal price ₦380,000. Offer price ₦200,000.</span>
-					<span class="of-price__was" aria-hidden="true">₦380,000</span>
-					<span class="of-price__now" aria-hidden="true">₦<span data-from="380000">200,000</span></span>
-				<?php else : ?>
-					From <span class="of-price__now">₦380,000</span>
-				<?php endif; ?>
-			</p>
 			<?php if ( $b_active ) : ?>
-				<p class="of-count" data-ends="<?php echo esc_attr( gmdate( 'c', $b_ends ) ); ?>" aria-live="off">Offer ends <?php echo esc_html( $b_end_tx ); ?></p>
-				<p class="of-slots">Limited slots. We only take on as many websites as we can build in 5 to 7 days.</p>
+				<p class="of-when">Year-end offer, <span class="of-count" data-ends="<?php echo esc_attr( gmdate( 'c', $b_ends ) ); ?>">until <?php echo esc_html( $b_end_tx ); ?></span></p>
+			<?php else : ?>
+				<p class="of-when">Year-end offer, now ended</p>
 			<?php endif; ?>
-			<div class="of-chat" aria-hidden="true">
-				<p class="of-msg of-msg--in">Hi, how much for 20 braids and can I book Saturday?</p>
-				<p class="of-msg of-msg--out">Hi Ada! 20 braids is ₦25,000. Saturday 2pm is free. Shall I hold it for you?</p>
-				<p class="of-msg of-msg--in">Yes please</p>
-				<p class="of-msg of-msg--out">Done. You will get a payment link now.</p>
-				<p class="of-chat__foot">Example: replied in 4 seconds, at 11:42 pm</p>
+			<h1 class="p-title of-title">A website that answers your customers for you<span class="s-dot">.</span></h1>
+			<div class="of-under">
+				<div class="of-say">
+					<p class="p-lede">Live in 5 to 7 days, with your domain, hosting and Google listing included. Pay a ₦50,000 deposit to start, and the rest only when you love it.</p>
+					<?php if ( $b_active ) : ?>
+						<p class="of-slots">Limited slots. We only take on as many websites as we can build in 5 to 7 days.</p>
+					<?php endif; ?>
+				</div>
+				<div class="of-tag"<?php echo $b_active ? ' data-from="380000" data-to="200000"' : ''; ?>>
+					<i class="of-cord" aria-hidden="true"></i>
+					<p class="of-price">
+						<?php if ( $b_active ) : ?>
+							<span class="b-sr">Normal price ₦380,000. Offer price ₦200,000.</span>
+							<span class="of-price__was" aria-hidden="true">₦380,000</span>
+							<span class="of-price__now" aria-hidden="true">₦<span class="of-price__n">200,000</span></span>
+						<?php else : ?>
+							<span class="of-price__was">From</span>
+							<span class="of-price__now">₦380,000</span>
+						<?php endif; ?>
+						<span class="of-tag__say">The Starter website</span>
+					</p>
+				</div>
 			</div>
 		</div>
 		<div class="of-card">
@@ -111,12 +146,33 @@ $b_objs = array(
 	</div>
 </section>
 
+<section <?php echo banks_field_attr( $b_talks[0]['tone'], 'of-talk' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-talks="<?php echo esc_attr( wp_json_encode( $b_talks ) ); ?>">
+	<div class="b-wrap of-talk__in">
+		<div class="of-talk__say">
+			<h2 class="p-h2" data-split>Watch it answer.</h2>
+			<p>Pick a business close to yours. This is the kind of conversation your website has while you are busy.</p>
+			<p class="of-picks" hidden>
+				<?php foreach ( $b_talks as $b_i => $b_t ) : ?>
+					<button class="of-pick" type="button" aria-pressed="<?php echo 0 === $b_i ? 'true' : 'false'; ?>"><?php echo esc_html( $b_t['name'] ); ?></button>
+				<?php endforeach; ?>
+			</p>
+			<p class="of-talk__go"><a class="b-btn b-btn--signal b-btn--lg" href="#start"><?php echo $b_active && $b_ready ? 'Start my website' : 'Back to the top'; ?></a></p>
+		</div>
+		<div class="of-chat" aria-live="polite">
+			<?php foreach ( $b_talks[0]['says'] as $b_i => $b_line ) : ?>
+				<p class="of-msg of-msg--<?php echo $b_i % 2 ? 'out' : 'in'; ?>"><span class="b-sr"><?php echo $b_i % 2 ? 'Website: ' : 'Customer: '; ?></span><?php echo esc_html( $b_line ); ?></p>
+			<?php endforeach; ?>
+			<p class="of-chat__foot"><?php echo esc_html( $b_talks[0]['foot'] ); ?></p>
+		</div>
+	</div>
+</section>
+
 <section class="of-objs">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>The three questions we hear most.</h2>
 		<div class="p-cols">
-			<?php foreach ( $b_objs as $b_o ) : ?>
-				<div class="p-col">
+			<?php foreach ( $b_objs as $b_i => $b_o ) : ?>
+				<div class="p-col" style="<?php echo esc_attr( banks_mark_style( array( 'coral', 'sky', 'signal' )[ $b_i % 3 ] ) ); ?>">
 					<h3><?php echo esc_html( $b_o[0] ); ?></h3>
 					<p><?php echo esc_html( $b_o[1] ); ?></p>
 				</div>
@@ -125,15 +181,15 @@ $b_objs = array(
 	</div>
 </section>
 
-<section class="of-incl f-silver">
+<section class="of-incl f-cobalt" data-dark>
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>Everything to get found and get replies.</h2>
 			<p>What the Starter includes. <?php echo $b_active ? 'Normally ₦380,000. For the offer, ₦200,000.' : 'From ₦380,000.'; ?></p>
 		</div>
 		<ul class="of-incl__list">
-			<?php foreach ( $b_incl as $b_i ) : ?>
-				<li><span class="of-tick" aria-hidden="true"></span><?php echo esc_html( $b_i ); ?></li>
+			<?php foreach ( $b_incl as $b_k => $b_i ) : ?>
+				<li style="<?php echo esc_attr( banks_mark_style( $b_marks[ $b_k % count( $b_marks ) ] ) ); ?>"><span class="of-tick" aria-hidden="true"></span><?php echo esc_html( $b_i ); ?></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>
@@ -144,8 +200,7 @@ $b_objs = array(
 		<h2 class="p-h2" data-split>Bigger builds are on offer too.</h2>
 		<ul class="of-plans__grid">
 			<?php foreach ( $b_plans as $b_k => $b_p ) : ?>
-				<?php $b_ground = array( 'black', 'graphite', 'cloud' ); ?>
-				<li class="of-plan f-<?php echo esc_attr( $b_ground[ $b_k ] ); ?>"<?php echo 'cloud' === $b_ground[ $b_k ] ? '' : ' data-dark'; ?>>
+				<li class="of-plan f-<?php echo esc_attr( array( 'signal', 'lilac', 'clay' )[ $b_k ] ); ?>">
 					<h3><?php echo esc_html( $b_p[1] ); ?></h3>
 					<?php $b_show = $b_active ? $b_p[2] : $b_p[3]; ?>
 					<p class="of-plan__price"><?php echo 0 === strpos( $b_show, '₦' ) ? '<small>Fixed at</small>' : '<small>' . esc_html( ucfirst( trim( strtok( $b_show, '₦' ) ) ) ) . '</small>'; ?><?php echo esc_html( mb_substr( $b_show, mb_strpos( $b_show, '₦' ) ) ); ?></p>
@@ -165,7 +220,7 @@ $b_objs = array(
 
 <?php get_template_part( 'template-parts/testimonials' ); ?>
 
-<section class="of-fine">
+<section class="of-fine f-cloud">
 	<div class="b-wrap of-fine__grid">
 		<h2>The small print</h2>
 		<ul>

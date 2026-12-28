@@ -353,6 +353,8 @@ function banks_hero_tone() {
 		'glossary'  => 'bright',
 		'knowledge' => 'bright',
 		'legal'     => 'bright',
+		'lost'      => 'bright',
+		'offer'     => 'bright',
 		'shop'      => 'bright',
 		'managed'   => 'bright',
 	);
@@ -557,7 +559,9 @@ function banks_detail( $key ) {
 		'tagline'   => 'Websites, web apps and custom solutions, automation and AI for businesses in any field.',
 	);
 	$v = get_option( 'banks_' . $key, null );
-	return null === $v || '' === $v ? ( $defaults[ $key ] ?? '' ) : $v;
+	$v = null === $v || '' === $v ? ( $defaults[ $key ] ?? '' ) : $v;
+	// Saved with or without its "RC": the pages write the letters themselves.
+	return 'rc' === $key ? preg_replace( '/^\s*RC\s*/i', '', (string) $v ) : $v;
 }
 
 add_action(
