@@ -7,13 +7,15 @@
    own colours. First the plain layout (no JavaScript, reduced motion, weak phones): the headline with
    him beside it, then each world as a panel. The scroll film is laid on top under .js-film. */
 .h-hero{position:relative;background:var(--b-wall);color:var(--b-fg)}
+/* Very wide screens: the picture fills the window, so its words and the header keep to its edges */
+@media (min-width:1761px){.h-stage,.home .b-header{--b-gut:4.6vw}}
 .h-stage{position:relative;display:grid;overflow:clip}
 .h-intro{grid-area:1/1;position:relative;z-index:22;padding:calc(var(--b-header) + clamp(18px,5svh,60px)) var(--b-gut) clamp(40px,7svh,80px)}
 .h-title{max-width:6.4em;margin:0;font-size:clamp(3rem,7.3vw,8.4rem);font-weight:400;line-height:.9;letter-spacing:-.052em;text-wrap:wrap}
 .h-title b{display:block;font-weight:700}
 /* The full stop is the dot. It keeps its text for screen readers and copy-paste. */
 .h-stop{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:var(--b-signal);color:transparent;overflow:hidden;line-height:.2em;letter-spacing:0;vertical-align:baseline}
-.h-lede{max-width:28rem;margin:clamp(22px,3.6svh,38px) 0;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.5}
+.h-lede{max-width:28em;margin:clamp(22px,3.6svh,38px) 0;font-size:clamp(1rem,1.2vw,1.65rem);line-height:1.5}
 .h-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .h-assure{margin:20px 0 0;font-size:.95rem;color:var(--b-muted)}
 .h-hero .b-more{color:inherit}
@@ -28,17 +30,17 @@
 .h-scene{position:absolute;inset:0;background:var(--f)}
 .h-scene__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 62%}
 .h-say{position:relative;z-index:1;width:min(100%,calc(34rem + var(--b-gut)));padding:72px 0 72px var(--b-gut)}
-.h-say__who{margin:0 0 16px;font-size:clamp(1rem,1.15vw,1.2rem)}
+.h-say__who{margin:0 0 16px;font-size:clamp(1rem,1.15vw,1.6rem)}
 .h-say__who span::before{content:"";display:inline-block;width:2.2em;height:1.5px;margin:0 .7em 0 .4em;background:currentColor;vertical-align:.28em}
 .h-say__line{margin:0;font-size:clamp(2.3rem,4.5vw,5.2rem);font-weight:400;line-height:.94;letter-spacing:-.05em}
 .h-say__line b{display:block;font-weight:700}
-.h-chat{display:grid;gap:8px;margin:clamp(20px,3.4svh,36px) 0 clamp(8px,1.2svh,12px);font-size:clamp(1rem,1.15vw,1.18rem);line-height:1.36}
+.h-chat{display:grid;gap:8px;margin:clamp(20px,3.4svh,36px) 0 clamp(8px,1.2svh,12px);font-size:clamp(1rem,1.15vw,1.6rem);line-height:1.36}
 .h-chat p{margin:0}
 .h-chat__q,.h-chat__a{white-space:pre-line;text-wrap:pretty}
 .h-chat__q,.h-chat__a{position:relative;max-width:20em;padding:.8em 1.1em;border-radius:1.35em}
 .h-chat__q{justify-self:end;background:var(--b-white);color:var(--b-ink);border-bottom-right-radius:.35em}
 .h-chat__a{justify-self:start;background:var(--a);color:var(--ak);border-bottom-left-radius:.35em}
-.h-say__foot{display:grid;justify-items:start;gap:clamp(12px,2.2svh,22px);font-size:clamp(1rem,1.15vw,1.18rem)}
+.h-say__foot{display:grid;justify-items:start;gap:clamp(12px,2.2svh,22px);font-size:clamp(1rem,1.15vw,1.6rem)}
 .h-say__by{margin:0;padding-left:.2em;font-size:.84em}
 /* The dot is a question still waiting. It goes when the answer comes. */
 .h-chat__q::after{content:"";position:absolute;right:-.2em;top:-.2em;width:.8em;height:.8em;border-radius:50%;background:var(--b-signal);scale:var(--wait,0)}
@@ -112,12 +114,14 @@
 .js-film .h-intro{position:absolute;inset:0;padding-top:calc(var(--b-header) + 4.6cqh);padding-bottom:0;pointer-events:none}
 .js-film .h-intro a{pointer-events:auto}
 .js-film .h-title{font-size:min(7.3cqw,12.4cqh)}
-.js-film .h-actions{max-width:36cqw}
-.js-film .h-lede{max-width:min(27rem,33cqw);margin-block:3.6cqh 3.6cqh}
+.js-film .h-actions{max-width:40cqw}
+@media (max-width:1400px){.js-film .h-actions{gap:12px 22px}.js-film .h-actions .b-btn--lg{padding:17px 24px;font-size:16px}}
+.js-film .h-lede{max-width:min(25em,33cqw);margin-block:3.6cqh 3.6cqh}
+@media (max-height:760px){.js-film .h-title{font-size:min(7.3cqw,11.4cqh)}.js-film .h-lede{margin-block:2.8cqh}}
 .js-film .h-assure{position:absolute;left:var(--b-gut);bottom:5cqh;max-width:37cqw;margin:0;font-size:clamp(13px,1cqw,16px)}
 .js-film .h-card{position:absolute;z-index:calc(var(--i)*2 + 2);left:var(--cx);top:var(--cy);width:var(--cw);height:var(--ch);display:flex;flex-direction:column;padding:calc(var(--cw)*.075);color:var(--ck,var(--k));line-height:1.2;text-decoration:none}
 .js-film .h-card b{font:700 calc(var(--cw)*.105)/1 var(--b-head);letter-spacing:-.035em}
-.js-film .h-card span{max-width:11.5em;text-wrap:balance;margin-top:.35em;font-size:clamp(12px,calc(var(--cw)*.052),17px)}
+.js-film .h-card span{max-width:11.5em;text-wrap:balance;margin-top:.35em;font-size:clamp(12px,calc(var(--cw)*.052),24px)}
 .js-film .h-pic{z-index:calc(var(--i)*2 + 1);overflow:visible;clip-path:inset(var(--cy) calc(100cqw - var(--cx) - var(--cw)) calc(100cqh - var(--cy) - var(--ch)) var(--cx) round var(--cr))}
 .js-film .h-scene{transform-origin:0 0;transform:translate(calc(var(--cx) + var(--cw)/2 - var(--fx)*var(--fs)*100cqw),calc(var(--cy) + var(--ch)/2 - var(--fy)*var(--fs)*100cqh)) scale(var(--fs))}
 /* What each card shows of its world: the point it looks at (fx, fy, as parts of the stage) and how close (fs) */
@@ -127,19 +131,19 @@
 .h-world--you{--fx:.5;--fy:.5;--fs:.66}
 .js-film .h-man{position:absolute;z-index:20;left:38.6cqw;bottom:-9cqh;width:auto;height:min(91cqh,62cqw);margin:0;overflow:visible}
 .js-film .h-man img{width:auto;height:100%;max-width:none}
-.js-film .h-say{position:absolute;z-index:calc(var(--i)*2 + 2);left:0;top:15.5cqh;width:min(37cqw,44rem);padding:0 0 0 var(--b-gut);visibility:hidden}
+.js-film .h-say{position:absolute;z-index:calc(var(--i)*2 + 2);left:0;top:15.5cqh;width:37cqw;padding:0 0 0 var(--b-gut);visibility:hidden}
 .js-film .h-chat{width:min(100%,32cqw - var(--b-gut))}
-.js-film .n-suds{position:absolute;left:0;bottom:11cqh;display:block;width:47cqw;height:auto;overflow:visible}
+.js-film .n-suds{position:absolute;left:0;bottom:11cqh;display:block;width:min(47cqw,60cqh);height:auto;overflow:visible}
 .js-film .h-world--you .h-say{top:auto;bottom:16cqh}
 .js-film .h-world--you .h-chat{position:absolute;left:70cqw;bottom:11cqh;display:grid;width:25cqw;margin:0}
 .h-world--you .h-chat__q{background:var(--b-cloud)}
 .js-film .h-world--you .h-chat__q{justify-self:start;border-radius:1.35em 1.35em 1.35em .35em}
 .js-film .h-world--you .h-chat__a{justify-self:end;border-radius:1.35em 1.35em .35em 1.35em}
 .js-film .h-say__line{font-size:min(4.5cqw,8cqh)}
-.js-film .h-index{position:absolute;z-index:23;left:var(--b-gut);bottom:5cqh;display:flex;gap:14px;font-size:14px;visibility:hidden}
+.js-film .h-index{position:absolute;z-index:23;left:var(--b-gut);bottom:5cqh;display:flex;gap:14px;font-size:clamp(14px,.95cqw,20px);visibility:hidden}
 .h-index a{display:grid;gap:9px;min-width:min(64px,4.4cqw);color:inherit;font-weight:500;text-decoration:none}
 .h-index i{height:3px;border-radius:3px;background:linear-gradient(currentColor,currentColor) no-repeat 0 0/calc(var(--p,0)*100%) 100%,color-mix(in srgb,currentColor 28%,transparent)}
-.js-film .h-ask{position:absolute;z-index:21;left:57.4cqw;top:calc(var(--b-header) + 2.4cqh);display:block;margin:0;padding:.75em 1.15em;border-radius:1.4em 1.4em 1.4em .3em;background:var(--b-act);color:var(--b-act-on);font-size:clamp(15px,1.15cqw,19px);line-height:1.3;white-space:nowrap}
+.js-film .h-ask{position:absolute;z-index:21;left:57.4cqw;top:calc(var(--b-header) + 2.4cqh);display:block;margin:0;padding:.75em 1.15em;border-radius:1.4em 1.4em 1.4em .3em;background:var(--b-act);color:var(--b-act-on);font-size:clamp(15px,1.15cqw,26px);line-height:1.3;white-space:nowrap}
 /* Waiting in the wings until his picture is ready */
 .js-film .h-worlds{position:absolute;inset:0;z-index:auto}
 .js-film .h-pic,.js-film .h-card{transition:translate 1.5s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*.09s)}
@@ -155,6 +159,7 @@
  .js-film .h-intro{padding-top:calc(var(--b-header) + 1.6svh)}
  .js-film .h-title{font-size:min(13.4cqw,8.6svh)}
  .js-film .h-actions{max-width:none;margin-top:2.8svh}
+ .js-film .h-actions .b-btn--lg{padding:19px 30px;font-size:17px}
  .js-film .h-actions .b-more,.js-film .h-stage .h-lede,.js-film .h-stage .h-assure{display:none}
  .js-film .h-man{left:-5cqw;bottom:auto;top:calc(var(--cy) - 3svh);height:66cqh}
  .js-film .h-ask{left:36cqw;top:calc(var(--cy) - 4.4svh);font-size:clamp(14px,2vw,18px);padding:.6em 1em}

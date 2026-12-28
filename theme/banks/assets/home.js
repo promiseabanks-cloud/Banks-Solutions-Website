@@ -238,12 +238,13 @@
         tl.fromTo(marks[i], { '--p': 0 }, { '--p': 1, duration: BEAT }, i ? t : 0.15)
           .set(index, { color: css.getPropertyValue('--k').trim() }, t + (i ? 0.55 : 0));
       });
-      // 1904: the farm comes up last, the book and the cup turn, and the suds rise.
+      // 1904: the farm comes up last, the book and the cup turn, and the suds blow up one by one.
       var n = worlds[1];
       tl.from($('.n-col--farm', n), { yPercent: 100, duration: 0.7, ease: 'power2.out' }, at(1) + 0.3)
         .to($('.n-col--kids img', n), { rotation: 9, y: -H * 0.03, duration: BEAT }, at(1))
         .to($('.n-col--cafe img', n), { rotation: -8, y: H * 0.03, duration: BEAT }, at(1))
-        .from($$('.n-suds circle', n), { y: function (i) { return H * (0.25 + (i % 3) * 0.14); }, duration: BEAT + 0.4 }, at(1));
+        .from($$('.n-suds circle', n), { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.8)', stagger: 0.09 }, at(1) + 0.75)
+        .to($$('.n-suds circle', n), { y: function (i) { return -H * (0.02 + (i % 3) * 0.02); }, duration: 1.2 }, at(1) + 0.9);
       // Bimbo Mesele: the clock runs to midnight.
       gsap.set('.m-hour, .m-min', { svgOrigin: '100 100' });
       tl.fromTo('.m-hour', { rotation: -77 }, { rotation: 2, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1)
