@@ -100,10 +100,13 @@ function banks_core_submit_brief( array $raw ) {
 		'name'     => $text( 'name', 100 ),
 		'email'    => sanitize_email( $text( 'email', 200 ) ),
 		'phone'    => preg_replace( '/[^0-9+ ()-]/', '', $text( 'phone', 30 ) ),
+		'plan'     => banks_core_brief_plan( $raw ),
 	);
 
 	$missing = array();
-	foreach ( array( 'business', 'industry', 'problem', 'budget', 'timeline', 'name' ) as $k ) {
+	// A monthly plan already settles the budget, and its form does not ask for the rest.
+	$required = $brief['plan'] ? array( 'business', 'problem', 'name' ) : array( 'business', 'industry', 'problem', 'budget', 'timeline', 'name' );
+	foreach ( $required as $k ) {
 		if ( '' === $brief[ $k ] ) {
 			$missing[] = $k;
 		}
@@ -156,6 +159,19 @@ function banks_core_submit_brief( array $raw ) {
 	);
 }
 
+/**
+ * The monthly plan asked for on /managed-websites/, in words with its price, or ''. Project Desk
+ * owns the list, so a plan it does not sell is dropped.
+ *
+ * @param array $raw Unslashed request fields.
+ * @return string
+ */
+function banks_core_brief_plan( array $raw ) {
+	$key   = isset( $raw['plan'] ) && is_scalar( $raw['plan'] ) ? sanitize_key( (string) $raw['plan'] ) : '';
+	$plans = function_exists( 'pd_managed_plans' ) ? pd_managed_plans() : array();
+	return isset( $plans[ $key ] ) ? sprintf( '%s, ₦%s a month', $plans[ $key ][0], number_format( $plans[ $key ][1] / 100 ) ) : '';
+}
+
 /** A rough identity for rate limiting only; never stored. */
 function banks_core_visitor() {
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
@@ -181,6 +197,20 @@ function banks_core_brief_text( array $brief ) {
 	$label          = function ( $field, $key ) use ( $opts ) {
 		return $opts[ $field ][ $key ] ?? '';
 	};
+	if ( ! empty( $brief['plan'] ) ) {
+		return implode(
+			"\n",
+			array(
+				'Monthly plan: ' . $brief['plan'],
+				'Business: ' . $brief['business'],
+				'',
+				"About the business:\n" . $brief['problem'],
+				'',
+				'Name: ' . $brief['name'],
+				'Email: ' . $brief['email'],
+			)
+		);
+	}
 	$lines          = array(
 		'Needs: ' . implode( ', ', array_map( function ( $k ) use ( $label ) { return $label( 'needs', $k ); }, $brief['needs'] ) ),
 		'Business: ' . $brief['business'],
@@ -211,9 +241,12 @@ function banks_core_brief_text( array $brief ) {
 function banks_core_brief_emails( $id, $ref, array $brief ) {
 	$studio = banks_core_brief_recipient();
 	$link   = admin_url( 'post.php?post=' . $id . '&action=edit' );
+	$next   = $brief['plan']
+		? "Within two working days we'll send your agreement and how to pay the first month. You have paid nothing so far.\n\n"
+		: "Within two working days we'll reply with what we'd build, how long it takes and what it costs. If a smaller fix would do, we'll say so.\n\n";
 	wp_mail(
 		$studio,
-		'New brief ' . $ref . ': ' . $brief['business'],
+		( $brief['plan'] ? 'New monthly plan request ' : 'New brief ' ) . $ref . ': ' . $brief['business'],
 		banks_core_brief_text( $brief ) . "\n\nOpen it in the dashboard: " . $link,
 		array( 'Reply-To: ' . $brief['name'] . ' <' . $brief['email'] . '>' )
 	);
@@ -222,7 +255,7 @@ function banks_core_brief_emails( $id, $ref, array $brief ) {
 		'We have your brief (' . $ref . ')',
 		'Hi ' . $brief['name'] . ",\n\n" .
 		'Thank you for telling us about ' . $brief['business'] . '. Your reference is ' . $ref . ".\n\n" .
-		"Within two working days we'll reply with what we'd build, how long it takes and what it costs. If a smaller fix would do, we'll say so.\n\n" .
+		$next .
 		"Here is what you sent:\n\n" . banks_core_brief_text( $brief ) . "\n\n" .
 		"Banks Solutions\n" . home_url( '/' ),
 		array( 'Reply-To: Banks Solutions <' . $studio . '>' )
@@ -258,13 +291,13 @@ add_action(
 	}
 );
 
-/** Without JavaScript the form posts here, then the visitor lands back on /start/. */
+/** Without JavaScript the form posts here, then the visitor lands back on the page they came from. */
 function banks_core_brief_post() {
 	$raw    = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public form, see the note at the top of this file.
 	$back   = wp_validate_redirect( isset( $raw['banks_return'] ) ? esc_url_raw( (string) $raw['banks_return'] ) : '', home_url( '/start/' ) );
 	$result = banks_core_submit_brief( $raw );
 	$back   = is_wp_error( $result ) ? add_query_arg( 'brief_error', $result->get_error_code(), $back ) : add_query_arg( 'brief', rawurlencode( $result['ref'] ), $back );
-	wp_safe_redirect( $back . '#brief', 303 );
+	wp_safe_redirect( $back . ( isset( $raw['plan'] ) ? '#book' : '#brief' ), 303 );
 	exit;
 }
 add_action( 'admin_post_nopriv_banks_brief', 'banks_core_brief_post' );

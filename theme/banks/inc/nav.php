@@ -26,6 +26,7 @@ function banks_nav_default_tree() {
 					'',
 					array(
 						array( 'Websites & e-commerce', '/solutions/websites/', 'Fast sites and online stores' ),
+						array( 'Managed websites', '/managed-websites/', 'Built, hosted and updated for a monthly fee' ),
 						array( 'Web apps & custom solutions', '/solutions/web-apps/', 'Portals, dashboards and tools, built to spec' ),
 					),
 				),
