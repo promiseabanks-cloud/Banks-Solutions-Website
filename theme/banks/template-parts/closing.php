@@ -6,7 +6,8 @@
  *
  * Args: title, text, button, url, field (a colour token without --b-: coral, sky, lilac or signal),
  * tag (what his sticker says after "Hello, I'm"), label (the question above the field, or '' for none) and
- * hints (examples that type themselves into the empty field).
+ * hints (examples that type themselves into the empty field). With no question and an address on another site,
+ * the button is a plain link.
  *
  * @package Banks
  */
@@ -32,6 +33,7 @@ $b_c = wp_parse_args(
 // The last full stop is the dot itself.
 $b_line = rtrim( $b_c['title'], '.' );
 $b_stop = $b_line !== $b_c['title'];
+$b_away = '' === $b_c['label'] && wp_parse_url( $b_c['url'], PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST );
 // A form that is sent by GET drops the query in its address, so it goes along as hidden fields.
 $b_query = array();
 wp_parse_str( (string) wp_parse_url( $b_c['url'], PHP_URL_QUERY ), $b_query );
@@ -40,6 +42,9 @@ wp_parse_str( (string) wp_parse_url( $b_c['url'], PHP_URL_QUERY ), $b_query );
 	<div class="b-wrap s-cta__inner">
 		<div class="s-cta__say">
 			<h2 class="s-cta__title"><?php echo esc_html( $b_line ); ?><?php if ( $b_stop ) : ?><span class="s-dot">.</span><?php endif; ?></h2>
+			<?php if ( $b_away ) : ?>
+				<p class="s-ask"><a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_c['url'] ); ?>" target="_blank" rel="noopener" data-magnetic><?php echo esc_html( $b_c['button'] ); ?></a></p>
+			<?php else : ?>
 			<form class="s-ask" action="<?php echo esc_url( strtok( $b_c['url'], '?' ) ); ?>" method="get">
 				<?php foreach ( $b_query as $b_k => $b_v ) : ?>
 					<input type="hidden" name="<?php echo esc_attr( $b_k ); ?>" value="<?php echo esc_attr( $b_v ); ?>">
@@ -52,6 +57,7 @@ wp_parse_str( (string) wp_parse_url( $b_c['url'], PHP_URL_QUERY ), $b_query );
 				<?php endif; ?>
 				<button class="b-btn b-btn--signal b-btn--lg" type="submit" data-magnetic><?php echo esc_html( $b_c['button'] ); ?></button>
 			</form>
+			<?php endif; ?>
 			<p><?php echo esc_html( $b_c['text'] ); ?></p>
 		</div>
 		<div class="s-man" aria-hidden="true">

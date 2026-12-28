@@ -1,8 +1,8 @@
 <?php
 /**
  * Project Desk opening: the client's portal on a phone, and the studio's desk behind it. The
- * client approves the design, the project moves on, and the desk hears about it. Example data.
- * product.js plays it; without it, the design is simply waiting for approval.
+ * client approves the design, the project moves on, and the desk hears about it. Visitors can press
+ * Approve themselves. Example data. product.js plays it; without it, the design is simply waiting.
  *
  * @package Banks
  */
@@ -32,6 +32,7 @@ $b_phases = array(
 			<div class="lv-card lv-card--wait">
 				<span class="lv-ask">Approve the homepage design</span>
 				<span class="lv-btn"><span>Approve</span><span class="lv-tick" aria-hidden="true"></span></span>
+				<span class="lv-try" aria-hidden="true" hidden>You try it</span>
 			</div>
 			<div class="lv-tabs" aria-hidden="true"><span class="is-on">Home</span><span>Projects</span><span>Files</span><span>Pay</span></div>
 		</div>
@@ -44,8 +45,8 @@ $b_phases = array(
 				<span style="--h:<?php echo esc_attr( $b_h ); ?>%"></span>
 			<?php endforeach; ?>
 		</div>
-		<p class="lv-desk__row"><span>Awaiting your confirmation</span><b>₦350,000</b></p>
-		<p class="lv-desk__row"><span>Homepage design</span><b class="lv-news">With the client</b></p>
+		<p class="lv-desk__row"><span>Awaiting your confirmation</span><b class="lv-due">₦350,000</b></p>
+		<p class="lv-desk__row"><span class="lv-job">Homepage design</span><b class="lv-news">With the client</b></p>
 	</div>
 	<span class="lv-ball" aria-hidden="true"></span>
 </figure>
