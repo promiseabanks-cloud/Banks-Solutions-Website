@@ -3,7 +3,8 @@
  * Start a project (/start/): the guided brief every "Start a project" button points to.
  * The theme only draws the form; Banks Core (plugins/banks-core) supplies the questions,
  * validates the answers, saves the brief and sends the emails. With JavaScript the brief runs
- * one step at a time (start.js); without it, every step shows at once and posts normally.
+ * one step at a time, the wall takes a new colour for each question, and the answers write themselves
+ * on a sheet beside it (start.js); without it, every step shows at once and posts normally.
  * Copy: "Banks Solutions website: sitemap and copy" doc.
  */
 get_header();
@@ -33,6 +34,41 @@ $b_faqs = array(
 	array( 'What do you do with my details?', 'We use them only to reply to your brief and prepare a proposal. We do not sell or share them, and you can ask us to delete them at any time by emailing ' . $b_mail . '.' ),
 );
 
+// A small flat drawing on each answer: ink, and somewhere in it the dot.
+$b_icons = array(
+	'website'    => '<path d="M5 5h30a3 3 0 0 1 3 3v24a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path class="w" d="M6 14h28v17H6z"/><path d="M10 18h13v4H10zM10 25h8v3h-8z"/><circle class="d" cx="8" cy="9.500" r="2.500"/>',
+	'store'      => '<path d="M6 13h28l2 24H4z"/><path class="l" d="M13 15v-4a7 7 0 0 1 14 0v4"/><circle class="d" cx="20" cy="26" r="5"/>',
+	'web-app'    => '<path d="M3 3h15v15H3zM22 22h15v15H22zM3 22h15v15H3z"/><circle class="d" cx="29.500" cy="10.500" r="7.500"/>',
+	'automation' => '<path d="M10 17.500h16V9l12 11-12 11v-8.500H10z"/><circle class="d" cx="9" cy="20" r="7"/>',
+	'ai'         => '<path d="M5 4h30a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H20l-9 8v-8H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/><path class="w" d="M9 14h5v5H9zM17.500 14h5v5h-5z"/><circle class="d" cx="28.500" cy="16.500" r="3.500"/>',
+	'care'       => '<path d="M20 37C6 27 2 20 2 13.500A9.500 9.500 0 0 1 20 9a9.500 9.500 0 0 1 18 4.500C38 20 34 27 20 37z"/><circle class="d" cx="28" cy="14" r="4"/>',
+	'seo'        => '<path d="M27 32l5-5 7 7-5 5z"/><circle cx="17" cy="17" r="15"/><circle class="w" cx="17" cy="17" r="10"/><circle class="d" cx="17" cy="17" r="4.500"/>',
+	'not-sure'   => '<path class="l" d="M10 13a10 10 0 1 1 14 9c-3 1.500-4 3-4 6"/><circle class="d" cx="20" cy="35.500" r="3.500"/>',
+);
+// A taller pile for a larger budget.
+foreach ( array( 'under-500k', '500k-1m', '1m-3m', '3m-10m', 'over-10m' ) as $b_n => $b_k ) {
+	$b_pile = '';
+	for ( $b_i = 0; $b_i <= $b_n; $b_i++ ) {
+		$b_pile .= '<rect' . ( $b_i === $b_n ? ' class="d"' : '' ) . ' x="5" y="' . ( 32 - 7 * $b_i ) . '" width="30" height="5.500" rx="2.750"/>';
+	}
+	$b_icons[ $b_k ] = $b_pile;
+}
+$b_icons['asap']      = '<path d="M23 1L6 23h11l-3 16 18-23H20z"/><circle class="d" cx="34" cy="34" r="5"/>';
+$b_icons['month']     = '<path d="M6 6h28a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/><path d="M10 1h5v9h-5zM25 1h5v9h-5z"/><path class="w" d="M7 16h26v18H7z"/><circle class="d" cx="20" cy="25" r="6"/>';
+$b_icons['quarter']   = '<path d="M1 13h11v14H1zM15 13h11v14H15z"/><circle class="d" cx="34" cy="20" r="6"/>';
+$b_icons['exploring'] = '<path d="M1 20C9 7 31 7 39 20 31 33 9 33 1 20z"/><circle class="w" cx="20" cy="20" r="8"/><circle class="d" cx="20" cy="20" r="4.500"/>';
+
+/** One answer to pick: its drawing, its words. */
+$b_tile = function ( $type, $name, $key, $label, $on = false ) use ( $b_icons ) {
+	?>
+	<label class="st-tile"><input type="<?php echo esc_attr( $type ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $key ); ?>"<?php checked( $on ); ?><?php echo 'radio' === $type ? ' required' : ''; ?>><span>
+	<?php if ( isset( $b_icons[ $key ] ) ) : ?>
+		<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><?php echo $b_icons[ $key ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup from the list above. ?></svg>
+	<?php endif; ?>
+	<b><?php echo esc_html( $label ); ?></b></span></label>
+	<?php
+};
+
 $b_step = function ( $n, $title, $hint ) {
 	echo '<legend class="st-step__head"><span class="st-step__n">' . esc_html( 'Question ' . $n . ' of 6' ) . '</span><span class="st-step__title">' . esc_html( $title ) . '</span>';
 	if ( $hint ) {
@@ -41,11 +77,12 @@ $b_step = function ( $n, $title, $hint ) {
 	echo '</legend>';
 };
 ?>
-<section class="st-hero p-hero f-silver" data-hero id="brief">
+<section class="st-hero p-hero f-sky" data-hero id="brief">
 	<div class="b-wrap st-inner">
 		<div class="st-copy">
 			<h1 class="p-title st-title">Tell us what you’re building<span class="s-dot">.</span></h1>
 			<p class="p-lede">Answer a few questions about your business and what’s not working. It takes about 10 minutes. We reply within two working days with what we’d build, how long it takes and what it costs.</p>
+			<div class="st-under">
 			<ol class="st-next">
 				<?php foreach ( $b_next as $b_i => $b_n ) : ?>
 					<li class="st-next__item">
@@ -56,6 +93,24 @@ $b_step = function ( $n, $title, $hint ) {
 					</li>
 				<?php endforeach; ?>
 			</ol>
+			<div class="st-sheet" aria-hidden="true" hidden>
+				<p class="st-sheet__head"><b>Your brief</b><span><?php echo esc_html( wp_date( 'j F Y' ) ); ?></span></p>
+				<dl>
+					<?php
+					foreach ( array(
+						'needs'    => 'You need',
+						'business' => 'For',
+						'problem'  => 'The problem',
+						'budget'   => 'Budget',
+						'timeline' => 'Start',
+						'name'     => 'From',
+					) as $b_k => $b_l ) :
+						?>
+						<div data-line="<?php echo esc_attr( $b_k ); ?>" hidden><dt><?php echo esc_html( $b_l ); ?></dt><dd></dd></div>
+					<?php endforeach; ?>
+				</dl>
+			</div>
+			</div>
 			<p class="st-direct">Rather talk first? Email <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>.</p>
 		</div>
 
@@ -87,7 +142,7 @@ $b_step = function ( $n, $title, $hint ) {
 							<?php $b_step( 1, 'What do you need?', 'Pick as many as you like.' ); ?>
 							<div class="st-tiles st-tiles--two" data-need="needs">
 								<?php foreach ( $b_opts['needs'] as $b_k => $b_l ) : ?>
-									<label class="st-tile"><input type="checkbox" name="needs[]" value="<?php echo esc_attr( $b_k ); ?>"<?php checked( in_array( $b_k, $b_need, true ) ); ?>><span><?php echo esc_html( $b_l ); ?></span></label>
+									<?php $b_tile( 'checkbox', 'needs[]', $b_k, $b_l, in_array( $b_k, $b_need, true ) ); ?>
 								<?php endforeach; ?>
 							</div>
 						</fieldset>
@@ -116,16 +171,16 @@ $b_step = function ( $n, $title, $hint ) {
 							<?php $b_step( 4, 'Budget', 'A rough range helps us suggest something that fits.' ); ?>
 							<div class="st-tiles st-tiles--two">
 								<?php foreach ( $b_opts['budget'] as $b_k => $b_l ) : ?>
-									<label class="st-tile"><input type="radio" name="budget" value="<?php echo esc_attr( $b_k ); ?>" required><span><?php echo esc_html( $b_l ); ?></span></label>
+									<?php $b_tile( 'radio', 'budget', $b_k, $b_l ); ?>
 								<?php endforeach; ?>
 							</div>
 						</fieldset>
 
 						<fieldset class="st-step" data-step="5">
 							<?php $b_step( 5, 'Timeline', 'When would you like to start?' ); ?>
-							<div class="st-tiles">
+							<div class="st-tiles st-tiles--two">
 								<?php foreach ( $b_opts['timeline'] as $b_k => $b_l ) : ?>
-									<label class="st-tile"><input type="radio" name="timeline" value="<?php echo esc_attr( $b_k ); ?>" required><span><?php echo esc_html( $b_l ); ?></span></label>
+									<?php $b_tile( 'radio', 'timeline', $b_k, $b_l ); ?>
 								<?php endforeach; ?>
 							</div>
 						</fieldset>
@@ -142,7 +197,7 @@ $b_step = function ( $n, $title, $hint ) {
 
 					<div class="st-nav" hidden>
 						<button class="st-back" type="button">Back</button>
-						<button class="b-btn b-btn--signal st-go" type="button">Next</button>
+						<button class="b-btn b-btn--signal b-btn--lg st-go" type="button">Next</button>
 					</div>
 				</form>
 			<?php endif; ?>
