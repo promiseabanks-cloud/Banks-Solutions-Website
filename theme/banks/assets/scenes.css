@@ -51,7 +51,7 @@
 .s-ask input::placeholder{color:var(--b-grey);opacity:1}
 .s-ask input:focus-visible{outline:3px solid var(--b-ink);outline-offset:3px}
 @media (max-width:767px){.s-ask,.s-ask .b-btn{width:100%}}
-@media (min-width:768px){.s-ask:has(.s-ask__field:not([hidden])){position:relative}.s-ask__field:not([hidden])~.b-btn{position:absolute;right:12px;top:12px;height:60px}.s-ask__field:not([hidden]) input{border-radius:99px;padding-left:36px;padding-right:240px}.s-ask label{left:36px}}
+@media (min-width:768px){.s-ask:has(.s-ask__field:not([hidden])){position:relative}.s-ask__field:not([hidden])~.b-btn::before{background:var(--b-signal)}.s-ask__field:not([hidden])~.b-btn{position:absolute;right:12px;top:12px;height:60px}.s-ask__field:not([hidden]) input{border-radius:99px;padding-left:36px;padding-right:240px}.s-ask label{left:36px}}
 /* The customer from the homepage. The section cuts him off, so he stands on its lower edge. */
 .s-man{--mh:min(150vw,640px);position:relative;width:calc(var(--mh)*.4205);height:calc(var(--mh)*.68);margin:26px auto calc(clamp(88px,11vw,180px)*-1);pointer-events:none}
 .s-man img{position:absolute;left:0;top:0;width:auto;height:var(--mh);max-width:none}

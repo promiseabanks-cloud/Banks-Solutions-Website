@@ -58,7 +58,13 @@
       count.textContent = n + (n === 1 ? ' part' : ' parts');
       if (!n) line.textContent = 'Empty. Pour something in.';
       else if (n > 5) line.textContent = 'That is a whole business in one system. We build those.';
-      else line.textContent = MAKES.filter(function (m) { return m[0].split(' ').every(function (p) { return picks.indexOf(p) >= 0; }); })[0][1];
+      else {
+        var fits = MAKES.filter(function (m) { return m[0].split(' ').every(function (p) { return picks.indexOf(p) >= 0; }); });
+        var says = fits[0][1];
+        // No line for this very mix: say what two of its parts do.
+        if (n > 1 && fits[0][0].indexOf(' ') < 0) says = says.replace(/\.$/, ', and ') + fits[1][1].replace(/^(?!Monday)./, function (c) { return c.toLowerCase(); });
+        line.textContent = says;
+      }
       if (!mine) return;
       button.firstChild.textContent = n ? 'Start a brief with this mix' : 'Start a brief';
       try { sessionStorage.setItem('banks-ticks', n ? 'We need one tool with ' + list(picks.map(function (p) { return names[p]; })).toLowerCase().replace('whatsapp', 'WhatsApp') + '.' : ''); } catch (err) {}
