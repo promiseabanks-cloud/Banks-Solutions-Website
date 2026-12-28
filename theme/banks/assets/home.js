@@ -132,11 +132,14 @@
     var more = document.createElement('div');
     more.className = 'h-more b-wrap';
     mm.add(UPRIGHT, function () {
+      var lead = $('.h-lead', intro).cloneNode(true); // said again, so the introduction reads whole down here
+      lead.setAttribute('aria-hidden', 'true');
+      more.appendChild(lead);
       var moved = [$('.h-lede', intro), $('.h-actions .b-more', intro), $('.h-assure', intro)];
       var homes = moved.map(function (el) { return [el.parentNode, el.nextSibling]; });
       moved.forEach(function (el) { more.appendChild(el); });
       hero.after(more);
-      return function () { moved.slice().reverse().forEach(function (el, i) { var h = homes[moved.length - 1 - i]; h[0].insertBefore(el, h[1]); }); more.remove(); };
+      return function () { moved.slice().reverse().forEach(function (el, i) { var h = homes[moved.length - 1 - i]; h[0].insertBefore(el, h[1]); }); lead.remove(); more.remove(); };
     });
 
     /* He steps into the headline and moves "count." over, the cards slide in behind him (CSS moves them, so a

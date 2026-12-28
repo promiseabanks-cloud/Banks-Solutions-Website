@@ -24,12 +24,12 @@
 .s-qa__a{overflow:hidden}
 .s-qa__a p{color:var(--b-muted);max-width:58ch;padding-bottom:32px;margin:0}
 
-/* Closing call: the dot, opened to fill the page. scenes.js grows it from a point; without JS the
-   section is simply yellow. The whole section is one action, so Signal is the right colour here. */
-.s-cta{--b-on:var(--b-ink);--b-on-soft:var(--b-ink);position:relative;z-index:1;overflow:clip;background:var(--b-signal);color:var(--b-ink);text-align:left;padding-block:clamp(88px,11vw,180px)}
+/* Closing call: one point opens to fill the page. scenes.js grows it; without JS the section is simply there.
+   Every page may pick its own colour with --c. */
+.s-cta{--b-on:var(--b-ink);--b-on-soft:var(--b-ink);position:relative;z-index:1;overflow:clip;background:var(--c,var(--b-coral));color:var(--b-ink);text-align:left;padding-block:clamp(88px,11vw,180px)}
 .s-cta__inner{position:relative;z-index:1}
 .s-cta__title{font-size:clamp(3rem,10.4vw,11rem);line-height:.86;letter-spacing:-.06em;max-width:8.4em;margin:0 0 .42em}
-.s-cta .s-dot{color:var(--b-white)}
+.s-cta .s-dot{color:var(--b-signal)}
 .s-cta p{max-width:34em;margin:0 0 34px;font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.45;color:var(--b-ink)}
 .s-cta .b-btn--signal{background:var(--b-black);color:var(--b-paper)!important}
 .s-cta .b-btn--signal::before{background:var(--b-white)}
@@ -44,10 +44,10 @@
 .b-reviews h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
 .b-reviews__grid{display:grid;gap:16px}
 .b-review{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,64px);margin:0;padding:clamp(24px,3vw,46px);border-radius:clamp(24px,2.6vw,36px);background:var(--f);color:var(--k)}
-.b-review:nth-child(1){--f:var(--b-black);--k:var(--b-paper)}
-.b-review:nth-child(2){--f:var(--b-silver);--k:var(--b-ink)}
-.b-review:nth-child(3){--f:#CFE0DB;--k:var(--b-ink)}
-.b-review:nth-child(4){--f:var(--b-graphite);--k:var(--b-paper)}
+.b-review:nth-child(1){--f:var(--b-pine);--k:var(--b-white)}
+.b-review:nth-child(2){--f:var(--b-sky);--k:var(--b-ink)}
+.b-review:nth-child(3){--f:var(--b-lilac);--k:var(--b-ink)}
+.b-review:nth-child(4){--f:var(--b-black);--k:var(--b-paper)}
 .b-review blockquote{margin:0}
 .b-review p{margin:0;font:600 clamp(1.25rem,1.9vw,1.9rem)/1.24 var(--b-head);letter-spacing:-.022em}
 .b-review figcaption{display:grid;gap:2px}
@@ -60,7 +60,15 @@
 
 /* Colour fields. Any section, block or page opening picks one; everything inside reads --k (text),
    --ks (quiet text) and --kl (hairlines), so a field never needs its own overrides. */
-.f-silver,.f-cloud,.f-black,.f-graphite,.f-ink,.f-white,.f-paper{background:var(--f);color:var(--k)}
+.f-silver,.f-cloud,.f-black,.f-graphite,.f-ink,.f-white,.f-paper,.f-sky,.f-coral,.f-lilac,.f-cobalt,.f-pine,.f-signal{background:var(--f);color:var(--k)}
+.f-sky{--f:var(--b-sky)}
+.f-coral{--f:var(--b-coral)}
+.f-lilac{--f:var(--b-lilac)}
+.f-signal{--f:var(--b-signal)}
+.f-cobalt{--f:var(--b-cobalt)}
+.f-pine{--f:var(--b-pine)}
+.f-sky,.f-coral,.f-lilac,.f-signal{--k:var(--b-ink);--ks:var(--b-ink);--kl:color-mix(in srgb,var(--b-ink) 22%,var(--f))}
+.f-cobalt,.f-pine{--k:var(--b-white);--ks:var(--b-white);--kl:color-mix(in srgb,var(--b-white) 30%,var(--f))}
 .f-silver{--f:var(--b-silver);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 86%,var(--b-silver));--kl:color-mix(in srgb,var(--b-ink) 18%,var(--b-silver))}
 .f-cloud{--f:var(--b-cloud);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 80%,var(--b-cloud));--kl:color-mix(in srgb,var(--b-ink) 16%,var(--b-cloud))}
 .f-black{--f:var(--b-black);--k:var(--b-paper);--ks:var(--b-cloud);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-black))}

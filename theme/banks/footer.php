@@ -1,7 +1,7 @@
 </main>
 <?php
 /*
- * Footer: flat, full width, in the brand's deep lagoon. One big line and the call to start, then
+ * Footer: flat, full width, black. One big line and the call to start, then
  * the brand, three columns of links and the small print. Styles are in main.css.
  */
 ?>
@@ -51,7 +51,7 @@
 			</div>
 		</div>
 		<div class="b-footer__base">
-			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( banks_detail( 'legal' ) ); ?> &middot; RC <?php echo esc_html( banks_detail( 'rc' ) ); ?> &middot; <?php echo esc_html( banks_detail( 'locations' ) ); ?></span>
+			<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( banks_detail( 'legal' ) ); ?> &middot; RC <?php echo esc_html( preg_replace( '/^\s*RC\s*/i', '', (string) banks_detail( 'rc' ) ) ); ?> &middot; <?php echo esc_html( banks_detail( 'locations' ) ); ?></span>
 			<span class="b-footer__legal">
 				<?php foreach ( array( '/privacy-policy/' => 'Privacy', '/terms/' => 'Terms' ) as $b_path => $b_label ) : ?>
 					<?php $b_url = banks_route( $b_path ); ?>
