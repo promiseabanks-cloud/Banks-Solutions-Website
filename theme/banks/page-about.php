@@ -1,9 +1,10 @@
 <?php
 /*
- * About (/about/), built as scenes: who we are with a map of where our clients are, the numbers,
- * the story told word by word, how we work as a stack of cards, the founder, the company facts,
- * questions, closing call. Copy: "Banks Solutions website: sitemap and copy" doc. Motion lives in
- * about.js; the map is drawn in full and every word is lit, so the page reads with JavaScript off.
+ * About (/about/), built as scenes: who we are with a map of where our clients are (tap a country and
+ * the dot flies there), the numbers as columns, the story told word by word, how we work as a stack of
+ * colours, the founder, the company facts, reviews, questions, closing call. Copy: "Banks Solutions
+ * website: sitemap and copy" doc. Motion lives in about.js; the map is drawn in full and every word is
+ * lit, so the page reads with JavaScript off.
  */
 get_header();
 
@@ -11,24 +12,28 @@ $b_start = banks_route( '/start/', '/contact/' );
 $b_mail  = banks_detail( 'email' );
 $b_li    = banks_detail( 'linkedin' );
 
-// Where clients are, by longitude and latitude, on a flat map, with where each label sits. Lagos is home.
+// Where clients are, by longitude and latitude, on a flat map, each in a colour of its own. Lagos is home.
 $b_xy     = function ( $lon, $lat ) {
 	return array( round( ( $lon + 180 ) / 360 * 1000, 1 ), round( ( 90 - $lat ) / 180 * 500, 1 ) );
 };
 $b_home   = $b_xy( 3.4, 6.5 );
 $b_places = array(
-	array( 'United States', -98, 39, 'start', 10, 22 ),
-	array( 'Canada', -106, 56, 'start', 10, -10 ),
-	array( 'United Kingdom', -2, 54, 'start', 11, -6 ),
-	array( 'Kenya', 38, 0, 'start', 11, 5 ),
-	array( 'Australia', 134, -25, 'end', -11, 4 ),
+	array( 'United States', -98, 39, 'sky' ),
+	array( 'Canada', -106, 56, 'coral' ),
+	array( 'United Kingdom', -2, 54, 'lilac' ),
+	array( 'Kenya', 38, 0, 'clay' ),
+	array( 'Australia', 134, -25, 'cobalt' ),
 );
+// The same spot as a share of the drawing's width and height, for the labels that sit over it.
+$b_spot   = function ( $x, $y ) {
+	return sprintf( 'left:%.2f%%;top:%.2f%%', ( $x - 140 ) / 8.2, ( $y - 76 ) / 2.58 );
+};
 
 $b_numbers = array(
-	array( '9.0', 1, 'Client rating' ),
-	array( '7', 0, 'Brands built', '+' ),
-	array( '6', 0, 'Countries with clients' ),
-	array( '2', 0, 'Offices, Lagos and Ilorin' ),
+	array( '9.0', 1, 'Client rating', '', 'sky' ),
+	array( '7', 0, 'Brands built', '+', 'coral' ),
+	array( '6', 0, 'Countries with clients', '', 'lilac' ),
+	array( '2', 0, 'Offices, Lagos and Ilorin', '', 'signal' ),
 );
 
 $b_ways = array(
@@ -65,43 +70,52 @@ $b_faqs = array(
 			</div>
 		</div>
 	</div>
-	<?php // The world, with a route from Lagos to every country we have clients in. The dot flies each one. Land: Natural Earth, public domain. ?>
+	<?php // The world, with a route from Lagos to every country we have clients in. The dot flies each one, and to any that is tapped. Land: Natural Earth, public domain. ?>
 	<figure class="ab-map">
-		<svg class="ab-map__svg" viewBox="140 76 820 258" role="img" aria-labelledby="ab-map-t">
-			<title id="ab-map-t">Banks Solutions works from Lagos and Ilorin with clients in the United States, Canada, the United Kingdom, Kenya and Australia.</title>
-			<path class="ab-map__land" d="<?php echo esc_attr( trim( file_get_contents( get_template_directory() . '/assets/img/land.txt' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme's own. ?>"/>
-			<?php foreach ( $b_places as $b_p ) : ?>
-				<?php
-				list( $b_x, $b_y ) = $b_xy( $b_p[1], $b_p[2] );
-				// Bow each route upward from the line between home and the client.
-				$b_mx = ( $b_home[0] + $b_x ) / 2;
-				$b_my = ( $b_home[1] + $b_y ) / 2 - abs( $b_x - $b_home[0] ) * 0.24 - 14;
-				?>
-				<g class="ab-route">
-					<path class="ab-route__arc" pathLength="1" d="<?php echo esc_attr( "M{$b_home[0]} {$b_home[1]} Q{$b_mx} {$b_my} {$b_x} {$b_y}" ); ?>"></path>
-					<circle class="ab-route__pin" cx="<?php echo esc_attr( $b_x ); ?>" cy="<?php echo esc_attr( $b_y ); ?>" r="5"></circle>
-					<text class="ab-route__label" x="<?php echo esc_attr( $b_x + $b_p[4] ); ?>" y="<?php echo esc_attr( $b_y + $b_p[5] ); ?>" text-anchor="<?php echo esc_attr( $b_p[3] ); ?>"><?php echo esc_html( $b_p[0] ); ?></text>
-				</g>
-			<?php endforeach; ?>
-			<text class="ab-route__label ab-home__label" x="<?php echo esc_attr( $b_home[0] ); ?>" y="<?php echo esc_attr( $b_home[1] + 27 ); ?>" text-anchor="middle">Lagos and Ilorin</text>
-			<circle class="ab-home" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="8"></circle>
-			<circle class="ab-dot" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="8"></circle>
-		</svg>
+		<div class="ab-world">
+			<svg class="ab-map__svg" viewBox="140 76 820 258" role="img" aria-labelledby="ab-map-t">
+				<title id="ab-map-t">Banks Solutions works from Lagos and Ilorin with clients in the United States, Canada, the United Kingdom, Kenya and Australia.</title>
+				<path class="ab-map__land" d="<?php echo esc_attr( trim( file_get_contents( get_template_directory() . '/assets/img/land.txt' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme's own. ?>"/>
+				<?php foreach ( $b_places as $b_p ) : ?>
+					<?php
+					list( $b_x, $b_y ) = $b_xy( $b_p[1], $b_p[2] );
+					// Bow each route upward from the line between home and the client.
+					$b_mx = ( $b_home[0] + $b_x ) / 2;
+					$b_my = ( $b_home[1] + $b_y ) / 2 - abs( $b_x - $b_home[0] ) * 0.24 - 14;
+					?>
+					<g class="ab-route" style="--c:var(--b-<?php echo esc_attr( $b_p[3] ); ?>)">
+						<path class="ab-route__arc" pathLength="1" d="<?php echo esc_attr( "M{$b_home[0]} {$b_home[1]} Q{$b_mx} {$b_my} {$b_x} {$b_y}" ); ?>"></path>
+						<circle class="ab-route__ring" cx="<?php echo esc_attr( $b_x ); ?>" cy="<?php echo esc_attr( $b_y ); ?>" r="26"></circle>
+						<circle class="ab-route__pin" cx="<?php echo esc_attr( $b_x ); ?>" cy="<?php echo esc_attr( $b_y ); ?>" r="6"></circle>
+					</g>
+				<?php endforeach; ?>
+				<circle class="ab-home" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="8"></circle>
+				<circle class="ab-dot" cx="<?php echo esc_attr( $b_home[0] ); ?>" cy="<?php echo esc_attr( $b_home[1] ); ?>" r="8"></circle>
+			</svg>
+			<?php // The names, which the drawing's title already says. ?>
+			<div class="ab-tags" aria-hidden="true">
+				<?php foreach ( $b_places as $b_p ) : ?>
+					<button type="button" tabindex="-1" <?php echo banks_field_attr( $b_p[3], 'ab-tag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> style="<?php echo esc_attr( $b_spot( ...$b_xy( $b_p[1], $b_p[2] ) ) ); ?>"><?php echo esc_html( $b_p[0] ); ?></button>
+				<?php endforeach; ?>
+				<span class="ab-tag ab-tag--home" style="<?php echo esc_attr( $b_spot( ...$b_home ) ); ?>">Lagos and Ilorin</span>
+			</div>
+		</div>
 	</figure>
 </section>
 
 <section class="ab-numbers" aria-label="Banks Solutions in numbers">
+	<?php // Each figure stands on a column as tall as it is, out of the nine a client rating can almost reach. ?>
 	<dl class="b-wrap ab-numbers__grid">
 		<?php foreach ( $b_numbers as $b_n ) : ?>
-			<div class="ab-num">
-				<dt><?php echo esc_html( $b_n[2] ); ?></dt>
-				<dd><span data-count="<?php echo esc_attr( $b_n[0] ); ?>"<?php echo $b_n[1] ? ' data-decimals="' . esc_attr( $b_n[1] ) . '"' : ''; ?>><?php echo esc_html( $b_n[0] ); ?></span><?php echo esc_html( $b_n[3] ?? '' ); ?></dd>
+			<div class="ab-num" style="--v:<?php echo esc_attr( (float) $b_n[0] ); ?>">
+				<dt class="f-<?php echo esc_attr( $b_n[4] ); ?>"><?php echo esc_html( $b_n[2] ); ?></dt>
+				<dd><span data-count="<?php echo esc_attr( $b_n[0] ); ?>"<?php echo $b_n[1] ? ' data-decimals="' . esc_attr( $b_n[1] ) . '"' : ''; ?>><?php echo esc_html( $b_n[0] ); ?></span><?php echo esc_html( $b_n[3] ); ?></dd>
 			</div>
 		<?php endforeach; ?>
 	</dl>
 </section>
 
-<section class="p-say ab-story">
+<section class="p-say ab-story f-black" data-dark>
 	<div class="b-wrap">
 		<p class="p-say__text" data-scrub-words>Most businesses don’t need more software. They need the few things slowing them down fixed properly, by people who explain what they’re doing and stay around after launch.</p>
 		<div class="p-say__note">
@@ -113,10 +127,10 @@ $b_faqs = array(
 
 <section class="ab-ways" aria-labelledby="ab-ways-h">
 	<div class="b-wrap"><h2 class="p-h2" id="ab-ways-h" data-split>Four habits behind every project.</h2></div>
-	<?php $b_grounds = array( 'black', 'silver', 'graphite', 'ink' ); ?>
+	<?php $b_grounds = array( 'sky', 'coral', 'cobalt', 'lilac' ); ?>
 	<ol class="ab-ways__stack">
 		<?php foreach ( $b_ways as $b_i => $b_w ) : ?>
-			<li class="ab-way f-<?php echo esc_attr( $b_grounds[ $b_i ] ); ?>"<?php echo 'silver' === $b_grounds[ $b_i ] ? '' : ' data-dark'; ?>>
+			<li <?php echo banks_field_attr( $b_grounds[ $b_i ], 'ab-way' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<div class="b-wrap ab-way__in">
 					<h3><?php echo esc_html( $b_w[0] ); ?></h3>
 					<p><?php echo esc_html( $b_w[1] ); ?></p>
@@ -180,13 +194,20 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Let’s see what’s slowing you down<span class="s-dot">.</span></h2>
-		<p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start the brief</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Let’s see what’s slowing you down.',
+		'text'   => 'Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.',
+		'button' => 'Start the brief',
+		'url'    => $b_start,
+		'field'  => 'coral',
+		'tag'    => 'pleased to meet you',
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php
