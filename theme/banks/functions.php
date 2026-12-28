@@ -332,6 +332,9 @@ function banks_hero_tone() {
 		$field = banks_lab_product( $slug )['field'];
 	} elseif ( 'case' === $scene ) {
 		$field = banks_work_wall( banks_core_work_item( get_queried_object() ) );
+	} elseif ( 'read' === $scene ) {
+		$cats  = get_the_category( get_queried_object_id() );
+		$field = is_singular( 'glossary' ) ? banks_letter_field( get_the_title( get_queried_object_id() ) ) : banks_topic_field( $cats ? $cats[0]->slug : '' );
 	} elseif ( 'work' === $scene ) {
 		$items = banks_work_items();
 		$field = $items ? banks_work_wall( $items[0] ) : 'cobalt';
@@ -348,7 +351,7 @@ function banks_hero_tone() {
 		'contact'   => 'bright',
 		'start'     => 'bright',
 		'glossary'  => 'bright',
-		'read'      => 'bright',
+		'knowledge' => 'bright',
 		'legal'     => 'bright',
 		'shop'      => 'bright',
 		'managed'   => 'bright',
@@ -435,6 +438,54 @@ function banks_work_wall( $item ) {
 	}
 	$turn = array( 'sky', 'coral', 'pine', 'lilac', 'signal', 'cobalt' );
 	return $turn[ abs( crc32( $item['title'] ) ) % count( $turn ) ];
+}
+
+/** The colour of a Knowledge topic: its books on the shelf, its chip in the library and the wall its guides open on. */
+function banks_topic_field( $slug ) {
+	$fields = array(
+		'ai-custom-solutions'      => 'lilac',
+		'automation-crm'           => 'sky',
+		'digital-foundation'       => 'cobalt',
+		'business-finance-funding' => 'signal',
+		'operations-growth'        => 'clay',
+		'legal-compliance'         => 'cloud',
+		'marketing-branding'       => 'coral',
+		'managed-technology'       => 'pine',
+		'aeo'                      => 'graphite',
+	);
+	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'cloud';
+}
+
+/** The small marks inside a page (progress line, list points, the dot in the contents) in its colour, on white and on black. */
+function banks_mark_style( $field ) {
+	$swap = array(
+		'cloud'    => 'cobalt',
+		'graphite' => 'coral',
+		'pine'     => 'sky',
+	);
+	$mark = isset( $swap[ $field ] ) ? $swap[ $field ] : $field;
+	return '--c:var(--b-' . $mark . ');--ck:var(--b-' . ( banks_field_dark( $mark ) ? 'white' : 'ink' ) . ')';
+}
+
+/** A closing call that never repeats the colour of the page it ends: coral, sky, lilac or signal. */
+function banks_closing_field( $field ) {
+	$after = array(
+		'coral'  => 'sky',
+		'sky'    => 'coral',
+		'lilac'  => 'signal',
+		'signal' => 'lilac',
+		'clay'   => 'sky',
+		'cloud'  => 'signal',
+		'pine'   => 'lilac',
+	);
+	return isset( $after[ $field ] ) ? $after[ $field ] : 'coral';
+}
+
+/** The colour of a glossary term: six colours take turns through the alphabet. */
+function banks_letter_field( $title ) {
+	$turn  = array( 'sky', 'coral', 'lilac', 'signal', 'cobalt', 'clay' );
+	$first = strtoupper( substr( preg_replace( '/[^a-z]/i', '', $title ), 0, 1 ) );
+	return $turn[ $first ? ( ord( $first ) - 65 ) % count( $turn ) : 0 ];
 }
 
 /** The shop catalogue from Banks Core, or nothing when the plugin is off. */

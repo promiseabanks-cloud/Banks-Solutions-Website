@@ -1,21 +1,31 @@
-/* Glossary (/glossary/). One term after another, translated across the screen. Phone sizes are set by hand. */
+/* Glossary (/glossary/). A sentence of jargon that turns into plain words, then every term beside its letter.
+   Phone sizes are set by hand. */
 
-/* 1. Opening */
-.gl-hero{--t:9.6vw;--tm:14.4vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
-.gl-hero > .b-wrap{width:100%}
+/* 1. Opening. A sentence as large as the band under the headline; its hard words are tiles that turn over */
+.gl-hero{--t:8.2vw;--tm:14.4vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
+.gl-hero > .b-wrap{position:relative;z-index:1;width:100%}
 .gl-title{max-width:6em}
 .gl-hero .p-lede{max-width:40em}
-.gl-hero__row{margin-bottom:clamp(36px,5svh,60px)}
+.gl-hero__row{margin-bottom:clamp(28px,4svh,56px)}
 @media (min-width:1000px){.gl-hero__row{display:grid;grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end}.gl-hero .p-lede{margin:0}}
-.gl-card{position:relative;flex:1;display:grid;gap:22px;align-content:center;margin:0;padding:clamp(30px,3.4vw,64px) var(--b-gut) clamp(44px,4vw,76px)}
-.gl-card p{margin:0}
-.gl-card__term{font:700 clamp(2.6rem,min(12vw,calc(96vw/var(--n,9))),13rem)/.88 var(--b-head);letter-spacing:-.06em;color:var(--b-silver);overflow-wrap:break-word}
-.gl-card__def{max-width:30em;margin-bottom:18px!important;font-size:clamp(1.05rem,1.6vw,1.8rem);line-height:1.38}
-.gl-card__go{color:inherit;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.35em}
-.gl-card__bar{position:absolute;left:var(--b-gut);right:var(--b-gut);bottom:clamp(18px,1.8vw,30px);height:4px;border-radius:4px;background:var(--kl)}
-.gl-card__bar i{position:absolute;left:calc(var(--p,0)*100%);top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--b-signal)}
-@media (min-width:1000px){.gl-card{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,96px);align-items:center;min-height:34svh}}
-@media (max-width:767px){.b-main .gl-hero .gl-card.gl-card{padding-inline:20px}.gl-card{align-content:start}.gl-card__bar{left:20px;right:20px}.gl-hero__row .b-btn{width:100%}}
+.gl-say{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:clamp(20px,2.8svh,36px) var(--b-gut) clamp(24px,3.4svh,44px)}
+.gl-say p{margin:0}
+.gl-say__top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px;margin-bottom:clamp(14px,2svh,26px)}
+.gl-say__top .b-btn[hidden]{display:none}
+.gl-say__next{background:transparent;color:inherit;cursor:pointer}
+.gl-say__who{font-weight:600}
+.gl-say .gl-say__line{position:relative;margin-bottom:auto;font:700 max(1.9rem,min(4.5vw,7.2svh))/1.17 var(--b-head);letter-spacing:-.05em}
+.gl-w,.gl-word{display:inline-block}
+.gl-word{max-width:100%;margin-block:.04em;padding:.01em .24em .09em;border-radius:.24em;background:var(--b-graphite);color:var(--b-paper);font:inherit;letter-spacing:inherit;text-align:left;text-decoration:none;border:0;cursor:pointer;transition:background-color .3s,color .3s}
+.gl-word:is(:hover,:focus-visible){background:var(--b-grey)}
+.gl-word.is-plain{background:var(--c);color:var(--b-ink)}
+.gl-stop{display:inline-block;width:.2em;height:.2em;margin-left:.04em;border-radius:50%;background:var(--b-signal)}
+.gl-ball{position:absolute;left:0;top:0;width:.32em;height:.32em;border-radius:50%;background:var(--b-signal);visibility:hidden;pointer-events:none}
+.gl-say .gl-say__def{max-width:56em;margin-top:clamp(18px,2.6svh,34px);font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.45}
+.gl-say__def b{margin-right:.35em}
+.gl-say__def a{color:inherit;font-weight:600;text-decoration-thickness:2px;text-underline-offset:.25em;white-space:nowrap}
+@media (min-width:768px) and (max-width:1099px){.gl-say .gl-say__line{font-size:6.2vw}}
+@media (max-width:767px){.b-main .gl-hero .gl-say.gl-say{padding-inline:20px}.gl-say .gl-say__line{font-size:8.6vw}.gl-word{max-width:calc(100% - .32em)}.gl-say.gl-say{min-height:62svh}.gl-say__next{min-height:44px;padding-block:8px}}
 
 /* 2. A to Z: the bar stays under the header while you read */
 .gl-body{padding-bottom:clamp(96px,12vw,190px)}
@@ -24,28 +34,33 @@
 .gl-az__list{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0 0 0 -10px;padding:0}
 .gl-az__list a{display:grid;place-items:center;min-width:36px;height:40px;border-radius:20px;font:700 18px/1 var(--b-head);color:var(--b-fg);text-decoration:none;transition:background-color .3s,color .3s}
 .gl-az__list a:hover{background:var(--b-silver);color:var(--b-ink)}
-.gl-az__list a.is-on{background:var(--b-graphite);color:var(--b-paper)}
+.gl-az__list a.is-on{background:var(--rf);color:var(--rk)}
 .gl-search{flex:none}
 .gl-search[hidden]{display:none}
 .gl-search input{width:min(280px,80vw);min-height:50px;padding:10px 22px;border:0;border-radius:99px;background:var(--b-surface);color:var(--b-fg);font:500 16px/1.2 var(--b-body)}
 .gl-search input::placeholder{color:var(--b-muted);opacity:1}
 .gl-search input:focus{outline:3px solid var(--b-link);outline-offset:2px}
-.gl-group{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 clamp(24px,3vw,56px);padding-top:clamp(56px,6.4vw,110px);scroll-margin-top:calc(var(--b-header) + 50px)}
+.gl-groups{display:grid;gap:clamp(48px,4.6vw,84px) clamp(40px,5vw,96px);padding-top:clamp(48px,5vw,90px)}
+@media (min-width:1100px){.gl-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gl-group{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(18px,2vw,40px);align-items:start;scroll-margin-top:calc(var(--b-header) + 100px)}
 .gl-group[hidden],.gl-item[hidden]{display:none}
-.gl-letter{margin:0;font:700 clamp(6rem,17vw,20rem)/.74 var(--b-head);letter-spacing:-.06em;color:var(--b-graphite)}
-.gl-group:nth-of-type(3n+2) .gl-letter{color:var(--b-strong)}
+.gl-letter{display:grid;place-items:center;width:1.22em;height:1.22em;margin:0;border-radius:.2em;font:700 clamp(4.6rem,8vw,9rem)/1 var(--b-head);letter-spacing:-.04em;padding-bottom:.06em;transition:rotate .5s var(--b-ease-out)}
+.gl-group:hover .gl-letter{rotate:-6deg}
 .gl-list{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--b-line)}
-.gl-term .p-row__name{font-size:clamp(1.4rem,2.3vw,2.6rem);line-height:1.04;letter-spacing:-.045em}
-.gl-term .p-row__text{align-self:center}
+.gl-group .p-row::before{inset:-2px -16px;border-radius:20px}
+.gl-term.gl-term{grid-template-columns:minmax(0,1fr) 40px;padding-block:clamp(14px,1.3vw,22px)}
+.gl-term .p-row__name{font-size:clamp(1.3rem,1.7vw,2rem);line-height:1.08;letter-spacing:-.04em}
+.gl-term .p-row__text{grid-column:1;line-height:1.45}
+.gl-term .p-row__go{grid-column:2;grid-row:1/span 2;align-self:center;width:40px;height:40px}
 .gl-empty{margin:40px 0 0}
 .gl-empty a{color:inherit}
-@media (min-width:768px){.gl-letter{position:sticky;top:calc(var(--b-header) + 110px);align-self:start}}
+@media (min-width:768px){.gl-letter{position:sticky;top:calc(var(--b-header) + 90px)}}
 @media (max-width:767px){
- .gl-group{grid-template-columns:minmax(0,1fr);gap:22px}
- .gl-letter{font-size:32vw}
+ .gl-letter{font-size:15vw}
+ .gl-term.gl-term{grid-template-columns:minmax(0,1fr)}
+ .gl-term .p-row__go{display:none}
  .gl-search{display:none}
  .gl-az__list{flex-wrap:nowrap;margin:0 -30px;padding:0 22px;overflow-x:auto;scrollbar-width:none}
  .gl-az__list a{flex:none;min-width:44px;height:44px}
- .gl-card__term{font-size:min(20vw,calc(150vw/var(--n,9)))}
 }
-@media (prefers-reduced-motion:reduce){.gl-az__list a{transition:none}}
+@media (prefers-reduced-motion:reduce){.gl-az__list a,.gl-word,.gl-letter{transition:none}}

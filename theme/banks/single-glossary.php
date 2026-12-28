@@ -16,6 +16,7 @@ while ( have_posts() ) :
 	$b_related = (string) get_post_meta( $b_id, 'bs_related_html', true );
 	$b_read    = (string) get_post_meta( $b_id, 'bs_read_time', true );
 	$b_hub     = banks_main_url( '/glossary/' );
+	$b_field   = banks_letter_field( $b_title );
 	$b_brief   = banks_route( '/start/', '/contact/' );
 
 	// Where we use it: the old related chips.
@@ -46,15 +47,20 @@ while ( have_posts() ) :
 	$b_prev  = $b_count > 1 ? $b_all[ ( $b_at - 1 + $b_count ) % $b_count ] : null;
 	$b_nxt   = $b_count > 1 ? $b_all[ ( $b_at + 1 ) % $b_count ] : null;
 	?>
-	<article <?php post_class( 'tm' ); ?>>
-		<header class="tm-hero p-hero f-silver" data-hero>
+	<article <?php post_class( 'tm' ); ?> style="<?php echo esc_attr( banks_mark_style( $b_field ) ); ?>">
+		<header <?php echo banks_field_attr( $b_field, 'tm-hero p-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 			<div class="b-wrap">
 				<nav class="p-crumbs" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( $b_hub ); ?>">Glossary</a>
 					<span aria-hidden="true">/</span>
 					<span><?php echo esc_html( sprintf( '%d of %d', $b_at + 1, max( 1, $b_count ) ) ); ?></span>
 				</nav>
-				<h1 class="tm-title"<?php echo strlen( $b_title ) > 11 ? ' data-long' : ''; ?>><?php echo esc_html( $b_title ); ?><span class="s-dot">.</span></h1>
+				<?php
+				// "CRM (Customer Relationship Management)": the short word fills the screen, the long form is its caption.
+				$b_word = preg_match( '/^(.+?)\s+\((.+)\)$/u', $b_title, $b_m ) ? $b_m[1] : $b_title;
+				$b_long = $b_word !== $b_title ? $b_m[2] : '';
+				?>
+				<h1 class="tm-title"<?php echo strlen( $b_word ) > 11 ? ' data-long' : ''; ?>><span class="tm-title__w"><?php echo esc_html( $b_word ); ?></span><span class="s-dot">.</span><?php if ( $b_long ) : ?> <span class="tm-title__l"><?php echo esc_html( $b_long ); ?></span><?php endif; ?></h1>
 				<?php if ( $b_label && false === stripos( $b_title, $b_label ) ) : ?>
 					<p class="tm-label"><?php echo esc_html( $b_label ); ?></p>
 				<?php endif; ?>
@@ -91,11 +97,11 @@ while ( have_posts() ) :
 
 		<?php if ( $b_prev && $b_nxt ) : ?>
 			<nav class="tm-pn" aria-label="Neighbouring terms">
-				<a class="tm-pn__link f-cloud" href="<?php echo esc_url( get_permalink( $b_prev ) ); ?>" rel="prev">
+				<a <?php echo banks_field_attr( banks_letter_field( get_the_title( $b_prev ) ) === $b_field ? 'cloud' : banks_letter_field( get_the_title( $b_prev ) ), 'tm-pn__link' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> href="<?php echo esc_url( get_permalink( $b_prev ) ); ?>" rel="prev">
 					<span class="rd-label">Previous term</span>
 					<span class="tm-pn__t"><?php echo esc_html( get_the_title( $b_prev ) ); ?></span>
 				</a>
-				<a class="tm-pn__link tm-pn__link--next f-graphite" data-dark href="<?php echo esc_url( get_permalink( $b_nxt ) ); ?>" rel="next">
+				<a <?php echo banks_field_attr( banks_letter_field( get_the_title( $b_nxt ) ) === $b_field ? 'graphite' : banks_letter_field( get_the_title( $b_nxt ) ), 'tm-pn__link tm-pn__link--next' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> href="<?php echo esc_url( get_permalink( $b_nxt ) ); ?>" rel="next">
 					<span class="rd-label">Next term</span>
 					<span class="tm-pn__t"><?php echo esc_html( get_the_title( $b_nxt ) ); ?></span>
 				</a>
@@ -104,7 +110,7 @@ while ( have_posts() ) :
 	</article>
 
 	<?php if ( $b_count > 1 ) : ?>
-		<section class="tm-all">
+		<section class="tm-all f-black" data-dark>
 			<div class="b-wrap">
 				<div class="rd-more__head">
 					<h2 class="p-h2" data-split>Every term, A to Z.</h2>
@@ -112,20 +118,28 @@ while ( have_posts() ) :
 				</div>
 				<ul class="tm-terms">
 					<?php foreach ( $b_all as $b_t ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $b_t ) ); ?>"<?php echo (int) $b_t->ID === (int) $b_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( get_the_title( $b_t ) ); ?></a></li>
+						<li style="color:var(--b-<?php echo esc_attr( 'cobalt' === banks_letter_field( $b_t->post_title ) ? 'white' : banks_letter_field( $b_t->post_title ) ); ?>)"><a href="<?php echo esc_url( get_permalink( $b_t ) ); ?>"<?php echo (int) $b_t->ID === (int) $b_id ? ' aria-current="page"' : ''; ?>><?php echo esc_html( get_the_title( $b_t ) ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
 		</section>
 	<?php endif; ?>
 
-	<section class="s-cta">
-		<div class="b-wrap s-cta__inner">
-			<h2 class="s-cta__title" data-split>Heard a word you didn’t know?</h2>
-			<p>Ask us. We’ll explain it, and tell you honestly whether it matters for your business.</p>
-			<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
-		</div>
-	</section>
+	<?php
+	get_template_part(
+		'template-parts/closing',
+		null,
+		array(
+			'title'  => 'Heard another word you didn’t know?',
+			'text'   => 'Ask us. We’ll explain it, and tell you honestly whether it matters for your business.',
+			'button' => 'Ask us',
+			'field'  => banks_closing_field( $b_field ),
+			'tag'    => 'still googling it',
+			'label'  => 'Which word was it?',
+			'hints'  => array( 'What is a webhook?', 'What does “headless” mean?', 'Is SSL the same as hosting?', 'What is an SLA?' ),
+		)
+	);
+	?>
 
 	<script type="application/ld+json">
 	<?php
