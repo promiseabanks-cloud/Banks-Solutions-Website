@@ -11,8 +11,8 @@ $b_stages = array(
 );
 ?>
 <div class="so-vis vf" data-visual="automation-crm" aria-hidden="true">
-	<div class="vf-panel">
-		<div class="vf-chrome"><i></i><i></i><i></i><span>crm.yourbusiness.ng / pipeline</span><em><span class="s-live"></span>This month</em></div>
+	<div class="vf-panel v-panel">
+		<div class="v-bar"><i></i><i></i><i></i><span>crm.yourbusiness.ng</span><em><span class="s-live"></span>This month</em></div>
 		<div class="vf-river">
 			<svg viewBox="0 0 520 300" preserveAspectRatio="none">
 				<path class="vf-bank" d="M40 150 C 89 60, 137 60, 186.7 150 S 284 240, 333.3 150 S 431 60, 480 150"/>
@@ -28,6 +28,6 @@ $b_stages = array(
 		</div>
 		<div class="vf-foot"><span>Replied in <b>4s</b> on average</span><span>Follow-ups sent <b data-vf-follow>212</b></span></div>
 	</div>
-	<div class="vf-msg"><em>WhatsApp · new enquiry</em><p data-vf-msg>Hi, can I get a quote for 200 units?</p></div>
-	<div class="vf-paid"><span class="vf-paid__icon">✓</span><span><em>Invoice paid · Paystack</em><b data-vf-paid>₦320,000 · Invoice #0187</b></span></div>
+	<div class="vf-msg v-card"><b>New on WhatsApp</b><p data-vf-msg>Hi, can I get a quote for 200 units?</p></div>
+	<div class="vf-paid v-card"><b>Invoice paid online</b><span data-vf-paid>₦320,000 · Invoice #0187</span></div>
 </div>

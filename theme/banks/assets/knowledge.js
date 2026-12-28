@@ -1,5 +1,5 @@
 /* Knowledge hub. The topic chips and search are added here and work with reduced motion too;
-   without JS every article shows. Motion: the cover fan opens, the glossary drifts in rows. */
+   without JS every article shows. Motion: the covers deal out into a fan, the glossary slides in rows. */
 (function () {
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
@@ -55,58 +55,65 @@
 
   if (!gsap || B.reduce) return;
 
-  /* 1. Hero: the headline rises and the covers fan out from a stack */
+  /* 1. Opening: the covers arrive as one stack and deal themselves out across the screen,
+     then the whole fan turns with the scroll and leans towards the pointer */
   var title = document.querySelector('.kn-title');
-  var tl = gsap.timeline({ delay: 0.15 });
-  if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.25, ease: 'expo.out', stagger: 0.1 });
-  tl.from('.kn-eyebrow, .kn-lede, .kn-stats > div', { y: 28, opacity: 0, duration: 1, stagger: 0.07 }, '-=0.95');
-  var fan = gsap.utils.toArray('.kn-fan__card');
-  if (fan.length) {
-    tl.from(fan, { y: 120, rotation: 0, xPercent: 0, opacity: 0, duration: 1.5, ease: 'expo.out', stagger: { each: 0.12, from: 'end' } }, 0.35);
-    if (!B.lite && window.matchMedia('(pointer: fine)').matches) {
-      var rig = document.querySelector('.kn-fan');
-      var ry = gsap.quickTo(rig, 'rotationY', { duration: 0.8, ease: 'power3.out' });
-      var rx = gsap.quickTo(rig, 'rotationX', { duration: 0.8, ease: 'power3.out' });
-      document.querySelector('.kn-stage').addEventListener('mousemove', function (e) {
-        ry((e.clientX / window.innerWidth - 0.5) * 14);
-        rx(-(e.clientY / window.innerHeight - 0.5) * 10);
-      });
+  var fan = document.querySelector('.kn-fan');
+  var tl = B.heroIn(title);
+  tl.from('.kn-hero .p-lede, .kn-count', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.35);
+  if (fan) {
+    var cards = gsap.utils.toArray('.kn-fan__card');
+    var step = parseFloat(getComputedStyle(fan).getPropertyValue('--step')) || 8.8;
+    var seat = function (i, el) { return (parseFloat(el.style.getPropertyValue('--i')) || 0) * step; };
+    gsap.set(cards, { rotation: seat });
+    tl.from(fan, { y: function () { return window.innerHeight * 0.8; }, duration: 1.1, ease: 'expo.out' }, 0.25)
+      .fromTo(cards, { rotation: function (i) { return (i % 2 ? -1 : 1) * i * 0.35; } }, { rotation: seat, duration: 1.4, ease: 'expo.inOut', stagger: 0.03 }, 0.55);
+    if (!B.lite) {
+      var turn = { scroll: 0, lean: 0 };
+      var pivot = function () { gsap.set(fan, { rotation: turn.scroll + turn.lean, transformOrigin: '50% ' + (window.innerWidth * (window.innerWidth < 768 ? 1.72 : 1)) + 'px' }); };
+      if (ST) ST.create({ trigger: '.kn-hero', start: 'top top', end: 'bottom top', scrub: true, onUpdate: function (s) { turn.scroll = -s.progress * step * 1.4; pivot(); } });
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var hero = document.querySelector('.kn-hero');
+        hero.addEventListener('mousemove', function (e) {
+          gsap.to(turn, { lean: -(e.clientX / window.innerWidth - 0.5) * step * 0.9, duration: 1.1, ease: 'power3.out', overwrite: true, onUpdate: pivot });
+        });
+      }
     }
   }
 
   if (!ST) return;
+  B.part(title);
 
-  /* Hero exit: the frame pulls in and the covers spread as they leave */
-  if (!B.lite) {
-    var scrub = { trigger: '.kn-hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.fromTo('.kn-stage', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 2.5% 6% 2.5% round 32px)', ease: 'none', scrollTrigger: scrub });
-    gsap.to('.kn-copy', { yPercent: -14, opacity: 0.15, ease: 'none', scrollTrigger: scrub });
-    if (fan[1]) gsap.to(fan[1], { rotation: -22, xPercent: -10, ease: 'none', scrollTrigger: scrub });
-    if (fan[2]) gsap.to(fan[2], { rotation: 22, xPercent: 10, ease: 'none', scrollTrigger: scrub });
-  }
+  /* 2. The newest guide's picture opens up as it arrives and drifts inside its frame */
+  var pic = document.querySelector('.kn-feature .kn-card__img');
+  if (pic) B.near(pic, function () {
+    gsap.from(pic, { clipPath: 'inset(50% 0% 50% 0% round 36px)', duration: 1.3, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: pic, start: 'top 82%', once: true } });
+    gsap.from('.kn-feature .kn-card > :not(.kn-card__img)', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.09, delay: 0.35, scrollTrigger: { trigger: pic, start: 'top 82%', once: true } });
+    if (!B.lite) gsap.fromTo(pic.querySelector('img'), { scale: 1.16, yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: pic, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 
   /* 3. Library cards rise as they arrive */
-  ST.batch(items, { start: 'top 92%', once: true, onEnter: function (els) { gsap.fromTo(els, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.06 }); } });
+  ST.batch(items, { start: 'top 94%', once: true, onEnter: function (els) { gsap.fromTo(els, { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger: 0.08, clearProps: 'transform' }); } });
 
-  /* 4. Glossary: the terms split into rows that drift opposite ways with the scroll */
+  /* 4. Glossary: the words fill the screen in rows that slide opposite ways with the scroll */
   var gloss = document.querySelector('.kn-gloss');
   var list = gloss && gloss.querySelector('.kn-terms');
   if (list && !B.lite) {
     var terms = Array.prototype.slice.call(list.children);
-    var n = window.innerWidth < 700 ? 4 : 3;
+    var n = window.innerWidth < 700 ? 5 : 4;
     var rows = [];
     for (var r = 0; r < n; r++) { var row = document.createElement('ul'); row.className = 'kn-row'; rows.push(row); }
     terms.forEach(function (li, i) { rows[i % n].appendChild(li); });
     rows.forEach(function (row) { var li = document.createElement('li'); li.appendChild(row); list.appendChild(li); });
     list.setAttribute('role', 'list');
     gloss.classList.add('is-rows');
-    rows.forEach(function (row, i) {
-      var dir = i % 2 ? 1 : -1;
-      gsap.fromTo(row, { x: function () { return dir > 0 ? -(row.scrollWidth - window.innerWidth) * 0.6 : 0; } }, {
-        x: function () { return dir > 0 ? 0 : -(row.scrollWidth - window.innerWidth) * 0.6; },
-        ease: 'none',
-        scrollTrigger: { trigger: gloss, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true }
+    B.near(gloss, function () {
+      rows.forEach(function (row, i) {
+        var far = function () { return -Math.max(0, row.scrollWidth - window.innerWidth) * 0.7; };
+        gsap.fromTo(row, { x: i % 2 ? far : 0 }, { x: i % 2 ? 0 : far, ease: 'none', scrollTrigger: { trigger: gloss, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
       });
     });
+    // A word reached with the keyboard slides into view.
+    list.addEventListener('focusin', function (e) { e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   }
 })();

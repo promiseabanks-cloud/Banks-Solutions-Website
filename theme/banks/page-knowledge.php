@@ -1,7 +1,7 @@
 <?php
 /*
- * Knowledge (/knowledge/), the hub for every article, built as scenes: a fan of the latest
- * covers in the hero, the newest and most-read pieces, the full library with topic chips and
+ * Knowledge (/knowledge/), the hub for every article, built as scenes: a wide fan of the latest
+ * covers across the hero, the newest and most-read pieces, the full library with topic chips and
  * a search (both added by JS; without it every article simply shows), a run of glossary terms,
  * closing call. Articles keep the old site's fields (bs_lead, bs_read_time), with Rank Math's
  * description as the summary. Motion lives in knowledge.js.
@@ -90,8 +90,10 @@ $b_fan = array_slice(
 		)
 	),
 	0,
-	3
+	7
 );
+// The newest sits in the middle of the fan, the next ones alternate either side.
+$b_seats = array( 0, -1, 1, -2, 2, -3, 3 );
 $b_brief = banks_route( '/start/', '/contact/' );
 
 /** One article card. */
@@ -114,61 +116,48 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 			}
 			?>
 		</span>
-		<span class="kn-card__meta"><?php echo esc_html( $i['catn'] ); ?><?php echo $i['read'] ? ' · ' . esc_html( $i['read'] ) : ''; ?></span>
 		<span class="kn-card__title"><?php echo esc_html( $i['title'] ); ?></span>
+		<span class="kn-card__meta"><b><?php echo esc_html( $i['catn'] ); ?></b><?php echo $i['read'] ? ' ' . esc_html( $i['read'] ) : ''; ?></span>
 		<span class="kn-card__sum"><?php echo esc_html( $i['sum'] ); ?></span>
 	</a>
 	<?php
 };
 ?>
-<section class="kn-hero" data-dark data-hero>
-	<div class="kn-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap kn-inner">
-			<div class="kn-copy">
-				<p class="b-eyebrow kn-eyebrow">Knowledge · Free guides for Nigerian businesses</p>
-				<h1 class="kn-title">We’d rather you understood it<span class="s-dot">.</span></h1>
-				<p class="kn-lede">Plain guides on websites, AI, automation, money, law and growth for Nigerian business owners. A lot of what gets sold in this industry depends on the buyer not understanding it, so we explain it instead.</p>
-				<dl class="kn-stats">
-					<div><dt>Articles</dt><dd><?php echo esc_html( count( $b_items ) ); ?></dd></div>
-					<div><dt>Glossary terms</dt><dd><?php echo esc_html( count( $b_terms ) ); ?></dd></div>
-					<div><dt>Topics</dt><dd><?php echo esc_html( count( $b_topics ) ); ?></dd></div>
-					<div><dt>Email needed</dt><dd>None</dd></div>
-				</dl>
-			</div>
-			<?php if ( $b_fan ) : ?>
-				<div class="kn-fan" aria-hidden="true">
-					<?php foreach ( $b_fan as $b_i => $b_f ) : ?>
-						<span class="kn-fan__card kn-fan__card--<?php echo esc_attr( $b_i ); ?>">
-							<?php echo wp_get_attachment_image( $b_f['thumb'], 'medium_large', false, array( 'alt' => '', 'loading' => 'eager' ) ); ?>
-							<span class="kn-fan__cap"><?php echo esc_html( $b_f['catn'] ); ?></span>
-						</span>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
+<section class="kn-hero p-hero p-show f-current" data-dark data-hero>
+	<div class="b-wrap">
+		<h1 class="p-title kn-title">We’d rather you understood it<span class="s-dot">.</span></h1>
+		<div class="kn-hero__row p-un">
+			<p class="p-lede">Plain guides on websites, AI, automation, money, law and growth for Nigerian business owners. A lot of what gets sold in this industry depends on the buyer not understanding it, so we explain it instead.</p>
+			<p class="kn-count"><?php echo esc_html( sprintf( '%d guides and %d glossary terms on %d topics. All free, no email needed.', count( $b_items ), count( $b_terms ), count( $b_topics ) ) ); ?></p>
 		</div>
 	</div>
+	<?php if ( $b_fan ) : ?>
+		<ul class="kn-fan" aria-label="The latest guides">
+			<?php foreach ( $b_fan as $b_i => $b_f ) : ?>
+				<li class="kn-fan__card" style="--i:<?php echo esc_attr( $b_seats[ $b_i ] ); ?>">
+					<a href="<?php echo esc_url( $b_f['url'] ); ?>">
+						<?php echo wp_get_attachment_image( $b_f['thumb'], 'medium_large', false, array( 'alt' => '', 'loading' => $b_i < 3 ? 'eager' : 'lazy', 'sizes' => '(max-width: 767px) 44vw, 18vw' ) ); ?>
+						<span class="kn-fan__cap"><?php echo esc_html( $b_f['title'] ); ?></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	<?php endif; ?>
 </section>
 
 <?php if ( $b_latest ) : ?>
 	<section class="kn-top">
-		<div class="b-wrap kn-top__grid">
-			<div class="kn-feature" data-reveal>
-				<p class="b-eyebrow">Newest</p>
-				<?php $b_card( $b_latest[0], 'large', true ); ?>
+		<div class="b-wrap">
+			<div class="kn-feature">
+				<h2 class="kn-label">Newest</h2>
+				<?php $b_card( $b_latest[0], 'large' ); ?>
 			</div>
 			<?php if ( $b_popular ) : ?>
 				<div class="kn-popular">
-					<p class="b-eyebrow">Most read</p>
-					<ol class="kn-popular__list">
-						<?php foreach ( $b_popular as $b_n => $b_i ) : ?>
-							<li data-reveal>
-								<a href="<?php echo esc_url( $b_i['url'] ); ?>">
-									<span class="kn-popular__n"><?php echo esc_html( $b_n + 1 ); ?></span>
-									<span class="kn-popular__t"><?php echo esc_html( $b_i['title'] ); ?></span>
-									<span class="kn-popular__m"><?php echo esc_html( $b_i['catn'] ); ?></span>
-								</a>
-							</li>
+					<h2 class="kn-label">Most read</h2>
+					<ol class="p-rows">
+						<?php foreach ( $b_popular as $b_i ) : ?>
+							<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( $b_i['url'] ); ?>"><span class="p-row__name"><?php echo esc_html( $b_i['title'] ); ?></span><span class="p-row__text"><?php echo esc_html( $b_i['catn'] ); ?></span><span class="p-row__go" aria-hidden="true"></span></a></li>
 						<?php endforeach; ?>
 					</ol>
 				</div>
@@ -180,10 +169,7 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 <section class="kn-lib" id="library">
 	<div class="b-wrap">
 		<div class="kn-lib__head">
-			<div class="kn-head">
-				<p class="b-eyebrow">The library</p>
-				<h2 data-split>Every guide, by topic.</h2>
-			</div>
+			<h2 class="p-h2" data-split>Every guide, by topic.</h2>
 			<div class="kn-tools" hidden>
 				<label class="kn-search">
 					<span class="b-sr">Search the guides</span>
@@ -208,16 +194,17 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 </section>
 
 <?php if ( $b_terms ) : ?>
-	<section class="kn-gloss" data-dark>
-		<div class="b-wrap kn-gloss__head">
-			<div class="kn-head kn-head--dark">
-				<p class="b-eyebrow">The glossary</p>
-				<h2 data-split>The jargon, translated.</h2>
-				<p><?php echo esc_html( count( $b_terms ) ); ?> terms you’ll hear from developers, agencies and software sellers, each explained in a few lines.</p>
+	<section class="kn-gloss f-foam">
+		<div class="b-wrap">
+			<div class="p-head">
+				<h2 class="p-h2" data-split>The jargon, translated.</h2>
+				<div>
+					<p><?php echo esc_html( count( $b_terms ) ); ?> terms you’ll hear from developers, agencies and software sellers, each explained in a few lines.</p>
+					<?php if ( banks_route( '/glossary/' ) ) : ?>
+						<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( banks_route( '/glossary/' ) ); ?>">Open the glossary</a>
+					<?php endif; ?>
+				</div>
 			</div>
-			<?php if ( banks_route( '/glossary/' ) ) : ?>
-				<a class="b-btn b-btn--line" href="<?php echo esc_url( banks_route( '/glossary/' ) ); ?>">Open the glossary</a>
-			<?php endif; ?>
 		</div>
 		<ul class="kn-terms">
 			<?php foreach ( $b_terms as $b_t ) : ?>
@@ -227,12 +214,11 @@ $b_card = function ( $i, $size = 'medium_large', $eager = false ) {
 	</section>
 <?php endif; ?>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Want it explained for your business<span class="s-dot">?</span></h2>
+		<h2 class="s-cta__title" data-split>Want it explained for your business?</h2>
 		<p>Tell us what you’re trying to fix. We’ll come back within two working days with a straight answer, even if the answer is that you don’t need us.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Start a brief</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
 	</div>
 </section>
 

@@ -5,16 +5,12 @@
   var B = window.Banks || {};
   var motion = gsap && !B.reduce;
 
-  /* Entrance: the headline rises line by line, the promise and the card follow */
+  /* Entrance: the headline rises line by line, the brief slides up, what happens next follows */
   if (motion) {
-    var title = document.querySelector('.st-title');
-    var tl = gsap.timeline({ delay: 0.15 });
-    if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.25, ease: 'expo.out', stagger: 0.1 });
-    tl.from('.st-eyebrow, .st-lede', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, '-=0.95')
-      .from('.st-next__item', { x: -24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.1 }, '-=0.7')
-      .from('.st-next__dot', { scale: 0, duration: 0.6, ease: 'back.out(2.4)', stagger: 0.1 }, '<')
-      .from('.st-direct', { opacity: 0, duration: 0.8 }, '-=0.4')
-      .from('.st-card', { y: 80, rotationX: -10, opacity: 0, duration: 1.4, ease: 'expo.out', transformPerspective: 1400, transformOrigin: '50% 100%', clearProps: 'transform,opacity' }, 0.35);
+    B.heroIn(document.querySelector('.st-title'))
+      .from('.st-hero .p-lede', { y: 28, opacity: 0, duration: 1 }, 0.35)
+      .from('.st-card', { y: function () { return window.innerHeight; }, rotation: 3, duration: 1.3, ease: 'expo.out', clearProps: 'transform' }, 0.25)
+      .from('.st-next__item, .st-direct', { y: 44, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.1 }, 0.6);
   }
 
   var form = document.querySelector('.st-form');
@@ -26,7 +22,8 @@
   var back = form.querySelector('.st-back');
   var go = form.querySelector('.st-go');
   var send = form.querySelector('.st-send');
-  var bar = form.querySelector('.st-bar span');
+  var bar = form.querySelector('.st-bar');
+  var dot = form.querySelector('.st-bar i');
   var alert = form.querySelector('.st-alert');
   var cur = 0;
 
@@ -37,8 +34,10 @@
 
   var setBar = function (i, animate) {
     var p = (i + 1) / steps.length;
-    if (motion && animate) gsap.to(bar, { scaleX: p, duration: 0.7, ease: 'expo.out' });
-    else bar.style.transform = 'scaleX(' + p + ')';
+    if (!motion || !animate) { bar.style.setProperty('--p', p); return; }
+    // The dot hops along to the next question.
+    gsap.to(bar, { '--p': p, duration: 0.5, ease: 'power1.inOut' });
+    if (!B.lite) gsap.timeline().to(dot, { y: -34, duration: 0.24, ease: 'power2.out' }).to(dot, { y: 0, duration: 0.26, ease: 'power2.in' }).to(dot, { scaleX: 1.35, scaleY: 0.65, duration: 0.07, transformOrigin: '50% 100%' }).to(dot, { scaleX: 1, scaleY: 1, duration: 0.35, ease: 'back.out(3)' });
   };
   var setNav = function () {
     back.disabled = cur === 0;
@@ -120,7 +119,7 @@
     if (holder) holder.classList.remove('is-wrong');
     if (t.type === 'radio' || t.type === 'checkbox') {
       var tile = t.closest('.st-tile');
-      if (tile && t.checked && motion) gsap.fromTo(tile.querySelector('span'), { scale: 0.96 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' });
+      if (tile && t.checked && motion) gsap.fromTo(tile.querySelector('span'), { scale: 0.94 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' });
     }
     if (t.type === 'radio') setTimeout(function () { if (steps[cur].contains(t)) show(cur + 1); }, 380);
   });
@@ -133,16 +132,13 @@
 
   /* The thank-you panel, built the same way the page draws it after a plain post */
   var done = function (ref) {
-    var wa = (document.querySelector('.st-direct a') || {}).href || '';
     var box = document.createElement('div');
     box.className = 'st-done';
     box.setAttribute('role', 'status');
     box.innerHTML = '<span class="st-done__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>' +
       '<h2 class="st-done__title">Brief received.</h2><p>Your reference is <strong class="st-done__ref"></strong>. We have emailed you a copy.</p>' +
-      '<p>Within two working days we’ll reply with what we’d build, how long it takes and what it costs.</p>' +
-      (wa ? '<a class="b-btn b-btn--line" href="">Message us on WhatsApp</a>' : '');
+      '<p>Within two working days we’ll reply with what we’d build, how long it takes and what it costs.</p>';
     box.querySelector('.st-done__ref').textContent = ref;
-    if (wa) box.querySelector('a').href = wa;
     var h0 = card.offsetHeight;
     form.replaceWith(box);
     if (!motion) return;
@@ -151,8 +147,8 @@
     var len = path.getTotalLength ? path.getTotalLength() : 0;
     gsap.timeline()
       .fromTo(card, { height: h0 }, { height: h1, duration: 0.8, ease: 'expo.out', clearProps: 'height' })
-      .fromTo(box.querySelector('.st-done__tick'), { scale: 0, rotate: -90 }, { scale: 1, rotate: 0, duration: 0.8, ease: 'back.out(2)', clearProps: 'transform' }, 0.1)
-      .fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, 0.45)
+      .fromTo(box.querySelector('.st-done__tick'), { scale: 0.13, y: -260 }, { scale: 1, y: 0, duration: 0.9, ease: 'bounce.out', clearProps: 'transform' }, 0)
+      .fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out' }, 0.75)
       .fromTo(box.querySelectorAll('h2, p, .b-btn'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.08, clearProps: 'transform,opacity' }, 0.3);
   };
 

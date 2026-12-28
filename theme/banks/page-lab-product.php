@@ -15,20 +15,16 @@ if ( ! $b_p ) {
 }
 $b_labs = banks_route( '/labs/' );
 ?>
-<section class="lp-hero" data-dark data-hero>
-	<div class="lp-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap lp-inner">
-			<div class="lp-copy">
-				<?php if ( $b_labs ) : ?>
-					<a class="lp-back" href="<?php echo esc_url( $b_labs ); ?>"><span aria-hidden="true">←</span> Banks Labs</a>
-				<?php endif; ?>
-				<p class="b-eyebrow lp-eyebrow"><?php echo esc_html( $b_p['eyebrow'] ); ?></p>
-				<h1 class="lp-title"><?php echo esc_html( $b_p['title'] ); ?><span class="s-dot">.</span></h1>
-				<p class="lp-lede"><?php echo esc_html( $b_p['lede'] ); ?></p>
-				<div class="lp-actions">
+<section class="lp-hero p-hero p-show f-<?php echo esc_attr( $b_p['field'] ); ?>" data-hero<?php echo 'foam' === $b_p['field'] ? '' : ' data-dark'; ?>>
+	<div class="b-wrap">
+		<?php if ( $b_labs ) : ?><p class="p-crumbs"><a href="<?php echo esc_url( $b_labs ); ?>">Banks Labs</a><span aria-hidden="true">/</span><span><?php echo esc_html( $b_p['name'] ); ?></span></p><?php endif; ?>
+		<h1 class="p-title"><?php echo esc_html( $b_p['title'] ); ?><span class="s-dot">.</span></h1>
+		<div class="lp-hero__row p-un">
+			<div class="lp-copy p-un">
+				<p class="p-lede"><?php echo esc_html( $b_p['lede'] ); ?></p>
+				<div class="p-actions">
 					<?php foreach ( $b_p['actions'] as $b_i => $b_a ) : ?>
-						<a class="b-btn b-btn--<?php echo esc_attr( $b_a[2] ); ?> b-btn--lg" href="<?php echo esc_url( $b_a[1] ); ?>"<?php echo 0 === $b_i ? ' data-magnetic' : ''; ?><?php echo 0 === strpos( $b_a[1], 'http' ) && false === strpos( $b_a[1], wp_parse_url( home_url(), PHP_URL_HOST ) ) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $b_a[0] ); ?></a>
+						<a class="b-btn b-btn--<?php echo esc_attr( 'line' === $b_a[2] ? 'on' : $b_a[2] ); ?> b-btn--lg" href="<?php echo esc_url( $b_a[1] ); ?>"<?php echo 0 === $b_i ? ' data-magnetic' : ''; ?><?php echo 0 === strpos( $b_a[1], 'http' ) && false === strpos( $b_a[1], wp_parse_url( home_url(), PHP_URL_HOST ) ) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $b_a[0] ); ?></a>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -39,64 +35,44 @@ $b_labs = banks_route( '/labs/' );
 	</div>
 </section>
 
-<section class="lp-facts" aria-label="<?php echo esc_attr( $b_p['name'] . ' at a glance' ); ?>">
+<section class="lp-facts f-white" aria-label="<?php echo esc_attr( $b_p['name'] . ' at a glance' ); ?>">
 	<div class="b-wrap">
 		<dl class="lp-facts__row">
 			<?php foreach ( $b_p['facts'] as $b_f ) : ?>
-				<div class="lp-fact" data-reveal><dt><?php echo esc_html( $b_f[0] ); ?></dt><dd><?php echo esc_html( $b_f[1] ); ?></dd></div>
+				<div class="lp-fact"><dt><?php echo esc_html( $b_f[0] ); ?></dt><dd><?php echo esc_html( $b_f[1] ); ?></dd></div>
 			<?php endforeach; ?>
 		</dl>
 	</div>
 </section>
 
-<section class="lp-problem">
-	<div class="b-wrap lp-problem__grid">
-		<p class="b-eyebrow"><?php echo esc_html( $b_p['problem']['eyebrow'] ); ?></p>
-		<div>
-			<p class="lp-problem__big" data-scrub><?php echo esc_html( $b_p['problem']['big'] ); ?></p>
-			<p class="lp-problem__note"><?php echo esc_html( $b_p['problem']['note'] ); ?></p>
-		</div>
+<section class="p-say">
+	<div class="b-wrap">
+		<p class="p-say__text" data-scrub-words><?php echo esc_html( $b_p['problem']['big'] ); ?></p>
+		<p class="p-say__note"><?php echo esc_html( $b_p['problem']['note'] ); ?></p>
 	</div>
 </section>
 
-<section class="lp-flow" data-dark>
+<section class="lp-flow f-lagoon" data-dark>
 	<div class="b-wrap">
-		<div class="lp-head lp-head--dark">
-			<p class="b-eyebrow"><?php echo esc_html( $b_p['flow']['eyebrow'] ); ?></p>
-			<h2 data-split><?php echo esc_html( $b_p['flow']['title'] ); ?></h2>
-		</div>
-		<div class="lp-steps__wrap" style="--n:<?php echo esc_attr( count( $b_p['flow']['steps'] ) ); ?>">
-		<span class="lp-steps__line" aria-hidden="true"><i></i></span>
-		<ol class="lp-steps">
-			<?php foreach ( $b_p['flow']['steps'] as $b_i => $b_s ) : ?>
-				<li class="lp-step">
-					<span class="lp-step__dot" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
-					<h3><?php echo esc_html( $b_s[0] ); ?></h3>
-					<p><?php echo esc_html( $b_s[1] ); ?></p>
-				</li>
-			<?php endforeach; ?>
-		</ol>
-		</div>
+		<h2 class="p-h2" data-split><?php echo esc_html( $b_p['flow']['title'] ); ?></h2>
+		<?php get_template_part( 'template-parts/steps', null, array( 'steps' => $b_p['flow']['steps'] ) ); ?>
 	</div>
 </section>
 
 <?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => $b_p['name'], 'groups' => $b_p['groups'] ) ); ?>
 
-<section class="lp-trust" data-dark>
+<section class="lp-trust f-soft">
 	<div class="b-wrap lp-trust__grid">
-		<div class="lp-orbit" aria-hidden="true">
-			<span class="lp-orbit__ring"></span><span class="lp-orbit__ring"></span><span class="lp-orbit__ring"></span>
-			<span class="lp-orbit__core"><?php echo esc_html( $b_p['name'] ); ?></span>
+		<div class="p-orbit" aria-hidden="true">
+			<span class="p-orbit__ring"></span><span class="p-orbit__ring"></span><span class="p-orbit__ring"></span>
+			<span class="p-orbit__core">Your data</span>
 		</div>
 		<div>
-			<div class="lp-head lp-head--dark">
-				<p class="b-eyebrow"><?php echo esc_html( $b_p['trust']['eyebrow'] ); ?></p>
-				<h2 data-split><?php echo esc_html( $b_p['trust']['title'] ); ?></h2>
-				<p><?php echo esc_html( $b_p['trust']['lede'] ); ?></p>
-			</div>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b_p['trust']['title'] ); ?></h2>
+			<p class="lp-trust__lede"><?php echo esc_html( $b_p['trust']['lede'] ); ?></p>
 			<ul class="lp-points">
 				<?php foreach ( $b_p['trust']['points'] as $b_t ) : ?>
-					<li class="lp-point" data-reveal><h3><?php echo esc_html( $b_t[0] ); ?></h3><p><?php echo esc_html( $b_t[1] ); ?></p></li>
+					<li class="lp-point"><h3><?php echo esc_html( $b_t[0] ); ?></h3><p><?php echo esc_html( $b_t[1] ); ?></p></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -106,7 +82,6 @@ $b_labs = banks_route( '/labs/' );
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>About <?php echo esc_html( $b_p['name'] ); ?>.</h2>
 		</div>
 		<div class="s-faq__list">
@@ -134,22 +109,21 @@ if ( $b_others ) :
 	?>
 <section class="lp-more">
 	<div class="b-wrap">
-		<p class="b-eyebrow">More from Banks Labs</p>
-		<ul class="lp-more__row">
+		<h2 class="p-h2" data-split>More from Banks Labs.</h2>
+		<ul class="p-rows">
 			<?php foreach ( $b_others as $b_o ) : ?>
-				<li data-reveal><a class="lp-more__card" href="<?php echo esc_url( $b_o[2] ); ?>"><span class="lp-more__kind"><?php echo esc_html( $b_o[1] ); ?></span><span class="lp-more__name"><?php echo esc_html( $b_o[0] ); ?></span><span class="lp-more__go" aria-hidden="true">→</span></a></li>
+				<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( $b_o[2] ); ?>"><span class="p-row__name"><?php echo esc_html( $b_o[0] ); ?></span><span class="p-row__text"><?php echo esc_html( $b_o[1] ); ?></span><span class="p-row__go" aria-hidden="true"></span></a></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>
 </section>
 <?php endif; ?>
 
-<section class="s-cta" data-dark>
-	<div class="s-glow" aria-hidden="true"></div>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split><?php echo esc_html( $b_p['cta'][0] ); ?><span class="s-dot">.</span></h2>
+		<h2 class="s-cta__title" data-split><?php echo esc_html( $b_p['cta'][0] ); ?><span class="s-dot"><?php echo false === strpos( $b_p['cta'][0], '?' ) ? '.' : ''; ?></span></h2>
 		<p><?php echo esc_html( $b_p['cta'][1] ); ?></p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_p['cta'][3] ); ?>" data-magnetic><?php echo esc_html( $b_p['cta'][2] ); ?></a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_p['cta'][3] ); ?>" data-magnetic="0.45"><?php echo esc_html( $b_p['cta'][2] ); ?></a>
 	</div>
 </section>
 

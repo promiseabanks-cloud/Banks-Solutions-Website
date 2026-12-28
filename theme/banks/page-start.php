@@ -34,122 +34,118 @@ $b_faqs = array(
 );
 
 $b_step = function ( $n, $title, $hint ) {
-	echo '<legend class="st-step__head"><span class="st-step__n">' . esc_html( sprintf( '%02d', $n ) ) . '<span> / 06</span></span><span class="st-step__title">' . esc_html( $title ) . '</span>';
+	echo '<legend class="st-step__head"><span class="st-step__n">' . esc_html( 'Question ' . $n . ' of 6' ) . '</span><span class="st-step__title">' . esc_html( $title ) . '</span>';
 	if ( $hint ) {
 		echo '<span class="st-step__hint">' . esc_html( $hint ) . '</span>';
 	}
 	echo '</legend>';
 };
 ?>
-<section class="st-hero" data-dark data-hero id="brief">
-	<div class="st-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap st-inner">
-			<div class="st-copy">
-				<p class="b-eyebrow st-eyebrow">Start a project</p>
-				<h1 class="st-title">Tell us what you’re building<span class="s-dot">.</span></h1>
-				<p class="st-lede">Answer a few questions about your business and what’s not working. It takes about 10 minutes. We reply within two working days with what we’d build, how long it takes and what it costs.</p>
-				<ol class="st-next">
-					<?php foreach ( $b_next as $b_i => $b_n ) : ?>
-						<li class="st-next__item">
-							<span class="st-next__dot" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
-							<span class="st-next__when"><?php echo esc_html( $b_n[0] ); ?></span>
-							<strong><?php echo esc_html( $b_n[1] ); ?></strong>
-							<span class="st-next__text"><?php echo esc_html( $b_n[2] ); ?></span>
-						</li>
-					<?php endforeach; ?>
-				</ol>
-				<p class="st-direct">Rather talk first? Email <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>.</p>
-			</div>
+<section class="st-hero p-hero f-foam" data-hero id="brief">
+	<div class="b-wrap st-inner">
+		<div class="st-copy">
+			<h1 class="p-title st-title">Tell us what you’re building<span class="s-dot">.</span></h1>
+			<p class="p-lede">Answer a few questions about your business and what’s not working. It takes about 10 minutes. We reply within two working days with what we’d build, how long it takes and what it costs.</p>
+			<ol class="st-next">
+				<?php foreach ( $b_next as $b_i => $b_n ) : ?>
+					<li class="st-next__item">
+						<span class="st-next__dot" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
+						<span class="st-next__when"><?php echo esc_html( $b_n[0] ); ?></span>
+						<strong><?php echo esc_html( $b_n[1] ); ?></strong>
+						<span class="st-next__text"><?php echo esc_html( $b_n[2] ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+			<p class="st-direct">Rather talk first? Email <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>.</p>
+		</div>
 
-			<div class="st-card">
-				<?php if ( $b_ref ) : ?>
-					<div class="st-done" role="status">
-						<span class="st-done__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-						<h2 class="st-done__title">Brief received.</h2>
-						<p>Your reference is <strong class="st-done__ref"><?php echo esc_html( $b_ref ); ?></strong>. We have emailed you a copy.</p>
-						<p>Within two working days we’ll reply with what we’d build, how long it takes and what it costs.</p>
+		<div class="st-card">
+			<?php if ( $b_ref ) : ?>
+				<div class="st-done" role="status">
+					<span class="st-done__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+					<h2 class="st-done__title">Brief received.</h2>
+					<p>Your reference is <strong class="st-done__ref"><?php echo esc_html( $b_ref ); ?></strong>. We have emailed you a copy.</p>
+					<p>Within two working days we’ll reply with what we’d build, how long it takes and what it costs.</p>
+				</div>
+			<?php elseif ( ! $b_ready ) : ?>
+				<div class="st-done">
+					<h2 class="st-done__title">The brief is offline for a moment.</h2>
+					<p>Tell us what you’re building at <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>, and we’ll reply within two working days.</p>
+				</div>
+			<?php else : ?>
+				<form class="st-form" method="post" action="<?php echo esc_url( banks_core_brief_action_url() ); ?>" data-rest="<?php echo esc_url( banks_core_brief_rest_url() ); ?>"<?php echo is_user_logged_in() ? ' data-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"' : ''; ?>>
+					<input type="hidden" name="action" value="banks_brief">
+					<input type="hidden" name="banks_return" value="<?php echo esc_url( get_permalink() ); ?>">
+					<input type="hidden" name="banks_t" value="">
+					<div class="st-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="banks_hp" tabindex="-1" autocomplete="off"></label></div>
+
+					<div class="st-bar" aria-hidden="true"><span></span><i></i></div>
+					<p class="st-alert" role="alert"<?php echo $b_error ? '' : ' hidden'; ?>><?php echo esc_html( $b_error ? 'Something was missing or went wrong. Please check your answers and send again, or email ' . $b_mail . '.' : '' ); ?></p>
+
+					<div class="st-steps">
+						<fieldset class="st-step" data-step="1">
+							<?php $b_step( 1, 'What do you need?', 'Pick as many as you like.' ); ?>
+							<div class="st-tiles st-tiles--two" data-need="needs">
+								<?php foreach ( $b_opts['needs'] as $b_k => $b_l ) : ?>
+									<label class="st-tile"><input type="checkbox" name="needs[]" value="<?php echo esc_attr( $b_k ); ?>"<?php checked( in_array( $b_k, $b_need, true ) ); ?>><span><?php echo esc_html( $b_l ); ?></span></label>
+								<?php endforeach; ?>
+							</div>
+						</fieldset>
+
+						<fieldset class="st-step" data-step="2">
+							<?php $b_step( 2, 'Your business', '' ); ?>
+							<label class="st-field"><span>Business name</span><input type="text" name="business" required maxlength="120" autocomplete="organization"></label>
+							<label class="st-field st-field--select"><span>Industry</span>
+								<select name="industry" required>
+									<option value="">Choose one</option>
+									<?php foreach ( $b_opts['industry'] as $b_k => $b_l ) : ?>
+										<option value="<?php echo esc_attr( $b_k ); ?>"<?php selected( $b_k, $b_field ); ?>><?php echo esc_html( $b_l ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</label>
+							<label class="st-field"><span>Current website <em>if you have one</em></span><input type="text" name="website" maxlength="200" placeholder="yourbusiness.com" inputmode="url" autocapitalize="off" spellcheck="false"></label>
+						</fieldset>
+
+						<fieldset class="st-step" data-step="3">
+							<?php $b_step( 3, 'What’s not working?', 'In your own words. What is slow, broken or missing today?' ); ?>
+							<label class="st-field"><span>The problem</span><textarea name="problem" rows="5" required maxlength="4000" placeholder="For example: enquiries come in on WhatsApp and we lose track of who has been quoted."></textarea></label>
+							<label class="st-field"><span>What would success look like? <em>optional</em></span><textarea name="success" rows="3" maxlength="2000"></textarea></label>
+						</fieldset>
+
+						<fieldset class="st-step" data-step="4">
+							<?php $b_step( 4, 'Budget', 'A rough range helps us suggest something that fits.' ); ?>
+							<div class="st-tiles st-tiles--two">
+								<?php foreach ( $b_opts['budget'] as $b_k => $b_l ) : ?>
+									<label class="st-tile"><input type="radio" name="budget" value="<?php echo esc_attr( $b_k ); ?>" required><span><?php echo esc_html( $b_l ); ?></span></label>
+								<?php endforeach; ?>
+							</div>
+						</fieldset>
+
+						<fieldset class="st-step" data-step="5">
+							<?php $b_step( 5, 'Timeline', 'When would you like to start?' ); ?>
+							<div class="st-tiles">
+								<?php foreach ( $b_opts['timeline'] as $b_k => $b_l ) : ?>
+									<label class="st-tile"><input type="radio" name="timeline" value="<?php echo esc_attr( $b_k ); ?>" required><span><?php echo esc_html( $b_l ); ?></span></label>
+								<?php endforeach; ?>
+							</div>
+						</fieldset>
+
+						<fieldset class="st-step" data-step="6">
+							<?php $b_step( 6, 'How do we reach you?', '' ); ?>
+							<label class="st-field"><span>Your name</span><input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+							<label class="st-field"><span>Email</span><input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+							<label class="st-field"><span>Phone or WhatsApp <em>optional</em></span><input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+							<label class="st-check"><input type="checkbox" name="consent" value="1" required><span>Banks Solutions may use these details to reply to this brief. We never sell them.<?php $b_pp = banks_route( '/privacy-policy/' ); ?><?php if ( $b_pp ) : ?> See our <a href="<?php echo esc_url( $b_pp ); ?>" target="_blank" rel="noopener">privacy policy</a>.<?php endif; ?></span></label>
+							<button class="b-btn b-btn--signal b-btn--lg st-send" type="submit" data-magnetic>Send the brief</button>
+						</fieldset>
 					</div>
-				<?php elseif ( ! $b_ready ) : ?>
-					<div class="st-done">
-						<h2 class="st-done__title">The brief is offline for a moment.</h2>
-						<p>Tell us what you’re building at <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a>, and we’ll reply within two working days.</p>
+
+					<div class="st-nav" hidden>
+						<button class="st-back" type="button">Back</button>
+						<button class="b-btn b-btn--signal st-go" type="button">Next</button>
 					</div>
-				<?php else : ?>
-					<form class="st-form" method="post" action="<?php echo esc_url( banks_core_brief_action_url() ); ?>" data-rest="<?php echo esc_url( banks_core_brief_rest_url() ); ?>"<?php echo is_user_logged_in() ? ' data-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"' : ''; ?>>
-						<input type="hidden" name="action" value="banks_brief">
-						<input type="hidden" name="banks_return" value="<?php echo esc_url( get_permalink() ); ?>">
-						<input type="hidden" name="banks_t" value="">
-						<div class="st-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="banks_hp" tabindex="-1" autocomplete="off"></label></div>
-
-						<div class="st-bar" aria-hidden="true"><span></span></div>
-						<p class="st-alert" role="alert"<?php echo $b_error ? '' : ' hidden'; ?>><?php echo esc_html( $b_error ? 'Something was missing or went wrong. Please check your answers and send again, or email ' . $b_mail . '.' : '' ); ?></p>
-
-						<div class="st-steps">
-							<fieldset class="st-step" data-step="1">
-								<?php $b_step( 1, 'What do you need?', 'Pick as many as you like.' ); ?>
-								<div class="st-tiles st-tiles--two" data-need="needs">
-									<?php foreach ( $b_opts['needs'] as $b_k => $b_l ) : ?>
-										<label class="st-tile"><input type="checkbox" name="needs[]" value="<?php echo esc_attr( $b_k ); ?>"<?php checked( in_array( $b_k, $b_need, true ) ); ?>><span><?php echo esc_html( $b_l ); ?></span></label>
-									<?php endforeach; ?>
-								</div>
-							</fieldset>
-
-							<fieldset class="st-step" data-step="2">
-								<?php $b_step( 2, 'Your business', '' ); ?>
-								<label class="st-field"><span>Business name</span><input type="text" name="business" required maxlength="120" autocomplete="organization"></label>
-								<label class="st-field st-field--select"><span>Industry</span>
-									<select name="industry" required>
-										<option value="">Choose one</option>
-										<?php foreach ( $b_opts['industry'] as $b_k => $b_l ) : ?>
-											<option value="<?php echo esc_attr( $b_k ); ?>"<?php selected( $b_k, $b_field ); ?>><?php echo esc_html( $b_l ); ?></option>
-										<?php endforeach; ?>
-									</select>
-								</label>
-								<label class="st-field"><span>Current website <em>if you have one</em></span><input type="text" name="website" maxlength="200" placeholder="yourbusiness.com" inputmode="url" autocapitalize="off" spellcheck="false"></label>
-							</fieldset>
-
-							<fieldset class="st-step" data-step="3">
-								<?php $b_step( 3, 'What’s not working?', 'In your own words. What is slow, broken or missing today?' ); ?>
-								<label class="st-field"><span>The problem</span><textarea name="problem" rows="5" required maxlength="4000" placeholder="For example: enquiries come in on WhatsApp and we lose track of who has been quoted."></textarea></label>
-								<label class="st-field"><span>What would success look like? <em>optional</em></span><textarea name="success" rows="3" maxlength="2000"></textarea></label>
-							</fieldset>
-
-							<fieldset class="st-step" data-step="4">
-								<?php $b_step( 4, 'Budget', 'A rough range helps us suggest something that fits.' ); ?>
-								<div class="st-tiles st-tiles--two">
-									<?php foreach ( $b_opts['budget'] as $b_k => $b_l ) : ?>
-										<label class="st-tile"><input type="radio" name="budget" value="<?php echo esc_attr( $b_k ); ?>" required><span><?php echo esc_html( $b_l ); ?></span></label>
-									<?php endforeach; ?>
-								</div>
-							</fieldset>
-
-							<fieldset class="st-step" data-step="5">
-								<?php $b_step( 5, 'Timeline', 'When would you like to start?' ); ?>
-								<div class="st-tiles">
-									<?php foreach ( $b_opts['timeline'] as $b_k => $b_l ) : ?>
-										<label class="st-tile"><input type="radio" name="timeline" value="<?php echo esc_attr( $b_k ); ?>" required><span><?php echo esc_html( $b_l ); ?></span></label>
-									<?php endforeach; ?>
-								</div>
-							</fieldset>
-
-							<fieldset class="st-step" data-step="6">
-								<?php $b_step( 6, 'How do we reach you?', '' ); ?>
-								<label class="st-field"><span>Your name</span><input type="text" name="name" required maxlength="100" autocomplete="name"></label>
-								<label class="st-field"><span>Email</span><input type="email" name="email" required maxlength="200" autocomplete="email"></label>
-								<label class="st-field"><span>Phone or WhatsApp <em>optional</em></span><input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
-								<label class="st-check"><input type="checkbox" name="consent" value="1" required><span>Banks Solutions may use these details to reply to this brief. We never sell them.<?php $b_pp = banks_route( '/privacy-policy/' ); ?><?php if ( $b_pp ) : ?> See our <a href="<?php echo esc_url( $b_pp ); ?>" target="_blank" rel="noopener">privacy policy</a>.<?php endif; ?></span></label>
-								<button class="b-btn b-btn--signal b-btn--lg st-send" type="submit" data-magnetic>Send the brief</button>
-							</fieldset>
-						</div>
-
-						<div class="st-nav" hidden>
-							<button class="st-back" type="button">Back</button>
-							<button class="b-btn b-btn--signal st-go" type="button">Next</button>
-						</div>
-					</form>
-				<?php endif; ?>
-			</div>
+				</form>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>
@@ -157,7 +153,6 @@ $b_step = function ( $n, $title, $hint ) {
 <section class="s-faq">
 	<div class="b-wrap s-faq__grid">
 		<div>
-			<p class="b-eyebrow">Questions</p>
 			<h2 data-split>Before you send it.</h2>
 		</div>
 		<div class="s-faq__list">

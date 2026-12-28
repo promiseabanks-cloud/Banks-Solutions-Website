@@ -21,15 +21,10 @@ $b_still  = $b_item['poster'] ? $b_item['poster'] : banks_core_case_media( $b_fo
 $b_pstill = $b_item['poster_phone'] ? $b_item['poster_phone'] : banks_core_case_media( $b_folder, 'p1.webp' );
 $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item['year'] ) );
 ?>
-<section class="cx-open" data-dark data-hero>
-	<div class="b-wrap cx-open__top">
-		<p class="cx-kicker"><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a><span aria-hidden="true"> / </span><?php echo esc_html( sprintf( 'Case study %02d of %02d', $b_at + 1, $b_count ) ); ?></p>
-		<?php if ( $b_meta ) : ?>
-			<p class="cx-kicker cx-kicker--meta"><?php echo esc_html( implode( ' · ', $b_meta ) ); ?></p>
-		<?php endif; ?>
-	</div>
-	<div class="b-wrap cx-open__body">
-		<h1 class="cx-name"><?php echo esc_html( $b_item['title'] ); ?></h1>
+<section class="cx-open cs-dark p-hero" data-dark data-hero>
+	<div class="b-wrap">
+		<p class="p-crumbs"><span><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a>, case study <?php echo esc_html( sprintf( '%d of %d', $b_at + 1, $b_count ) ); ?></span><?php if ( $b_meta ) : ?><span><?php echo esc_html( implode( ', ', $b_meta ) ); ?></span><?php endif; ?></p>
+		<h1 class="cx-name" style="--n:<?php echo esc_attr( banks_work_fit( $b_item['title'] ) ); ?>"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
 		<div class="cx-open__row">
 			<p class="cx-lede"><?php echo esc_html( $b_s['lede'] ); ?></p>
 			<div class="cx-open__act">
@@ -80,7 +75,7 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 <?php if ( ! empty( $b_s['scene'] ) ) : ?>
 	<section class="cx-scene">
 		<div class="b-wrap">
-			<p class="b-eyebrow">Before</p>
+			<p class="cx-label">Before</p>
 			<p class="cx-scene__text" data-words><?php echo esc_html( $b_s['scene'] ); ?></p>
 		</div>
 	</section>
@@ -89,20 +84,21 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 <section class="cx-weight">
 	<div class="b-wrap">
 		<div class="cx-weight__head">
-			<p class="b-eyebrow">The problem</p>
-			<h2 class="cx-h2" data-split><?php echo esc_html( $b_s['problem'][0] ); ?></h2>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b_s['problem'][0] ); ?></h2>
 			<p class="cx-intro" data-reveal><?php echo esc_html( $b_s['problem'][1] ); ?></p>
 		</div>
-		<ol class="cx-cards">
-			<?php foreach ( $b_s['problem'][2] as $b_i => $b_p ) : ?>
-				<li class="cx-card" style="--i:<?php echo esc_attr( $b_i ); ?>">
-					<span class="cx-card__n"><i aria-hidden="true"><?php echo esc_html( sprintf( 'Problem %d of %d', $b_i + 1, count( $b_s['problem'][2] ) ) ); ?></i><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
-					<div class="cx-card__copy"><h3><?php echo esc_html( $b_p[0] ); ?></h3>
-					<p><?php echo esc_html( $b_p[1] ); ?></p></div>
-				</li>
-			<?php endforeach; ?>
-		</ol>
 	</div>
+	<ol class="cx-cards">
+		<?php foreach ( $b_s['problem'][2] as $b_i => $b_p ) : ?>
+			<li class="cx-card">
+				<span class="cx-card__n" aria-hidden="true"><?php echo esc_html( $b_i + 1 ); ?></span>
+				<div class="b-wrap cx-card__in">
+					<h3><?php echo esc_html( $b_p[0] ); ?></h3>
+					<p><?php echo esc_html( $b_p[1] ); ?></p>
+				</div>
+			</li>
+		<?php endforeach; ?>
+	</ol>
 </section>
 
 <?php if ( ! empty( $b_s['turn'] ) ) : ?>
@@ -113,17 +109,15 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 	</section>
 <?php endif; ?>
 
-<section class="cx-build" data-dark>
+<section class="cx-build cs-dark" data-dark>
 	<div class="b-wrap">
 		<header class="cx-build__head">
-			<p class="b-eyebrow">What we built</p>
-			<h2 class="cx-h2" data-split><?php echo esc_html( $b_s['build'][0] ); ?></h2>
+			<h2 class="p-h2" data-split><?php echo esc_html( $b_s['build'][0] ); ?></h2>
 			<p class="cx-intro" data-reveal><?php echo esc_html( $b_s['build'][1] ); ?></p>
 		</header>
 		<div class="cx-mods">
 			<?php foreach ( $b_s['build'][2] as $b_i => $b_m ) : ?>
 				<article class="cx-mod">
-					<span class="cx-mod__n" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span>
 					<div class="cx-mod__copy">
 						<h3><?php echo esc_html( $b_m[0] ); ?></h3>
 						<p><?php echo esc_html( $b_m[1] ); ?></p>
@@ -152,23 +146,19 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 </section>
 
 <?php if ( ! empty( $b_s['gallery'] ) ) : ?>
-	<section class="cs-gallery" data-dark>
+	<section class="cs-gallery cs-dark" data-dark>
 		<div class="b-wrap cs-gallery__head">
-			<div>
-				<p class="b-eyebrow">The site, scene by scene</p>
-				<h2 class="cx-h2" data-split>Walk through it.</h2>
-			</div>
-			<p class="cs-gallery__count" aria-hidden="true"><b data-gallery-now>01</b> / <?php echo esc_html( sprintf( '%02d', count( $b_s['gallery'] ) ) ); ?></p>
+			<h2 class="p-h2" data-split>Walk through it.</h2>
+			<p class="cs-gallery__count" aria-hidden="true"><span data-gallery-now>1</span> of <?php echo esc_html( count( $b_s['gallery'] ) ); ?></p>
 		</div>
 		<div class="cs-gallery__rail" tabindex="0" aria-label="Screens from the site, scroll sideways">
 			<ol class="cs-gallery__track">
 				<?php foreach ( $b_s['gallery'] as $b_i => $b_g ) : ?>
 					<li class="cs-shot">
 						<div class="cs-shot__frame">
-							<div class="cs-shot__bar" aria-hidden="true"><span></span><span></span><span></span><em><?php echo esc_html( $b_item['domain'] ); ?></em></div>
 							<img src="<?php echo esc_url( banks_core_case_media( $b_folder, $b_g[0] ) ); ?>" alt="<?php echo esc_attr( sprintf( '%s: %s', $b_item['title'], $b_g[1] ) ); ?>" width="1200" height="750" loading="lazy" decoding="async">
 						</div>
-						<p class="cs-shot__cap"><span><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><b><?php echo esc_html( $b_g[1] ); ?></b><?php echo esc_html( $b_g[2] ); ?></p>
+						<p class="cs-shot__cap"><b><?php echo esc_html( $b_g[1] ); ?></b><?php echo esc_html( $b_g[2] ); ?></p>
 					</li>
 				<?php endforeach; ?>
 			</ol>
@@ -178,7 +168,6 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 
 <section class="cx-nums" aria-label="The project in numbers">
 	<div class="b-wrap">
-		<p class="b-eyebrow">In numbers</p>
 		<div class="cx-nums__row">
 			<?php foreach ( $b_s['numbers'] as $b_n ) : ?>
 				<div class="cx-num" data-reveal>
@@ -191,11 +180,10 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 </section>
 
 <?php if ( ! empty( $b_s['phones'] ) ) : ?>
-	<section class="cs-phones">
+	<section class="cs-phones f-soft">
 		<div class="b-wrap cs-phones__grid">
 			<div class="cs-phones__copy">
-				<p class="b-eyebrow">In your pocket</p>
-				<h2 class="cx-h2" data-split>Built for the phone in your hand.</h2>
+				<h2 class="p-h2" data-split>Built for the phone in your hand.</h2>
 				<p class="cx-intro">Most visitors arrive on a phone, often on a mobile network. Every screen is designed small first, then opened out for bigger ones.</p>
 			</div>
 			<div class="cs-phones__stage" aria-hidden="true">
@@ -208,28 +196,25 @@ $b_meta   = array_filter( array( $b_item['industry'], $b_item['place'], $b_item[
 <?php endif; ?>
 
 <section class="cx-day">
-	<div class="b-wrap cx-day__grid">
-		<div class="cx-day__head">
-			<p class="b-eyebrow">In use</p>
-			<h2 class="cx-h2" data-split><?php echo esc_html( $b_s['day'][0] ); ?></h2>
-		</div>
+	<div class="b-wrap">
+		<h2 class="p-h2" data-split><?php echo esc_html( $b_s['day'][0] ); ?></h2>
 		<ol class="cx-timeline">
-			<li class="cx-timeline__line" aria-hidden="true"><i></i></li>
+			<li class="cx-timeline__ball" aria-hidden="true"></li>
 			<?php foreach ( $b_s['day'][1] as $b_d ) : ?>
-				<li class="cx-step" data-reveal><span class="cx-step__t"><?php echo esc_html( $b_d[0] ); ?></span><h3><?php echo esc_html( $b_d[1] ); ?></h3><p><?php echo esc_html( $b_d[2] ); ?></p></li>
+				<li class="cx-step"><span class="cx-step__t"><?php echo esc_html( $b_d[0] ); ?></span><h3><?php echo esc_html( $b_d[1] ); ?></h3><p><?php echo esc_html( $b_d[2] ); ?></p></li>
 			<?php endforeach; ?>
 		</ol>
 	</div>
 </section>
 
-<section class="cx-after" data-dark>
+<section class="cx-after cs-dark" data-dark>
 	<div class="b-wrap">
-		<p class="b-eyebrow">After</p>
+		<p class="cx-label">After</p>
 		<h2 class="cx-after__title" data-split><?php echo esc_html( $b_s['close'][0] ); ?></h2>
 		<?php if ( ! empty( $b_s['after'] ) ) : ?>
 			<ul class="cx-after__list">
 				<?php foreach ( $b_s['after'] as $b_a ) : ?>
-					<li data-reveal><i aria-hidden="true"></i><?php echo esc_html( $b_a ); ?></li>
+					<li><i aria-hidden="true"></i><?php echo esc_html( $b_a ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>

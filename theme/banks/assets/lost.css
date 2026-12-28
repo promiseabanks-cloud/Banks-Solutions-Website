@@ -1,0 +1,10 @@
+/* Page not found: a road, and the dot that rolled off it. */
+.lo-hero{--t:11.4vw;--tm:15.4vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
+.lo-hero > .b-wrap{position:relative;z-index:1;width:100%}
+.lo-title{max-width:6.6em}
+.lo-hero .p-actions{margin-bottom:clamp(30px,4vw,60px)}
+.lo-road{display:block;width:100%;height:auto;margin-top:auto;overflow:visible}
+.lo-road path{fill:none;stroke:var(--b-current);stroke-width:26;stroke-linecap:round}
+.lo-road .lo-gap{stroke-dasharray:1 58;opacity:.7}
+.lo-road circle{fill:var(--b-signal)}
+@media (max-width:767px){.lo-road{width:170%}}

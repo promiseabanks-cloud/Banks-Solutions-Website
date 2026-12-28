@@ -31,7 +31,7 @@ $b_facts = array_filter(
 $b_built   = $b_item['built'] ? lcfirst( $b_item['built'] ) : 'the website';
 $b_summary = sprintf( 'Banks Solutions built %s for %s', $b_built, $b_item['title'] );
 if ( $b_item['industry'] ) {
-	$b_summary .= sprintf( ', in %s', strtolower( $b_item['industry'] ) );
+	$b_summary .= sprintf( ', in %s', ctype_upper( substr( $b_item['industry'], 0, 2 ) ) ? $b_item['industry'] : strtolower( $b_item['industry'] ) );
 }
 $b_summary .= $b_item['place'] ? sprintf( ', based in %s.', $b_item['place'] ) : '.';
 if ( $b_item['domain'] ) {
@@ -40,7 +40,7 @@ if ( $b_item['domain'] ) {
 $b_story = trim( get_the_content() );
 $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? banks_core_case_study( $b_item['domain'] ) : null;
 ?>
-<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . '"' : ''; ?>>
+<div class="cs-scope"<?php echo ( $b_study && ! empty( $b_study['theme'] ) ) ? ' style="--cs-bg:' . esc_attr( $b_study['theme'][0] ) . ';--cs-ac:' . esc_attr( $b_study['theme'][1] ) . '"' : ' style="--cs-bg:' . esc_attr( banks_work_ground( $b_item, $b_at ) ) . '"'; ?>>
 <?php if ( $b_study ) : ?>
 	<?php
 	get_template_part(
@@ -56,28 +56,28 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 	);
 	?>
 <?php else : ?>
-<section class="cs-hero" data-dark data-hero>
-	<div class="cs-stage">
-		<div class="b-wrap cs-inner">
-			<p class="b-eyebrow cs-eyebrow"><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a><span aria-hidden="true"> / </span><?php echo esc_html( sprintf( 'Project %02d of %02d', $b_at + 1, max( 1, count( $b_all ) ) ) ); ?></p>
-			<h1 class="cs-title"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
-			<p class="cs-lede"><?php echo esc_html( $b_item['excerpt'] ? $b_item['excerpt'] : $b_summary ); ?></p>
-			<div class="cs-actions">
+<section class="cx-open cs-dark p-hero" data-dark data-hero>
+		<div class="b-wrap">
+			<p class="p-crumbs"><span><a href="<?php echo esc_url( banks_main_url( '/work/' ) ); ?>">Work</a>, project <?php echo esc_html( sprintf( '%d of %d', $b_at + 1, max( 1, count( $b_all ) ) ) ); ?></span></p>
+			<h1 class="cx-name" style="--n:<?php echo esc_attr( banks_work_fit( $b_item['title'] ) ); ?>"><?php echo esc_html( $b_item['title'] ); ?><span class="s-dot">.</span></h1>
+			<div class="cx-open__row">
+			<p class="cx-lede"><?php echo esc_html( $b_item['excerpt'] ? $b_item['excerpt'] : $b_summary ); ?></p>
+			<div class="cx-open__act">
 				<?php if ( $b_item['url'] ) : ?>
 					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_item['url'] ); ?>" target="_blank" rel="noopener" data-magnetic>Visit <?php echo esc_html( $b_item['domain'] ); ?><span aria-hidden="true"> ↗</span><span class="b-sr"> (opens in a new tab)</span></a>
 				<?php endif; ?>
-				<a class="b-btn b-btn--line b-btn--lg" href="<?php echo esc_url( $b_start ); ?>">Start a project like this</a>
+				<a class="b-btn b-btn--on b-btn--lg" href="<?php echo esc_url( $b_start ); ?>">Start a project like this</a>
+			</div>
 			</div>
 		</div>
 		<div class="cs-rig" aria-hidden="true">
 			<div class="cs-rig__laptop"><?php get_template_part( 'template-parts/work-device', null, array( 'item' => $b_item, 'form' => 'laptop', 'tone' => $b_tone, 'eager' => true ) ); ?></div>
 			<div class="cs-rig__phone"><?php get_template_part( 'template-parts/work-device', null, array( 'item' => $b_item, 'form' => 'phone', 'tone' => $b_tone % 4 + 1 ) ); ?></div>
 		</div>
-	</div>
 </section>
 
 <section class="cs-body">
-	<div class="b-wrap cs-body__grid">
+	<div class="b-wrap">
 		<?php if ( $b_facts ) : ?>
 			<dl class="cs-facts">
 				<?php foreach ( $b_facts as $b_k => $b_v ) : ?>
@@ -88,8 +88,8 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 				<?php endif; ?>
 			</dl>
 		<?php endif; ?>
+		<?php if ( $b_story || $b_item['result'] ) : // Without a story the opening already says it all. ?>
 		<div class="cs-story">
-			<p class="b-eyebrow">The project</p>
 			<h2 data-split><?php echo esc_html( $b_item['result'] ? $b_item['result'] : sprintf( 'What we built for %s.', $b_item['title'] ) ); ?></h2>
 			<div class="cs-prose">
 				<?php if ( $b_story ) : ?>
@@ -99,16 +99,17 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 				<?php endif; ?>
 			</div>
 		</div>
+		<?php endif; ?>
 	</div>
 </section>
 <?php endif; ?>
 
 <?php if ( $b_next ) : ?>
-	<section class="cs-next" data-dark>
+	<section class="cs-next<?php echo mb_strlen( $b_next['title'] ) > 16 ? ' is-long' : ''; ?>" data-dark style="--ground:<?php echo esc_attr( banks_work_ground( $b_next, $b_at + 1 ) ); ?>;--n:<?php echo esc_attr( banks_work_fit( $b_next['title'] ) ); ?>">
 		<a class="cs-next__link" href="<?php echo esc_url( $b_next['link'] ); ?>">
 			<span class="b-wrap cs-next__inner">
 				<span class="cs-next__copy">
-					<span class="b-eyebrow">Next project</span>
+					<span class="cs-next__label">Next project</span>
 					<span class="cs-next__name"><?php echo esc_html( $b_next['title'] ); ?></span>
 					<span class="cs-next__field"><?php echo esc_html( $b_next['industry'] ); ?><span aria-hidden="true"> →</span></span>
 				</span>
@@ -118,11 +119,11 @@ $b_study = function_exists( 'banks_core_case_study' ) && $b_item['domain'] ? ban
 	</section>
 <?php endif; ?>
 
-<section class="s-cta" data-dark>
+<section class="s-cta">
 	<div class="b-wrap s-cta__inner">
 		<h2 class="s-cta__title" data-split><?php if ( $b_study && ! empty( $b_study['ask'] ) ) : ?><?php echo esc_html( $b_study['ask'] ); ?><?php else : ?>Want one like this<span class="s-dot">?</span><?php endif; ?></h2>
 		<p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start the brief</a>
+		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic>Start a project</a>
 	</div>
 </section>
 

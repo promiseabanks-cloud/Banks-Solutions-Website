@@ -4,13 +4,12 @@
  * Footer: flat, full width, in the brand's deep lagoon. One big line and the call to start, then
  * the brand, three columns of links and the small print. Styles are in main.css.
  */
-$b_foot_start = banks_route( '/start/', '/contact/' );
 ?>
 <footer class="b-footer">
 	<div class="b-wrap">
 		<div class="b-footer__top">
 			<p class="b-footer__line">Systems, not spreadsheets<span>.</span></p>
-			<?php if ( $b_foot_start ) : ?><a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_foot_start ); ?>" data-magnetic>Start a project</a><?php endif; ?>
+			<a class="b-footer__mail" href="mailto:<?php echo esc_attr( banks_detail( 'email' ) ); ?>"><?php echo esc_html( banks_detail( 'email' ) ); ?></a>
 		</div>
 		<div class="b-footer__grid">
 			<div class="b-footer__brand">
@@ -37,7 +36,6 @@ $b_foot_start = banks_route( '/start/', '/contact/' );
 						<?php banks_nav_item( '/knowledge/', 'Knowledge' ); ?>
 						<?php banks_nav_item( '/glossary/', 'Glossary' ); ?>
 						<?php banks_nav_item( '/labs/', 'Labs' ); ?>
-						<?php banks_nav_item( '/wordpress-development/', 'For agencies' ); ?>
 					</ul>
 				</div>
 				<div>

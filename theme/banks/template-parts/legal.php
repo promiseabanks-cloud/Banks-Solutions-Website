@@ -4,7 +4,7 @@
  * reader on wide screens, then the numbered sections. Used by page-privacy-policy.php and
  * page-terms.php; motion and the contents highlight live in legal.js.
  *
- * Args: eyebrow, h1, lede, updated (Y-m-d), summary (strings), sections (arrays of id, title,
+ * Args: h1, lede, updated (Y-m-d), summary (strings), sections (arrays of id, title,
  * body). A body item is a paragraph string, or array( 'list', array( strings ) ). Strings may
  * carry <a href> and <strong>, nothing else.
  *
@@ -17,19 +17,15 @@ $b_allow = array(
 	'strong' => array(),
 );
 ?>
-<section class="lg-hero" data-dark data-hero>
-	<div class="lg-stage">
-		<div class="s-glow" aria-hidden="true"></div>
-		<div class="b-wrap lg-inner">
-			<p class="b-eyebrow lg-eyebrow"><?php echo esc_html( $b['eyebrow'] ); ?></p>
-			<h1 class="lg-title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
-			<p class="lg-lede"><?php echo wp_kses( $b['lede'], $b_allow ); ?></p>
-			<p class="lg-meta">Last updated <time datetime="<?php echo esc_attr( $b['updated'] ); ?>"><?php echo esc_html( date_i18n( 'j F Y', strtotime( $b['updated'] ) ) ); ?></time> · <?php echo esc_html( banks_detail( 'legal' ) ); ?>, RC <?php echo esc_html( banks_detail( 'rc' ) ); ?></p>
-		</div>
+<section class="lg-hero p-hero f-soft" data-hero>
+	<div class="b-wrap">
+		<h1 class="p-title lg-title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
+		<p class="p-lede"><?php echo wp_kses( $b['lede'], $b_allow ); ?></p>
+		<p class="lg-meta">Last updated <time datetime="<?php echo esc_attr( $b['updated'] ); ?>"><?php echo esc_html( date_i18n( 'j F Y', strtotime( $b['updated'] ) ) ); ?></time>. <?php echo esc_html( banks_detail( 'legal' ) ); ?>, RC <?php echo esc_html( banks_detail( 'rc' ) ); ?>.</p>
 	</div>
 </section>
 
-<div class="lg-progress" aria-hidden="true"><span></span></div>
+<div class="rd-progress" aria-hidden="true" hidden><span></span><i></i></div>
 
 <section class="lg-body">
 	<div class="b-wrap lg-grid">
@@ -37,7 +33,7 @@ $b_allow = array(
 			<p class="lg-toc__label">On this page</p>
 			<ol>
 				<?php foreach ( $b['sections'] as $b_i => $b_s ) : ?>
-					<li><a href="#<?php echo esc_attr( $b_s['id'] ); ?>"><span><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><?php echo esc_html( $b_s['title'] ); ?></a></li>
+					<li><a href="#<?php echo esc_attr( $b_s['id'] ); ?>"><span><?php echo esc_html( $b_i + 1 ); ?></span><?php echo esc_html( $b_s['title'] ); ?></a></li>
 				<?php endforeach; ?>
 			</ol>
 		</nav>
@@ -54,7 +50,7 @@ $b_allow = array(
 
 			<?php foreach ( $b['sections'] as $b_i => $b_s ) : ?>
 				<section class="lg-sec" id="<?php echo esc_attr( $b_s['id'] ); ?>" aria-labelledby="<?php echo esc_attr( $b_s['id'] ); ?>-h">
-					<h2 id="<?php echo esc_attr( $b_s['id'] ); ?>-h"><span class="lg-sec__n"><?php echo esc_html( sprintf( '%02d', $b_i + 1 ) ); ?></span><?php echo esc_html( $b_s['title'] ); ?></h2>
+					<h2 id="<?php echo esc_attr( $b_s['id'] ); ?>-h"><span class="lg-sec__n"><?php echo esc_html( $b_i + 1 ); ?></span><?php echo esc_html( $b_s['title'] ); ?></h2>
 					<?php foreach ( $b_s['body'] as $b_item ) : ?>
 						<?php if ( is_array( $b_item ) && 'list' === $b_item[0] ) : ?>
 							<ul>

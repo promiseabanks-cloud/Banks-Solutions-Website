@@ -14,7 +14,6 @@ get_template_part(
 	null,
 	array(
 		'path'     => '/privacy-policy/',
-		'eyebrow'  => 'Legal · Privacy',
 		'h1'       => 'Privacy policy',
 		'lede'     => 'How Banks Solutions collects, uses and protects personal information when you use bankssolution.ng, send us a brief, talk to our assistant or work with us, and the rights you have under the Nigeria Data Protection Act 2023.',
 		'updated'  => '2026-10-28',

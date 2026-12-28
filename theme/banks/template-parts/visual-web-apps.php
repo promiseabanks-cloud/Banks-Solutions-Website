@@ -1,6 +1,6 @@
 <?php
 /*
- * Web apps hero visual: a booking board that runs itself. A cursor drags bookings across the
+ * Web apps hero visual: a booking board that runs itself. The dot drags bookings across the
  * columns, the numbers update and payments arrive. Decorative, plain HTML; solution.js runs it.
  */
 $b_cards = array(
@@ -19,8 +19,8 @@ $b_cols  = array(
 );
 ?>
 <div class="so-vis va" data-visual="web-apps" aria-hidden="true">
-	<div class="va-app">
-		<div class="va-chrome"><i></i><i></i><i></i><span>app.yourbusiness.ng / bookings</span></div>
+	<div class="va-app v-panel">
+		<div class="v-bar"><i></i><i></i><i></i><span>app.yourbusiness.ng / bookings</span></div>
 		<div class="va-body">
 			<div class="va-side"><span class="va-side__logo"></span><span class="is-on"></span><span></span><span></span><span></span></div>
 			<div class="va-main">
@@ -46,6 +46,6 @@ $b_cols  = array(
 			</div>
 		</div>
 	</div>
-	<svg class="va-cursor" viewBox="0 0 24 24"><path d="M4 2.5l15 8.2-6.6 1.7 3.6 7.1-2.9 1.4-3.6-7.1L4.6 18z"/></svg>
-	<div class="va-toast"><span class="va-toast__icon">₦</span><span><em>Paystack · deposit received</em><b data-va-toast>₦45,000 from Tolu A.</b></span></div>
+	<span class="va-cursor"></span>
+	<div class="va-toast v-card"><b>Deposit received</b><span data-va-toast>₦45,000 from Tolu A.</span></div>
 </div>

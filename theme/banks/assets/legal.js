@@ -18,23 +18,17 @@
 
   if (!gsap || B.reduce) return;
 
-  /* Hero: the title rises in */
+  /* Opening: the title rises in */
   var title = document.querySelector('.lg-title');
-  var tl = gsap.timeline({ delay: 0.15 });
-  if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.2, ease: 'expo.out', stagger: 0.1 });
-  tl.from('.lg-eyebrow, .lg-lede, .lg-meta', { y: 24, opacity: 0, duration: 0.9, stagger: 0.08 }, '-=0.9');
+  B.heroIn(title).from('.lg-hero .p-lede, .lg-meta', { y: 24, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.35);
 
   if (!ST) return;
+  B.part(title);
 
   /* Reading progress */
-  var bar = document.querySelector('.lg-progress');
+  var bar = document.querySelector('.rd-progress');
   if (bar) {
-    bar.classList.add('is-on');
-    gsap.fromTo(bar.firstElementChild, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.lg-body', start: 'top 60%', end: 'bottom bottom', scrub: 0.3 } });
-  }
-
-  /* Hero exit, as on every scene page */
-  if (!B.lite) {
-    gsap.fromTo('.lg-stage', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 2.5% 6% 2.5% round 32px)', ease: 'none', scrollTrigger: { trigger: '.lg-hero', start: 'top top', end: 'bottom top', scrub: true } });
+    bar.hidden = false;
+    ST.create({ trigger: '.lg-body', start: 'top 60%', end: 'bottom bottom', onUpdate: function (s) { bar.style.setProperty('--p', s.progress.toFixed(4)); } });
   }
 })();

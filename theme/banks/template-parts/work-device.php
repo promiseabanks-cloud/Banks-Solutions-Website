@@ -6,7 +6,7 @@
  *
  * Args: item (from banks_core_work_item()), form ('laptop' or 'phone'), tone (1 to 4), eager (bool).
  * Pass items (a list) instead of item to stack several screens in one frame; the first one shows
- * until JavaScript starts cycling them.
+ * until JavaScript starts cycling them. The others (is-later) fetch their picture just before their turn.
  *
  * @package Banks
  */
@@ -33,9 +33,9 @@ $b_sfx   = 'phone' === $b_form ? '_phone' : '';
 				$b_mark  = mb_substr( $b_it['title'], 0, 1 );
 				$b_t     = 1 === count( $b_items ) ? $b_tone : ( $b_tone + $b_n - 1 ) % 4 + 1;
 				?>
-				<div class="wk-view" data-domain="<?php echo esc_attr( $b_it['domain'] ); ?>">
+				<div class="wk-view<?php echo $b_n ? ' is-later' : ''; ?>" data-domain="<?php echo esc_attr( $b_it['domain'] ); ?>">
 					<?php if ( $b_shot ) : ?>
-						<img class="wk-shot" src="<?php echo esc_url( $b_shot ); ?>" alt="<?php echo esc_attr( 'laptop' === $b_form ? sprintf( 'The %s website', $b_it['title'] ) : '' ); ?>" <?php echo $b_eager && ! $b_n ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
+						<img class="wk-shot" src="<?php echo esc_url( $b_shot ); ?>" alt="<?php echo esc_attr( sprintf( 'laptop' === $b_form ? 'The %s website' : 'The %s website on a phone', $b_it['title'] ) ); ?>" <?php echo $b_eager && ! $b_n ? 'fetchpriority="high"' : 'loading="lazy"'; ?> decoding="async">
 					<?php else : ?>
 						<div class="wk-mock" data-tone="<?php echo esc_attr( $b_t ); ?>" aria-hidden="true">
 							<div class="wk-mock__nav"><b><?php echo esc_html( $b_mark ); ?></b><i></i><i></i><i></i><span></span></div>
@@ -47,7 +47,7 @@ $b_sfx   = 'phone' === $b_form ? '_phone' : '';
 						</div>
 					<?php endif; ?>
 					<?php if ( $b_video ) : ?>
-						<video class="wk-vid" muted playsinline loop preload="none" data-src="<?php echo esc_url( $b_video ); ?>"<?php echo $b_shot ? ' poster="' . esc_url( $b_shot ) . '"' : ''; ?> aria-hidden="true"></video>
+						<video class="wk-vid" muted playsinline loop preload="none" data-src="<?php echo esc_url( $b_video ); ?>" aria-hidden="true"></video>
 					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>

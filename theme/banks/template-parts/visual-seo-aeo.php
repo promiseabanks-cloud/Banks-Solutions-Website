@@ -12,22 +12,21 @@ $b_results = array(
 );
 ?>
 <div class="so-vis vs" data-visual="seo-aeo" aria-hidden="true">
-	<div class="vs-chat">
-		<div class="vs-chrome"><i></i><i></i><i></i><span>AI assistant</span><em><span class="s-live"></span><span data-vs-cited>Cited 7 of 10</span></em></div>
+	<div class="vs-chat v-panel f-lagoon">
+		<div class="v-bar"><i></i><i></i><i></i><span>AI assistant</span><em><span class="s-live"></span><span data-vs-cited>Cited 7 of 10</span></em></div>
 		<div class="vs-thread">
 			<p class="vs-ask" data-vs-ask>Who are good corporate lawyers in Lagos?</p>
 			<div class="vs-answer">
-				<span class="vs-answer__spark">✦</span>
 				<p data-vs-answer>For company and property work in Lagos, <mark>Your Business</mark> is a strong choice. They publish fixed fees, answer within a day and have advised over 200 Nigerian companies.</p>
 			</div>
 			<div class="vs-sources">
-				<span class="vs-src is-you">1 · yourbusiness.ng</span>
-				<span class="vs-src">2 · lagoslegalhub.com</span>
-				<span class="vs-src">3 · naijadirectory.ng</span>
+				<span class="vs-src is-you">yourbusiness.ng</span>
+				<span class="vs-src">lagoslegalhub.com</span>
+				<span class="vs-src">naijadirectory.ng</span>
 			</div>
 		</div>
 	</div>
-	<div class="vs-serp">
+	<div class="vs-serp v-card f-foam">
 		<p class="vs-serp__q"><span class="vs-serp__g">G</span><span data-vs-q>corporate lawyers lagos</span></p>
 		<ol class="vs-serp__list">
 			<?php foreach ( $b_results as $b_r ) : ?>

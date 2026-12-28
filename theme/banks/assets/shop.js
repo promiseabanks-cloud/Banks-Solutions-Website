@@ -5,98 +5,95 @@
   var ST = window.ScrollTrigger;
   var B = window.Banks || {};
   if (!gsap || B.reduce) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* 1. Hero: the headline rises, the card swings in and its key activates */
-  var title = document.querySelector('.sh-title');
-  var card = document.querySelector('.sh-card');
-  var notice = document.querySelector('.sh-notice');
-  var tl = gsap.timeline({ delay: 0.15 });
-  if (title && B.split) tl.from(B.split(title, 'lines'), { yPercent: 110, rotate: 2, duration: 1.25, ease: 'expo.out', stagger: 0.1 });
-  tl.from('.sh-eyebrow, .sh-lede, .sh-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, '-=0.95');
+  /* 1. Opening: the headline rises, the licence comes up, and its key is issued */
+  var title = $('.sh-title');
+  var key = $('.sh-key');
+  var tl = B.heroIn(title);
+  tl.from('.sh-hero .p-lede, .sh-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.35)
+    .from(key, { yPercent: 104, duration: 1.2, ease: 'expo.out', clearProps: 'transform' }, 0.4);
 
-  if (card) {
-    var segs = Array.prototype.slice.call(card.querySelectorAll('.sh-seg'));
+  if (key) {
+    var segs = $$('.sh-seg', key);
     var words = segs.map(function (s) { return s.textContent; });
-    var status = card.querySelector('.sh-status__t');
-    var done = status ? status.textContent : '';
-    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var gaps = $$('.sh-key__code i', key);
+    var state = $('.sh-key__t', key);
+    var lamp = $('.sh-lamp', key);
+    var notice = $('.sh-notice', key);
+    var ball = $('.sh-ball', key);
+    var done = state.textContent;
+    var live = true;
+    var chars = 'ABCDEFGHJKLPRSTUVXYZ2345679';
     var noise = function (n) { var o = ''; for (var i = 0; i < n; i++) o += chars[Math.floor(Math.random() * chars.length)]; return o; };
-    var sheen = gsap.quickTo(card, '--sx', { duration: 0.8, ease: 'power3.out', unit: '%' });
-
-    // Each segment shuffles, then settles left to right, as if the key were being issued.
-    var activate = function () {
-      var t = gsap.timeline();
-      card.classList.add('is-pending');
-      if (status) status.textContent = 'Checking…';
-      segs.forEach(function (s, i) {
-        var o = { p: 0 };
-        t.to(o, {
-          p: 1, duration: B.lite ? 0.3 : 0.7, ease: 'none',
-          onUpdate: function () {
-            var keep = Math.floor(o.p * words[i].length);
-            s.textContent = words[i].slice(0, keep) + noise(words[i].length - keep);
-          },
-          onComplete: function () { s.textContent = words[i]; }
-        }, i * 0.22);
-      });
-      t.add(function () { card.classList.remove('is-pending'); if (status) status.textContent = done; })
-        .fromTo(card, { '--sx': '-30%' }, { '--sx': '30%', duration: 1.1, ease: 'power2.inOut' }, '>-0.1');
-      if (notice) t.fromTo(notice, { autoAlpha: 0, y: 20, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.8)' }, '-=0.6');
-      return t;
+    var rect = function (el) { var c = key.getBoundingClientRect(); var r = el.getBoundingClientRect(); return { l: r.left - c.left, r: r.right - c.left, t: r.top - c.top, m: r.top - c.top + r.height / 2, w: r.width }; };
+    // Every part keeps the width its real letters need while it shuffles.
+    segs.forEach(function (s) { s.style.width = s.offsetWidth + 'px'; s.style.whiteSpace = 'nowrap'; });
+    var blank = function () {
+      key.classList.add('is-pending');
+      state.textContent = 'Issuing your key';
+      segs.forEach(function (s, i) { s.textContent = noise(words[i].length); });
+      gsap.set(segs, { opacity: 0.35 });
+      gsap.set(notice, { autoAlpha: 0 });
     };
-
-    if (notice) gsap.set(notice, { autoAlpha: 0 });
-    segs.forEach(function (s, i) { s.textContent = noise(words[i].length); });
-    tl.from(card, { y: 90, rotationY: -28, rotationX: 10, opacity: 0, duration: 1.6, ease: 'expo.out', transformPerspective: 1200 }, 0.35)
-      .add(activate(), 0.9);
-
-    // The light follows the pointer across the card.
-    if (window.matchMedia('(pointer: fine)').matches) {
-      card.addEventListener('mousemove', function (e) {
-        var r = card.getBoundingClientRect();
-        sheen(((e.clientX - r.left) / r.width - 0.5) * 80);
+    var issue = function () {
+      blank();
+      var t = gsap.timeline({ onComplete: function () { gsap.delayedCall(7, again); } });
+      var size = ball.offsetWidth;
+      // The dot hops from part to part. While it is in the air the next part shuffles; it lands, and the part is set.
+      t.set(ball, { autoAlpha: B.lite ? 0 : 1, x: -size * 2, y: function () { return rect(segs[0]).t - size; }, transformOrigin: '50% 100%' });
+      segs.forEach(function (s, i) {
+        var o = { n: 0 };
+        var time = i ? 0.6 : 0.75;
+        t.add('hop' + i)
+          .to(ball, { x: function () { var r = rect(s); return r.l + r.w / 2 - size / 2; }, duration: time, ease: 'none' }, 'hop' + i)
+          .to(ball, { y: function () { return Math.min(rect(s).t, rect(segs[Math.max(0, i - 1)]).t) - size * 3.2; }, duration: time * 0.45, ease: 'power2.out' }, 'hop' + i)
+          .to(ball, { y: function () { return rect(s).t - size * 0.9; }, duration: time * 0.55, ease: 'power2.in' }, '>')
+          .to(o, { n: 1, duration: time, ease: 'none', onUpdate: function () { if (o.n < 1) s.textContent = noise(words[i].length); } }, 'hop' + i)
+          .add(function () { s.textContent = words[i]; })
+          .to(ball, { scaleX: 1.4, scaleY: 0.6, duration: 0.06 })
+          .fromTo(s, { opacity: 1, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'back.out(3)', immediateRender: false }, '<')
+          .to(ball, { scaleX: 1, scaleY: 1, duration: 0.12 }, '>-0.36');
+        if (gaps[i]) t.fromTo(gaps[i], { scale: 0 }, { scale: 1, duration: 0.4, ease: 'back.out(3)' }, '<');
       });
-    }
-
-    // While the hero is on screen the card floats; it pauses once scrolled past.
-    if (!B.lite) {
-      var rig = document.querySelector('.sh-rig');
-      var float = gsap.to(rig, { y: -12, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, paused: true });
-      tl.add(function () { float.play(); });
-      if (ST) ST.create({ trigger: rig, start: 'top bottom', end: 'bottom top', onToggle: function (self) { if (self.isActive && tl.progress() === 1) float.play(); else float.pause(); } });
-    }
+      // Then up to the light, which comes on.
+      t.to(ball, { x: function () { var r = rect(lamp); return r.l + r.w / 2 - size / 2; }, y: function () { return rect(lamp).m - size / 2; }, scale: function () { return lamp.offsetWidth / size; }, transformOrigin: '50% 50%', duration: 0.6, ease: 'power3.inOut' })
+        .add(function () { key.classList.remove('is-pending'); state.textContent = done; })
+        .set(ball, { autoAlpha: 0 })
+        .fromTo(lamp, { scale: 1.7 }, { scale: 1, duration: 0.5, ease: 'back.out(3)', immediateRender: false })
+        .fromTo(notice, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out' }, '<0.1');
+    };
+    var again = function () { if (!live || document.hidden) gsap.delayedCall(2, again); else issue(); };
+    blank();
+    gsap.delayedCall(1.5, issue);
+    if (ST) ST.create({ trigger: key, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
   }
 
   if (!ST) return;
+  B.part(title);
 
-  /* Hero exit: the frame pulls in and rounds off */
-  if (!B.lite) {
-    var scrub = { trigger: '.sh-hero', start: 'top top', end: 'bottom top', scrub: true };
-    gsap.fromTo('.sh-stage', { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(0% 2.5% 6% 2.5% round 32px)', ease: 'none', scrollTrigger: scrub });
-    gsap.to('.sh-copy', { yPercent: -14, opacity: 0.15, ease: 'none', scrollTrigger: scrub });
-  }
-
-  /* 2. The shelf: the feature tags on each product drop in after the card */
-  document.querySelectorAll('.sh-product').forEach(function (p) {
-    gsap.from(p.querySelectorAll('.sh-product__feats li'), { y: 14, opacity: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.06, scrollTrigger: { trigger: p, start: 'top 75%', once: true } });
+  /* 2. The shelf: each block slides up onto it, and the engine plays its own small story */
+  $$('.sh-product, .sh-custom').forEach(function (p) {
+    B.near(p, function () {
+      gsap.from(p, { y: 140, rotation: 2.5, transformOrigin: '0% 100%', duration: 1.2, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: p, start: 'top 94%', once: true } });
+      gsap.from(p.querySelectorAll('.sh-product__feats li'), { scale: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.06, delay: 0.25, scrollTrigger: { trigger: p, start: 'top 62%', once: true } });
+    });
+  });
+  var art = $('.sh-art');
+  if (art) B.near(art, function () {
+    var n = $('.sh-art__lead b', art);
+    var o = { v: 0 };
+    gsap.timeline({ scrollTrigger: { trigger: art, start: 'top 72%', once: true } })
+      .from(art.children, { y: 40, scale: 0.8, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', stagger: 0.45 })
+      .to(o, { v: 86, duration: 1.1, ease: 'power2.out', onUpdate: function () { n.textContent = Math.round(o.v); } }, '-=0.35');
   });
 
-  /* The engine's card plays its own small story: question, answer, lead, alert */
-  var art = document.querySelector('.sh-art');
-  if (art) {
-    gsap.from(art.children, { y: 24, scale: 0.92, opacity: 0, duration: 0.6, ease: 'back.out(1.7)', stagger: 0.35, scrollTrigger: { trigger: art, start: 'top 75%', once: true } });
-  }
-
-  /* 4. How buying works: the line runs and each step lights as it passes */
-  var steps = document.querySelector('.sh-steps');
-  if (steps) {
-    var nums = steps.querySelectorAll('.sh-step__n');
-    steps.style.setProperty('--fill', 0);
-    gsap.set(nums, { scale: 0.6, opacity: 0.3 });
-    var run = gsap.timeline({ scrollTrigger: { trigger: steps, start: 'top 75%', end: 'bottom 55%', scrub: 0.6 } });
-    run.to(steps, { '--fill': 1, ease: 'none', duration: 1 }, 0);
-    Array.prototype.forEach.call(nums, function (n, i) {
-      run.to(n, { scale: 1, opacity: 1, duration: 0.12, ease: 'back.out(2)' }, i / (nums.length - 1) * 0.88);
+  /* 3. What is included: each line rises from its rule */
+  $$('.sh-incl__item').forEach(function (it) {
+    B.near(it, function () {
+      gsap.from(B.split($('h3', it)), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: it, start: 'top 90%', once: true } });
+      gsap.from($('p', it), { y: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: 0.2, scrollTrigger: { trigger: it, start: 'top 90%', once: true } });
     });
-  }
+  });
 })();
