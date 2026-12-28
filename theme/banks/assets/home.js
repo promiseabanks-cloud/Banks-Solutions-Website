@@ -1,6 +1,6 @@
 /* Homepage choreography. Start states are set here (or under .js-motion), so the page reads in full
-   without JS. The through-line is one yellow dot: it lands as the headline's full stop, carries an
-   enquiry through the four stops, runs down the process rail and opens the closing call. */
+   without JS. The through-line is one yellow dot, an enquiry waiting for an answer: it lands as the
+   headline's full stop and the wall takes a new colour, then carries on down the page. */
 (function () {
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
@@ -118,8 +118,12 @@
     var marks = $$('a', index);
     var ask = $('.h-ask');
     var askText = $('span', ask);
+    var cap = $('.h-cap');
+    var tag = $('.h-tag');
+    var tags = $$('i', tag);
     var stop = $('.h-stop');
     var dot = $('.h-dot');
+    var wash = $('.h-flood');
     var tl = null;
     var BEAT = 2; // one story: opening, then reading
     var at = function (i) { return 0.15 + i * BEAT; };
@@ -135,14 +139,22 @@
       return function () { moved.slice().reverse().forEach(function (el, i) { var h = homes[moved.length - 1 - i]; h[0].insertBefore(el, h[1]); }); more.remove(); };
     });
 
-    /* He steps in, the cards slide in behind him (CSS moves them, so a busy phone keeps it smooth) */
-    var enter = function () { hero.classList.add('is-in'); };
+    /* He steps into the headline and moves "count." over, the cards slide in behind him (CSS moves them, so a
+       busy phone keeps it smooth), and the sticker is slapped on his back. */
+    var enter = function () {
+      if (hero.classList.contains('is-in')) return;
+      hero.classList.add('is-in');
+      gsap.timeline({ delay: 0.95 })
+        .fromTo(tag, { scale: 1.9, opacity: 0, rotation: 9 }, { scale: 1, opacity: 1, rotation: -5, duration: 0.34, ease: 'power3.in' })
+        .fromTo(face, { y: 5, rotation: 0.35 }, { y: 0, rotation: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)', immediateRender: false }, 0.34)
+        .fromTo(tag, { scaleY: 0.92 }, { scaleY: 1, duration: 0.45, ease: 'elastic.out(1.1, 0.4)', immediateRender: false }, 0.34);
+    };
     var face = $('img', man);
     if (face.decode) face.decode().then(enter, enter);
     setTimeout(enter, 1200);
 
     /* His question waits with a dot on it. The dot jumps to the end of the headline: one more enquiry
-       that counts, and the last letters feel it land. */
+       that counts. The last letters feel it land, and the wall takes a new colour from that very spot. */
     var chars = window.SplitText ? window.SplitText.create('.h-title b', { type: 'chars', aria: 'none' }).chars.filter(function (c) { return !c.closest('.h-stop'); }).reverse() : [];
     stop = $('.h-stop');
     var spot = function (el, fx, fy) {
@@ -151,7 +163,15 @@
       return { x: r.left - s.left + r.width * fx, y: r.top - s.top + r.height * fy };
     };
     var lines = ['Hello, are you open today?', 'How much for 50 pieces?', 'Can I book for Friday?'];
-    var hello = gsap.timeline({ delay: 1.1 });
+    var walls = ['var(--b-lilac)', 'var(--b-coral)', 'var(--b-sky)'];
+    var flood = function (wall) {
+      var c = spot(stop, 0.5, 0.5);
+      var at = 'px at ' + c.x + 'px ' + c.y + 'px)';
+      var far = Math.hypot(Math.max(c.x, stage.clientWidth - c.x), Math.max(c.y, stage.clientHeight - c.y));
+      gsap.set(wash, { '--p': wall });
+      gsap.fromTo(wash, { clipPath: 'circle(0' + at }, { clipPath: 'circle(' + Math.ceil(far) + at, duration: 1.15, ease: 'power2.inOut', onComplete: function () { hero.style.setProperty('--wall', wall); gsap.set(wash, { clipPath: 'circle(0' + at }); } });
+    };
+    var hello = gsap.timeline({ delay: 1.5 });
     lines.forEach(function (line, n) {
       var t = n * 4.2;
       hello.add(function () { askText.textContent = line; }, t);
@@ -171,7 +191,8 @@
           .set(dot, { autoAlpha: 0 }, 1.67)
           .fromTo(stop, { scaleX: 1.6, scaleY: 0.55, yPercent: 24 }, { scaleX: 1, scaleY: 1, yPercent: 0, duration: 0.8, ease: 'elastic.out(1.2, 0.4)', immediateRender: false }, 1.67)
           .to(chars, { y: function (i) { return -(0.2 - i * 0.03) * size * 5; }, duration: 0.18, ease: 'power2.out', stagger: 0.02 }, 1.66)
-          .to(chars, { y: 0, duration: 0.6, ease: 'bounce.out', stagger: 0.02 }, 1.85);
+          .to(chars, { y: 0, duration: 0.6, ease: 'bounce.out', stagger: 0.02 }, 1.85)
+          .add(function () { flood(walls[n]); }, 1.72);
       }, t + 0.5);
       if (n < lines.length - 1) hello.to(ask, { scale: 0.5, opacity: 0, duration: 0.25, ease: 'power2.in' }, t + 3.9);
     });
@@ -185,12 +206,19 @@
       // The next world looks in from the right edge while this one is open.
       var edge = W - (wide ? Math.min(W * 0.045, 80) : 22);
       var stand = wide ? [-0.055, -0.08, -0.06, 0.1] : [0, -0.02, 0, 0.02];
+      // From his place in the headline to his place in front of a world.
+      var from = { x: man.offsetLeft, y: man.offsetTop, h: face.offsetHeight };
+      var size = wide ? Math.min(H * 0.91, W * 0.62) : from.h;
+      var to = wide ? { x: W * 0.386 - from.x, y: H * 1.09 - size - from.y } : { x: 0, y: 0 };
       var strides = wide ? 4 : 3;
 
       tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
 
-      tl.to(intro.children, { y: -H * 0.16, opacity: 0, duration: 0.42, ease: 'power2.in', stagger: 0.035 }, 0)
-        .set(intro, { visibility: 'hidden' }, 0.62)
+      // The words scroll away like any page. He stays.
+      gsap.set(tags.slice(1), { yPercent: 100, visibility: 'visible' });
+      tl.to(intro, { y: -H * 0.72, duration: 0.66, ease: 'power1.in' }, 0)
+        .set(intro, { visibility: 'hidden' }, 0.7)
+        .to(cap, { autoAlpha: 0, duration: 0.12 }, 0)
         .to(ask, { opacity: 0, y: -20, duration: 0.15 }, 0.02)
         .fromTo(index, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.85);
 
@@ -216,7 +244,11 @@
           .to(card, { autoAlpha: 0, duration: 0.2 }, t + 0.02);
 
         // He walks over: the shoulders rise and fall with each step.
-        tl.to(man, { x: W * stand[i], y: w === you ? H * (wide ? 0.08 : -0.12) : 0, scale: w === you && !wide ? 1.2 : 1, transformOrigin: '50% 0%', duration: 1, ease: 'sine.inOut' }, t);
+        var grown = size / from.h * (w === you && !wide ? 1.06 : 1);
+        tl.to(man, { x: to.x + W * stand[i], y: to.y + (w === you ? H * (wide ? 0.08 : -0.135) : 0), scale: grown, transformOrigin: '0% 0%', duration: 1, ease: 'sine.inOut' }, t)
+          // His sticker turns over: a new customer every time.
+          .to(tags[i], { yPercent: -100, duration: 0.2, ease: 'power2.in' }, t + 0.3)
+          .to(tags[i + 1], { yPercent: 0, duration: 0.26, ease: 'back.out(1.4)' }, t + 0.42);
         for (var s = 0; s < strides; s++) {
           var d = 1 / strides;
           tl.to(face, { y: -H * 0.011, rotation: s % 2 ? 0.5 : -0.5, duration: d / 2, ease: 'sine.out' }, t + s * d)
@@ -246,7 +278,10 @@
         .to($('.n-col--cafe img', n), { rotation: -8, y: H * 0.03, duration: BEAT }, at(1))
         .from($$('.n-suds circle', n), { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.8)', stagger: 0.09 }, at(1) + 0.75)
         .to($$('.n-suds circle', n), { y: function (i) { return -H * (0.02 + (i % 3) * 0.02); }, duration: 1.2 }, at(1) + 0.9);
-      // Bimbo Mesele: the clock runs to midnight.
+      // The visitor's own: a blank card, until it opens on a wall with room for a name.
+      tl.from($('.h-you span'), { opacity: 0, duration: 0.3 }, at(3) + 0.35);
+      // Bimbo Mesele: the clock comes in once her card is open, and runs to midnight.
+      tl.from('.m-clock', { opacity: 0, duration: 0.4 }, at(2) + 0.3);
       gsap.set('.m-hour, .m-min', { svgOrigin: '100 100' });
       tl.fromTo('.m-hour', { rotation: -77 }, { rotation: 2, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1)
         .fromTo('.m-min', { rotation: -924 }, { rotation: 24, duration: 1.4, ease: 'power1.out' }, at(2) + 0.1);
@@ -499,6 +534,8 @@
       duration: 0.85, ease: 'expo.out', stagger: 0.09, scrollTrigger: once(mess, 'top 52%')
     });
 
+    gsap.set($$('.h-tidy i', mess), { scale: 0 });
+    gsap.set($$('.h-tidy b, .h-tidy li > span', mess), { x: 26, opacity: 0 });
     var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: mess, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
     tl.fromTo('.h-tidy', { y: function () { return desk.clientHeight * 0.95; } }, { y: 0, duration: 0.24, ease: 'power2.out' }, 0.04);
     scraps.forEach(function (s, i) {
@@ -510,8 +547,8 @@
         .to(s, { y: to('y'), duration: 0.2, ease: 'power2.in' }, t)
         .to(s, { rotation: 0, scale: 0.12, duration: 0.2, ease: 'power2.in' }, t)
         .set(s, { autoAlpha: 0 }, t + 0.2)
-        .fromTo(tick, { scale: 0 }, { scale: 1, duration: 0.09, ease: 'back.out(2.4)' }, t + 0.19)
-        .fromTo($$('b, span', row), { x: 26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.1, stagger: 0.015, ease: 'power2.out' }, t + 0.17);
+        .to(tick, { scale: 1, duration: 0.09, ease: 'back.out(2.4)' }, t + 0.19)
+        .to($$('b, span', row), { x: 0, opacity: 1, duration: 0.1, stagger: 0.015, ease: 'power2.out' }, t + 0.17);
     });
     tl.to({}, { duration: 0.1 });
 

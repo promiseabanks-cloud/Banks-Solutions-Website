@@ -1,10 +1,12 @@
-/* Banks Solutions look: black, white and grey. Colour comes from the work on show, never from our own
-   surfaces. The one exception is the Signal dot: the dot in the mark, which stands for an enquiry
-   waiting for an answer, and the fill that opens under the pointer on a button.
+/* Banks Solutions look: a mix. Some sections are white, some black, some grey, and some a living colour, one
+   colour to a section, so a page never turns into a single tint. The Signal dot is the dot in the mark: it
+   stands for an enquiry waiting for an answer, and it fills a button under the pointer.
    Colour is always flat: no gradients, no glows, no glass. */
 :root{
  --b-black:#0A0A0A;--b-ink:#0A0A0A;--b-graphite:#2B2B2B;--b-grey:#636363;--b-silver:#D2D2D2;--b-cloud:#E9E9E9;--b-wall:#EFEFEF;--b-paper:#F7F7F7;--b-white:#FFFFFF;--b-rule:#DEDEDE;
  --b-signal:#F5B72E;
+ /* Living colours. Sky, coral and lilac take Ink text; cobalt and pine take white. */
+ --b-sky:#9BD0FA;--b-coral:#FF7450;--b-lilac:#C9BBFF;--b-cobalt:#2546F0;--b-pine:#0B3B40;
  /* Not ours: the green of a WhatsApp message, for mock-ups of one only */
  --b-wa:#25D366;
  /* Semantic tokens: page CSS uses these so light and dark themes come for free */

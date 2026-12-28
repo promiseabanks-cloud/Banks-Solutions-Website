@@ -1,9 +1,11 @@
 <?php
 /**
- * The homepage opening: "Black and white people, colour where the work is."
+ * The homepage opening: "Hello, I'm your next customer."
  *
- * One man in black and white is every customer. He walks up to three businesses we built for, asks each one
- * something, and it answers. The last one is the visitor's own: they type its name and it lights up.
+ * One man in black and white is every customer, and the sticker on his back says so. He stands in the middle of
+ * the headline with a question; each time one lands on the full stop the wall behind him takes a new colour.
+ * Then he walks up to three businesses we built for, asks each one something, and it answers. The last one is
+ * the visitor's own: they type its name and it lights up.
  * With the film on (home.js) each world is a card behind him that opens to fill the screen with the scroll.
  * Without it (no JavaScript, reduced motion, weak phones, data saver) the worlds are plain panels under the
  * headline, with the same words. The chats are examples of what each system does, not real messages.
@@ -20,13 +22,15 @@ foreach ( banks_work_items() as $b_item ) {
 	$b_links[ $b_item['domain'] ] = $b_item['link'];
 }
 
-// Colours are each client's own. f: field, k: text on it, a: the answer's bubble, ak: text in it.
+// tag: what his sticker says there. Colours are each client's own. f: field, k: text on it, a: the answer's
+// bubble, ak: text in it.
 $b_worlds = array(
 	array(
 		'key'    => 'kuupsy',
 		'domain' => 'kuupsy.com',
 		'name'   => 'Kuupsy',
 		'field'  => 'Fashion house',
+		'tag'    => 'buying a gift',
 		'line'   => array( 'A fashion house that’s', 'always open.' ),
 		'ask'    => "It’s a gift for my wife.\nWhich size do I pick?",
 		'answer' => "What does she usually wear?\nI’ll match it, and book a fitting if you’d like.",
@@ -38,6 +42,7 @@ $b_worlds = array(
 		'domain' => '1904solutions.com',
 		'name'   => '1904 Solutions',
 		'field'  => 'Car wash, cafe, books, farm',
+		'tag'    => 'in the queue',
 		'line'   => array( 'Four businesses.', 'One system.' ),
 		'ask'    => "I’m in the queue for a wash.\nCan I order a coffee?",
 		'answer' => "Yes. Pay from the same wallet,\nand we’ll tell you when it’s ready.",
@@ -49,6 +54,7 @@ $b_worlds = array(
 		'domain' => 'bimbomesele.com',
 		'name'   => 'Dr. Bimbo Mesele',
 		'field'  => 'Leadership and coaching',
+		'tag'    => 'a new team lead',
 		'line'   => array( 'Every visitor greeted,', 'even at midnight.' ),
 		'ask'    => "I’ve just been made team lead.\nWhere do I start?",
 		'answer' => "Start with Leadership Development.\nShall I book you a consultation?",
@@ -59,9 +65,11 @@ $b_worlds = array(
 ?>
 <section class="h-hero" data-hero>
 	<div class="h-stage">
+		<i class="h-flood" aria-hidden="true"></i>
 		<div class="h-intro">
-			<h1 class="h-title">Make every customer enquiry <b>count<span class="h-stop">.</span></b></h1>
-			<p class="h-lede">We build the websites and connected business systems that help your business attract the right customers, respond faster, keep follow-ups moving, and manage work without relying on scattered tools or someone’s memory.</p>
+			<h1 class="h-title"><span>Make every customer</span> <span>enquiry <b>count<i class="h-stop">.</i></b></span></h1>
+			<p class="h-lead">We build websites and connected business systems.</p>
+			<p class="h-lede">They help your business attract the right customers, respond faster, keep follow-ups moving, and manage work without relying on scattered tools or someone’s memory.</p>
 			<div class="h-actions">
 				<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( banks_route( '/start/', '/contact/' ) ); ?>" data-magnetic>Start with a Digital Systems Audit</a>
 				<a class="b-more" href="<?php echo esc_url( banks_route( '/solutions/', '/services/' ) ); ?>">See what we build</a>
@@ -69,21 +77,23 @@ $b_worlds = array(
 			<p class="h-assure">A clear diagnosis first. The right solution next. No pressure to buy everything.</p>
 		</div>
 
-		<div class="h-man" aria-hidden="true">
+		<div class="h-man">
 			<?php
 			banks_picture(
 				array(
 					'name'   => 'hero/man',
 					'widths' => array( 320, 505, 711 ),
 					'ratio'  => array( 711, 1691 ),
-					'sizes'  => '(max-width:899px) 46vw, 26vw',
+					'sizes'  => '(max-width:899px) 58vw, 30vw',
 					'eager'  => true,
 					'first'  => true,
 				)
 			);
 			?>
+			<p class="h-tag"><span>Hello, I’m</span> <b><i>your next customer</i><?php foreach ( $b_worlds as $b_w ) : ?><i aria-hidden="true"><?php echo esc_html( $b_w['tag'] ); ?></i><?php endforeach; ?><i aria-hidden="true">your next customer</i></b></p>
 		</div>
 		<p class="h-ask" aria-hidden="true"><span>Hello, are you open today?</span></p>
+		<p class="h-cap"><span>He’s about to ask </span>three businesses we built for</p>
 		<span class="h-dot" aria-hidden="true"></span>
 
 		<div class="h-worlds">
@@ -95,7 +105,7 @@ $b_worlds = array(
 					</div>
 					<a class="h-card" href="#story-<?php echo esc_attr( $b_w['key'] ); ?>" tabindex="-1" aria-hidden="true"><b><?php echo esc_html( $b_w['name'] ); ?></b><span><?php echo esc_html( $b_w['field'] ); ?></span></a>
 					<div class="h-say">
-						<p class="h-say__who"><b><?php echo esc_html( $b_w['name'] ); ?></b> <span><?php echo esc_html( $b_w['field'] ); ?></span></p>
+						<p class="h-say__who">Built for <b><?php echo esc_html( $b_w['name'] ); ?></b> <span><?php echo esc_html( $b_w['field'] ); ?></span></p>
 						<h2 class="h-say__line"><?php echo esc_html( $b_w['line'][0] ); ?> <b><?php echo esc_html( $b_w['line'][1] ); ?></b></h2>
 						<div class="h-chat">
 							<p class="h-chat__q"><span class="b-sr">A customer asks: </span><?php echo esc_html( $b_w['ask'] ); ?></p>

@@ -267,7 +267,7 @@ function banks_hero_tone() {
 		return isset( $tones[ $field ] ) ? $tones[ $field ] : 'dark';
 	}
 	$tones = array(
-		'home'      => 'plain',
+		'home'      => 'bright',
 		'solutions' => 'plain',
 		'work'      => 'dark',
 		'labs'      => 'bright',
