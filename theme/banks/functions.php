@@ -248,6 +248,11 @@ function banks_field_attr( $field, $classes = '' ) {
 	return 'class="' . esc_attr( trim( $classes . ' f-' . $field ) ) . '"' . ( banks_field_dark( $field ) ? ' data-dark' : '' );
 }
 
+/** Inline colours for a row that floods when it is pointed at (.p-row in scenes.css). */
+function banks_row_style( $field ) {
+	return '--rf:var(--b-' . $field . ');--rk:var(--b-' . ( banks_field_dark( $field ) ? 'white' : 'ink' ) . ')';
+}
+
 /**
  * Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. The rest of its
  * page is a mix chosen to sit well beside that colour: what a tick fills with, the statement, the three blocks of
@@ -322,8 +327,7 @@ function banks_hero_tone() {
 	if ( 'solution' === $scene ) {
 		$field = banks_solution_field( $slug );
 	} elseif ( 'industry' === $scene ) {
-		$b_page = banks_city() ?? banks_industries()[ $slug ];
-		$field  = $b_page['field'];
+		$field = banks_field_look( $slug )['field'];
 	} elseif ( 'product' === $scene ) {
 		$field = banks_lab_product( $slug )['field'];
 	}

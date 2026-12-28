@@ -1,37 +1,42 @@
-/* Industries hub (/industries/). The field rolls through the headline as large as the screen allows.
-   Phone sizes are set by hand. */
+/* Industries hub (/industries/). The field rolls through the headline as large as the screen allows, and the
+   wall takes that field's colour. Phone sizes are set by hand. */
 
 /* 1. Opening */
-.ix-hero{display:flex;flex-direction:column;min-height:100svh;overflow:clip;padding-bottom:clamp(32px,4.4vw,72px)}
-.ix-hero > .b-wrap{display:flex;flex-direction:column;flex:1;width:100%}
-.ix-title{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0 0 clamp(22px,3svh,40px);letter-spacing:-.055em}
+.ix-hero{display:flex;flex-direction:column;min-height:100svh;overflow:clip;padding-bottom:clamp(28px,3.4vw,56px)}
+.ix-hero > .b-wrap{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;width:100%}
+/* The next field's colour opens from where the dot lands; the words change to its text colour halfway */
+.ix-wall{position:absolute;inset:0;z-index:0;visibility:hidden}
+.ix-hero > .ix-tone{background:none}
+.ix-title{flex:1;display:flex;flex-direction:column;justify-content:center;margin:0 0 clamp(18px,2.6svh,36px);letter-spacing:-.055em}
 .ix-title__line{font-size:clamp(2rem,5.6vw,6.8rem);line-height:.95}
 /* Every word is as wide as the screen: its size comes from its letter count (--n) */
-.ix-roll{position:relative;display:grid;height:min(27vw,52svh);margin-inline:-.02em}
-.ix-roll__word{grid-area:1/1;align-self:center;justify-self:start;font-size:min(232vw/(var(--n) + 1.6),30vw,56svh);line-height:.86;letter-spacing:-.065em;white-space:nowrap;color:var(--b-silver);visibility:hidden}
+.ix-roll{position:relative;display:grid;height:min(27vw,48svh);margin-inline:-.02em}
+.ix-roll__word{grid-area:1/1;align-self:center;justify-self:start;font-size:min(232vw/(var(--n) + 1.6),30vw,54svh);line-height:.86;letter-spacing:-.065em;white-space:nowrap;visibility:hidden}
 .ix-roll__word.is-on{visibility:visible}
 .ix-roll__word .b-split-char{display:inline-block}
-.ix-stop,.ix-ball{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--b-signal)}
+.ix-stop,.ix-ball{display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--dot,var(--b-signal))}
 .ix-stop{margin-left:.07em}
 .ix-ball{position:absolute;left:0;top:0;width:3.2vw;height:3.2vw;visibility:hidden}
-.ix-hero__row{display:grid}
-.ix-hero .p-lede{max-width:44em}
-/* The right padding keeps the button clear of the floating Ask AI button. */
-@media (min-width:1000px){.ix-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end;padding-right:128px}.ix-hero .p-lede{margin:0}}
-/* Phones: each field brings its own drawing (template-parts/field-drawing.php) */
-.ix-art{display:none}
+.ix-hero__row{display:grid;gap:22px}
+.ix-hero .p-lede{max-width:40em;margin:0}
+/* Each field brings its own drawing (template-parts/field-drawing.php), standing on the bottom edge. On wide
+   screens it keeps clear of the corner, where the site's Ask AI button floats. */
+.ix-art{position:absolute;z-index:1;right:calc(var(--b-gut) + 84px);bottom:0;display:grid;width:min(25vw,42svh);overflow:clip;overflow-clip-margin:content-box}
+.fd{grid-area:1/1;display:block;width:100%;height:auto;align-self:end;overflow:visible;visibility:hidden}
+.fd.is-on{visibility:visible}
+.fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--fd,var(--b-signal))}
+.fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
+.fd-pulse{stroke:var(--fa);stroke-width:12}
+@media (min-width:1000px){.ix-hero__row{grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end;max-width:62%}}
+@media (min-width:768px) and (max-width:999px){.ix-art{right:var(--b-gut);width:36vw}.ix-hero__row{max-width:52%}}
 @media (max-width:767px){
  .ix-title{flex:none;margin:6px 20px 14px}
  .ix-title__line{font-size:10.4vw}
  .ix-roll{height:32vw}
  .ix-ball{width:5vw;height:5vw}
- .ix-art{--fa:var(--b-silver);--fb:var(--b-graphite);--fc:var(--b-paper);display:grid;margin:0 20px;padding-top:30px;overflow:clip}
- .fd{grid-area:1/1;display:block;width:100%;max-width:420px;height:auto;justify-self:center;align-self:end;overflow:visible;visibility:hidden}
- .fd.is-on{visibility:visible}
- .fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--b-signal)}
- .fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
- .fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
- .fd-pulse{stroke:var(--fa);stroke-width:12}
+ .ix-art{position:static;width:auto;margin:0 20px;padding-top:30px}
+ .fd{max-width:420px;justify-self:center}
 }
 
 /* 2. The index */
@@ -42,7 +47,7 @@
 .ix-peek{display:none}
 .js-peek .ix-peek{display:block;position:fixed;left:0;top:0;z-index:20;width:21em;height:15em;font-size:clamp(14px,1.1vw,18px);pointer-events:none}
 .ix-peek__card{position:absolute;inset:0;display:grid;align-content:center;gap:.5em}
-.ix-peek__note{margin:0;padding:.9em 1.2em;border-radius:1.4em;background:var(--b-silver);color:var(--b-ink);line-height:1.3}
+.ix-peek__note{margin:0;padding:.9em 1.2em;border-radius:1.4em;background:var(--pn,var(--b-ink));color:var(--pk,var(--b-white));line-height:1.3}
 .ix-peek__note strong{display:block;font:700 1.35em/1.1 var(--b-head);letter-spacing:-.04em}
 
 /* 3. The same in every field */

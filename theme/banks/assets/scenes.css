@@ -198,20 +198,21 @@
 .p-orbit__ring:nth-child(3)::after{display:none}
 .p-orbit__core{position:relative;z-index:1;display:grid;place-items:center;width:32%;aspect-ratio:1;padding:6px;border-radius:50%;background:var(--b-signal);color:var(--b-ink);font:700 clamp(1rem,2vw,2rem)/.95 var(--b-head);letter-spacing:-.04em;text-align:center}
 
-/* Large rows that lead somewhere: the row fills from the side the pointer came in */
+/* Large rows that lead somewhere: the row fills from the side the pointer came in, with the row's own colour
+   when it has one (banks_row_style()). On a touch screen the row being read fills instead (scenes.js). */
 .p-rows{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--kl,var(--b-line))}
 .p-row{position:relative;isolation:isolate;border-top:2px solid var(--kl,var(--b-line))}
-.p-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--b-black);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
+.p-row::before{content:"";position:absolute;inset:-2px calc(clamp(14px,1.9vw,32px)*-1);z-index:-1;border-radius:clamp(18px,1.9vw,30px);background:var(--rf,var(--b-black));transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
 .p-row__in{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:4px 24px;padding-block:clamp(18px,1.9vw,32px);color:inherit;text-decoration:none;transition:color .3s}
 .p-row__name{font:700 clamp(1.6rem,3.7vw,4.2rem)/1 var(--b-head);letter-spacing:-.05em;text-wrap:balance;transition:translate .6s var(--b-ease-out)}
 .p-row__text{grid-column:1;max-width:36em}
 .p-row__go{grid-column:2;grid-row:1/span 3;position:relative;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,currentColor 12%,transparent);transition:background .3s,color .3s}
 .p-row__go::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-6px 0 0 -8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:-45deg}
-:is(.f-black,.f-ink) .p-row::before{background:var(--b-graphite)}
-.p-row:has(a:hover)::before,.p-row:has(a:focus-visible)::before{transform:none}
-a.p-row__in:is(:hover,:focus-visible){color:var(--b-paper)}
-a.p-row__in:is(:hover,:focus-visible) .p-row__name{translate:.25em 0}
-a.p-row__in:is(:hover,:focus-visible) .p-row__go{background:var(--b-signal);color:var(--b-ink)}
+:is(.f-black,.f-ink) .p-row::before{background:var(--rf,var(--b-graphite))}
+.p-row:has(a:hover)::before,.p-row:has(a:focus-visible)::before,.p-row.is-on::before{transform:none}
+a.p-row__in:is(:hover,:focus-visible),.is-on>.p-row__in{color:var(--rk,var(--b-paper))}
+:is(a.p-row__in:is(:hover,:focus-visible),.is-on>.p-row__in) .p-row__name{translate:.25em 0}
+:is(a.p-row__in:is(:hover,:focus-visible),.is-on>.p-row__in) .p-row__go{background:var(--rk,var(--b-signal));color:var(--rf,var(--b-ink))}
 @media (min-width:900px){.p-row__in{grid-template-columns:minmax(0,6fr) minmax(0,5fr) 52px;gap:24px clamp(24px,3vw,56px)}.p-row__text{grid-column:2}.p-row__go{grid-column:3;grid-row:1;width:52px;height:52px}}
 @media (max-width:767px){.p-row__go{width:40px;height:40px;align-self:start}.p-row__in{grid-template-columns:minmax(0,1fr) 40px}}
 @media (prefers-reduced-motion:reduce){.p-row::before,.p-row__name,.p-row__go,.p-step__num{transition:none}}

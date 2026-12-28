@@ -8,6 +8,7 @@ get_header();
 $b_slug = get_post_field( 'post_name', get_queried_object_id() );
 $b_all  = banks_cities();
 $b      = $b_all[ $b_slug ];
+$b_look = banks_field_look( $b_slug );
 $b_hub  = banks_main_url( '/industries/' );
 $b_url  = banks_main_url( '/' . $b_slug . '/' );
 $b_go   = banks_route( '/start/', '/contact/' );
@@ -18,7 +19,6 @@ get_template_part(
 	null,
 	array(
 		'key'        => $b_slug,
-		'field'      => $b['field'],
 		'crumbs'     => array( 'Home', banks_main_url( '/' ), $b['name'] ),
 		'title'      => $b['h1'],
 		'answer'     => $b['answer'],
@@ -42,13 +42,14 @@ get_template_part(
 	null,
 	array(
 		'scene' => 'builds',
+		'key'   => $b_slug,
 		'title' => 'What we build in ' . $b['name'] . '.',
 		'items' => $b['builds'],
 	)
 );
 ?>
 
-<section class="in-care f-cloud">
+<section <?php echo banks_field_attr( $b_look['care'], 'in-care' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>How we work with <?php echo esc_html( $b['name'] ); ?> businesses.</h2>
 		<ul class="p-cols">
@@ -94,13 +95,20 @@ get_template_part(
 	</div>
 </nav>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Tell us how your business runs<span class="s-dot">.</span></h2>
-		<p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_go ); ?>" data-magnetic="0.45">Start a brief</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Tell us how your business runs.',
+		'text'   => 'Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.',
+		'button' => 'Start a brief',
+		'url'    => $b_go,
+		'field'  => $b_look['closing'],
+		'tag'    => $b_look['tag'],
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

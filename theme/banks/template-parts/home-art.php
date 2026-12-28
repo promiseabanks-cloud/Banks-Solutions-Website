@@ -41,8 +41,8 @@ if ( 1 === $b_n ) : // A shop page building itself. ?>
 </svg>
 <?php elseif ( 3 === $b_n ) : // One enquiry moving down the line to paid. ?>
 <svg class="a a--auto" viewBox="0 0 400 400">
-	<path class="a-track" d="M70 74h170a62 62 0 0 1 0 124H150a62 62 0 0 0 0 124h180" fill="none" stroke="var(--b-cloud)" stroke-width="16" stroke-linecap="round"/>
-	<path class="a-draw" d="M70 74h170a62 62 0 0 1 0 124H150a62 62 0 0 0 0 124h180" fill="none" stroke="var(--b-cobalt)" stroke-width="16" stroke-linecap="round"/>
+	<path class="a-track" d="M70 74h170a62 62 0 0 1 0 124H150a62 62 0 0 0 0 124h180" fill="none" stroke="color-mix(in srgb,var(--b-white) 24%,var(--b-cobalt))" stroke-width="16" stroke-linecap="round"/>
+	<path class="a-draw" d="M70 74h170a62 62 0 0 1 0 124H150a62 62 0 0 0 0 124h180" fill="none" stroke="var(--b-white)" stroke-width="16" stroke-linecap="round"/>
 	<g class="a-pop"><circle cx="70" cy="74" r="30" fill="var(--b-sky)"/><path d="M57 66h26v16H69l-7 7v-7h-5Z" fill="var(--b-black)"/></g>
 	<g class="a-pop"><circle cx="302" cy="136" r="30" fill="var(--b-lilac)"/><circle cx="302" cy="129" r="8" fill="var(--b-black)"/><path d="M286 152a16 16 0 0 1 32 0Z" fill="var(--b-black)"/></g>
 	<g class="a-pop"><circle cx="88" cy="260" r="30" fill="var(--b-coral)"/><path d="M76 246h24v28H76Z" fill="var(--b-black)"/><path d="M81 255h14M81 263h9" stroke="var(--b-coral)" stroke-width="3"/></g>
@@ -61,9 +61,9 @@ if ( 1 === $b_n ) : // A shop page building itself. ?>
 	$b_h = array( 150, 168, 160, 176, 170, 182, 164, 178, 172, 186, 180, 190 );
 	foreach ( $b_h as $b_k => $b_v ) :
 		?>
-		<rect class="a-grow" x="<?php echo esc_attr( 40 + $b_k * 27 ); ?>" y="<?php echo esc_attr( 270 - $b_v ); ?>" width="18" height="<?php echo esc_attr( $b_v ); ?>" rx="9" fill="<?php echo 11 === $b_k ? 'var(--b-signal)' : 'var(--b-sky)'; ?>"/>
+		<rect class="a-grow" x="<?php echo esc_attr( 40 + $b_k * 27 ); ?>" y="<?php echo esc_attr( 270 - $b_v ); ?>" width="18" height="<?php echo esc_attr( $b_v ); ?>" rx="9" fill="<?php echo 11 === $b_k ? 'var(--b-coral)' : 'var(--b-sky)'; ?>"/>
 	<?php endforeach; ?>
-	<g class="a-pop"><rect x="40" y="298" width="320" height="58" rx="16" fill="var(--b-white)"/><path d="m64 327 9 9 17-19" fill="none" stroke="var(--b-cobalt)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="106" y="334" font-size="20">Backed up at 02:00</text></g>
+	<g class="a-pop"><rect x="40" y="298" width="320" height="58" rx="16" fill="var(--b-black)"/><path d="m64 327 9 9 17-19" fill="none" stroke="var(--b-signal)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="106" y="334" font-size="20" fill="var(--b-white)">Backed up at 02:00</text></g>
 </svg>
 <?php else : // Your name climbing to the first result. ?>
 <svg class="a a--seo" viewBox="0 0 400 400">

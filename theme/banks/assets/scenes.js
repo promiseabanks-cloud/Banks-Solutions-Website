@@ -199,7 +199,7 @@
   });
   each('.p-row', function (r) {
     gsap.from(r.firstElementChild.children, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, clearProps: 'transform,opacity', scrollTrigger: once(r, 'top 94%') });
-    if (!fine) return;
+    if (!fine) { if (r.style.getPropertyValue('--rf')) ST.create({ trigger: r, start: 'top 58%', end: 'bottom 58%', toggleClass: 'is-on' }); return; }
     var side = function (e) { var b = r.getBoundingClientRect(); r.style.setProperty('--from', e.clientY < b.top + b.height / 2 ? '0%' : '100%'); };
     r.addEventListener('mouseenter', side);
     r.addEventListener('mouseleave', side);

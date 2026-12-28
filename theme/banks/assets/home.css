@@ -514,9 +514,9 @@
 .h-bank__in{display:grid;height:100%;padding:26px 26px 0;border-radius:28px;background:var(--f);color:var(--k);text-decoration:none;overflow:hidden}
 .h-bank--1{--f:var(--b-sky);--k:var(--b-ink)}
 .h-bank--2{--f:var(--b-coral);--k:var(--b-ink)}
-.h-bank--3{--f:var(--b-white);--k:var(--b-ink)}
+.h-bank--3{--f:var(--b-cobalt);--k:var(--b-white)}
 .h-bank--4{--f:var(--b-lilac);--k:var(--b-ink)}
-.h-bank--5{--f:var(--b-pine);--k:var(--b-white)}
+.h-bank--5{--f:var(--b-white);--k:var(--b-ink)}
 .h-bank--6{--f:var(--b-signal);--k:var(--b-ink)}
 .h-bank__title{margin:0 0 .4em;font-size:clamp(1.8rem,3.6vw,3.4rem);line-height:.94;letter-spacing:-.045em}
 .h-bank__text{max-width:30em;margin:0 0 .8em}
