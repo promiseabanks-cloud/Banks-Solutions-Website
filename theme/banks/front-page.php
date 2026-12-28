@@ -124,6 +124,8 @@ $b_mess = array(
 	<div class="b-wrap"><p class="h-mess__text" data-scrub-words>The website looks fine but brings no enquiries. Leads sit in WhatsApp. Staff copy the same data between three tools. Off-the-shelf apps almost fit, and the gap costs you every week. We start by finding where the work actually breaks, then build the smallest thing that fixes it.</p></div>
 </section>
 
+<?php get_template_part( 'template-parts/home-follow' ); ?>
+
 <section class="h-build" id="h-build" data-dark>
 	<div class="h-build__pin">
 		<div class="b-wrap h-build__head">

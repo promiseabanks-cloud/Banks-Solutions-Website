@@ -565,6 +565,186 @@
     gsap.from('.h-tidy li', { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, scrollTrigger: once('.h-tidy', 'top 80%') });
   });
 
+  /* ---------- 5. One enquiry, followed ----------
+     The full stop of the headline jumps off and presses Send. Every stop after that opens out of the dot
+     like an iris, and the clock in the corner says how little time it all takes. */
+  var follow = $('.o-run');
+  if (follow) B.near(follow, function () {
+    var board = $('.o-stage', follow);
+    var stops = $$('.o-scene', follow);
+    var web = $('.o-web', follow);
+    var typed = $$('[data-type]', web);
+    var presses = $$('.o-press', follow);
+    var msgs = $$('.o-msg', follow);
+    var stages = $$('.o-crm__stages li', follow);
+    var clocks = $$('.o-time', follow);
+    var hours = clocks.map(function (c) { return c.textContent; });
+    var full = $('.o-stop', follow);
+    var ball = $('.o-dot', follow);
+
+    // The form fills itself in once.
+    var fill = function () {
+      var tl = gsap.timeline({ delay: 0.2 });
+      typed.forEach(function (el) {
+        var text = el.getAttribute('data-text') || el.textContent;
+        var o = { n: 0 };
+        el.setAttribute('data-text', text);
+        el.style.minHeight = el.offsetHeight + 'px';
+        el.textContent = '';
+        tl.to(o, { n: text.length, duration: text.length * 0.032, ease: 'none', onUpdate: function () { el.textContent = text.slice(0, Math.round(o.n)); }, onComplete: function () { el.textContent = text; } });
+      });
+      return tl;
+    };
+    var press = function (tl, el, at) {
+      tl.to(el, { '--p': 1, duration: 0.22, ease: 'power2.out' }, at)
+        .to($('.o-press__a', el), { opacity: 0, duration: 0.08 }, at + 0.04)
+        .to($('.o-press__b', el), { opacity: 1, duration: 0.08 }, at + 0.08)
+        .to(el, { scale: 0.94, duration: 0.06 }, at).to(el, { scale: 1, duration: 0.14 }, at + 0.06);
+    };
+    var stageAt = function (n) { stages.forEach(function (s, i) { s.classList.toggle('is-on', i === n); }); };
+    var hold = function () {
+      gsap.set(presses, { '--p': 0 });
+      gsap.set($$('.o-press__a', follow), { opacity: 1 });
+      gsap.set($$('.o-press__b', follow), { opacity: 0 });
+      gsap.set(msgs, { '--on': 0 });
+      stageAt(0);
+    };
+    var settle = function () {
+      gsap.set(presses.concat($$('.o-press__a, .o-press__b', follow), msgs), { clearProps: 'all' });
+      stageAt(1);
+    };
+
+    // Seconds of the day, 21:41:00 to 07:58:00 the next morning
+    var now = { t: 78060 };
+    var tell = function () {
+      var t = Math.round(now.t) % 86400;
+      var text = [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(function (n) { return (n < 10 ? '0' : '') + n; }).join(':');
+      clocks.forEach(function (c) { c.textContent = text; });
+    };
+
+    if (film) mm.add(WIDE, function () {
+      var typing = null;
+      var ctx = null;
+      var at = function (el, fx, fy) {
+        var s = board.getBoundingClientRect();
+        var r = el.getBoundingClientRect();
+        return { x: r.left - s.left + r.width * (fx === undefined ? 0.5 : fx), y: r.top - s.top + r.height * (fy === undefined ? 0.5 : fy) };
+      };
+      var build = function () {
+        if (ctx) ctx.revert();
+        ctx = gsap.context(function () {
+          hold();
+          var W = board.clientWidth;
+          var H = board.clientHeight;
+          var says = $$('.o-say', follow);
+          var words = $$('.o-word', follow);
+          var size = full.offsetWidth;
+          var small = Math.max(18, size * 0.72);
+
+          /* Where the dot has to be. Read with every stop at rest, before anything is moved. */
+          var home = at(full);
+          var send = at(presses[0]);
+          var s0 = at(stages[0], 0.5, 0);
+          var s1 = at(stages[1], 0.5, 0);
+          var marks = msgs.map(function (m) { var c = getComputedStyle(m, '::before'); var p = at(m, 0, 0); return { x: p.x + parseFloat(c.left) + parseFloat(c.width) / 2, y: p.y + parseFloat(c.top) + parseFloat(c.height) / 2 }; });
+          var yes = at(presses[1]);
+
+          gsap.set(ball, { width: size, height: size, xPercent: -50, yPercent: -50, x: home.x, y: home.y, autoAlpha: 0 });
+          var tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: tell, scrollTrigger: { trigger: follow, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+          var move = function (p, t, d, lift) {
+            // x runs evenly, y arcs: the dot is thrown, not dragged.
+            tl.to(ball, { x: p.x, duration: d, ease: 'sine.inOut' }, t);
+            if (lift) tl.to(ball, { y: '-=' + lift, duration: d * 0.42, ease: 'sine.out' }, t).to(ball, { y: p.y, duration: d * 0.58, ease: 'sine.in' }, t + d * 0.42);
+            else tl.to(ball, { y: p.y, duration: d, ease: 'power1.inOut' }, t);
+          };
+          var squash = function (t) { tl.to(ball, { scaleX: 1.45, scaleY: 0.65, duration: 0.06 }, t).to(ball, { scaleX: 1, scaleY: 1, duration: 0.14 }, t + 0.06); };
+          var iris = function (scene, p, t) {
+            var far = Math.hypot(Math.max(p.x, W - p.x), Math.max(p.y, H - p.y)) + 10;
+            var on = 'px at ' + p.x + 'px ' + p.y + 'px)';
+            tl.set(scene, { visibility: 'visible' }, t)
+              .fromTo(scene, { clipPath: 'circle(0' + on }, { clipPath: 'circle(' + far + on, duration: 0.95, ease: 'power2.in', immediateRender: false }, t);
+          };
+          var arrive = function (n, t, from) {
+            tl.from(says[n], { x: from, duration: 0.6, ease: 'power2.out' }, t)
+              .from(words[n], { xPercent: n % 2 ? 12 : -12, duration: 1.1, ease: 'power2.out' }, t);
+          };
+
+          /* Website: the dot leaves the headline and presses Send */
+          tl.set(full, { opacity: 0 }, 0.16).set(ball, { autoAlpha: 1 }, 0.16);
+          tl.to(ball, { width: small, height: small, duration: 0.5 }, 0.2);
+          tl.to(words[0], { xPercent: -6, duration: 1.6 }, 0);
+          move(send, 0.16, 0.8, H * 0.16);
+          tl.set(ball, { autoAlpha: 0 }, 0.98);
+          press(tl, presses[0], 0.96);
+
+          /* CRM: opens from Send, the record slides in, the dot moves the lead along */
+          tl.set(ball, { x: send.x, y: send.y, autoAlpha: 1 }, 1.4).to(now, { t: 78061, duration: 0.3 }, 1.4);
+          iris(stops[1], send, 1.4);
+          arrive(1, 1.65, W * 0.3);
+          tl.from('.o-crm', { x: W * 0.5, rotation: 5, duration: 0.8, ease: 'power2.out' }, 1.55);
+          move(s0, 1.5, 0.85, H * 0.12);
+          squash(2.35);
+          move(s1, 2.55, 0.4, H * 0.1);
+          tl.add(function () { stageAt(tl.time() >= 2.94 ? 1 : 0); }, 2.95);
+          squash(2.95);
+
+          /* Automation: three messages leave one after another, the dot marks each as it goes */
+          iris(stops[2], s1, 3.4);
+          tl.to(now, { t: 78063, duration: 0.5 }, 3.4);
+          arrive(2, 3.65, -W * 0.3);
+          tl.from(msgs, { x: W * 0.6, duration: 0.7, ease: 'power2.out', stagger: 0.3 }, 3.65);
+          move(marks[0], 3.5, 0.95, H * 0.1);
+          tl.set(msgs[0], { '--on': 1 }, 4.45);
+          squash(4.45);
+          move(marks[1], 4.55, 0.35, H * 0.05);
+          tl.set(msgs[1], { '--on': 1 }, 4.9);
+          squash(4.9);
+          move(marks[2], 5, 0.35, H * 0.05);
+          tl.set(msgs[2], { '--on': 1 }, 5.35);
+          squash(5.35);
+
+          /* AI: the night runs by, and in the morning a draft is waiting. The dot is the person's approval. */
+          iris(stops[3], marks[2], 5.8);
+          tl.to(now, { t: 115080, duration: 1.15, ease: 'power1.inOut' }, 5.7);
+          arrive(3, 6.05, -W * 0.3);
+          tl.from('.o-ai', { y: H * 0.7, rotation: 4, duration: 0.85, ease: 'power2.out' }, 5.95);
+          tl.from('.o-ai__text', { opacity: 0, y: 20, duration: 0.3 }, 6.6);
+          tl.to(ball, { y: H * 0.16, x: W * 0.5, duration: 0.7, ease: 'sine.inOut' }, 5.9);
+          move(yes, 6.85, 0.4);
+          tl.set(ball, { autoAlpha: 0 }, 7.26);
+          press(tl, presses[1], 7.25);
+          tl.to({}, { duration: 0.45 }, 7.6);
+          ST.create({ trigger: follow, start: 'top 55%', once: true, onEnter: function () { typing = typing || fill(); } });
+          ST.create({ trigger: follow, start: 'top top-=6%', onEnter: function () { if (typing) typing.progress(1); } });
+        });
+      };
+      build();
+      // The path is measured, so it is measured again when the window or the fonts change.
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      var wait;
+      var again = function () { clearTimeout(wait); wait = setTimeout(function () { if (Math.abs(window.innerWidth - w) < 2 && Math.abs(window.innerHeight - h) < 2) return; w = window.innerWidth; h = window.innerHeight; if (typing) typing.progress(1); build(); ST.sort(); ST.refresh(); }, 200); };
+      window.addEventListener('resize', again);
+      return function () { window.removeEventListener('resize', again); clearTimeout(wait); if (typing) typing.progress(1); if (ctx) ctx.revert(); settle(); gsap.set(full, { clearProps: 'opacity' }); clocks.forEach(function (c, i) { c.textContent = hours[i]; }); };
+    });
+
+    /* Phones, tablets and weak machines: each slab plays its own part as it comes up */
+    mm.add(film ? UPRIGHT : '(min-width: 1px)', function (self) {
+      hold();
+      stops.forEach(function (scene, i) {
+        var tl = gsap.timeline({ scrollTrigger: once(scene, 'top 55%') });
+        if (i) tl.from($('.o-say', scene), { y: 40, opacity: 0, duration: 0.7, ease: 'expo.out' }, 0);
+        tl.from($('.o-word', scene), { yPercent: 60, duration: 1, ease: 'expo.out' }, 0);
+        if (i !== 2) tl.from($('.o-ui', scene), { y: 70, rotation: i % 2 ? -4 : 4, opacity: 0, duration: 0.9, ease: 'expo.out' }, 0.1);
+        if (i === 0) { tl.add(fill(), 0.2); press(tl, presses[0], '>'); }
+        if (i === 1) tl.add(function () { stageAt(1); }, 1.1);
+        if (i === 2) tl.from(msgs, { x: 80, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.22 }, 0.1).to(msgs, { '--on': 1, duration: 0.4, ease: 'back.out(3)', stagger: 0.22 }, 0.45);
+        if (i === 3) press(tl, presses[1], 1.3);
+      });
+      return settle;
+    });
+  });
+
   /* ---------- 5. Six banks: pinned, scrolls sideways on large screens ---------- */
   var section = $('.h-build');
   // What each drawing does as its panel arrives.

@@ -391,9 +391,10 @@
 }
 @media (max-width:767px){.b-main .h-mess.h-mess.h-mess{padding-inline:0}}
 
-/* 5. One enquiry, followed: four stops, and the dot carries it from one to the next. First the plain
-   layout, four slabs; on large screens home.js opens each stop out of the dot like an iris. ---- */
-.o-run{position:relative;z-index:1;background:var(--b-silver);color:var(--b-ink)}
+/* 5. One enquiry, followed: four stops, and the dot carries it from one to the next. The colours follow the
+   clock: evening, night, the small hours, the next morning. First the plain layout, four slabs; on large
+   screens home.js opens each stop out of the dot like an iris. ---- */
+.o-run{position:relative;z-index:1;background:var(--b-coral);color:var(--b-ink)}
 .o-stage{position:relative;overflow:clip}
 .o-intro{padding-block:clamp(88px,11vw,170px) clamp(40px,5vw,72px)}
 .o-title{max-width:5.4em;margin:0;font-size:var(--b-h2);font-weight:400;line-height:.9;letter-spacing:-.052em}
@@ -402,11 +403,11 @@
 .o-intro p{max-width:25em;margin:clamp(20px,3svh,34px) 0 0;font-size:clamp(1rem,1.2vw,1.5rem);line-height:1.5}
 .o-flow{margin:0}
 .o-scenes{list-style:none;margin:0;padding:0}
-.o-scene{--g:var(--b-silver);--w:color-mix(in srgb,var(--g) 88%,var(--b-black));--t:var(--b-ink);position:relative;display:flex;flex-direction:column;gap:clamp(20px,4svh,36px);min-height:min(660px,100svh);padding:clamp(92px,13svh,120px) 20px 0;overflow:clip;isolation:isolate;background:var(--g);color:var(--t);container-type:inline-size}
+.o-scene{--g:var(--b-coral);--w:color-mix(in srgb,var(--g) 88%,var(--b-black));--t:var(--b-ink);position:relative;display:flex;flex-direction:column;gap:clamp(20px,4svh,36px);min-height:min(660px,100svh);padding:clamp(92px,13svh,120px) 20px 0;overflow:clip;isolation:isolate;background:var(--g);color:var(--t);container-type:inline-size}
 .o-scene p{margin:0}
-.o-scene--crm{--g:var(--b-black);--w:#1D1D1D;--t:var(--b-paper)}
-.o-scene--auto{--g:var(--b-white);--w:#EDEDED}
-.o-scene--ai{--g:var(--b-graphite);--w:#1F1F1F;--t:var(--b-paper)}
+.o-scene--crm{--g:var(--b-cobalt);--w:color-mix(in srgb,var(--g) 82%,var(--b-black));--t:var(--b-white)}
+.o-scene--auto{--g:var(--b-pine);--w:color-mix(in srgb,var(--g) 91%,var(--b-white));--t:var(--b-white)}
+.o-scene--ai{--g:var(--b-sky);--w:color-mix(in srgb,var(--g) 90%,var(--b-black))}
 .o-say{order:1;max-width:10em;font:400 clamp(2rem,10.4cqi,3.6rem)/.96 var(--b-head);letter-spacing:-.045em;text-wrap:balance}
 .o-say b{font-weight:700}
 .o-time{order:0;font:500 clamp(1rem,4.4cqi,1.3rem)/1 var(--b-body);font-variant-numeric:tabular-nums}
@@ -445,18 +446,18 @@
 @container (max-width:420px){.o-crm__head em{display:none}}
 
 .o-msgs{display:grid;gap:.7rem}
-.o-msg{display:block;position:relative;padding:1em 1.2em 1em 3.4em;background:var(--b-black);color:var(--b-paper)}
+.o-msg{display:block;position:relative;padding:1em 1.2em 1em 3.4em;background:var(--b-white)}
 .o-msg b{display:block;font:700 1.15em/1.25 var(--b-head);letter-spacing:-.01em}
 .o-msg::before{content:"";position:absolute;left:1.15em;top:1.3em;width:1.1em;height:1.1em;border-radius:50%;background:var(--b-signal);scale:var(--on,1)}
-.o-msg--mail{background:#444}
-.o-msg--time{background:#DCDCDC;color:var(--b-ink)}
+.o-msg--mail{background:var(--b-lilac)}
+.o-msg--time{background:var(--b-coral)}
 
 .o-ai{padding:1.4em}
 .o-ai__label{font-weight:600;color:var(--b-grey)}
 .o-ai__text{margin:.5em 0 1.1em!important;font:600 1.3em/1.32 var(--b-head);letter-spacing:-.015em}
 .o-ai__btns{display:flex;align-items:center;gap:1.2em}
 .o-ai__edit{font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
-.o-dot,.o-clock{display:none}
+.o-dot{display:none}
 
 /* Large screens without the film: a two by two board */
 @media (min-width:1081px),(min-width:900px) and (orientation:landscape){
@@ -468,18 +469,23 @@
 /* Phones and tablets: each slab holds while the next one slides over it */
 @media (max-width:899px),(max-width:1080px) and (orientation:portrait){
  .js-film .o-scene{position:sticky;top:0;min-height:100svh}
+ /* The first one belongs to the headline above it */
+ .o-intro.o-intro{padding-bottom:28px}
+ .o-scene.o-scene--web{position:relative;min-height:0;padding-top:0}
+ .o-scene--web .o-word{margin-top:20px!important}
 }
 /* The film */
 @media (min-width:1081px),(min-width:900px) and (orientation:landscape){
  .js-film .o-run{height:440vh;height:440lvh}
  .js-film .o-stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:520px;container-type:size}
- .js-film .o-intro{position:absolute;inset:0;z-index:3;padding:calc(var(--b-header) + 5cqh) 0 0;pointer-events:none}
+ .js-film .o-intro{position:absolute;inset:0;z-index:1;padding:calc(var(--b-header) + 5cqh) 0 0;pointer-events:none}
  .js-film .o-title{font-size:min(8.6cqw,16.5cqh)}
  .js-film .o-intro p{max-width:min(23em,34cqw);font-size:min(1.4cqw,2.6cqh)}
  .js-film :is(.o-flow,.o-scenes){position:absolute;inset:0;display:block}
  .js-film .o-scene{position:absolute;inset:0;display:block;min-height:0;padding:0;container-type:normal}
- .js-film .o-scene:not(.o-scene--web){clip-path:circle(0 at 50% 50%);visibility:hidden}
- .js-film .o-time{display:none}
+ .js-film .o-scene:not(.o-scene--web){z-index:2;clip-path:circle(0 at 50% 50%);visibility:hidden}
+ /* The same clock in every stop, in that stop's own colour: the iris uncovers the next one */
+ .js-film .o-scene .o-time{position:absolute;z-index:2;right:var(--b-gut);top:calc(var(--b-header) + 5cqh);font:400 min(3cqw,5.6cqh)/1 var(--b-head);letter-spacing:-.03em}
  .js-film .o-word{position:absolute;left:0;bottom:0;margin:0!important;font-size:min(30cqw,58cqh)}
  .js-film .o-scene--crm .o-word{font-size:min(46cqw,86cqh)}
  .js-film .o-scene--auto .o-word{font-size:21.4cqw}
@@ -494,8 +500,6 @@
  .js-film .o-msg--time{margin-left:22%}
  .js-film .o-scene>.o-ai{width:min(48cqw,92cqh);font-size:min(1.5cqw,2.8cqh)}
  .js-film .o-dot{display:block;position:absolute;left:0;top:0;z-index:4;width:20px;height:20px;border-radius:50%;background:var(--b-signal);visibility:hidden}
- /* White on difference: it turns to whatever reads against the stop behind it, even half way through an iris */
- .js-film .o-clock{display:block;position:absolute;z-index:5;right:var(--b-gut);top:calc(var(--b-header) + 5cqh);margin:0;font:400 min(3cqw,5.6cqh)/1 var(--b-head);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--b-white);mix-blend-mode:difference}
 }
 @media (max-width:767px){.b-main .o-run.o-run.o-run{padding-inline:0}.o-intro.o-intro{padding-inline:30px}.o-intro .b-wrap{padding-inline:0}}
 
