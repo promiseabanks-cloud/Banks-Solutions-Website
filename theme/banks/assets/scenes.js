@@ -53,15 +53,18 @@
   });
 
   /* Dress parts of a section in a colour field: { name, deep }, its f- class and whether it needs light text.
-     In the page's opening, the header over it goes along. */
+     In the page's opening, the header over it goes along. White and paper follow the theme, so they are the
+     only fields that turn dark with it. */
+  var THEMED = { white: 'surface', paper: 'bg' };
   B.wear = function (els, f) {
+    var deep = !!f.deep || (f.name in THEMED && document.documentElement.getAttribute('data-theme') === 'dark');
     els.forEach(function (el) {
       el.className = el.className.replace(/(^|\s)f-[a-z]+(?=\s|$)/g, '').trim() + ' f-' + f.name;
-      el.toggleAttribute('data-dark', f.deep);
+      el.toggleAttribute('data-dark', deep);
     });
-    if (!els[0].closest('[data-hero]')) return;
-    document.body.classList.toggle('b-hero-dark', f.deep);
-    document.body.classList.toggle('b-hero-bright', !f.deep);
+    if (!els[0].closest('[data-hero]') || els[0].closest('[data-part]')) return;
+    document.body.classList.toggle('b-hero-dark', deep);
+    document.body.classList.toggle('b-hero-bright', !deep);
   };
 
   if (!gsap || B.reduce) return;
@@ -146,7 +149,7 @@
       var wall = document.createElement('i');
       wall.className = 's-wall';
       wall.setAttribute('aria-hidden', 'true');
-      wall.style.background = 'var(--b-' + f.name + ')';
+      wall.style.background = 'var(--b-' + (THEMED[f.name] || f.name) + ')';
       hero.insertBefore(wall, layers.length ? layers[layers.length - 1].nextSibling : hero.firstChild);
       layers.push(wall);
       gsap.timeline({

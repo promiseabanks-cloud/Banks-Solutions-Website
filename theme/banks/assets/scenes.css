@@ -126,6 +126,12 @@
 .fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
 .fd-pulse{stroke:var(--fa);stroke-width:12}
 
+/* A product's drawing on a tile of its colour (banks_product_tile) */
+.b-app{display:grid;place-items:center;flex:none;width:var(--app,clamp(56px,6.2vw,104px));aspect-ratio:1;border-radius:24%}
+.b-app svg{width:60%;height:auto;fill:var(--k);overflow:visible}
+.b-app .d{fill:var(--dot,var(--b-signal))}
+.b-app .n{fill:none;stroke:var(--f);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
 /* Page openings: one colour, one very large headline, and the full stop is the dot itself */
 .p-hero{position:relative;z-index:1;padding-top:calc(var(--b-header) + clamp(28px,5.6svh,64px))}
 .p-title{margin:0 0 clamp(26px,4svh,48px);font-size:max(2.7rem,min(var(--t,8vw),15.5svh,150px));line-height:.89;letter-spacing:-.058em}

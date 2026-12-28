@@ -1,40 +1,86 @@
-/* Banks Labs (/labs/). A release runs across the foot of the opening, and four rules it has to pass.
-   Phone sizes are set by hand. */
+/* Banks Labs (/labs/). A release falls through five checks beside the opening, every product has its app
+   icon, and a flask takes whatever the visitor pours in. Phone sizes are set by hand. */
 
-/* 1. Opening: the promise, and a release running below it */
-.lb-hero{--t:10.6vw;--tm:15vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
-.lb-hero > .b-wrap{width:100%}
-.lb-title{max-width:6.6em}
-.lb-hero__row{display:grid;margin-bottom:clamp(36px,5svh,60px)}
-.lb-hero__row .p-lede{max-width:40em}
-@media (min-width:1000px){.lb-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end}.lb-hero__row .p-lede{margin:0}}
-.lb-term{position:relative;flex:1;display:grid;align-content:center;margin:0;padding:clamp(26px,3vw,56px) var(--b-gut) clamp(30px,3.4vw,64px);font:500 clamp(14px,1.6vw,28px)/1.3 var(--b-mono)}
-.lb-log{list-style:none;margin:0;padding:0}
-.lb-line{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:center;padding:.42em 0}
-.lb-line--cmd{display:block;padding-bottom:.7em;font-weight:600}
-.lb-mark{position:relative;width:1.15em;height:1.15em;border-radius:50%;background:var(--b-graphite)}
-.lb-mark::after{content:"";position:absolute;left:38%;top:22%;width:24%;height:42%;border:solid var(--b-paper);border-width:0 .13em .13em 0;rotate:45deg}
-.lb-line--go .lb-mark{background:var(--b-signal)}
-.lb-line--go .lb-mark::after{border-color:var(--b-ink)}
-.lb-line__s{color:var(--b-silver)}
-.lb-line--go{font-weight:600}
-.lb-ball{position:absolute;left:0;top:0;width:1.15em;height:1.15em;border-radius:50%;background:var(--b-signal);visibility:hidden}
-@media (max-width:767px){.b-main .lb-hero .lb-term.lb-term{padding-inline:20px}}
+/* 1. Opening: the promise on the left, a release passing its checks on the right */
+.lb-hero{--t:9vw;--tm:15vw;min-height:100svh;padding-bottom:0;overflow:clip}
+.lb-title{max-width:5em}
+.lb-hero__row .p-lede{max-width:34em}
+.lb-run{position:relative;z-index:1;display:flex;flex-direction:column;margin:clamp(28px,4vw,48px) 0 0;overflow:clip}
+.lb-run p{margin:0}
+.lb-cmd{min-height:3.2em;display:flex;align-items:center;padding:0 var(--b-gut);font:500 clamp(14px,1.25vw,20px)/1.2 var(--b-mono);color:var(--ks)}
+.lb-cmd::before{content:"›";margin-right:.7em;color:var(--k)}
+.lb-bars{flex:1;display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
+.lb-bar{position:relative;display:grid;flex:1;min-height:78px;overflow:clip;box-shadow:inset 0 2px 0 var(--b-graphite)}
+.lb-bar__in{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.3vw,24px);padding:0 var(--b-gut);color:var(--k);font:700 clamp(1.1rem,1.75vw,2.1rem)/1.05 var(--b-head);letter-spacing:-.035em}
+.lb-bar__s{font:600 clamp(14px,1.05vw,18px)/1 var(--b-mono);letter-spacing:0}
+.lb-mark{position:relative;width:1.5em;height:1.5em;border-radius:50%;background:var(--k)}
+.lb-mark::after{content:"";position:absolute;left:37%;top:20%;width:26%;height:44%;border:solid var(--f);border-width:0 .16em .16em 0;rotate:45deg}
+.lb-bar.f-black .lb-mark{background:var(--b-graphite)}
+.lb-bar.f-black .lb-mark::after{display:none}
+.lb-bar.f-black .lb-bar__s{visibility:hidden}
+/* Caught: the tick turns into a cross */
+.lb-bar.is-bad .lb-mark::after{left:44%;top:22%;width:0;height:56%;border-width:0 0 0 .17em}
+.lb-bar.is-bad .lb-mark::before{content:"";position:absolute;left:22%;top:44%;width:56%;border-top:.17em solid var(--f);rotate:45deg}
+.lb-ball{position:absolute;left:0;top:0;z-index:3;width:clamp(18px,1.7vw,28px);aspect-ratio:1;border-radius:50%;background:var(--b-signal);visibility:hidden}
+.lb-bug{position:absolute;left:0;top:0;z-index:2;width:clamp(56px,5.4vw,92px);visibility:hidden;fill:var(--b-coral);color:var(--b-coral)}
+.lb-bug.is-caught{fill:var(--b-ink);color:var(--b-ink)}
+.lb-legs,.lb-feel{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.lb-back{fill:none;stroke:var(--b-black);stroke-width:2.500}
+.lb-bug.is-caught .lb-back{stroke:var(--b-coral)}
+/* The toy: a row under the checks */
+.lb-toy{display:flex;align-items:center;gap:8px 18px;padding:14px var(--b-gut) 16px;color:var(--ks)}
+.lb-toy[hidden]{display:none}
+.lb-sneak{display:inline-flex;flex:none;align-items:center;gap:10px;min-height:52px;padding:0 24px 0 18px;border:0;border-radius:99px;background:var(--b-coral);color:var(--b-ink);font:600 16px/1.2 var(--b-body);white-space:nowrap;cursor:pointer;transition:background .25s}
+.lb-sneak svg{flex:none;width:30px;fill:currentColor}
+.lb-sneak .lb-back{stroke:var(--b-coral)}
+.lb-sneak:hover{background:var(--b-white)}
+.lb-sneak[disabled]{background:var(--b-graphite);color:var(--b-paper);cursor:default}
+.lb-sneak[disabled] .lb-back{stroke:var(--b-graphite)}
+.lb-toy__say{font-size:15px;line-height:1.35}
+@media (min-width:1000px){
+ .lb-hero{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);padding-top:var(--b-header)}
+ .lb-hero > .b-wrap{display:flex;flex-direction:column;justify-content:space-between;width:100%;margin:0;padding-right:3vw;padding-block:clamp(10px,3svh,40px) clamp(26px,5svh,60px)}
+ .lb-run{margin:0}
+ .lb-cmd,.lb-bar__in,.lb-toy{padding-inline:clamp(22px,2.2vw,40px)}
+ .lb-bar{min-height:0}
+}
+@media (max-width:767px){
+ .b-main .lb-hero .lb-run.lb-run{padding-inline:0;margin:0}
+ .lb-cmd,.lb-bar__in,.lb-toy{padding-inline:20px}
+ .lb-bar{min-height:60px}
+ .lb-bar__in{font-size:18px}
+}
 
-/* 2. The catalogue */
+/* 2. The catalogue: every product under its own app icon, whose colour runs along the row */
 .lb-cat{padding-block:clamp(96px,12vw,190px)}
 .lb-cat .p-h2,.lb-support .p-h2,.lb-how .p-h2{max-width:11em;margin-bottom:clamp(36px,4.4vw,76px)}
 .lb-cat .p-row__text b{display:block}
+.lb-cat .p-row__in{grid-template-columns:auto minmax(0,1fr) 40px;column-gap:clamp(16px,2.4vw,44px);padding-block:clamp(16px,1.5vw,26px)}
+.lb-cat .b-app{grid-row:1/span 2;align-self:start}
+.lb-cat .p-row__name{align-self:end}
+.lb-cat .p-row__text{grid-column:2;align-self:start}
+.lb-cat .p-row__go{grid-column:3}
+@media (min-width:900px){
+ .lb-cat .p-row__in{grid-template-columns:auto minmax(0,6fr) minmax(0,4fr) 52px}
+ .lb-cat .b-app{grid-row:1}
+ .lb-cat .p-row__name,.lb-cat .p-row__text{align-self:center}
+ .lb-cat .p-row__text{grid-column:3}
+ .lb-cat .p-row__go{grid-column:4}
+}
 
 /* 3. Docs and support */
 .lb-support{padding-block:clamp(88px,10vw,170px)}
-@media (min-width:900px){
+.lb-support .p-col{border:0;padding-top:0}
+.lb-draw{display:block;width:clamp(64px,7vw,112px);margin-bottom:clamp(18px,2vw,30px);fill:var(--k);overflow:visible}
+.lb-draw .n{fill:none;stroke:var(--f);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lb-draw .d{fill:var(--b-signal)}
+
 /* 4. How we build: the dot falls through four gates, and each one closes behind it with a tick */
 .lb-how{padding-block:clamp(88px,10vw,170px)}
-.lb-gates{position:relative;--g:clamp(44px,6.4vw,104px)}
+.lb-gates{position:relative;--g:clamp(48px,6.4vw,104px)}
 .lb-rules{list-style:none;margin:0;padding:0}
 .lb-rule{display:grid;grid-template-columns:var(--g) minmax(0,1fr);align-items:center;gap:10px clamp(18px,3vw,56px);padding:clamp(20px,2.4vw,40px) 0;border-top:2px solid var(--kl)}
-.lb-gate{position:relative;width:var(--g);height:var(--g);border-radius:50%;background:var(--b-silver);transition:background .35s}
+.lb-gate{position:relative;width:var(--g);height:var(--g);border-radius:50%;background:var(--c);transition:background .35s}
 .lb-gate::after{content:"";position:absolute;left:39%;top:23%;width:22%;height:40%;border:solid var(--b-ink);border-width:0 clamp(4px,.5vw,8px) clamp(4px,.5vw,8px) 0;rotate:45deg;transition:scale .5s var(--b-ease-out)}
 .lb-rule h3{margin:0;font-size:clamp(1.7rem,4.2vw,4.8rem);line-height:.96;letter-spacing:-.055em;font-weight:700}
 .lb-rule p{grid-column:2;max-width:34em;margin:0}
@@ -44,7 +90,34 @@
 .js-motion:not(.js-lite) .lb-rule:not(.is-on) .lb-gate{background:var(--kl)}
 .js-motion:not(.js-lite) .lb-rule:not(.is-on) .lb-gate::after{scale:0}
 
-/* 5. Build with us */
-.lb-build{padding-block:clamp(96px,12vw,190px) 0}
-.lb-build .p-head .b-btn{margin-top:24px}
-@media (prefers-reduced-motion:reduce){.lb-gate,.lb-gate::after{transition:none}}
+/* 5. Build with us: a flask, and what goes into it */
+.lb-build{padding-block:clamp(88px,10vw,170px)}
+.lb-mix{display:grid;gap:clamp(30px,5vw,90px);margin-bottom:clamp(56px,7vw,120px)}
+.lb-mix p{max-width:34em;margin:0}
+.lb-mix .p-h2{margin-bottom:clamp(20px,2vw,34px)}
+.lb-parts{display:flex;flex-wrap:wrap;gap:10px;min-width:0;margin:clamp(26px,2.6vw,44px) 0 0;padding:0;border:0}
+.lb-parts[hidden]{display:none}
+.lb-parts legend{float:left;width:100%;margin-bottom:14px;padding:0;font-weight:600}
+.lb-parts label{position:relative;cursor:pointer}
+.lb-parts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lb-parts span{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 22px 0 16px;border-radius:99px;background:var(--b-white);color:var(--b-ink);font-weight:600;transition:background .25s,color .25s}
+.lb-parts span::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--b-ink) 30%,var(--c));transition:scale .3s var(--b-ease-out)}
+.lb-parts input:checked+span{background:var(--b-ink);color:var(--b-white)}
+.lb-parts input:checked+span::before{scale:1.250;box-shadow:inset 0 0 0 1.500px color-mix(in srgb,var(--b-white) 45%,var(--c))}
+.lb-parts input:focus-visible+span{outline:3px solid var(--b-ink);outline-offset:3px}
+.lb-mix .lb-mix__line{min-height:2.1em;max-width:15em;margin-top:clamp(24px,2.4vw,40px);font:700 clamp(1.5rem,2.5vw,2.9rem)/1.05 var(--b-head);letter-spacing:-.045em}
+.lb-mix__line[hidden]{display:none}
+.lb-mix .b-btn{margin-top:26px}
+.lb-flask{display:block;width:min(100%,560px);height:auto;margin-inline:auto;overflow:visible}
+.lb-flask__in{fill:var(--b-white)}
+.lb-flask__glass{fill:none;stroke:var(--b-ink);stroke-width:8;stroke-linejoin:round}
+.lb-flask__lip{fill:var(--b-ink)}
+.lb-flask__tag{fill:var(--b-white);stroke:var(--b-ink);stroke-width:4}
+.lb-flask text{fill:var(--b-ink);text-anchor:middle;font:700 23px/1 var(--b-head);letter-spacing:-.03em}
+.lb-flask .lb-flask__n{font:600 14px/1 var(--b-body);letter-spacing:0}
+.lb-float{fill:var(--b-signal)}
+.lb-drop{visibility:hidden}
+/* On phones the flask stands between the words and the parts, so every tap can be seen */
+@media (max-width:767px){.lb-mix{display:flex;flex-direction:column;align-items:flex-start;gap:0}.lb-mix__say{display:contents}.lb-flask{order:1;width:60vw;margin:30px auto 0}.lb-parts{order:2}.lb-mix__line{order:3}.lb-mix .b-btn{order:4;width:100%}}
+@media (min-width:768px){.lb-mix{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}}
+@media (prefers-reduced-motion:reduce){.lb-gate,.lb-gate::after,.lb-parts span,.lb-parts span::before,.lb-sneak{transition:none}}

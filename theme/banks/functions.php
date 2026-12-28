@@ -345,7 +345,6 @@ function banks_hero_tone() {
 	$tones = array(
 		'home'      => 'bright',
 		'solutions' => 'plain',
-		'labs'      => 'bright',
 		'contact'   => 'bright',
 		'start'     => 'bright',
 		'glossary'  => 'bright',
@@ -441,6 +440,34 @@ function banks_work_wall( $item ) {
 /** The shop catalogue from Banks Core, or nothing when the plugin is off. */
 function banks_products() {
 	return function_exists( 'banks_core_products' ) ? banks_core_products() : array();
+}
+
+/**
+ * Each product wears one flat colour and one small drawing: on Labs, on its own page and in the shop. In the
+ * drawings .d is the dot and .n is a line in the colour of the tile.
+ *
+ * @param string $slug A slug from banks_products().
+ * @return array field and icon
+ */
+function banks_product_look( $slug ) {
+	$looks = array(
+		'banks-business-engine' => array( 'cobalt', '<path d="M8 6h32a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H25L14 44v-9H8a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z"/><circle class="d" cx="24" cy="20.500" r="6.500"/>' ),
+		'project-desk'          => array( 'lilac', '<path d="M4 7h25v9H4zM4 20h36v9H4zM4 33h16v9H4z"/><circle class="d" cx="32" cy="37.500" r="6"/>' ),
+		'invoicenaija'          => array( 'coral', '<path d="M8 3h32v42l-5.330-4-5.340 4L24 41l-5.330 4-5.340-4L8 45z"/><path class="n" d="M18 30V12l12 18V12M14 18.500h20M14 23.500h20"/>' ),
+		'1904-car-wash'         => array( 'sky', '<path d="M7 28l4.500-8.500A6 6 0 0 1 17 16h13a6 6 0 0 1 5 2.700L41 28a6 6 0 0 1 5 6v5h-6a5.500 5.500 0 0 1-11 0H19a5.500 5.500 0 0 1-11 0H2v-6a5 5 0 0 1 5-5z"/><path class="n" d="M15 26l2.500-5H23v5zM27.500 26v-5h3l3.500 5z"/><circle class="d" cx="38" cy="8" r="5"/>' ),
+		'booking-platform'      => array( 'signal', '<path d="M4 9h8V4h5v5h14V4h5v5h8v35H4z"/><path class="n" d="M10 18.500h28"/><circle class="d" cx="31" cy="32" r="6"/>' ),
+	);
+	$look  = isset( $looks[ $slug ] ) ? $looks[ $slug ] : array( 'silver', '<circle cx="24" cy="24" r="18"/>' );
+	return array(
+		'field' => $look[0],
+		'icon'  => $look[1],
+	);
+}
+
+/** The product's drawing on a tile of its colour, like an app on a phone. */
+function banks_product_tile( $slug ) {
+	$look = banks_product_look( $slug );
+	echo '<span class="b-app f-' . esc_attr( $look['field'] ) . '" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">' . $look['icon'] . '</svg></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup from the list above.
 }
 
 /**
