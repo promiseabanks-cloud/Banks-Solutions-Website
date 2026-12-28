@@ -80,7 +80,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-managed', 'banks-nav' ), true ) ) {
+		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-guide', 'banks-product', 'banks-managed', 'banks-nav' ), true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 		return $tag;
@@ -225,6 +225,9 @@ function banks_scene() {
 	if ( is_page( array( 'offer', 'offer-preview' ) ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
 		return 'offer';
 	}
+	if ( is_page( 'free-guide' ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return 'guide';
+	}
 	$parent = wp_get_post_parent_id( get_queried_object_id() );
 	if ( $parent && 'industries' === get_post_field( 'post_name', $parent ) && isset( banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ] ) ) {
 		return 'industry';
@@ -355,6 +358,7 @@ function banks_hero_tone() {
 		'legal'     => 'bright',
 		'lost'      => 'bright',
 		'offer'     => 'bright',
+		'guide'     => 'bright',
 		'shop'      => 'bright',
 		'managed'   => 'bright',
 	);
