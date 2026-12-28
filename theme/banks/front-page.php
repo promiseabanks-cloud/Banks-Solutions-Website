@@ -72,28 +72,14 @@ $b_faqs = array(
 	array( 'Can I pay in instalments?', 'Yes. Most projects are paid half at the start and half on delivery, or in full upfront. You pay securely by card or bank transfer through our online payment solutions in your client portal.' ),
 	array( 'How long does a project take?', 'A website takes about 5 weeks, an online store about 8 weeks, and a website with automation about 8 weeks. Web apps and custom solutions are scoped individually; you see the timeline before you commit.' ),
 );
-// The four best-told projects, in the order they stack on the page. Names, colours and words come
-// from Banks Core, so the section is empty (and skipped) while the plugin is off.
-$b_show = array();
-foreach ( array( 'kuupsy.com', '1904solutions.com', 'bimbomesele.com', 'peakstonelaw.ca' ) as $b_domain ) {
-	foreach ( banks_work_items() as $b_item ) {
-		if ( $b_domain !== $b_item['domain'] ) {
-			continue;
-		}
-		$b_study = function_exists( 'banks_core_case_study' ) ? banks_core_case_study( $b_domain ) : null;
-		if ( $b_study ) {
-			$b_show[] = array( $b_item, $b_study );
-		}
-	}
-}
 
-// The mess most businesses run on, drawn as five loose scraps that the scroll tidies into one list.
-$b_scraps = array(
-	array( 'sheet', 'quote_final_v7.xlsx', 'Edited by 4 people' ),
-	array( 'chat', 'WhatsApp', '43 unread messages' ),
-	array( 'mail', 'Re: Re: Re: Invoice', 'Waiting since Tuesday' ),
-	array( 'book', 'The blue notebook', 'Page 14, bottom left' ),
-	array( 'head', 'Ask Tunde', 'He remembers the price' ),
+// The mess most businesses run on, and where each thing ends up: before, its new home, what changes.
+$b_mess = array(
+	array( 'quote_final_v7.xlsx, edited by 4 people', 'Quotes', 'One version, the same for everyone' ),
+	array( '43 unread WhatsApp messages', 'Enquiries', 'In one list, each with an owner' ),
+	array( 'Re: Re: Re: Invoice, waiting since Tuesday', 'Invoices', 'Sent on time, chased for you' ),
+	array( 'The notebook, page 14, bottom left', 'Jobs', 'On one board the whole team sees' ),
+	array( 'Ask Tunde, he remembers the price', 'Prices', 'Written down, so Tunde can take leave' ),
 );
 ?>
 <?php get_template_part( 'template-parts/home-hero' ); ?>
@@ -112,44 +98,30 @@ $b_scraps = array(
 	</div>
 </section>
 
-<?php if ( $b_show ) : ?>
-<section class="h-work" aria-labelledby="h-work-title">
-	<div class="b-wrap h-work__head">
-		<h2 id="h-work-title" data-split>Built for real businesses.</h2>
-		<a class="b-more" href="<?php echo esc_url( banks_route( '/work/', '/solutions/' ) ); ?>">See all our work</a>
-	</div>
-	<div class="h-work__deck">
-		<?php foreach ( $b_show as $b_pair ) : ?>
-			<?php list( $b_item, $b_study ) = $b_pair; ?>
-			<article class="h-job" style="--c-bg:<?php echo esc_attr( $b_study['theme'][0] ); ?>;--c-on:<?php echo esc_attr( $b_study['theme'][1] ); ?>">
-				<div class="b-wrap h-job__in">
-					<div class="h-job__copy">
-						<p class="h-job__field"><?php echo esc_html( $b_item['industry'] . ( $b_item['place'] ? ', ' . $b_item['place'] : '' ) ); ?></p>
-						<h3 class="h-job__name"><?php echo esc_html( $b_item['title'] ); ?></h3>
-						<p class="h-job__lede"><?php echo esc_html( $b_study['lede'] ); ?></p>
-						<a class="b-btn h-job__go" href="<?php echo esc_url( $b_item['link'] ); ?>">Read the story<span class="b-sr"> of <?php echo esc_html( $b_item['title'] ); ?></span></a>
-					</div>
-					<div class="h-job__screens">
-						<div class="h-job__desk" data-film="<?php echo esc_url( $b_item['video'] ); ?>"><span class="h-job__bar" aria-hidden="true"><i></i><i></i><i></i><b><?php echo esc_html( $b_item['domain'] ); ?></b></span><img src="<?php echo esc_url( $b_item['poster'] ); ?>" width="1280" height="800" loading="lazy" decoding="async" alt="<?php echo esc_attr( 'The ' . $b_item['title'] . ' website on a computer' ); ?>"></div>
-						<div class="h-job__phone" data-film="<?php echo esc_url( $b_item['video_phone'] ); ?>"><img src="<?php echo esc_url( $b_item['poster_phone'] ); ?>" width="390" height="844" loading="lazy" decoding="async" alt="<?php echo esc_attr( 'The ' . $b_item['title'] . ' website on a phone' ); ?>"></div>
-					</div>
-				</div>
-			</article>
-		<?php endforeach; ?>
-	</div>
-</section>
-<?php endif; ?>
+<?php get_template_part( 'template-parts/home-work' ); ?>
 
-<section class="h-problem">
-	<div class="b-wrap h-problem__in">
-		<h2 class="h-problem__title" data-split>Most businesses don’t need more software. They need software that fits.</h2>
-		<div class="h-scraps" aria-hidden="true">
-			<?php foreach ( $b_scraps as $b_s ) : ?>
-				<p class="h-scrap h-scrap--<?php echo esc_attr( $b_s[0] ); ?>"><b><?php echo esc_html( $b_s[1] ); ?></b><span><?php echo esc_html( $b_s[2] ); ?></span></p>
-			<?php endforeach; ?>
+<section class="h-mess" aria-labelledby="h-mess-title">
+	<div class="h-mess__run">
+		<div class="h-mess__stage">
+			<div class="b-wrap h-mess__in">
+				<h2 class="h-mess__title" id="h-mess-title">Most businesses don’t need more software. <b>They need software that fits.</b></h2>
+				<ul class="h-tidy">
+					<?php foreach ( $b_mess as $b_m ) : ?>
+						<li><s><span class="b-sr">Before: </span><?php echo esc_html( $b_m[0] ); ?></s><b><?php echo esc_html( $b_m[1] ); ?></b><span><?php echo esc_html( $b_m[2] ); ?></span><i aria-hidden="true"></i></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+			<?php // The same five, as they lie on the desk before they are filed (home.js). ?>
+			<div class="h-litter" aria-hidden="true">
+				<div class="h-scrap h-scrap--sheet"><div class="h-scrap__in"><b>quote_final_v7.xlsx</b><table><tr><td>Chairs</td><td>50</td><td>625,000</td></tr><tr><td>Delivery</td><td>1</td><td>ask</td></tr><tr><td>Total</td><td></td><td class="is-bad">#REF!</td></tr></table></div></div>
+				<div class="h-scrap h-scrap--chat"><div class="h-scrap__in"><p>Good morning</p><p>Is the price still the same?</p><p>Hello??</p></div></div>
+				<div class="h-scrap h-scrap--mail"><div class="h-scrap__in"><small>Waiting since Tuesday</small><b>Re: Re: Re: Invoice</b><p>Just checking you saw my last three emails.</p></div></div>
+				<div class="h-scrap h-scrap--book"><div class="h-scrap__in"><svg viewBox="0 0 200 92" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M0 22h200M0 46h200M0 70h200" stroke="#B4B4B4"/><path d="M4 18c4-10 8-13 10-9s-6 11 0 9 8-8 12-8-4 9 1 8 6-9 11-8-5 9 0 8 9-13 13-12-8 13-2 11 8-7 12-7-3 8 2 7M82 17c6-14 12-14 11-7s-6 10 2 7 7-8 11-7-4 8 2 7 6-8 12-8M4 43c8-13 12-13 11-5s4 6 8 0 7-6 6 0 6 5 10-2 6-3 5 2 5 4 9 0M66 42c4-12 11-12 10-5s4 6 9-1 8-3 6 2 8 3 11-1M4 67c9-14 13-12 10-3s8 5 11-2 9-4 7 1 9 4 12-1" stroke-width="2.4"/><path d="M52 74c20-5 34-5 50-2" stroke-width="2.4"/></svg><p>Page 14, bottom left</p></div></div>
+				<div class="h-scrap h-scrap--note"><div class="h-scrap__in"><b>Ask Tunde.</b><p>He remembers the price.</p></div></div>
+			</div>
 		</div>
-		<p class="h-problem__text" data-scrub-words>The website looks fine but brings no enquiries. Leads sit in WhatsApp. Staff copy the same data between three tools. Off-the-shelf apps almost fit, and the gap costs you every week. We start by finding where the work actually breaks, then build the smallest thing that fixes it.</p>
 	</div>
+	<div class="b-wrap"><p class="h-mess__text" data-scrub-words>The website looks fine but brings no enquiries. Leads sit in WhatsApp. Staff copy the same data between three tools. Off-the-shelf apps almost fit, and the gap costs you every week. We start by finding where the work actually breaks, then build the smallest thing that fixes it.</p></div>
 </section>
 
 <section class="h-build" id="h-build" data-dark>

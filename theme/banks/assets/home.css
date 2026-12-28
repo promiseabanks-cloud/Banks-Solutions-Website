@@ -208,62 +208,152 @@
 .h-clients__label{margin-bottom:22px;font-weight:600}
 .h-marquee__track{display:flex;flex-wrap:wrap;gap:12px 48px;list-style:none;margin:0;padding:0 var(--b-gut)}
 .h-marquee.is-running .h-marquee__track{flex-wrap:nowrap;gap:0;width:max-content;padding:0}
-.h-marquee__track li{white-space:nowrap;font:700 clamp(1.8rem,5vw,4.6rem)/1.1 var(--b-head);letter-spacing:-.045em;color:var(--b-strong)}
-.h-marquee.is-running .h-marquee__track li{display:flex;align-items:center;padding-right:.45em}
-.h-marquee.is-running .h-marquee__track li::after{content:"";width:.2em;height:.2em;margin:.3em 0 0 .45em;border-radius:50%;background:var(--b-graphite)}
+.h-marquee__track li{white-space:nowrap;font:400 clamp(1.8rem,5vw,4.6rem)/1.1 var(--b-head);letter-spacing:-.045em}
+.h-marquee__track li:nth-child(2n){font-weight:700}
+.h-marquee.is-running .h-marquee__track li{padding-right:.9em}
 
-/* 3. Work: four projects in their own colours. Each holds while the next slides over it. */
+/* 3. Client work: the names are a wheel, and the two screens turn with it --------------------- */
+.h-work{position:relative;z-index:1;background:var(--b-bg)}
+.h-h2,.h-work__head h2{margin:0;font-size:var(--b-h2);font-weight:400;line-height:.92;letter-spacing:-.05em}
+.h-h2 b,.h-work__head h2 b{font-weight:700}
 .h-work__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-block:clamp(40px,6vw,96px) clamp(28px,4vw,56px)}
-.h-work__head h2,.h-problem__title,.h-build__head h2,.h-process__head h2,.h-products h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
 .h-work__head h2{max-width:8em}
-.h-job{position:relative;background:var(--c-bg);color:var(--b-paper);border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;overflow:clip}
-.h-job+.h-job{margin-top:calc(clamp(24px,3vw,44px)*-1)}
-.h-job__in{display:grid;gap:36px;padding-block:44px 64px}
-.h-job__copy{position:relative;z-index:1}
-.h-job__field{margin:0 0 14px;font-weight:500}
-.h-job__name{margin:0 0 .32em;font-size:clamp(3rem,15vw,8.6rem);line-height:.86;letter-spacing:-.055em;color:var(--c-on)}
-.h-job__lede{max-width:34em;margin:0 0 26px}
-.h-job__go{border-color:currentColor;color:var(--b-paper)}
-.h-job__go::before{background:var(--b-paper)}
-.h-job__go:hover{color:var(--c-bg)}
-.h-job__screens{position:relative;padding-bottom:12%}
-.h-job__desk,.h-job__phone{position:relative;overflow:hidden;background:#111}
-.h-job__desk{border-radius:12px}
-.h-job__desk img,.h-job__desk video,.h-job__phone img,.h-job__phone video{display:block;width:100%;height:auto}
-.h-job__desk video,.h-job__phone video{position:absolute;left:0;bottom:0;object-fit:cover}
-.h-job__phone video{height:100%}
-.h-job__bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--b-white);color:var(--b-grey);font-size:12px}
-.h-job__bar i{width:8px;height:8px;border-radius:50%;background:var(--b-rule)}
-.h-job__bar b{margin-left:8px;font-weight:500}
-.h-job__phone{position:absolute;right:4%;bottom:0;width:26%;aspect-ratio:390/844;border-radius:22px;outline:7px solid var(--c-bg)}
-@media (min-width:1081px){
- .h-job{min-height:min(1100px,100svh)}
- .h-job__in{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:4vw;min-height:inherit;padding-block:64px}
- .h-job__name{font-size:min(8.2vw,17svh,9.4rem)}
- .h-job__screens{margin-right:calc(var(--b-gut)*-1 - 5vw);padding-bottom:0}
- .h-job__phone{right:17%;bottom:-11%;width:19%}
-}
-@media (min-height:620px){.js-motion .h-job{position:sticky;top:0}}
-@media (min-height:620px) and (max-width:1080px){.js-motion .h-job{min-height:100svh}}
+/* The list by itself */
+.h-cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:clamp(36px,4vw,64px) clamp(16px,2.2vw,36px);list-style:none;margin:0 auto;padding-block:0 clamp(64px,8vw,120px)}
+.h-cl__a{display:block;color:inherit;text-decoration:none}
+.h-cl__pic{display:block;width:100%;height:auto;border-radius:14px;background:var(--b-surface)}
+.h-cl__name{margin:16px 0 0;font-size:clamp(1.7rem,2.7vw,2.8rem);font-weight:700;line-height:1;letter-spacing:-.045em}
+.h-cl__a:hover .h-cl__name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.h-cl__field{margin:8px 0 0;color:var(--b-muted)}
+.h-wheel__screens,.h-wheel__foot{display:none}
 
-/* 4. The problem: loose scraps the scroll tidies into one list ------------------------------- */
-.h-problem{position:relative;z-index:1;background:var(--b-bg);padding-block:clamp(96px,12vw,190px)}
-.h-problem__in{display:grid;gap:clamp(40px,6vw,96px)}
-.h-problem__title{max-width:10.5em}
-.h-problem__text{margin:0;font:600 clamp(1.35rem,2.5vw,2.3rem)/1.24 var(--b-head);letter-spacing:-.025em}
-.h-scraps{display:grid;gap:8px;align-content:start;padding:10px;border-radius:26px;background:var(--b-black)}
-.h-scrap{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0;padding:1em 1.2em;border-radius:18px;background:var(--b-white);color:var(--b-ink);font-size:clamp(14px,1.2vw,18px);line-height:1.25}
-.h-scrap b{font:700 1.15em/1.15 var(--b-head);letter-spacing:-.015em}
-.h-scrap span{text-align:right}
-.h-scrap--chat{background:var(--b-silver)}
-.h-scrap--mail{background:var(--b-hero-soft)}
-.h-scrap--book{background:var(--b-graphite);color:var(--b-white)}
-@media (min-width:1000px){
- .h-problem__in{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
- .h-problem__title{grid-column:1/-1}
- .h-problem__text{grid-area:2/1}
- .h-scraps{grid-area:2/2}
+/* The wheel. --f is the size of a name at rest; home.js turns them, grows the one in the middle and rolls
+   the screens. */
+.js-film .h-wheel{height:calc(100vh + var(--n)*42vh);height:calc(100lvh + var(--n)*42svh)}
+.js-film .h-wheel__stage{--f:min(3.7cqw,7.4cqh);--dw:min(57cqw,94cqh);position:sticky;top:0;height:100vh;height:100lvh;overflow:clip;container-type:size;background:var(--b-bg)}
+.js-film .h-cls{position:absolute;z-index:2;left:var(--b-gut);top:50cqh;display:block;width:0;margin:0;padding:0;perspective:calc(var(--f)*26);perspective-origin:0 50%}
+.js-film .h-cl{position:absolute;left:0;top:0;height:0;transform-origin:0 50%;will-change:transform}
+.js-film .h-cl__a{display:block;width:max-content;translate:0 -50%;padding:.2em 1em .2em 0;font-size:var(--f);line-height:1}
+.js-film .h-cl__name{margin:0;font:400 1em/1 var(--b-head);letter-spacing:-.05em;white-space:nowrap;color:color-mix(in srgb,var(--b-fg) 46%,var(--b-bg));transform-origin:0 50%}
+.js-film .h-cl__a:is(:hover,:focus-visible) .h-cl__name{color:var(--b-fg);text-decoration:none}
+.js-film .h-cl.is-on .h-cl__name{color:var(--b-fg)}
+.js-film :is(.h-cl__pic,.h-cl__field){display:none}
+.js-film .h-wheel__foot{position:absolute;z-index:3;left:var(--b-gut);bottom:7cqh;display:flex;align-items:center;gap:24px}
+.h-wheel__foot p{order:2;margin:0;overflow:clip}
+.h-wheel__foot span{display:block}
+.js-film .h-wheel__screens{position:absolute;inset:0;display:block;pointer-events:none}
+.h-desk,.h-phone{--body:var(--b-ink);--bar:var(--b-cloud);--on:var(--b-ink);position:absolute;overflow:clip;background:var(--body)}
+[data-theme="dark"] :is(.h-desk,.h-phone){--bar:#2A2A2A;--on:var(--b-paper)}
+.h-desk{left:49cqw;top:calc(48cqh - var(--dw)*.35);width:var(--dw);border-radius:calc(var(--dw)*.017);will-change:transform}
+.h-desk p,.h-phone p{margin:0}
+.h-desk__bar{display:flex;align-items:center;gap:calc(var(--dw)*.007);height:calc(var(--dw)*.041);padding:0 calc(var(--dw)*.017);background:var(--bar);color:var(--on);font-size:max(12px,calc(var(--dw)*.0155));line-height:1}
+.h-desk__bar i{width:calc(var(--dw)*.0105);aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--on) 22%,var(--bar))}
+.h-desk__bar span{margin-left:1em}
+.h-desk__view{position:relative;aspect-ratio:1280/800;overflow:clip}
+.h-phone{--pw:calc(var(--dw)*.29);left:calc(49cqw - var(--pw)*.34);bottom:7cqh;width:var(--pw);padding:calc(var(--pw)*.034);border-radius:calc(var(--pw)*.155);container-type:inline-size;will-change:transform}
+[data-theme="dark"] .h-phone{--body:#4A4A4A}
+.h-phone__top,.h-phone__bar{position:relative;display:flex;align-items:center;justify-content:center;background:var(--bar);color:var(--on);font-size:4.6cqw;line-height:1}
+.h-phone__top{height:11.5cqw;border-radius:12.6cqw 12.6cqw 0 0}
+.h-phone__top i{width:27cqw;height:6.4cqw;border-radius:9cqw;background:var(--b-ink)}
+.h-phone__view{position:relative;aspect-ratio:390/664;overflow:clip}
+.h-phone__bar{height:17cqw;border-radius:0 0 12.6cqw 12.6cqw}
+.h-phone__bar span{min-width:72%;padding:2.6cqw 5cqw;border-radius:99px;background:color-mix(in srgb,var(--on) 9%,var(--bar));text-align:center}
+.h-cell{position:absolute;inset:0;overflow:clip;visibility:hidden}
+.h-cell img,.h-cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.h-cell video{opacity:0;transition:opacity .5s}
+.h-cell video.is-on{opacity:1}
+@media (min-width:900px) and (max-height:640px){.js-film .h-wheel__foot{bottom:5cqh}}
+
+@media (max-width:899px),(max-width:1080px) and (orientation:portrait){
+ .js-film .h-wheel__stage{--f:min(7.6cqw,4.1cqh);--dw:min(106cqw,72cqh)}
+ .js-film .h-cls{top:26svh}
+ .js-film .h-wheel__foot{left:var(--b-gut);right:var(--b-gut);top:calc(26svh + var(--f)*4.9);bottom:auto;justify-content:space-between;gap:16px}
+ .js-film .h-wheel__foot p{order:0}
+ .js-film .h-wheel__foot .b-btn{padding:13px 20px;font-size:15px}
+ .h-desk{left:27cqw;top:calc(26svh + var(--f)*4.9 + 78px)}
+ .h-phone{--pw:calc(var(--dw)*.44);left:var(--b-gut);top:calc(26svh + var(--f)*4.9 + 78px + var(--dw)*.27);bottom:auto}
 }
+
+/* Phones: these two run to the edges; their words keep to the page's margins */
+@media (max-width:767px){
+ .b-main .h-work.h-work.h-work,.b-main .h-clients.h-clients.h-clients{padding-inline:0}
+}
+
+/* 4. The problem: the mess on the desk, filed one by one into a single list ------------------- */
+.h-mess{position:relative;z-index:1;background:var(--b-wall)}
+.h-mess__stage{padding-block:clamp(88px,11vw,170px)}
+.h-mess__in{display:grid;gap:clamp(40px,6vw,96px)}
+.h-mess__title{max-width:7.6em;margin:0;font-size:var(--b-h2);font-weight:400;line-height:.92;letter-spacing:-.05em}
+.h-mess__title b{font-weight:700}
+.h-tidy{list-style:none;margin:0;padding:clamp(8px,1cqw,14px) clamp(20px,2.4vw,34px);border-radius:clamp(22px,2.4vw,34px);background:var(--b-ink);color:var(--b-paper)}
+[data-theme="dark"] .h-tidy{background:var(--b-bg)}
+.h-tidy li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 20px;padding:clamp(14px,1.5vw,22px) 0;border-top:1px solid rgba(255,255,255,.16)}
+.h-tidy li:first-child{border-top:0}
+.h-tidy s{grid-column:1;margin-bottom:.3em;font-size:14px;color:#A6A6A6}
+.h-tidy b{grid-column:1;font:700 clamp(1.25rem,1.7vw,1.75rem)/1.1 var(--b-head);letter-spacing:-.03em}
+.h-tidy span{grid-column:1;margin-top:.25em;font-size:clamp(15px,1.1vw,18px);line-height:1.4;color:#D6D6D6}
+.h-tidy i{grid-column:2;grid-row:1/span 3;display:grid;place-items:center;width:clamp(34px,2.9vw,46px);aspect-ratio:1;border-radius:50%;background:var(--b-paper)}
+.h-tidy i::before{content:"";width:34%;height:17%;margin-top:-12%;border:solid var(--b-ink);border-width:0 0 2.5px 2.5px;rotate:-45deg}
+.h-litter{display:none}
+.h-mess__text{max-width:27em;margin:0;padding-bottom:clamp(88px,11vw,170px);font:600 clamp(1.35rem,2.4vw,2.6rem)/1.22 var(--b-head);letter-spacing:-.028em}
+@media (min-width:1000px){
+ .h-mess__in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+ .h-mess__text{margin-left:41.6%}
+}
+
+.js-film .h-mess__run{height:270vh;height:270lvh}
+.js-film .h-mess__stage{position:sticky;top:0;height:100vh;height:100lvh;padding:0;overflow:clip;container-type:size}
+.js-film .h-mess__in{position:absolute;inset:0;display:block}
+.js-film .h-mess__title{position:absolute;left:var(--b-gut);top:52cqh;translate:0 -50%;font-size:min(7.1cqw,13.6cqh)}
+.js-film .h-tidy{position:absolute;left:60cqw;right:var(--b-gut);top:53cqh;translate:0 -50%;font-size:min(1.2cqw,2.2cqh)}
+.js-film .h-tidy li{padding-block:min(1.5cqw,2.3cqh)}
+.js-film .h-tidy s{display:none}
+.js-film .h-litter{display:block}
+/* The scraps. --x and --y place the middle of each on the stage, --r is how carelessly it was put down. */
+.h-scrap{position:absolute;left:var(--x);top:var(--y);z-index:3;translate:-50% -50%;font-size:min(1.14cqw,2.05cqh);line-height:1.25;color:var(--b-ink);will-change:transform}
+.h-scrap__in{position:relative;border-radius:.5em;background:var(--b-white)}
+.h-scrap p{margin:0}
+/* A thing nobody has dealt with yet */
+.h-scrap__in::after{content:"";position:absolute;right:-.55em;top:-.55em;width:1.3em;height:1.3em;border-radius:50%;background:var(--b-signal)}
+.h-scrap--sheet{--x:73cqw;--y:25cqh;width:25em}
+.h-scrap--sheet b{display:block;padding:.75em 1em;border-radius:.5em .5em 0 0;background:var(--b-ink);color:var(--b-white);font-weight:600}
+.h-scrap--sheet table{width:100%;border-collapse:collapse;font-size:.92em}
+.h-scrap--sheet td{padding:.5em .7em;border:1px solid #D9D9D9}
+.h-scrap--sheet td:nth-child(n+2){text-align:right}
+.h-scrap--sheet .is-bad{background:var(--b-ink);color:var(--b-white);font-weight:600}
+.h-scrap--chat{--x:92cqw;--y:47cqh;width:17em}
+.h-scrap--chat .h-scrap__in{display:grid;gap:.5em;padding:1.2em;border-radius:1.4em;background:#BDBDBD}
+.h-scrap--chat .h-scrap__in p{justify-self:start;padding:.55em .9em;border-radius:1.1em 1.1em 1.1em .3em;background:var(--b-white)}
+.h-scrap--chat .h-scrap__in::after{content:"43";display:grid;place-items:center;width:2.9em;height:2.9em;right:-1em;top:-1em;font-weight:700}
+.h-scrap--mail{--x:66cqw;--y:59cqh;width:22em}
+.h-scrap--mail .h-scrap__in{padding:1.3em 1.4em}
+.h-scrap--mail b{display:block;font:700 1.6em/1.05 var(--b-head);letter-spacing:-.03em}
+.h-scrap--mail small{display:block;margin-bottom:.7em;font-size:.9em;color:var(--b-grey)}
+.h-scrap--mail .h-scrap__in>p{margin-top:.6em}
+.h-scrap--book{--x:87cqw;--y:77cqh;width:17em}
+.h-scrap--book .h-scrap__in{padding:1.5em 1.4em 1.1em 2.6em;border-radius:.3em 1em 1em .3em;background:#E2E2E2}
+.h-scrap--book .h-scrap__in::before{content:"";position:absolute;left:1.6em;top:0;bottom:0;width:1.5px;background:var(--b-ink)}
+.h-scrap--book svg{display:block;width:100%;height:auto;overflow:visible}
+.h-scrap--book .h-scrap__in>p{margin-top:.7em;font-size:.95em}
+.h-scrap--note{--x:55cqw;--y:82cqh;width:13em}
+.h-scrap--note .h-scrap__in{display:grid;align-content:center;aspect-ratio:1;padding:1.3em;border-radius:0;background:#8E8E8E;color:var(--b-ink)}
+.h-scrap--note b{font:700 1.75em/1.02 var(--b-head);letter-spacing:-.04em}
+.h-scrap--note .h-scrap__in>p{margin-top:.5em}
+.js-film .h-mess__text{padding-top:clamp(60px,9vw,150px)}
+
+@media (max-width:899px),(max-width:1080px) and (orientation:portrait){
+ .js-film .h-mess__title{top:calc(var(--b-header) + 12px);right:var(--b-gut);translate:none;font-size:min(11.4cqw,6cqh)}
+ .js-film .h-tidy{left:var(--b-gut);top:auto;bottom:calc(5svh + 100lvh - 100svh);translate:none;padding-block:6px}
+ .js-film .h-tidy li{padding-block:1.35svh}
+ .h-tidy i{width:32px}
+ .h-scrap{font-size:min(3.1cqw,1.75cqh)}
+ .h-scrap--sheet{--x:62cqw;--y:42cqh}
+ .h-scrap--chat{--x:30cqw;--y:57cqh}
+ .h-scrap--mail{--x:65cqw;--y:64cqh}
+ .h-scrap--book{--x:31cqw;--y:79cqh}
+ .h-scrap--note{--x:77cqw;--y:83cqh}
+}
+@media (max-width:767px){.b-main .h-mess.h-mess.h-mess{padding-inline:0}}
 
 /* 5. What we build: six banks in a row. A grid without JS, a pinned sideways run with it. ---- */
 .h-build{position:relative;z-index:1;background:var(--b-hero);color:var(--b-on);padding-block:clamp(80px,10vw,140px)}

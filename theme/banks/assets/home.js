@@ -319,58 +319,210 @@
     mq.addEventListener('mouseleave', function () { gsap.to(loop, { timeScale: 1, duration: 0.6 }); });
   });
 
-  /* ---------- 3. Work: recordings play only while their project is on screen ---------- */
-  var jobs = $$('.h-job');
-  if (jobs.length && 'IntersectionObserver' in window && !B.lite) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        var box = e.target;
-        var v = $('video', box);
-        if (e.isIntersecting) {
-          if (!box.offsetWidth) return;
-          if (!v) {
-            v = document.createElement('video');
-            v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-            v.src = box.getAttribute('data-film');
-            v.style.opacity = 0;
-            v.addEventListener('playing', function () { v.style.opacity = 1; }, { once: true });
-            box.appendChild(v);
-          }
-          var p = v.play();
-          if (p) p.catch(function () {});
-        } else if (v) v.pause();
-      });
-    }, { threshold: 0.35 });
-    $$('.h-job [data-film]').forEach(function (el) { if (el.getAttribute('data-film')) io.observe(el); });
-  }
-  jobs.forEach(function (job, i) { B.near(job, function () {
-    var name = $('.h-job__name', job);
-    gsap.timeline({ scrollTrigger: once(job, 'top 58%') })
-      .from(B.split(name), { yPercent: 105, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 0)
-      .from($$('.h-job__field, .h-job__lede, .h-job__go', job), { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07 }, 0.15);
-    if (B.lite) return;
-    // The screens slide in with the scroll, computer first, phone from below.
-    gsap.fromTo($('.h-job__desk', job), { xPercent: 26, rotation: 3 }, { xPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: job, start: 'top bottom', end: 'top 8%', scrub: true } });
-    gsap.fromTo($('.h-job__phone', job), { yPercent: 70, rotation: -10 }, { yPercent: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: job, start: 'top 80%', end: 'top 4%', scrub: true } });
-    // As the next project covers it, this one sinks back.
-    if (jobs[i + 1]) gsap.fromTo($('.h-job__in', job), { scale: 1, opacity: 1 }, { scale: 0.92, opacity: 0.35, ease: 'none', immediateRender: false, scrollTrigger: { trigger: jobs[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
-  }); });
+  /* ---------- 3. Client work: the wheel ----------
+     The scroll gives one number, p: which name is in the middle, with fractions while it turns. Names sit
+     on a drum around that point; both screens roll to the same project, the computer up, the phone down. */
+  var wheel = $('.h-wheel');
+  if (wheel && film) B.near(wheel, function () {
+    var face = $('.h-wheel__stage', wheel);
+    var names = $$('.h-cl', wheel);
+    var last = names.length - 1;
+    var foot = $('.h-wheel__foot', wheel);
+    var field = $('span', foot);
+    var go = $('a', foot);
+    var STEP = 17 * Math.PI / 180;
+    var tall = window.matchMedia(UPRIGHT);
 
-  /* ---------- 4. The problem: loose scraps come in off their angles and stack into one list ---------- */
-  var scraps = $$('.h-scrap');
-  var box = $('.h-scraps');
-  B.near(box, function () {
-    var loose = [[-0.2, -0.3, -11], [0.3, -0.55, 13], [-0.34, 0.7, 9], [0.34, 0.25, -15], [-0.1, 1.15, 12]];
-    var k = window.innerWidth < 1000 ? 0.3 : 1;
-    gsap.fromTo(box, { backgroundColor: 'rgba(11,59,64,0)' }, { backgroundColor: 'rgba(11,59,64,1)', ease: 'power2.in', scrollTrigger: { trigger: box, start: 'top 55%', end: 'top 22%', scrub: true } });
-    scraps.forEach(function (s, i) {
-      gsap.from(s, {
-        x: function () { return loose[i][0] * box.offsetWidth * k; },
-        y: function () { return loose[i][1] * box.offsetHeight * 0.42 * (k === 1 ? 1 : 0.5); },
-        rotation: loose[i][2] * 1.6, scale: 1.12, ease: 'power2.inOut',
-        scrollTrigger: { trigger: box, start: k === 1 ? 'top 108%' : 'top 96%', end: 'top 26%', scrub: 0.5, invalidateOnRefresh: true }
+    var screens = [['desk', 1], ['phone', -1]].map(function (s) {
+      var view = $('.h-' + s[0] + '__view', wheel);
+      return {
+        key: s[0], dir: s[1], bar: $('.h-' + s[0] + '__bar span', wheel),
+        cells: names.map(function (li) {
+          var c = document.createElement('div');
+          c.className = 'h-cell';
+          c._pic = li.getAttribute('data-' + s[0]);
+          c._film = li.getAttribute('data-' + s[0] + '-film');
+          view.appendChild(c);
+          return c;
+        })
+      };
+    });
+    // A picture is fetched when its project is one or two turns away.
+    var fetch = function (i) {
+      screens.forEach(function (s) {
+        var c = s.cells[i];
+        if (!c || !c._pic) return;
+        var im = document.createElement('img');
+        im.alt = '';
+        im.decoding = 'async';
+        im.src = c._pic;
+        c._pic = '';
+        c.appendChild(im);
+      });
+    };
+
+    // Measured with every name at its boldest, so the one in the middle can grow as far as there is room.
+    var size = 0;
+    var grow = [];
+    var measure = function () {
+      size = parseFloat(getComputedStyle($('.h-cl__a', wheel)).fontSize);
+      var room = tall.matches ? face.clientWidth - 40 : face.clientWidth * 0.49 - names[0].getBoundingClientRect().left - $('.h-phone', wheel).offsetWidth * 0.34 - 16;
+      grow = names.map(function (li) {
+        var n = $('.h-cl__name', li);
+        n.style.fontWeight = 700;
+        var k = Math.min(1.95, room / n.offsetWidth);
+        n.style.fontWeight = '';
+        return k;
+      });
+    };
+
+    var on = -1;
+    var playing = null;
+    var rest = null;
+    var play = function (i) {
+      clearTimeout(rest);
+      if (playing) { playing.forEach(function (v) { v.pause(); }); playing = null; }
+      if (i < 0) return;
+      // Only once somebody stays on a project, so a quick scroll past costs no data.
+      rest = setTimeout(function () {
+        playing = screens.filter(function (s) { return s.key === 'phone' || !tall.matches; }).map(function (s) {
+          var c = s.cells[i];
+          var v = c._v;
+          if (!v && c._film) {
+            v = c._v = document.createElement('video');
+            v.muted = true; v.loop = true; v.playsInline = true; v.tabIndex = -1;
+            v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true });
+            v.src = c._film;
+            c.appendChild(v);
+          }
+          if (v) { var p = v.play(); if (p) p.catch(function () {}); }
+          return v;
+        }).filter(Boolean);
+      }, 550);
+    };
+    var pick = function (i) {
+      if (i === on) return;
+      var up = i > on ? 1 : -1;
+      on = i;
+      names.forEach(function (li, n) { li.classList.toggle('is-on', n === i); });
+      for (var k = -1; k < 3; k++) fetch(i + k * up);
+      go.href = $('a', names[i]).href;
+      gsap.fromTo([field].concat(screens.map(function (s) { return s.bar; })), { yPercent: 110 * up }, { yPercent: 0, duration: 0.5, ease: 'expo.out' });
+      field.textContent = $('.h-cl__field', names[i]).textContent;
+      screens.forEach(function (s) { s.bar.textContent = names[i].getAttribute('data-domain'); });
+      if (live) play(i);
+    };
+
+    var spin = { in: -2.4 }; // the wheel spins in as the section arrives
+    var p = 0;
+    var draw = function () {
+      var at = p + spin.in;
+      // The bigger the name in the middle, the further the others step back.
+      var mid = Math.max(0, Math.min(last, Math.round(p)));
+      var push = 0.12 + (grow[mid] - 1) * 0.38;
+      names.forEach(function (li, i) {
+        // The drum has no ends: after the last name comes the first again.
+        var d = i - at;
+        d -= Math.round(d / names.length) * names.length;
+        var a = d * STEP;
+        var hid = Math.abs(a) > 1.45;
+        li.style.visibility = hid ? 'hidden' : '';
+        if (hid) return;
+        var near = Math.max(0, 1 - Math.abs(d));
+        near = near * near * (3 - 2 * near);
+        var R = size * 4.55;
+        var y = R * Math.sin(a) + size * push * Math.max(-1, Math.min(1, d));
+        li.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,' + (R * Math.cos(a) - R).toFixed(1) + 'px) rotateX(' + (-a * 57.3).toFixed(2) + 'deg)';
+        li.style.opacity = Math.min(1, (1.42 - Math.abs(a)) * 1.7).toFixed(3);
+        var n = li._n || (li._n = $('.h-cl__name', li));
+        var w = Math.round(400 + near * 300);
+        if (li._w !== w) { n.style.fontWeight = w; li._w = w; }
+        n.style.transform = near ? 'scale(' + (1 + (grow[i] - 1) * near).toFixed(4) + ')' : '';
+      });
+      screens.forEach(function (s) {
+        s.cells.forEach(function (c, i) {
+          var d = i - p;
+          var show = d > -1 && d < 1;
+          c.style.visibility = show ? 'visible' : 'hidden';
+          if (!show) return;
+          // The next one slides over; the one before gives way at a third of the speed.
+          c.style.zIndex = i;
+          c.style.transform = 'translate3d(0,' + ((d > 0 ? d : d * 0.34) * 100 * s.dir).toFixed(2) + '%,0)';
+        });
+      });
+      pick(Math.max(0, Math.min(last, Math.round(p))));
+    };
+
+    var live = false;
+    measure();
+    draw();
+    // Each project holds for a moment before the next one turns in.
+    var turn = function (raw) {
+      var i = Math.min(last, Math.floor(raw));
+      var t = gsap.utils.clamp(0, 1, (raw - i - 0.24) / 0.52);
+      return Math.min(last, i + t * t * (3 - 2 * t));
+    };
+    ST.create({
+      trigger: wheel, start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true,
+      onRefresh: function () { measure(); draw(); },
+      onUpdate: function (self) { p = turn(Math.max(0, self.progress * (last + 0.35) - 0.05)); draw(); }
+    });
+    ST.create({ trigger: wheel, start: 'top 40%', end: 'bottom 60%', onToggle: function (self) { live = self.isActive; play(live ? on : -1); } });
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: wheel, start: 'top bottom', end: 'top top', scrub: true } })
+      .to(spin, { in: 0, ease: 'power2.out', onUpdate: draw }, 0)
+      .fromTo('.h-desk', { xPercent: 46, rotation: 5 }, { xPercent: 0, rotation: 0, ease: 'power1.out' }, 0)
+      .fromTo('.h-phone', { yPercent: 80, rotation: -12 }, { yPercent: 0, rotation: 0, ease: 'power1.out' }, 0);
+    // Reached with the keyboard: the wheel turns to that name.
+    names.forEach(function (li, i) {
+      $('a', li).addEventListener('focus', function () {
+        if (!this.matches(':focus-visible')) return;
+        var y = wheel.getBoundingClientRect().top + window.scrollY + (i + 0.1) / (last + 0.35) * (wheel.offsetHeight - face.offsetHeight);
+        if (B.lenis) B.lenis.scrollTo(y, { duration: 0.8 }); else window.scrollTo(0, y);
       });
     });
+  });
+
+  /* ---------- 4. The problem: everything on the desk is filed into one list ---------- */
+  var mess = $('.h-mess__run');
+  if (mess && film) B.near(mess, function () {
+    var desk = $('.h-mess__stage', mess);
+    var scraps = $$('.h-scrap', mess);
+    var rows = $$('.h-tidy li', mess);
+    var lie = [-9, 8, 5, -12, 11]; // how each one lies, in degrees
+    var home = function (el) { var d = desk.getBoundingClientRect(); var r = el.getBoundingClientRect(); return { x: r.left - d.left + r.width / 2, y: r.top - d.top + r.height / 2 }; };
+    var spot = function (el) { return { x: el.offsetLeft, y: el.offsetTop }; };
+
+    // Thrown down as the section arrives.
+    gsap.set(scraps, { rotation: function (i) { return lie[i]; } });
+    gsap.from(scraps.map(function (s) { return s.firstElementChild; }), {
+      y: function () { return -desk.clientHeight * 0.9; }, rotation: function (i) { return lie[i] * -4; }, scale: 1.25,
+      duration: 0.85, ease: 'expo.out', stagger: 0.09, scrollTrigger: once(mess, 'top 52%')
+    });
+
+    var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: mess, start: 'top top', end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } });
+    tl.fromTo('.h-tidy', { y: function () { return desk.clientHeight * 0.95; } }, { y: 0, duration: 0.24, ease: 'power2.out' }, 0.04);
+    scraps.forEach(function (s, i) {
+      var t = 0.2 + i * 0.13;
+      var row = rows[i];
+      var tick = $('i', row);
+      var to = function (axis) { return function () { var y = gsap.getProperty('.h-tidy', 'y'); var p = home(tick); if (axis === 'y') p.y -= y; return p[axis] - spot(s)[axis]; }; };
+      tl.to(s, { x: to('x'), duration: 0.2, ease: 'sine.inOut' }, t)
+        .to(s, { y: to('y'), duration: 0.2, ease: 'power2.in' }, t)
+        .to(s, { rotation: 0, scale: 0.12, duration: 0.2, ease: 'power2.in' }, t)
+        .set(s, { autoAlpha: 0 }, t + 0.2)
+        .fromTo(tick, { scale: 0 }, { scale: 1, duration: 0.09, ease: 'back.out(2.4)' }, t + 0.19)
+        .fromTo($$('b, span', row), { x: 26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.1, stagger: 0.015, ease: 'power2.out' }, t + 0.17);
+    });
+    tl.to({}, { duration: 0.1 });
+
+    // They shift a little under the pointer, each at its own depth.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var moves = scraps.map(function (s, i) { var k = 10 + (i * 7) % 16; return [gsap.quickTo(s.firstElementChild, 'x', { duration: 1.1, ease: 'power3.out' }), k]; });
+      desk.addEventListener('mousemove', function (e) { var d = e.clientX / window.innerWidth - 0.5; moves.forEach(function (m) { m[0](d * -m[1]); }); });
+    }
+  });
+  if (mess && !film) B.near(mess, function () {
+    gsap.from('.h-tidy li', { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, scrollTrigger: once('.h-tidy', 'top 80%') });
   });
 
   /* ---------- 5. Six banks: pinned, scrolls sideways on large screens ---------- */
