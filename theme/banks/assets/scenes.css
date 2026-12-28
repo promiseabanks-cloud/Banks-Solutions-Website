@@ -1,5 +1,5 @@
 /* Scene parts shared by every page built on the theme: dark-scene tokens, the live dot, questions and the closing call. Page files add their own scenes on top. */
-.s-dot{color:var(--b-signal)}
+.s-dot{color:var(--dot,var(--b-signal))}
 [data-dark]{--b-on:var(--b-paper);--b-on-soft:var(--b-hero-soft);--b-on-line:color-mix(in srgb,var(--b-paper) 14%,transparent)}
 /* The old cursor light. Colour is flat now, so the element draws nothing. */
 .s-glow{display:none}
@@ -111,11 +111,15 @@
 .f-ink{--f:var(--b-ink);--k:var(--b-paper);--ks:var(--b-cloud);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-ink))}
 .f-white{--f:var(--b-surface);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
 .f-paper{--f:var(--b-bg);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
+/* The main button turns white on a deep field, and the dot turns white on its own yellow */
+:is(.f-sky,.f-coral,.f-lilac,.f-signal,.f-silver,.f-cloud){--b-act:var(--b-ink);--b-act-on:var(--b-white)}
+:is(.f-black,.f-graphite,.f-ink,.f-cobalt,.f-pine){--b-act:var(--b-white);--b-act-on:var(--b-ink)}
+.f-signal{--dot:var(--b-white)}
 
 /* Page openings: one colour, one very large headline, and the full stop is the dot itself */
 .p-hero{position:relative;z-index:1;padding-top:calc(var(--b-header) + clamp(28px,5.6svh,64px))}
 .p-title{margin:0 0 clamp(26px,4svh,48px);font-size:max(2.7rem,min(var(--t,8vw),15.5svh,150px));line-height:.89;letter-spacing:-.058em}
-[data-hero] h1 .s-dot,.s-ball{border-radius:50%;background:var(--b-signal)}
+[data-hero] h1 .s-dot,.s-ball{border-radius:50%;background:var(--dot,var(--b-signal))}
 [data-hero] h1 .s-dot{display:inline-block;width:.2em;height:.2em;margin-left:.05em;color:transparent;overflow:hidden;line-height:.2em;letter-spacing:0;vertical-align:baseline}
 .s-ball{position:absolute;z-index:6;pointer-events:none}
 .p-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(14px,2.4svh,26px);font-weight:600}

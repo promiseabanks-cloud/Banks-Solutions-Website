@@ -1,7 +1,8 @@
 <?php
 /*
- * Web apps hero visual: a booking board that runs itself. The dot drags bookings across the
- * columns, the numbers update and payments arrive. Decorative, plain HTML; solution.js runs it.
+ * Web apps hero visual: a booking board that runs itself. The dot drags bookings across the columns, the
+ * numbers update and payments arrive. Visitors can drag one too, or press "Move a booking". Decorative, plain
+ * HTML; solution.js runs it.
  */
 $b_cards = array(
 	array( 'new', 'Tolu A.', 'Consultation · Tue 10:00' ),
@@ -20,7 +21,7 @@ $b_cols  = array(
 ?>
 <div class="so-vis va" data-visual="web-apps" aria-hidden="true">
 	<div class="va-app v-panel">
-		<div class="v-bar"><i></i><i></i><i></i><span>app.yourbusiness.ng / bookings</span></div>
+		<div class="v-bar"><i></i><i></i><i></i><span>app.yourbusiness.ng / bookings</span><button type="button" tabindex="-1" class="v-try">Move a booking</button></div>
 		<div class="va-body">
 			<div class="va-side"><span class="va-side__logo"></span><span class="is-on"></span><span></span><span></span><span></span></div>
 			<div class="va-main">

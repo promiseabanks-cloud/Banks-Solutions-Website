@@ -1,18 +1,18 @@
 <?php
 /*
- * One solution page, built as scenes: hero with the solution's own drawing, "sound familiar?"
- * checklist, the statement, what's included, how a build runs, who it's for, prices, questions,
- * closing call. Each page-<slug>.php passes its copy in $args; the hero drawing comes from
- * template-parts/visual-<slug>.php. Every solution owns one flat colour (banks_solution_field()).
- * Motion lives in solution.js; everything reads without JS.
+ * One solution page, built as scenes: hero with the solution's own drawing, a "sound familiar?" list to tick,
+ * the statement, what's included, how a build runs, who it's for, prices, questions, closing call. Each
+ * page-<slug>.php passes its copy in $args; the hero drawing comes from template-parts/visual-<slug>.php.
+ * The colours of the page come from banks_solution_look(). Motion lives in solution.js; everything reads
+ * without JS, and the ticks work without it.
  */
 $b       = $args;
 $b_slug  = $b['slug'];
-$b_field = banks_solution_field( $b_slug );
-$b_dark  = in_array( $b_field, array( 'black', 'graphite', 'ink' ), true );
-$b_tones = array( 'black', 'silver', 'graphite' );
+$b_look  = banks_solution_look( $b_slug );
+$b_field = $b_look['field'];
+$b_tick  = '--tf:var(--b-' . $b_look['tick'] . ');--tk:var(--b-' . ( banks_field_dark( $b_look['tick'] ) ? 'white' : 'ink' ) . ')';
 ?>
-<section class="so-hero p-hero p-show so--<?php echo esc_attr( $b_slug ); ?> f-<?php echo esc_attr( $b_field ); ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-hero>
+<section <?php echo banks_field_attr( $b_field, 'so-hero p-hero p-show so--' . $b_slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 	<div class="b-wrap">
 		<nav class="p-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/solutions/' ) ); ?>">Solutions</a><span aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $b['name'] ); ?></span></nav>
 		<h1 class="p-title so-hero__title"><?php echo esc_html( $b['h1'] ); ?><span class="s-dot">.</span></h1>
@@ -34,26 +34,39 @@ $b_tones = array( 'black', 'silver', 'graphite' );
 	</div>
 </section>
 
-<section class="so-check">
+<section class="so-check" style="<?php echo esc_attr( $b_tick ); ?>;--of:<?php echo count( $b['symptoms'] ); ?>">
 	<div class="b-wrap so-check__grid">
 		<div class="so-check__head">
 			<p class="b-eyebrow">Sound familiar?</p>
 			<h2 class="p-h2" data-split><?php echo esc_html( $b['check_title'] ); ?></h2>
 			<p class="so-check__text"><?php echo esc_html( $b['check_text'] ); ?></p>
-			<p class="so-check__score" aria-hidden="true"><b data-so-score>0</b><span>of <?php echo esc_html( count( $b['symptoms'] ) ); ?> sound familiar</span></p>
+			<div class="so-score" hidden>
+				<p class="so-score__disc" aria-hidden="true"><b>0</b></p>
+				<div class="so-score__say">
+					<p role="status">Tick the ones you recognise.</p>
+					<a class="b-btn b-btn--signal" href="<?php echo esc_url( $b['start'] ); ?>" hidden>Put these in my brief</a>
+				</div>
+			</div>
 		</div>
-		<ul class="so-check__list">
-			<?php foreach ( $b['symptoms'] as $b_s ) : ?>
-				<li class="so-sym">
-					<span class="so-sym__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-					<span><strong><?php echo esc_html( $b_s[0] ); ?></strong> <?php echo esc_html( $b_s[1] ); ?></span>
-				</li>
-			<?php endforeach; ?>
-		</ul>
+		<div class="so-check__track">
+			<span class="so-check__ball" aria-hidden="true"></span>
+			<ul class="so-check__list">
+				<?php foreach ( $b['symptoms'] as $b_s ) : ?>
+					<li class="so-sym">
+						<label>
+							<input type="checkbox" class="so-sym__tick" value="<?php echo esc_attr( $b_s[0] ); ?>" autocomplete="off">
+							<span class="so-sym__fill"></span>
+							<span class="so-sym__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+							<span class="so-sym__text"><strong><?php echo esc_html( $b_s[0] ); ?></strong> <?php echo esc_html( $b_s[1] ); ?></span>
+						</label>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
 	</div>
 </section>
 
-<section class="so-say f-<?php echo esc_attr( 'white' === $b_field ? 'black' : $b_field ); ?>"<?php echo $b_dark || 'white' === $b_field ? ' data-dark' : ''; ?>>
+<section <?php echo banks_field_attr( $b_look['say'], 'so-say' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="b-wrap">
 		<p class="so-say__label"><?php echo esc_html( $b['say_label'] ); ?></p>
 		<p class="so-say__big" data-scrub-words><?php echo esc_html( $b['say'] ); ?></p>
@@ -73,7 +86,7 @@ $b_tones = array( 'black', 'silver', 'graphite' );
 		</div>
 		<div class="so-inc__groups">
 			<?php foreach ( $b['included'] as $b_i => $b_g ) : ?>
-				<div class="so-group f-<?php echo esc_attr( $b_tones[ $b_i % 3 ] ); ?>"<?php echo 'silver' === $b_tones[ $b_i % 3 ] ? '' : ' data-dark'; ?>>
+				<div <?php echo banks_field_attr( $b_look['groups'][ $b_i % 3 ], 'so-group' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 					<div class="so-group__in">
 						<p class="so-group__head"><?php echo esc_html( $b_g['title'] ); ?></p>
 						<div class="so-group__items">
@@ -91,7 +104,7 @@ $b_tones = array( 'black', 'silver', 'graphite' );
 	</div>
 </section>
 
-<section class="so-run">
+<section class="so-run f-cloud">
 	<div class="b-wrap">
 		<div class="so-run__head">
 			<h2 class="p-h2" data-split><?php echo esc_html( $b['run_title'] ); ?></h2>
@@ -121,7 +134,7 @@ $b_tones = array( 'black', 'silver', 'graphite' );
 		<p>We would rather turn work down than take on a job that was never going to succeed.</p>
 	</div>
 	<div class="so-fit__grid">
-		<div class="so-fit__col so-fit__col--yes f-silver">
+		<div <?php echo banks_field_attr( $b_look['tick'], 'so-fit__col so-fit__col--yes' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 			<h3>This is for you if</h3>
 			<ul><?php foreach ( $b['fit_yes'] as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 		</div>
@@ -140,7 +153,7 @@ $b_tones = array( 'black', 'silver', 'graphite' );
 		</div>
 		<div class="so-plans__grid">
 			<?php foreach ( $b['plans'] as $b_p ) : ?>
-				<div class="so-plan <?php echo ! empty( $b_p['featured'] ) ? 'so-plan--featured f-black' : 'f-white'; ?>"<?php echo ! empty( $b_p['featured'] ) ? ' data-dark' : ''; ?>>
+				<div <?php echo banks_field_attr( empty( $b_p['featured'] ) ? 'white' : $b_field, empty( $b_p['featured'] ) ? 'so-plan' : 'so-plan so-plan--featured' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 					<h3><?php echo esc_html( $b_p['name'] ); ?></h3>
 					<p class="so-plan__price">
 						<?php if ( ! empty( $b_p['from'] ) ) : ?><small>From</small><?php endif; ?>
@@ -179,13 +192,19 @@ $b_tones = array( 'black', 'silver', 'graphite' );
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split><?php echo esc_html( $b['cta_title'] ); ?><span class="s-dot">.</span></h2>
-		<p><?php echo esc_html( $b['cta_text'] ); ?></p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b['start'] ); ?>" data-magnetic="0.45">Start a project</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title' => $b['cta_title'] . '.',
+		'text'  => $b['cta_text'],
+		'url'   => $b['start'],
+		'field' => $b_look['closing'],
+		'tag'   => $b_look['tag'],
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

@@ -51,8 +51,9 @@ p{margin:0 0 1em}
 
 /* Buttons: black on light, white on dark. Under the pointer a Signal fill opens from where it came in. */
 .b-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;font:600 15.5px/1.1 var(--b-body);text-decoration:none;border:1.5px solid transparent;overflow:hidden;isolation:isolate;transition:color var(--b-dur),border-color var(--b-dur);will-change:transform}
-.b-btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--b-signal);clip-path:circle(0 at var(--bx,14%) var(--by,50%));transition:clip-path .55s var(--b-ease-inout)}
+.b-btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--dot,var(--b-signal));clip-path:circle(0 at var(--bx,14%) var(--by,50%));transition:clip-path .55s var(--b-ease-inout)}
 .b-btn:hover::before,.b-btn:focus-visible::before{clip-path:circle(150% at var(--bx,14%) var(--by,50%))}
+.b-btn[hidden]{display:none}
 .b-btn--lg{padding:19px 30px;font-size:17px}
 .b-btn--signal,.b-btn--black{background:var(--b-act);color:var(--b-act-on)!important}
 .b-btn--ghost{border-color:var(--b-fg);color:var(--b-fg)}

@@ -238,17 +238,77 @@ function banks_scene() {
 	return '';
 }
 
-/** Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. */
-function banks_solution_field( $slug ) {
-	$fields = array(
-		'websites'       => 'silver',
-		'web-apps'       => 'black',
-		'automation-crm' => 'graphite',
-		'ai'             => 'ink',
-		'care-plans'     => 'cloud',
-		'seo-aeo'        => 'white',
+/** True when a colour field is deep enough to need light text (see the .f-* classes in scenes.css). */
+function banks_field_dark( $field ) {
+	return in_array( $field, array( 'black', 'graphite', 'ink', 'cobalt', 'pine' ), true );
+}
+
+/** The classes and the light-text marker of a colour field, ready to print inside a tag. */
+function banks_field_attr( $field, $classes = '' ) {
+	return 'class="' . esc_attr( trim( $classes . ' f-' . $field ) ) . '"' . ( banks_field_dark( $field ) ? ' data-dark' : '' );
+}
+
+/**
+ * Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. The rest of its
+ * page is a mix chosen to sit well beside that colour: what a tick fills with, the statement, the three blocks of
+ * what is included, the closing call and what the customer's sticker says there.
+ */
+function banks_solution_look( $slug ) {
+	$looks = array(
+		'websites'       => array(
+			'field'   => 'sky',
+			'tick'    => 'sky',
+			'say'     => 'cobalt',
+			'groups'  => array( 'coral', 'lilac', 'black' ),
+			'closing' => 'coral',
+			'tag'     => 'still loading',
+		),
+		'web-apps'       => array(
+			'field'   => 'coral',
+			'tick'    => 'coral',
+			'say'     => 'black',
+			'groups'  => array( 'sky', 'cobalt', 'signal' ),
+			'closing' => 'lilac',
+			'tag'     => 'row 214',
+		),
+		'automation-crm' => array(
+			'field'   => 'cobalt',
+			'tick'    => 'cobalt',
+			'say'     => 'sky',
+			'groups'  => array( 'lilac', 'black', 'coral' ),
+			'closing' => 'signal',
+			'tag'     => 'still unread',
+		),
+		'ai'             => array(
+			'field'   => 'lilac',
+			'tick'    => 'lilac',
+			'say'     => 'black',
+			'groups'  => array( 'coral', 'cobalt', 'sky' ),
+			'closing' => 'sky',
+			'tag'     => 'question 41',
+		),
+		'care-plans'     => array(
+			'field'   => 'black',
+			'tick'    => 'lilac',
+			'say'     => 'coral',
+			'groups'  => array( 'sky', 'cobalt', 'lilac' ),
+			'closing' => 'sky',
+			'tag'     => 'ticket #215',
+		),
+		'seo-aeo'        => array(
+			'field'   => 'signal',
+			'tick'    => 'signal',
+			'say'     => 'cobalt',
+			'groups'  => array( 'black', 'coral', 'sky' ),
+			'closing' => 'lilac',
+			'tag'     => 'still searching',
+		),
 	);
-	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'black';
+	return isset( $looks[ $slug ] ) ? $looks[ $slug ] : $looks['websites'];
+}
+
+function banks_solution_field( $slug ) {
+	return banks_solution_look( $slug )['field'];
 }
 
 /**
@@ -257,14 +317,21 @@ function banks_solution_field( $slug ) {
  */
 function banks_hero_tone() {
 	$scene = banks_scene();
+	$slug  = get_post_field( 'post_name', get_queried_object_id() );
+	$field = '';
 	if ( 'solution' === $scene ) {
-		$field = banks_solution_field( get_post_field( 'post_name', get_queried_object_id() ) );
-		$tones = array(
-			'silver'  => 'bright',
-			'cloud'  => 'bright',
-			'white' => 'plain',
-		);
-		return isset( $tones[ $field ] ) ? $tones[ $field ] : 'dark';
+		$field = banks_solution_field( $slug );
+	} elseif ( 'industry' === $scene ) {
+		$b_page = banks_city() ?? banks_industries()[ $slug ];
+		$field  = $b_page['field'];
+	} elseif ( 'product' === $scene ) {
+		$field = banks_lab_product( $slug )['field'];
+	}
+	if ( $field ) {
+		if ( banks_field_dark( $field ) ) {
+			return 'dark';
+		}
+		return in_array( $field, array( 'white', 'paper' ), true ) ? 'plain' : 'bright';
 	}
 	$tones = array(
 		'home'      => 'bright',
@@ -280,14 +347,6 @@ function banks_hero_tone() {
 	// Project Desk's payment pages at the same address open on the page's own colour.
 	if ( 'managed' === $scene && ( isset( $_GET['confirm'] ) || isset( $_GET['pay'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 		return 'plain';
-	}
-	if ( 'industry' === $scene ) {
-		$b_page = banks_city() ?? banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ];
-		return in_array( $b_page['field'], array( 'silver', 'cloud' ), true ) ? 'bright' : 'dark';
-	}
-	if ( 'product' === $scene ) {
-		$b_lab = banks_lab_product( get_post_field( 'post_name', get_queried_object_id() ) );
-		return $b_lab && 'silver' === $b_lab['field'] ? 'bright' : 'dark';
 	}
 	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }

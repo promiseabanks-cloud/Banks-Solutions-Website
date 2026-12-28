@@ -2,7 +2,7 @@
 /*
  * AI hero visual: a busy inbox sorting itself. Each message is read, tagged with how sure the
  * AI is, and the routine ones get a drafted reply that waits for a person to approve it.
- * Decorative, plain HTML; solution.js runs it.
+ * Visitors can approve it themselves, or press "New message". Decorative, plain HTML; solution.js runs it.
  */
 $b_msgs = array(
 	array( 'C', 'Chioma E.', 'Can I get a price for 50 branded shirts?', 'quote', 'Quote', 98 ),
@@ -20,7 +20,7 @@ $b_cats = array(
 ?>
 <div class="so-vis vi" data-visual="ai" aria-hidden="true">
 	<div class="vi-panel v-panel">
-		<div class="v-bar"><i></i><i></i><i></i><span>inbox.yourbusiness.ng</span><em><span class="s-live"></span>Sorting</em></div>
+		<div class="v-bar"><i></i><i></i><i></i><span>inbox.yourbusiness.ng</span><button type="button" tabindex="-1" class="v-try">New message</button></div>
 		<div class="vi-cats">
 			<?php foreach ( $b_cats as $b_key => $b_cat ) : ?>
 				<p class="vi-cat" data-tag="<?php echo esc_attr( $b_key ); ?>"><?php echo esc_html( $b_cat[0] ); ?><b data-vi-cat="<?php echo esc_attr( $b_key ); ?>"><?php echo esc_html( $b_cat[1] ); ?></b></p>
@@ -40,6 +40,6 @@ $b_cats = array(
 	<div class="vi-draft v-card">
 		<b data-vi-state>Draft ready, waiting for you</b>
 		<p data-vi-draft>Hi Chioma, 50 branded shirts come to ₦212,500 with delivery in 6 days. Shall I send the invoice?</p>
-		<div class="vi-draft__actions"><span>Edit</span><span class="vi-approve" data-vi-approve>Approve &amp; send</span></div>
+		<div class="vi-draft__actions"><span>Edit</span><button type="button" tabindex="-1" class="vi-approve" data-vi-approve>Approve &amp; send</button></div>
 	</div>
 </div>
