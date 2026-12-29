@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import form from '../../../shared-content/brief-form.json';
+export const prerender=true;
+---
+<Base path="/start/" theme="light">
+  <section class="chapter chapter--light st" data-chapter="light"><div class="wrap grid">
+    <div class="col-a"><p class="label">Digital Systems Audit</p><h1 class="d2">{form.title}</h1><p class="lede" style="margin-top:1.4rem">{form.lede}</p>
+      <ol class="how">{form.steps.map(s=><li><span class="label">{s.n} · {s.when}</span><strong>{s.title}</strong><span>{s.body}</span></li>)}</ol>
+      <p style="margin-top:1.6rem;color:var(--muted)">{form.rather}</p></div>
+    <div class="col-b">
+      <form id="brief" method="post" action="/api/brief/" novalidate>
+        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></p>
+        <fieldset><legend>What do you need?</legend><div class="opts">{form.needs.map(n=><label class="opt"><input type="checkbox" name="needs" value={n}><span>{n}</span></label>)}</div></fieldset>
+        <div class="f"><label for="business">Business name</label><input id="business" name="business" required autocomplete="organization"></div>
+        <div class="f"><label for="industry">Industry</label><select id="industry" name="industry" required><option value="">Choose one</option>{form.industries.map(i=><option>{i}</option>)}</select></div>
+        <div class="f"><label for="website">Current website if you have one</label><input id="website" name="website" inputmode="url" autocomplete="url"></div>
+        <div class="f"><label for="problem">The problem</label><textarea id="problem" name="problem" rows="5" required></textarea></div>
+        <div class="f"><label for="success">What would success look like? <small>optional</small></label><textarea id="success" name="success" rows="3"></textarea></div>
+        <fieldset><legend>Budget</legend><div class="opts">{form.budgets.map(b=><label class="opt"><input type="radio" name="budget" value={b} required><span>{b}</span></label>)}</div></fieldset>
+        <fieldset><legend>Timeline</legend><div class="opts">{form.timelines.map(b=><label class="opt"><input type="radio" name="timeline" value={b} required><span>{b}</span></label>)}</div></fieldset>
+        <div class="f2"><div class="f"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div></div>
+        <div class="f"><label for="phone">Phone or WhatsApp <small>optional</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <label class="opt consent"><input type="checkbox" name="consent" value="yes" required><span>{form.consent}</span></label>
+        <p id="msg" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Send the brief</button>
+      </form>
+    </div>
+  </div></section>
+</Base>
+<style is:global>
+.st{padding:calc(76px + clamp(3rem,7vw,6rem)) 0 var(--chapter)}
+.how{list-style:none;margin-top:2.4rem;border-top:1px solid var(--line)}.how li{display:grid;gap:.3rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}.how span:last-child{color:var(--muted)}
+#brief{display:grid;gap:1.8rem}.hp{position:absolute;left:-9999px}
+fieldset{border:0}legend{font:600 var(--t1)/1.3 var(--f-display);letter-spacing:-.02em;margin-bottom:.8rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);padding:.9rem 1rem;border-radius:2px;cursor:pointer;min-height:48px}
+.opt:has(input:checked){border-color:var(--ink);background:#fff}.opt input{margin-top:.25rem;accent-color:var(--lagoon)}
+.f{display:grid;gap:.5rem}.f label{font-weight:600}.f small{font-weight:400;color:var(--muted)}
+.f input,.f select,.f textarea{font:inherit;padding:.9rem 1rem;border:1px solid rgba(14,26,27,.35);border-radius:2px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.f2{grid-template-columns:1fr}}
+#msg{min-height:1.5em;font-weight:600}
+</style>
+<script>
+const f=document.getElementById('brief') as HTMLFormElement|null;const msg=document.getElementById('msg');
+f?.addEventListener('submit',async e=>{e.preventDefault();msg!.textContent='';
+  if(!f.checkValidity()){f.reportValidity();return}
+  const d=new FormData(f);const body={...Object.fromEntries(d),needs:d.getAll('needs')};
+  try{const r=await fetch('/api/brief/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
+    msg!.textContent=r.ok?`Thank you. Your reference is ${j.reference}. ${j.mode==='test'?'(Test mode: nothing was sent.)':'We reply within two working days.'}`:(j.error||'Something went wrong. Please try again or email us.');if(r.ok)f.reset()}
+  catch{msg!.textContent='We could not reach the server. Please try again or email contact@bankssolution.ng.'}});
+</script>

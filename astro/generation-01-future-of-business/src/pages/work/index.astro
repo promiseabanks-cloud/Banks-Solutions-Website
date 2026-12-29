@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import {site,byPath,mediaUrl} from '../../lib/content';
+const rec=byPath('/work/')!;
+const intro=rec.blocks.find(b=>b.tag==='p'&&b.t.includes('websites and platforms Banks Solutions has built'))?.t??'';
+---
+<Base path="/work/" theme="dark">
+  <section class="chapter chapter--dark wk-hero" data-chapter="dark"><div class="wrap">
+    <p class="label">Work</p><h1 class="d1" style="max-width:14ch">{site.workTitle}</h1><p class="lede" style="margin-top:1.6rem">{intro}</p>
+  </div></section>
+  <section class="chapter chapter--dark wk-grid" data-chapter="dark"><div class="wrap">
+    <ul class="wk-list">{site.cases.map(c=><li><a href={c.path}>{c.desktop&&<img src={mediaUrl(c.desktop)} alt={`${c.name} website`} width={c.desktop.w} height={c.desktop.h} loading="lazy" decoding="async">}<div><p class="label">{c.sector} · {c.domain}</p><h2 class="d3">{c.name}</h2><p>{c.blurb}</p></div></a></li>)}</ul>
+    <p style="margin-top:4rem"><a class="btn" href="/start/">Start a project</a></p>
+  </div></section>
+</Base>
+<style is:global>.wk-hero{padding:calc(76px + clamp(3rem,8vw,7rem)) 0 3rem}.wk-grid{padding-bottom:var(--chapter)}
+.wk-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(3rem,6vw,6rem) clamp(1.5rem,4vw,4rem)}
+.wk-list a{text-decoration:none;display:grid;gap:1.4rem}.wk-list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#121416}
+.wk-list a:hover img{opacity:.92}.wk-list img{transition:opacity .3s}.wk-list p:not(.label){color:var(--muted);margin-top:.8rem;max-width:44ch}.wk-list h2{margin-top:.6rem}
+@media(max-width:800px){.wk-list{grid-template-columns:1fr}}</style>

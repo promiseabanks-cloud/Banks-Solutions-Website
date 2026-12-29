@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bankssolution.ng/sitemap-index.xml

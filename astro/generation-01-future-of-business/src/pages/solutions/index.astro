@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import {site,byPath} from '../../lib/content';
+const rec=byPath('/solutions/')!;
+const h1=rec.blocks.find(b=>b.tag==='h1')!.t;
+const intro=rec.blocks.find(b=>b.tag==='p'&&b.t.startsWith('Banks Solutions builds six'))?.t??'';
+const pain=rec.blocks.filter(b=>b.tag==='li'&&/Websites & e-commerce$|custom solutions$|Automation & CRM$|AI solutions$|Care plans$|SEO & AI search$/.test(b.t));
+const paths=['/solutions/websites/','/solutions/web-apps/','/solutions/automation-crm/','/solutions/ai/','/solutions/care-plans/','/solutions/seo-aeo/'];
+---
+<Base path="/solutions/" theme="light">
+  <section class="chapter chapter--light sol-hero" data-chapter="light"><div class="wrap">
+    <p class="label">Solutions</p><h1 class="d1" style="max-width:15ch">{h1}</h1><p class="lede" style="margin-top:1.6rem">{intro}</p>
+    <p style="margin-top:2rem"><a class="btn" href="/start/">Start a project</a></p>
+  </div></section>
+  <section class="chapter chapter--light sol-list" data-chapter="light"><div class="wrap">
+    <ol class="rows">{site.services.map((s,i)=><li><a href={paths[i]}><span class="n">0{i+1}</span><h2 class="d3">{s.title}</h2><p>{s.summary}</p><span class="price">{s.price}</span><span class="go" aria-hidden="true">→</span></a></li>)}</ol>
+  </div></section>
+  {pain.length>0&&<section class="chapter chapter--dark" data-chapter="dark" style="padding-block:var(--chapter)"><div class="wrap"><p class="label">Start where it hurts</p><h2 class="d2" style="max-width:20ch;margin:1rem 0 2.4rem">Which of these sounds like your business?</h2>
+    <ul class="frags" style="list-style:none">{pain.map(b=><li style="font:500 var(--t1)/1.3 var(--f-display);padding:1rem 0;border-top:1px solid var(--line)">{b.t}</li>)}</ul></div></section>}
+</Base>
+<style is:global>.sol-hero{padding:calc(76px + clamp(3rem,8vw,7rem)) 0 clamp(3rem,6vw,5rem)}.sol-list{padding-bottom:var(--chapter)}</style>
