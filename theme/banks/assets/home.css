@@ -11,18 +11,19 @@
 .h-hero{--wall:var(--b-sky);--b-fg:var(--b-ink);--b-muted:var(--b-ink);--b-act:var(--b-ink);--b-act-on:var(--b-white);position:relative;background:var(--wall);color:var(--b-ink)}
 /* Very wide screens: the picture fills the window, so its words and the header keep to its edges */
 @media (min-width:1761px){.h-stage,.home .b-header{--b-gut:4.6vw}}
-.h-stage{--f:min(11vw,17.2svh);--mh:calc(var(--f)*6.6);--mx:calc(var(--b-gut) + var(--f)*2.99);--tt:calc(var(--b-header) + 2svh);position:relative;display:grid;overflow:clip}
+/* --x: a low, wide window has width to spare, so he stands a little further along and the words get it */
+.h-stage{--f:min(11vw,17.2svh);--x:clamp(0px,(100vw - var(--b-gut)*2 - var(--f)*9.2)*.3,var(--f)*1.1);--mh:calc(var(--f)*6.6);--mx:calc(var(--b-gut) + var(--f)*2.99 + var(--x));--tt:calc(var(--b-header) + 2svh);position:relative;display:grid;overflow:clip}
 .h-intro{grid-area:1/1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;min-height:100svh;padding:var(--tt) var(--b-gut) clamp(18px,3.6svh,40px)}
 .h-title{margin:0;font-size:var(--f);font-weight:400;line-height:.9;letter-spacing:-.052em;white-space:nowrap}
 .h-title span{display:block}
-.h-title b{display:inline-block;margin-left:2.5em;font-weight:700}
+.h-title b{display:inline-block;margin-left:calc(2.5em + var(--x)*1.25);font-weight:700}
 /* The full stop is the dot. It keeps its text for screen readers and copy-paste. */
 .h-stop{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:var(--b-signal);color:transparent;overflow:hidden;line-height:.2em;letter-spacing:0;vertical-align:baseline}
-.h-lede{max-width:calc(var(--f)*2.82);margin:clamp(8px,1.4svh,16px) 0 clamp(16px,3.4svh,40px);font-size:clamp(.94rem,min(1.2vw,1.95svh),1.65rem);line-height:1.5}
-.h-lead{max-width:calc(var(--f)*2.82);margin:clamp(18px,4.8svh,64px) 0 0;font:600 clamp(1.35rem,min(1.86vw,3svh),2.5rem)/1.1 var(--b-head);letter-spacing:-.03em;text-wrap:balance}
-.h-actions{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.9svh,20px) 24px;max-width:calc(var(--f)*2.86)}
+.h-lede{max-width:calc(var(--f)*2.82 + var(--x));margin:clamp(8px,1.4svh,16px) 0 clamp(16px,3.4svh,40px);font-size:clamp(.94rem,min(1.2vw,1.95svh),1.65rem);line-height:1.5}
+.h-lead{max-width:calc(var(--f)*2.82 + var(--x));margin:clamp(18px,4.8svh,64px) 0 0;font:600 clamp(1.35rem,min(1.86vw,3svh),2.5rem)/1.1 var(--b-head);letter-spacing:-.03em;text-wrap:balance}
+.h-actions{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,1.9svh,20px) 24px;max-width:calc(var(--f)*2.86 + var(--x))}
 .h-actions .b-btn--lg{padding:clamp(14px,2svh,22px) clamp(20px,1.7vw,34px);font-size:clamp(15.5px,1.12vw,21px)}
-.h-assure{max-width:calc(var(--f)*3);margin:auto 0 0;padding-top:16px;font-size:clamp(13px,1vw,16px);line-height:1.45}
+.h-assure{max-width:calc(var(--f)*3 + var(--x));margin:auto 0 0;padding-top:16px;font-size:clamp(13px,1vw,16px);line-height:1.45}
 .h-hero .b-more{color:inherit}
 .h-man{grid-area:1/1;position:relative;z-index:2;width:calc(var(--mh)*.4205);margin:calc(var(--tt) + var(--f)*.93) 0 0 var(--mx);overflow:clip;pointer-events:none}
 .h-man img{position:absolute;left:0;top:0;width:auto;height:var(--mh);max-width:none}
@@ -88,7 +89,7 @@
 .h-world--you .h-chat{display:none}
 
 @media (max-width:899px),(max-width:1080px) and (orientation:portrait){
- .h-stage{--f:min(18vw,8.7svh);--mh:max(66svh,540px);--mx:-5vw;--tt:calc(var(--b-header) + 1.2svh)}
+ .h-stage{--f:min(18vw,8.7svh);--x:0px;--mh:max(66svh,540px);--mx:-5vw;--tt:calc(var(--b-header) + 1.2svh)}
  .h-intro{min-height:0;padding-bottom:0}
  .h-title{white-space:normal}
  .h-title span{display:inline}
@@ -148,10 +149,12 @@
 .h-world--kuupsy{--fx:.685;--fs:.67;--sy:calc(var(--ch)/2 + var(--fs)*(47cqh - 20.34cqw));--ck:var(--b-white)}
 @media (max-aspect-ratio:1450/1000){.h-world--kuupsy{--fs:.8;--sx:calc(var(--fs)*(41.3cqh + 40cqw));--sy:calc(var(--ch)/2 + var(--fs)*17.5cqh)}}
 /* 1904: its card starts where the yellow wall starts, 47% across, close enough for the name to stay on yellow */
-.h-world--1904{--fy:.47;--fs:.5;--sx:calc(var(--cw)/2 + var(--fs)*47.1cqw);--ck:var(--b-ink)}
+.h-world--1904{--fs:.5;--sx:calc(var(--cw)/2 + var(--fs)*47.1cqw);--ck:var(--b-ink);
+ /* the book (its top is at 57cqh - 11.3cqw) stays below the words, also on a low card */
+ --sy:min(var(--fs)*47cqh,calc(var(--ch)/2 + var(--fs)*(57cqh - 11.3cqw) - var(--cw)*.22 - 36px))}
 @media (max-aspect-ratio:1450/1000){.h-world--1904{--fs:.66}}
 @media (max-aspect-ratio:1300/1000){.h-world--1904{--fs:.76}}
-.h-world--bimbo{--fx:.775;--fy:.45;--fs:.5}
+.h-world--bimbo{--fx:.775;--fs:.5;--sy:min(var(--fs)*45cqh,calc(var(--ch)/2 + var(--fs)*30cqh - var(--cw)*.22 - 20px))}
 .h-world--you{--fx:.5;--fy:.5;--fs:.5}
 /* The visitor's own is still empty: a slot waiting for a name */
 /* Flat behind the words anyway: said again, so contrast checkers read the card and not the wall */
@@ -179,7 +182,7 @@
 .js-film .h-hero:not(.is-in) :is(.h-pic,.h-card){translate:62cqw 0}
 .js-film .h-hero:not(.is-in) .h-man{translate:-3cqw 100cqh}
 .js-film .h-title b{transition:translate .9s cubic-bezier(.3,1.5,.5,1) .28s}
-.js-film .h-hero:not(.is-in) .h-title b{translate:-2.34em 0}
+.js-film .h-hero:not(.is-in) .h-title b{translate:calc(-2.34em - var(--x)*1.25) 0}
 .js-film .h-ask,.js-film .h-tag{opacity:0}
 .js-film .h-hero.is-in .h-cap{animation:h-cap .6s 1.2s backwards}
 @keyframes h-cap{from{opacity:0}}
@@ -205,9 +208,9 @@
  .js-film .h-chat{width:auto}
  .js-film :is(.h-index,.n-suds){display:none}
  .h-world--kuupsy{--fx:.5;--fy:.66;--fs:.5;--sx:initial;--sy:initial;--ck:var(--b-ink)}
- .h-world--1904{--fx:.47;--fy:.64;--fs:.5;--sx:initial;--ck:var(--b-white)}
+ .h-world--1904{--fx:.47;--fy:.64;--fs:.5;--sx:initial;--sy:initial;--ck:var(--b-white)}
  .js-film .h-world--1904 .h-card :is(b,span){width:max-content;max-width:100%;background:var(--f)}
- .h-world--bimbo{--fx:.6;--fy:.68;--fs:.6}
+ .h-world--bimbo{--fx:.6;--fy:.68;--fs:.6;--sy:initial}
  /* The last world: the headline on top, the big name behind his head, the form within reach of a thumb */
  .js-film .h-world--you .h-say{z-index:22;top:calc(var(--b-header) + 8px);bottom:0;pointer-events:none}
  .js-film .h-you{padding-top:max(24svh,172px)}
@@ -222,7 +225,7 @@
  .h-lead{margin-top:14px;font-size:21px}
  .h-lede{margin-top:6px;font-size:15px;line-height:1.42}
  .h-actions{gap:10px 20px}
- .h-actions .b-btn--lg{padding:14px 22px;font-size:15.5px}
+ .h-actions .b-btn--lg{padding:14px 20px;font-size:15.5px;white-space:nowrap}
  .js-film .h-say{top:14cqh}
  .js-film .h-say__who{margin-bottom:10px}
  .js-film .h-chat{gap:6px;margin-block:14px 6px;font-size:15px;line-height:1.32}
