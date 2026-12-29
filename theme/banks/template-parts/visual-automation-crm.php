@@ -1,7 +1,8 @@
 <?php
 /*
  * Automation & CRM hero visual: enquiries flow from WhatsApp through reply and quote to payment,
- * each stage counting as they pass. Decorative, plain HTML and SVG; solution.js runs it.
+ * each stage counting as they pass. "Send an enquiry" sends one more down the river, all the way to paid.
+ * Decorative, plain HTML and SVG; solution.js runs it.
  */
 $b_stages = array(
 	array( 'Enquiry', 128 ),
@@ -12,7 +13,7 @@ $b_stages = array(
 ?>
 <div class="so-vis vf" data-visual="automation-crm" aria-hidden="true">
 	<div class="vf-panel v-panel">
-		<div class="v-bar"><i></i><i></i><i></i><span>crm.yourbusiness.ng</span><em><span class="s-live"></span>This month</em></div>
+		<div class="v-bar"><i></i><i></i><i></i><span>crm.yourbusiness.ng</span><button type="button" tabindex="-1" class="v-try">Send an enquiry</button></div>
 		<div class="vf-river">
 			<svg viewBox="0 0 520 300" preserveAspectRatio="none">
 				<path class="vf-bank" d="M40 150 C 89 60, 137 60, 186.7 150 S 284 240, 333.3 150 S 431 60, 480 150"/>

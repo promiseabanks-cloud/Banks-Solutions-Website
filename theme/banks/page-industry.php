@@ -10,6 +10,7 @@ get_header();
 $b_slug = get_post_field( 'post_name', get_queried_object_id() );
 $b_all  = banks_industries();
 $b      = $b_all[ $b_slug ];
+$b_look = banks_field_look( $b_slug );
 $b_hub  = banks_main_url( '/industries/' );
 $b_url  = banks_main_url( '/industries/' . $b_slug . '/' );
 $b_go   = add_query_arg( 'industry', $b_slug, banks_route( '/start/', '/contact/' ) );
@@ -28,7 +29,6 @@ get_template_part(
 	null,
 	array(
 		'key'        => $b_slug,
-		'field'      => $b['field'],
 		'crumbs'     => array( 'Industries', $b_hub, $b['name'] ),
 		'title'      => $b['h1'],
 		'answer'     => $b['answer'],
@@ -52,6 +52,7 @@ get_template_part(
 	null,
 	array(
 		'scene' => 'builds',
+		'key'   => $b_slug,
 		'title' => 'What we build for ' . strtolower( $b['label'] ) . '.',
 		'items' => $b['builds'],
 	)
@@ -75,7 +76,7 @@ get_template_part(
 			<ul class="in-work__list">
 				<?php foreach ( $b_work as $b_n => $b_i ) : ?>
 					<li>
-						<a class="in-proj" href="<?php echo esc_url( $b_i['link'] ); ?>" style="--g:<?php echo esc_attr( banks_work_ground( $b_i, $b_n ) ); ?>" data-dark>
+						<a <?php echo banks_field_attr( banks_work_wall( $b_i ), 'in-proj' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> href="<?php echo esc_url( $b_i['link'] ); ?>">
 							<span class="in-proj__info">
 								<span class="in-proj__field"><?php echo esc_html( $b_i['industry'] . ( $b_i['place'] ? ', ' . $b_i['place'] : '' ) ); ?></span>
 								<span class="in-proj__name"><?php echo esc_html( $b_i['title'] ); ?></span>
@@ -94,7 +95,7 @@ get_template_part(
 	</div>
 </section>
 
-<section class="in-care f-soft">
+<section <?php echo banks_field_attr( $b_look['care'], 'in-care' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>The parts that matter more in <?php echo esc_html( strtolower( $b['name'] ) ); ?>.</h2>
 		<ul class="p-cols">
@@ -138,13 +139,20 @@ get_template_part(
 	</div>
 </nav>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Tell us how your <?php echo esc_html( 'non-profit' === $b_slug ? 'organisation' : 'business' ); ?> runs<span class="s-dot">.</span></h2>
-		<p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_go ); ?>" data-magnetic="0.45">Start a brief</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Tell us how your ' . ( 'non-profit' === $b_slug ? 'organisation' : 'business' ) . ' runs.',
+		'text'   => 'Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.',
+		'button' => 'Start a brief',
+		'url'    => $b_go,
+		'field'  => $b_look['closing'],
+		'tag'    => $b_look['tag'],
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

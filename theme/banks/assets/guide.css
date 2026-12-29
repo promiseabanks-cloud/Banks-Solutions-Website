@@ -1,0 +1,144 @@
+/* Free guide (/free-guide/). A pipe with seven holes, a form, and the guide itself: seven screens of colour.
+   Phone sizes are set by hand. */
+
+/* 1. Opening */
+.fg-hero{--t:6.9vw;--tm:11.5vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
+.fg-hero.fg-hero.fg-hero{padding-inline:0}
+.fg-inner{position:relative;z-index:1;display:grid;gap:clamp(28px,5vw,96px);align-items:start;width:100%}
+@media (min-width:1000px){.fg-inner{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.fg-title{max-width:7.6em}
+.fg-copy .p-lede{max-width:34em;margin-bottom:0}
+.fg-card{--b-act:var(--b-fg);--b-act-on:var(--b-bg);--k:var(--b-fg);--f:var(--b-surface);padding:clamp(22px,2.4vw,44px);border-radius:clamp(24px,2.6vw,36px);background:var(--b-surface);color:var(--b-fg)}
+.fg-card [hidden],.fg-card[hidden]{display:none}
+.fg-card__title{margin:0 0 .25em;font-size:clamp(2rem,3vw,3.4rem);line-height:.96;letter-spacing:-.055em}
+.fg-card__sub{margin:0 0 18px}
+.fg-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fg-alert{margin:0 0 18px;padding:13px 18px;border-radius:18px;background:var(--b-coral);color:var(--b-ink);font-weight:600}
+.fg-field{display:grid;gap:7px;margin-bottom:14px}
+.fg-field>span{font-weight:600}
+.fg-field input{width:100%;padding:15px 20px;border:2px solid transparent;border-radius:20px;background:color-mix(in srgb,var(--b-fg) 6%,var(--b-surface));color:var(--b-fg);font:500 17px/1.4 var(--b-body);transition:border-color .3s}
+.fg-field ::placeholder{color:var(--b-muted);opacity:1}
+.fg-field input:focus{outline:0;border-color:var(--b-link)}
+.fg-field input.is-bad{box-shadow:inset 0 0 0 3px var(--b-coral)}
+.fg-send{width:100%;margin-top:6px}
+.fg-in__say{margin:0 0 24px;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.5}
+.fg-in__go{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+
+/* The pipe. Everything on it is placed by the share of its width, so it fits any screen. */
+.fg-pipe{--h:clamp(58px,6.2vw,96px);position:relative;z-index:1;margin-top:auto;padding-top:clamp(26px,4svh,52px)}
+.fg-say{margin:0 0 14px;padding-inline:var(--b-gut);font:700 clamp(1.3rem,2.1vw,2.3rem)/1.1 var(--b-head);letter-spacing:-.035em}
+.fg-say__t{display:block;min-height:1.1em}
+.fg-run{position:relative;height:calc(var(--h)*2.5)}
+.fg-tube{position:absolute;left:0;right:0;top:0;height:var(--h);background:var(--b-ink)}
+.fg-hole{position:absolute;top:0;left:calc((var(--i) + .85)*100%/9.3);width:calc(100%/9.3);height:calc(var(--h)*1.42);padding:0;border:0;background:none;color:var(--b-ink);translate:-50% 0;cursor:pointer}
+.fg-hole::before{content:"";position:absolute;left:50%;bottom:calc(var(--h)*.42);width:calc(var(--h)*.74);height:calc(var(--h)*.36);border-radius:99px 99px 0 0;background:var(--f);translate:-50% 1px}
+.fg-hole i{position:absolute;left:50%;bottom:calc(var(--h)*.3);width:calc(var(--h)*.98);height:calc(var(--h)*.62);border-radius:calc(var(--h)*.16);background:var(--c);translate:-50% 0;rotate:-5deg;scale:0}
+.fg-hole:nth-of-type(even) i{rotate:4deg}
+.fg-hole b{position:absolute;left:50%;top:100%;translate:-50% 0;font:700 clamp(1rem,1.35vw,1.5rem)/1 var(--b-head)}
+.fg-hole.is-shut i{scale:1}
+.fg-hole:hover:not(.is-shut) i{scale:.55}
+.fg-hole:focus-visible{outline:3px solid var(--k);outline-offset:2px;border-radius:16px}
+.fg-hole:disabled{cursor:default;opacity:1}
+.fg-dot{position:absolute;left:0;top:0;width:calc(var(--h)*.5);height:calc(var(--h)*.5);margin:calc(var(--h)*-.25) 0 0 calc(var(--h)*-.25);border-radius:50%;background:var(--b-signal);pointer-events:none}
+.fg-till{position:absolute;right:0;top:calc(var(--h)*-.2);z-index:2;display:grid;place-items:center;align-content:center;gap:0;width:calc(100%*1.35/9.3);height:calc(var(--h)*1.5);margin:0;border-radius:calc(var(--h)*.28) 0 0 calc(var(--h)*.28);background:var(--b-white);color:var(--b-ink);font-weight:600;line-height:1.15;text-align:center}
+.fg-till b{font:700 calc(var(--h)*.82)/.86 var(--b-head);letter-spacing:-.06em}
+@media (min-width:768px){.fg-till{width:calc(100%*1.75/9.3)}}
+@media (min-width:1000px){.fg-say{max-width:calc(100%*7/12);margin-top:calc(-1*clamp(1.3rem,2.1vw,2.3rem)*1.1 - 14px)}.fg-copy{padding-bottom:calc(clamp(1.3rem,2.1vw,2.3rem)*1.1 + 30px)}}
+@media (max-width:999px){.fg-inner{padding-bottom:10px}}
+@media (max-width:767px){
+ .fg-hero{padding-top:calc(var(--b-header) + 14px)}
+ .fg-inner{display:contents}
+ .fg-copy{display:contents}
+ .fg-title{order:0;margin-inline:20px;margin-bottom:0}
+ .fg-pipe{order:1;margin-top:0;padding-top:22px}
+ .fg-copy .p-lede{order:2;margin:0 20px 28px}
+ .fg-card{order:3;position:relative;z-index:1;margin:0 12px 28px}
+ .fg-say{min-height:2.2em;padding-inline:20px}
+ .fg-hole{left:calc((var(--i) + .62)*100%/8.4);width:calc(100%/8.4)}
+ .fg-hole::before{width:30px;height:20px}
+ .fg-hole i{width:42px;height:36px}
+ .fg-till{width:56px;top:-12px;height:82px;border-radius:18px 0 0 18px}
+ .fg-till b{font-size:44px}
+ .fg-till span:last-child{font-size:0}
+ .fg-till span:last-child::before{content:"of 8";font-size:14px}
+ .fg-run{height:132px}
+}
+
+/* 2. What is inside, before it is opened */
+.fg-inside{padding-block:clamp(88px,10vw,170px)}
+.fg-inside .p-h2{margin-bottom:clamp(30px,3.6vw,60px)}
+.fg-list{list-style:none;margin:0 0 clamp(32px,3.4vw,56px);padding:0;border-bottom:2px solid var(--b-line)}
+.fg-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(16px,2vw,34px);align-items:center;padding-block:clamp(14px,1.5vw,26px);border-top:2px solid var(--b-line)}
+.fg-list__n{display:grid;place-items:center;grid-row:span 2;width:clamp(48px,4.4vw,72px);aspect-ratio:1;border-radius:30%;background:var(--c);color:var(--ck);font:700 clamp(1.4rem,1.9vw,2rem)/1 var(--b-head)}
+.fg-list strong{font:700 clamp(1.2rem,2vw,2.2rem)/1.08 var(--b-head);letter-spacing:-.04em;text-wrap:balance}
+@media (min-width:900px){.fg-list li{grid-template-columns:auto minmax(0,1fr) 13em}.fg-list__n{grid-row:auto}}
+.fg-inside__go{margin:0}
+.fg-guide.is-shut{display:none}
+.fg-guide.fg-guide.fg-guide{padding-inline:0}
+@media (max-width:767px){.fg-guide>section{padding-inline:10px}}
+
+/* 3. The guide: one leak, one screen, one colour */
+.fg-start .p-say__note p{margin:0 0 1em}
+.fg-leak{position:relative;overflow:clip;padding-block:clamp(72px,7.4vw,130px)}
+.fg-leak__in{position:relative;display:grid;gap:clamp(28px,3vw,56px)}
+.fg-leak__n{margin:0;font:700 clamp(9rem,27vw,30rem)/.72 var(--b-head);letter-spacing:-.07em}
+.fg-leak__kind{margin:0 0 14px;font-weight:600}
+.fg-leak h2{max-width:11em;margin:0 0 .5em;font-size:clamp(2.1rem,4.5vw,5rem);line-height:.96;letter-spacing:-.052em;text-wrap:balance}
+.fg-leak__text{max-width:36em;margin:0;font-size:clamp(1rem,1.3vw,1.35rem);line-height:1.5}
+.fg-two{display:grid;gap:clamp(10px,1vw,18px)}
+.fg-cost,.fg-fix{padding:clamp(24px,2.5vw,46px);border-radius:clamp(24px,2.4vw,38px)}
+.fg-cost{background:var(--b-ink);color:var(--b-white)}
+.fg-fix{background:var(--b-white);color:var(--b-ink)}
+.f-white .fg-fix{background:var(--b-signal);color:var(--b-ink)}
+[data-theme=dark] .f-white .fg-cost{background:var(--b-graphite)}
+.fg-two h3{margin:0 0 .5em;font-size:clamp(1.4rem,2vw,2.2rem);line-height:1;letter-spacing:-.045em}
+.fg-two p{margin:0;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.5}
+.fg-tick{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,1.4vw,24px);align-items:center;width:fit-content;padding:12px clamp(22px,2vw,34px) 12px 12px;border:2px solid var(--k);border-radius:99px;font:600 clamp(1.05rem,1.5vw,1.5rem)/1.2 var(--b-head);letter-spacing:-.025em;cursor:pointer;transition:background .3s,color .3s}
+.fg-tick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.fg-tick i{position:relative;width:46px;height:46px;border-radius:50%;background:var(--kl)}
+.fg-tick i::after{content:"";position:absolute;left:36%;top:19%;width:26%;height:48%;border:solid var(--f);border-width:0 5px 5px 0;rotate:45deg;scale:0;transition:scale .35s var(--b-ease-out)}
+.fg-tick:has(:checked){background:var(--k);color:var(--f)}
+.fg-tick:has(:checked) i{background:var(--f)}
+.fg-tick:has(:checked) i::after{border-color:var(--k);scale:1}
+.fg-tick:has(:focus-visible){outline:3px solid var(--k);outline-offset:4px}
+@media (max-width:767px){.fg-tick{border-radius:34px}}
+@media (min-width:1000px){
+ .fg-leak__in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(30px,4vw,80px)}
+ .fg-leak__n{grid-row:span 3}
+ .fg-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .js-film .fg-leak__n{align-self:start;position:sticky;top:calc(var(--b-header) + 30px)}
+}
+
+/* 4. What it looks like when it is fixed */
+.fg-sells{padding-block:clamp(88px,10vw,170px)}
+.fg-sells .p-h2{max-width:9em;margin-bottom:clamp(30px,3.8vw,66px)}
+.fg-count{display:block;margin-bottom:.5em;color:var(--b-signal);font-size:clamp(1.3rem,2.1vw,2.3rem);line-height:1.1;letter-spacing:-.035em}
+.fg-count[hidden]{display:none}
+.fg-sells__list{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--kl)}
+.fg-sells__list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,1.8vw,32px);align-items:center;padding:clamp(16px,1.7vw,28px) 0;border-top:2px solid var(--kl);font:700 clamp(1.2rem,2.2vw,2.5rem)/1.08 var(--b-head);letter-spacing:-.042em}
+.fg-sells__list i{position:relative;width:1.3em;height:1.3em;border-radius:50%;background:var(--c)}
+.fg-sells__list i::after{content:"";position:absolute;left:37%;top:20%;width:24%;height:46%;border:solid var(--ck);border-width:0 .13em .13em 0;rotate:45deg}
+.fg-sells__end{max-width:34em;margin:clamp(30px,3.4vw,56px) 0 0;font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.5}
+
+@media (prefers-reduced-motion:reduce){.fg-tick,.fg-tick i::after{transition:none}}
+
+/* Save as PDF: the words, in black on white, two leaks to a page */
+@media print{
+ .b-header,.b-footer,.fg-hero,.fg-inside,.s-cta,.b-cursor,.b-cursor-dot,.b-curtain,.fg-tick i{display:none!important}
+ .fg-guide,.fg-guide *{background:none!important;color:var(--b-ink)!important;opacity:1!important;transform:none!important;visibility:visible!important}
+ .fg-guide .b-wrap{padding-inline:0!important}
+ .fg-leak,.fg-start,.fg-sells{padding-block:0 26px!important}
+ .fg-leak,.fg-sells{break-inside:avoid}
+ .fg-leak__in{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;gap:8px 18px!important}
+ .fg-leak__n{position:static!important;grid-row:span 3!important;font-size:58px!important;line-height:.9!important}
+ .fg-leak__top,.fg-two,.fg-tick{grid-column:2!important}
+ .fg-leak__kind{margin:0 0 4px!important;font-size:12px!important}
+ .fg-leak h2,.fg-sells .p-h2,.fg-start .p-say__text{max-width:none!important;margin-bottom:8px!important;font-size:22px!important}
+ .fg-leak__text,.fg-two p,.p-say__note,.fg-sells__end{max-width:none!important;margin:0 0 6px!important;font-size:12.5px!important;line-height:1.45!important}
+ .fg-two{display:grid!important;grid-template-columns:1fr 1fr!important;gap:18px!important}
+ .fg-cost,.fg-fix{padding:0!important}
+ .fg-two h3{margin:0 0 4px!important;font-size:14px!important}
+ .fg-tick{display:flex!important;gap:8px!important;padding:0!important;border:0!important;font-size:13px!important}
+ .fg-tick input{position:static!important;flex:none;width:15px;height:15px}
+ .fg-sells__list li{padding:6px 0!important;font-size:15px!important}
+}

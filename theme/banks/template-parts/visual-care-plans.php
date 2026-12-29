@@ -1,8 +1,8 @@
 <?php
 /*
  * Care plans hero visual: a site-health monitor. The pulse keeps beating, tonight's routine runs
- * check by check, and a support request from the portal goes from received to done.
- * Decorative, plain HTML and SVG; solution.js runs it.
+ * check by check, and a support request from the portal goes from received to done. "Break something" stops the
+ * pulse, and it is put right while you watch. Decorative, plain HTML and SVG; solution.js runs it.
  */
 $b_checks = array(
 	array( 'Updates', '14 plugins', 'Tested on a copy' ),
@@ -19,7 +19,7 @@ for ( $b_i = 0; $b_i < 8; $b_i++ ) {
 ?>
 <div class="so-vis vc" data-visual="care-plans" aria-hidden="true">
 	<div class="vc-panel v-panel">
-		<div class="v-bar"><i></i><i></i><i></i><span>yourbusiness.ng</span><em><span class="s-live"></span>All systems normal</em></div>
+		<div class="v-bar"><i></i><i></i><i></i><span>yourbusiness.ng</span><button type="button" tabindex="-1" class="v-try">Break something</button></div>
 		<div class="vc-kpis">
 			<div class="vc-kpi"><em>Uptime, 90 days</em><b><span data-vc-up>99.98</span>%</b></div>
 			<div class="vc-kpi"><em>Load on a phone</em><b>1.2s</b></div>
@@ -28,6 +28,7 @@ for ( $b_i = 0; $b_i < 8; $b_i++ ) {
 		<div class="vc-pulse">
 			<svg viewBox="0 0 600 90" preserveAspectRatio="none"><g class="vc-beat"><path d="M0 50<?php echo esc_attr( $b_beat ); ?>"/></g></svg>
 			<span class="vc-pulse__dot"></span>
+			<p class="vc-pulse__say" data-vc-say>All systems normal</p>
 		</div>
 		<div class="vc-run">
 			<p class="vc-run__head">Tonight’s routine <span data-vc-time>02:00</span></p>

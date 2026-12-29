@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BANKS_VERSION', '1.2.0' );
+define( 'BANKS_VERSION', '2.0.0-b10' );
 define( 'BANKS_GSAP', '3.13.0' );
 define( 'BANKS_LENIS', '1.3.4' );
 
@@ -13,6 +13,7 @@ require_once __DIR__ . '/inc/nav.php';
 require_once __DIR__ . '/inc/mobile-type.php';
 require_once __DIR__ . '/inc/lab-products.php';
 require_once __DIR__ . '/inc/managed.php';
+require_once __DIR__ . '/inc/pictures.php';
 
 add_action(
 	'after_setup_theme',
@@ -79,7 +80,7 @@ add_action(
 add_filter(
 	'script_loader_tag',
 	function ( $tag, $handle ) {
-		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-product', 'banks-managed', 'banks-nav' ), true ) ) {
+		if ( in_array( $handle, array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis', 'banks-motion', 'banks-scenes', 'banks-home', 'banks-solutions', 'banks-solution', 'banks-start', 'banks-work', 'banks-case', 'banks-devices', 'banks-about', 'banks-contact', 'banks-engine', 'banks-shop', 'banks-labs', 'banks-dev', 'banks-legal', 'banks-lost', 'banks-knowledge', 'banks-glossary', 'banks-read', 'banks-industries', 'banks-industry', 'banks-offer', 'banks-guide', 'banks-product', 'banks-managed', 'banks-nav' ), true ) ) {
 			return str_replace( ' src=', ' defer src=', $tag );
 		}
 		return $tag;
@@ -99,8 +100,9 @@ add_action(
 
 /**
  * Mark the page as animated before paint; fall back to static if the scripts never arrive.
- * js-lite marks weak phones and data saver (the same test as Banks.lite in motion.js), so a
- * style that depends on it, such as the footer's moving light, is right from the first paint.
+ * js-lite marks weak phones and data saver (the same test as Banks.lite in motion.js), js-still a phone held
+ * on its side, and js-film everything else, where a page may lay itself out for a scroll film. Set here so
+ * the first paint is right.
  */
 add_action(
 	'wp_head',
@@ -108,7 +110,7 @@ add_action(
 		if ( 'main' !== banks_site() ) {
 			return;
 		}
-		echo "<script>(function(d){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-motion');var n=navigator;if((n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency||8)<=2||(n.connection&&n.connection.saveData))d.classList.add('js-lite');setTimeout(function(){if(!window.__banksReady)d.classList.remove('js-motion')},4000)})(document.documentElement);</script>\n";
+		echo "<script>(function(d){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=d.classList,n=navigator;c.add('js-motion',(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency||8)<=2||(n.connection&&n.connection.saveData)?'js-lite':window.matchMedia('(max-height:480px)').matches?'js-still':'js-film');setTimeout(function(){if(!window.__banksReady)c.remove('js-motion','js-film')},4000)})(document.documentElement);</script>\n";
 	},
 	1
 );
@@ -133,8 +135,8 @@ add_action(
 		$img = get_template_directory_uri() . '/assets/img/';
 		echo '<link rel="icon" href="' . esc_url( $img . 'favicon.ico' ) . '" sizes="any">' . "\n";
 		echo '<link rel="apple-touch-icon" href="' . esc_url( $img . 'banks-solutions-icon-180.png' ) . '">' . "\n";
-		echo '<meta name="theme-color" content="#0B3B40" media="(prefers-color-scheme: light)">' . "\n";
-		echo '<meta name="theme-color" content="#071719" media="(prefers-color-scheme: dark)">' . "\n";
+		echo '<meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">' . "\n";
+		echo '<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">' . "\n";
 	},
 	2
 );
@@ -142,7 +144,8 @@ add_action(
 /**
  * Fonts are self-hosted (assets/fonts/), so nothing is fetched from Google. The @font-face
  * rules are inlined in the head — no render-blocking stylesheet and no third-party round-trip
- * before first paint — and the two weights the hero paints with are preloaded. Only the Latin
+ * before first paint — and the two files every page paints with are preloaded. Familjen Grotesk and
+ * Public Sans are variable fonts: one file carries every weight. Only the Latin
  * and Latin-ext subsets are shipped; Latin-ext carries the ₦ glyph. Keeps the brand fonts
  * exactly (Familjen Grotesk, Public Sans, IBM Plex Mono) and matches the "no CDN" rule.
  */
@@ -150,7 +153,7 @@ add_action(
 	'wp_head',
 	function () {
 		$uri = get_template_directory_uri() . '/assets/';
-		foreach ( array( 'familjen-grotesk-700-latin.woff2', 'public-sans-400-latin.woff2' ) as $f ) {
+		foreach ( array( 'familjen-grotesk-latin.woff2', 'public-sans-latin.woff2' ) as $f ) {
 			echo '<link rel="preload" as="font" type="font/woff2" href="' . esc_url( $uri . 'fonts/' . $f ) . '" crossorigin>' . "\n";
 		}
 		$css = @file_get_contents( get_template_directory() . '/assets/fonts.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -162,7 +165,7 @@ add_action(
 	1
 );
 
-/** Body classes: pages that open on a Lagoon hero get the transparent light-on-dark header. */
+/** Body classes: how the transparent header sits on the page's opening (dark, bright or plain). */
 add_filter(
 	'body_class',
 	function ( $classes ) {
@@ -222,6 +225,9 @@ function banks_scene() {
 	if ( is_page( array( 'offer', 'offer-preview' ) ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
 		return 'offer';
 	}
+	if ( is_page( 'free-guide' ) && ! wp_get_post_parent_id( get_queried_object_id() ) ) {
+		return 'guide';
+	}
 	$parent = wp_get_post_parent_id( get_queried_object_id() );
 	if ( $parent && 'industries' === get_post_field( 'post_name', $parent ) && isset( banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ] ) ) {
 		return 'industry';
@@ -235,17 +241,104 @@ function banks_scene() {
 	return '';
 }
 
-/** Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. */
-function banks_solution_field( $slug ) {
-	$fields = array(
-		'websites'       => 'foam',
-		'web-apps'       => 'lagoon',
-		'automation-crm' => 'current',
-		'ai'             => 'ink',
-		'care-plans'     => 'soft',
-		'seo-aeo'        => 'white',
+/** True when a colour field is deep enough to need light text (see the .f-* classes in scenes.css). */
+function banks_field_dark( $field ) {
+	return in_array( $field, array( 'black', 'graphite', 'ink', 'cobalt', 'pine' ), true );
+}
+
+/** The classes and the light-text marker of a colour field, ready to print inside a tag. */
+function banks_field_attr( $field, $classes = '' ) {
+	return 'class="' . esc_attr( trim( $classes . ' f-' . $field ) ) . '"' . ( banks_field_dark( $field ) ? ' data-dark' : '' );
+}
+
+/** The dark colour given, or white where that would be too faint on a client's own colour (both as #RRGGBB). */
+function banks_ink_on( $colour, $ink = '#0A0A0A' ) {
+	$light = function ( $hex ) {
+		$hex = ltrim( (string) $hex, '#' );
+		if ( 6 !== strlen( $hex ) || ! ctype_xdigit( $hex ) ) {
+			return null;
+		}
+		$sum = 0;
+		foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $share ) {
+			$c    = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+			$sum += $share * ( $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 ) );
+		}
+		return $sum;
+	};
+	$on   = $light( $colour );
+	$text = $light( $ink );
+	if ( null === $on || null === $text ) {
+		return $ink;
+	}
+	return ( $on + 0.05 ) / ( $text + 0.05 ) < 4.5 ? '#FFFFFF' : $ink;
+}
+
+/** Inline colours for a row that floods when it is pointed at (.p-row in scenes.css). */
+function banks_row_style( $field ) {
+	return '--rf:var(--b-' . $field . ');--rk:var(--b-' . ( banks_field_dark( $field ) ? 'white' : 'ink' ) . ')';
+}
+
+/**
+ * Each solution owns one flat colour: its page opens on it, and so does its panel on the hub. The rest of its
+ * page is a mix chosen to sit well beside that colour: what a tick fills with, the statement, the three blocks of
+ * what is included, the closing call and what the customer's sticker says there.
+ */
+function banks_solution_look( $slug ) {
+	$looks = array(
+		'websites'       => array(
+			'field'   => 'sky',
+			'tick'    => 'sky',
+			'say'     => 'cobalt',
+			'groups'  => array( 'coral', 'lilac', 'black' ),
+			'closing' => 'coral',
+			'tag'     => 'still loading',
+		),
+		'web-apps'       => array(
+			'field'   => 'coral',
+			'tick'    => 'coral',
+			'say'     => 'black',
+			'groups'  => array( 'sky', 'cobalt', 'signal' ),
+			'closing' => 'lilac',
+			'tag'     => 'row 214',
+		),
+		'automation-crm' => array(
+			'field'   => 'cobalt',
+			'tick'    => 'cobalt',
+			'say'     => 'sky',
+			'groups'  => array( 'lilac', 'black', 'coral' ),
+			'closing' => 'signal',
+			'tag'     => 'still unread',
+		),
+		'ai'             => array(
+			'field'   => 'lilac',
+			'tick'    => 'lilac',
+			'say'     => 'black',
+			'groups'  => array( 'coral', 'cobalt', 'sky' ),
+			'closing' => 'sky',
+			'tag'     => 'question 41',
+		),
+		'care-plans'     => array(
+			'field'   => 'black',
+			'tick'    => 'lilac',
+			'say'     => 'coral',
+			'groups'  => array( 'sky', 'cobalt', 'lilac' ),
+			'closing' => 'sky',
+			'tag'     => 'ticket #215',
+		),
+		'seo-aeo'        => array(
+			'field'   => 'signal',
+			'tick'    => 'signal',
+			'say'     => 'cobalt',
+			'groups'  => array( 'black', 'coral', 'sky' ),
+			'closing' => 'lilac',
+			'tag'     => 'still searching',
+		),
 	);
-	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'lagoon';
+	return isset( $looks[ $slug ] ) ? $looks[ $slug ] : $looks['websites'];
+}
+
+function banks_solution_field( $slug ) {
+	return banks_solution_look( $slug )['field'];
 }
 
 /**
@@ -254,37 +347,46 @@ function banks_solution_field( $slug ) {
  */
 function banks_hero_tone() {
 	$scene = banks_scene();
+	$slug  = get_post_field( 'post_name', get_queried_object_id() );
+	$field = '';
 	if ( 'solution' === $scene ) {
-		$field = banks_solution_field( get_post_field( 'post_name', get_queried_object_id() ) );
-		$tones = array(
-			'foam'  => 'bright',
-			'soft'  => 'bright',
-			'white' => 'plain',
-		);
-		return isset( $tones[ $field ] ) ? $tones[ $field ] : 'dark';
+		$field = banks_solution_field( $slug );
+	} elseif ( 'industry' === $scene ) {
+		$field = banks_field_look( $slug )['field'];
+	} elseif ( 'product' === $scene ) {
+		$field = banks_lab_product( $slug )['field'];
+	} elseif ( 'case' === $scene ) {
+		$field = banks_work_wall( banks_core_work_item( get_queried_object() ) );
+	} elseif ( 'read' === $scene ) {
+		$cats  = get_the_category( get_queried_object_id() );
+		$field = is_singular( 'glossary' ) ? banks_letter_field( get_the_title( get_queried_object_id() ) ) : banks_topic_field( $cats ? $cats[0]->slug : '' );
+	} elseif ( 'work' === $scene ) {
+		$items = banks_work_items();
+		$field = $items ? banks_work_wall( $items[0] ) : 'cobalt';
+	}
+	if ( $field ) {
+		if ( banks_field_dark( $field ) ) {
+			return 'dark';
+		}
+		return in_array( $field, array( 'white', 'paper' ), true ) ? 'plain' : 'bright';
 	}
 	$tones = array(
 		'home'      => 'bright',
 		'solutions' => 'plain',
-		'work'      => 'dark',
-		'labs'      => 'bright',
+		'contact'   => 'bright',
 		'start'     => 'bright',
 		'glossary'  => 'bright',
-		'read'      => 'bright',
+		'knowledge' => 'bright',
 		'legal'     => 'bright',
+		'lost'      => 'bright',
+		'offer'     => 'bright',
+		'guide'     => 'bright',
 		'shop'      => 'bright',
+		'managed'   => 'bright',
 	);
 	// Project Desk's payment pages at the same address open on the page's own colour.
 	if ( 'managed' === $scene && ( isset( $_GET['confirm'] ) || isset( $_GET['pay'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 		return 'plain';
-	}
-	if ( 'industry' === $scene ) {
-		$b_page = banks_city() ?? banks_industries()[ get_post_field( 'post_name', get_queried_object_id() ) ];
-		return in_array( $b_page['field'], array( 'foam', 'soft' ), true ) ? 'bright' : 'dark';
-	}
-	if ( 'product' === $scene ) {
-		$b_lab = banks_lab_product( get_post_field( 'post_name', get_queried_object_id() ) );
-		return $b_lab && 'foam' === $b_lab['field'] ? 'bright' : 'dark';
 	}
 	return isset( $tones[ $scene ] ) ? $tones[ $scene ] : 'dark';
 }
@@ -345,19 +447,106 @@ function banks_work_fit( $name ) {
 	return max( 9, $len > 16 ? (int) ceil( $len / 2 ) + 3 : $len );
 }
 
-/** The flat colour a project stands on: its own, from its case study, or one of the brand's. */
-function banks_work_ground( $item, $n = 0 ) {
-	$study = function_exists( 'banks_core_case_study' ) && ! empty( $item['domain'] ) ? banks_core_case_study( $item['domain'] ) : null;
-	if ( $study && ! empty( $study['theme'][0] ) ) {
-		return $study['theme'][0];
+/** The wall a project stands on, everywhere on the site: one flat colour that goes with the client's own. */
+function banks_work_wall( $item ) {
+	$walls = array(
+		'1904solutions.com'              => 'cobalt',
+		'67bc.org'                       => 'signal',
+		'bimbomesele.com'                => 'sky',
+		'peakstonelaw.ca'                => 'pine',
+		'umihairbraids.com'              => 'coral',
+		'ejshairworld.com'               => 'black',
+		'cedrusmfb.com'                  => 'white',
+		'kuupsy.com'                     => 'clay',
+		'thestanleyjegedefoundation.org' => 'lilac',
+		'theamorhotels.com'              => 'silver',
+	);
+	if ( ! empty( $item['domain'] ) && isset( $walls[ $item['domain'] ] ) ) {
+		return $walls[ $item['domain'] ];
 	}
-	$own = array( 'var(--b-lagoon)', 'var(--b-current)', 'var(--b-ink)' );
-	return $own[ $n % 3 ];
+	$turn = array( 'sky', 'coral', 'pine', 'lilac', 'signal', 'cobalt' );
+	return $turn[ abs( crc32( $item['title'] ) ) % count( $turn ) ];
+}
+
+/** The colour of a Knowledge topic: its books on the shelf, its chip in the library and the wall its guides open on. */
+function banks_topic_field( $slug ) {
+	$fields = array(
+		'ai-custom-solutions'      => 'lilac',
+		'automation-crm'           => 'sky',
+		'digital-foundation'       => 'cobalt',
+		'business-finance-funding' => 'signal',
+		'operations-growth'        => 'clay',
+		'legal-compliance'         => 'cloud',
+		'marketing-branding'       => 'coral',
+		'managed-technology'       => 'pine',
+		'aeo'                      => 'graphite',
+	);
+	return isset( $fields[ $slug ] ) ? $fields[ $slug ] : 'cloud';
+}
+
+/** The small marks inside a page (progress line, list points, the dot in the contents) in its colour, on white and on black. */
+function banks_mark_style( $field ) {
+	$swap = array(
+		'cloud'    => 'cobalt',
+		'graphite' => 'coral',
+		'pine'     => 'sky',
+	);
+	$mark = isset( $swap[ $field ] ) ? $swap[ $field ] : $field;
+	return '--c:var(--b-' . $mark . ');--ck:var(--b-' . ( banks_field_dark( $mark ) ? 'white' : 'ink' ) . ')';
+}
+
+/** A closing call that never repeats the colour of the page it ends: coral, sky, lilac or signal. */
+function banks_closing_field( $field ) {
+	$after = array(
+		'coral'  => 'sky',
+		'sky'    => 'coral',
+		'lilac'  => 'signal',
+		'signal' => 'lilac',
+		'clay'   => 'sky',
+		'cloud'  => 'signal',
+		'pine'   => 'lilac',
+	);
+	return isset( $after[ $field ] ) ? $after[ $field ] : 'coral';
+}
+
+/** The colour of a glossary term: six colours take turns through the alphabet. */
+function banks_letter_field( $title ) {
+	$turn  = array( 'sky', 'coral', 'lilac', 'signal', 'cobalt', 'clay' );
+	$first = strtoupper( substr( preg_replace( '/[^a-z]/i', '', $title ), 0, 1 ) );
+	return $turn[ $first ? ( ord( $first ) - 65 ) % count( $turn ) : 0 ];
 }
 
 /** The shop catalogue from Banks Core, or nothing when the plugin is off. */
 function banks_products() {
 	return function_exists( 'banks_core_products' ) ? banks_core_products() : array();
+}
+
+/**
+ * Each product wears one flat colour and one small drawing: on Labs, on its own page and in the shop. In the
+ * drawings .d is the dot and .n is a line in the colour of the tile.
+ *
+ * @param string $slug A slug from banks_products().
+ * @return array field and icon
+ */
+function banks_product_look( $slug ) {
+	$looks = array(
+		'banks-business-engine' => array( 'cobalt', '<path d="M8 6h32a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H25L14 44v-9H8a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z"/><circle class="d" cx="24" cy="20.500" r="6.500"/>' ),
+		'project-desk'          => array( 'lilac', '<path d="M4 7h25v9H4zM4 20h36v9H4zM4 33h16v9H4z"/><circle class="d" cx="32" cy="37.500" r="6"/>' ),
+		'invoicenaija'          => array( 'coral', '<path d="M8 3h32v42l-5.330-4-5.340 4L24 41l-5.330 4-5.340-4L8 45z"/><path class="n" d="M18 30V12l12 18V12M14 18.500h20M14 23.500h20"/>' ),
+		'1904-car-wash'         => array( 'sky', '<path d="M7 28l4.500-8.500A6 6 0 0 1 17 16h13a6 6 0 0 1 5 2.700L41 28a6 6 0 0 1 5 6v5h-6a5.500 5.500 0 0 1-11 0H19a5.500 5.500 0 0 1-11 0H2v-6a5 5 0 0 1 5-5z"/><path class="n" d="M15 26l2.500-5H23v5zM27.500 26v-5h3l3.500 5z"/><circle class="d" cx="38" cy="8" r="5"/>' ),
+		'booking-platform'      => array( 'signal', '<path d="M4 9h8V4h5v5h14V4h5v5h8v35H4z"/><path class="n" d="M10 18.500h28"/><circle class="d" cx="31" cy="32" r="6"/>' ),
+	);
+	$look  = isset( $looks[ $slug ] ) ? $looks[ $slug ] : array( 'silver', '<circle cx="24" cy="24" r="18"/>' );
+	return array(
+		'field' => $look[0],
+		'icon'  => $look[1],
+	);
+}
+
+/** The product's drawing on a tile of its colour, like an app on a phone. */
+function banks_product_tile( $slug ) {
+	$look = banks_product_look( $slug );
+	echo '<span class="b-app f-' . esc_attr( $look['field'] ) . '" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">' . $look['icon'] . '</svg></span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup from the list above.
 }
 
 /**
@@ -396,7 +585,9 @@ function banks_detail( $key ) {
 		'tagline'   => 'Websites, web apps and custom solutions, automation and AI for businesses in any field.',
 	);
 	$v = get_option( 'banks_' . $key, null );
-	return null === $v || '' === $v ? ( $defaults[ $key ] ?? '' ) : $v;
+	$v = null === $v || '' === $v ? ( $defaults[ $key ] ?? '' ) : $v;
+	// Saved with or without its "RC": the pages write the letters themselves.
+	return 'rc' === $key ? preg_replace( '/^\s*RC\s*/i', '', (string) $v ) : $v;
 }
 
 add_action(
@@ -444,7 +635,7 @@ add_filter(
 	}
 );
 
-function banks_brand( $variant = 'lagoon' ) {
+function banks_brand( $variant = 'black' ) {
 	$a = '<a class="b-brand" href="' . esc_url( banks_main_url( '/' ) ) . '">';
 	$i = '<img class="b-brand__img%s" src="%s" width="239" height="36" alt="%s">';
 	if ( 'auto' === $variant ) {

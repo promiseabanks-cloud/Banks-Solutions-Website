@@ -1,8 +1,8 @@
 <?php
 /*
- * Knowledge article, built as scenes: a masthead with the cover opening to the full width,
+ * Knowledge article, built as scenes: a masthead on its topic's colour with the cover opening to the full width,
  * the text beside a numbered contents list that follows you down, the questions people ask
- * as an accordion, guides from the same topic, closing call. The text lives in the custom
+ * as an accordion, guides from the same topic on the same colour, closing call. The text lives in the custom
  * fields the old site used (bs_lead, bs_body_html, bs_toc_html, bs_faqs_html, bs_related_html,
  * bs_read_time); post content is the fallback for articles written in the editor later.
  * Everything reads without JS; read.js adds the progress bar, contents highlight and motion.
@@ -29,6 +29,7 @@ while ( have_posts() ) :
 	$b_title = get_the_title();
 	$b_brief = banks_route( '/start/', '/contact/' );
 	$b_hub   = banks_main_url( '/knowledge/' );
+	$b_field = banks_topic_field( $b_cat ? $b_cat->slug : '' );
 
 	// Contents: the old site's list, or the headings in the text when there isn't one.
 	$b_steps = array();
@@ -82,9 +83,9 @@ while ( have_posts() ) :
 		);
 	}
 	?>
-	<div class="rd-progress" aria-hidden="true" hidden><span></span><i></i></div>
-	<article <?php post_class( 'rd' ); ?>>
-		<header class="rd-hero p-hero f-soft" data-hero>
+	<div class="rd-progress" style="<?php echo esc_attr( banks_mark_style( $b_field ) ); ?>" aria-hidden="true" hidden><span></span><i></i></div>
+	<article <?php post_class( 'rd' ); ?> style="<?php echo esc_attr( banks_mark_style( $b_field ) ); ?>">
+		<header <?php echo banks_field_attr( $b_field, 'rd-hero p-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 			<div class="b-wrap rd-head">
 				<nav class="p-crumbs" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( $b_hub ); ?>">Knowledge</a>
@@ -161,7 +162,7 @@ while ( have_posts() ) :
 					</section>
 				<?php endif; ?>
 
-				<aside class="rd-note f-lagoon" data-dark>
+				<aside class="rd-note f-black" data-dark>
 					<div>
 						<p class="rd-note__by">Written by Banks Solutions<span class="s-dot">.</span></p>
 						<p>We build websites, web apps and custom solutions for businesses in Nigeria and abroad. If this raised a question about your own setup, ask us. You’ll get a straight answer.</p>
@@ -184,7 +185,7 @@ while ( have_posts() ) :
 	</article>
 
 	<?php if ( $b_more ) : ?>
-		<section class="rd-more">
+		<section <?php echo banks_field_attr( $b_field, 'rd-more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 			<div class="b-wrap">
 				<div class="rd-more__head">
 					<h2 class="p-h2" data-split>Keep reading.</h2>
@@ -199,9 +200,9 @@ while ( have_posts() ) :
 						?>
 						<li>
 							<a class="rd-card" href="<?php echo esc_url( get_permalink( $b_p ) ); ?>">
-								<span class="rd-card__img"><?php echo get_the_post_thumbnail( $b_p, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 92vw, 33vw' ) ); ?></span>
+								<span class="rd-card__img"><?php echo get_the_post_thumbnail( $b_p, 'medium_large', array( 'alt' => '', 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 92vw, 33vw' ) ); ?><?php if ( $b_pc ) : ?><b class="rd-tag f-<?php echo esc_attr( banks_topic_field( $b_pc[0]->slug ) ); ?>"><?php echo esc_html( html_entity_decode( $b_pc[0]->name, ENT_QUOTES ) ); ?></b><?php endif; ?></span>
 								<span class="rd-card__title"><?php echo esc_html( get_the_title( $b_p ) ); ?></span>
-								<span class="rd-card__meta"><b><?php echo $b_pc ? esc_html( html_entity_decode( $b_pc[0]->name, ENT_QUOTES ) ) : ''; ?></b><?php echo $b_pr ? ' ' . esc_html( $b_pr ) : ''; ?></span>
+								<span class="rd-card__meta"><?php echo esc_html( $b_pr ); ?></span>
 								<?php if ( $b_ps ) : ?><span class="rd-card__sum"><?php echo esc_html( $b_ps ); ?></span><?php endif; ?>
 							</a>
 						</li>
@@ -211,13 +212,21 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<section class="s-cta">
-		<div class="b-wrap s-cta__inner">
-			<h2 class="s-cta__title" data-split>Rather have it done for you?</h2>
-			<p>Tell us what you’re trying to fix. We’ll come back within two working days with a plan and a price, or an honest answer that you don’t need us.</p>
-			<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
-		</div>
-	</section>
+	<?php
+	get_template_part(
+		'template-parts/closing',
+		null,
+		array(
+			'title'  => 'Rather have it done for you?',
+			'text'   => 'Tell us what you’re trying to fix. We’ll come back within two working days with a plan and a price, or an honest answer that you don’t need us.',
+			'button' => 'Ask us',
+			'field'  => banks_closing_field( $b_field ),
+			'tag'    => 'done reading',
+			'label'  => 'What are you trying to fix?',
+			'hints'  => array( 'We don’t show up on Google', 'Our website brings nothing in', 'Quotes take us three days', 'We copy everything twice' ),
+		)
+	);
+	?>
 
 	<script type="application/ld+json">
 	<?php

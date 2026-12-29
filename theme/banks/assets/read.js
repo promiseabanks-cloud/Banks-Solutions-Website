@@ -82,8 +82,8 @@
     if (document.querySelector('.rd-cover')) tl.from('.rd-cover__frame', { y: 140, clipPath: 'inset(0% 16% 0% 16% round 36px)', duration: 1.3, ease: 'expo.out', clearProps: 'all' }, 0.35);
   } else if (term) {
     tl = gsap.timeline({ delay: 0.1 });
-    var chars = B.split(term, 'chars').filter(function (c) { return !c.contains(term.querySelector('.s-dot')) && !c.closest('.s-dot'); });
-    tl.from(chars, { yPercent: 118, duration: 1.1, ease: 'expo.out', stagger: 0.035 })
+    tl.from(B.split(term.querySelector('.tm-title__w'), 'chars'), { yPercent: 118, duration: 1.1, ease: 'expo.out', stagger: 0.035 })
+      .from('.tm-title__l', { y: 24, opacity: 0, duration: 0.9 }, 0.4)
       .from('.tm-title .s-dot', { opacity: 0, duration: 0.2 }, 0.75)
       .from('.p-crumbs, .tm-label', { y: 24, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.4);
     var def = document.querySelector('.tm-def__text');

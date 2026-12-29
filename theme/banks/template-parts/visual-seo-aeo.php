@@ -2,7 +2,7 @@
 /*
  * SEO & AI search hero visual: someone asks an AI assistant a question in your field and the
  * answer cites your business, while your Google result climbs the page beside it.
- * Decorative, plain HTML; solution.js runs it.
+ * "Ask another" puts the next question. Decorative, plain HTML; solution.js runs it.
  */
 $b_results = array(
 	array( 'lagoslegalhub.com', 'Top 10 law firms in Lagos (2026)', false ),
@@ -12,8 +12,8 @@ $b_results = array(
 );
 ?>
 <div class="so-vis vs" data-visual="seo-aeo" aria-hidden="true">
-	<div class="vs-chat v-panel f-lagoon">
-		<div class="v-bar"><i></i><i></i><i></i><span>AI assistant</span><em><span class="s-live"></span><span data-vs-cited>Cited 7 of 10</span></em></div>
+	<div class="vs-chat v-panel">
+		<div class="v-bar"><i></i><i></i><i></i><span>AI assistant <b data-vs-cited>Cited 7 of 10</b></span><button type="button" tabindex="-1" class="v-try">Ask another</button></div>
 		<div class="vs-thread">
 			<p class="vs-ask" data-vs-ask>Who are good corporate lawyers in Lagos?</p>
 			<div class="vs-answer">
@@ -26,7 +26,7 @@ $b_results = array(
 			</div>
 		</div>
 	</div>
-	<div class="vs-serp v-card f-foam">
+	<div class="vs-serp v-card">
 		<p class="vs-serp__q"><span class="vs-serp__g">G</span><span data-vs-q>corporate lawyers lagos</span></p>
 		<ol class="vs-serp__list">
 			<?php foreach ( $b_results as $b_r ) : ?>

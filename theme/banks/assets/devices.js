@@ -1,6 +1,7 @@
 /* Device screens: a recording starts when its screen comes into view and pauses when it leaves.
    Screens without a recording scroll their poster or stand-in slowly instead, like someone
-   reading the page. Weak phones, data saver and reduced motion get the poster, still. */
+   reading the page. Weak phones, data saver and reduced motion get the poster, still, and so does a screen
+   too small to follow a film on (the little phone beside a laptop on a phone), which saves its megabyte. */
 (function () {
   var gsap = window.gsap;
   var B = window.Banks || {};
@@ -29,7 +30,7 @@
     var view = current(screen);
     if (!view) return;
     var vid = view.querySelector('.wk-vid');
-    if (vid) {
+    if (vid && screen.clientWidth >= 130) {
       if (!vid.src) {
         vid.src = vid.getAttribute('data-src');
         vid.addEventListener('playing', function () { vid.classList.add('is-playing'); });

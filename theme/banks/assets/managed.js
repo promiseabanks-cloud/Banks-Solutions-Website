@@ -10,7 +10,10 @@
   var $ = function (s, el) { return (el || root).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
 
-  /* 1. The week: five buttons, each showing the site as it stands that day */
+  var middle = function (el) { var r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  var field = function (name) { return { name: name, deep: name === 'cobalt' }; };
+
+  /* 1. The week: five buttons, each showing the site as it stands that day, on a wall of that day's colour */
   var vis = $('.mw-vis');
   var week = $('.mw-week');
   var days = $$('.mw-day');
@@ -19,18 +22,26 @@
   var says = JSON.parse(line.getAttribute('data-say'));
   var at = 4;
   var touched = false;
-  var setDay = function (i) {
+  var WALLS = ['silver', 'coral', 'lilac', 'sky', 'signal'];
+  var hero = $('.mw-hero');
+  var flood = motion ? B.wall(hero, [hero.querySelector('.b-wrap')]) : function (f) { B.wear([hero], f); };
+  var setDay = function (i, still) {
     days.forEach(function (d, n) {
       d.classList.toggle('is-on', n <= i);
       d.firstElementChild.setAttribute('aria-pressed', String(n === i));
     });
     vis.setAttribute('data-day', i + 1);
     line.textContent = says[i];
-    if (motion && i !== at) {
+    if (motion && !still && i !== at) {
       gsap.to(week, { '--at': i, duration: 0.5, ease: 'power1.inOut' });
+      // Where the dot lands, the wall takes the colour of the day.
       gsap.timeline().to(dot, { y: '-2.2em', duration: 0.24, ease: 'power2.out' }).to(dot, { y: 0, duration: 0.26, ease: 'power2.in' })
+        .add(function () { var m = middle(dot); if (i === at) flood(field(WALLS[i]), m[0], m[1]); })
         .to(dot, { scaleX: 1.35, scaleY: 0.65, duration: 0.07, transformOrigin: '50% 100%' }).to(dot, { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'back.out(3)' });
-    } else week.style.setProperty('--at', i);
+    } else {
+      week.style.setProperty('--at', i);
+      if (!still && i !== at) flood(field(WALLS[i]));
+    }
     at = i;
   };
   days.forEach(function (d, i) {
@@ -41,14 +52,66 @@
     d.replaceChild(b, d.firstElementChild);
     b.addEventListener('click', function () { touched = true; setDay(i); });
   });
-  setDay(4);
+  setDay(4, true);
+
+  /* The visitor's own name and colour on the example: their address, their sign, their front page */
+  var tryBox = $('.mw-try');
+  var site = $('.mw-site');
+  var mine = {};
+  $$('[data-mine]', site).forEach(function (el) { mine[el.getAttribute('data-mine')] = { el: el, was: el.textContent }; });
+  var put = function (words) {
+    Object.keys(mine).forEach(function (k) { mine[k].el.textContent = words && words[k] !== undefined ? words[k] : mine[k].was; });
+  };
+  var nameIt = function (text) {
+    var name = text.trim();
+    var slug = name.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 22);
+    site.classList.toggle('is-mine', !!name);
+    $('.mw-try__note').hidden = !name;
+    mine.who.el.style.setProperty('--len', name.length || 16);
+    if (name) {
+      put({ url: (slug || 'yourbusiness') + '.com.ng', name: name, hi: 'Welcome to', who: name, line: 'What you do, in one clear line.', act: 'Get in touch', ask: 'Get in touch', sign: name, c1: 'Services', c2: 'Prices', c3: 'Find us' });
+      mine.sign.el.style.fontSize = Math.min(34, 400 / name.length) + 'px';
+    } else put();
+    var org = form && form.querySelector('[autocomplete="organization"]');
+    if (org && !typedName) org.value = name;
+    try { sessionStorage.setItem('banks-name', name); } catch (err) {}
+  };
+  var typedName = false;
+  tryBox.hidden = false;
+  $('input', tryBox).addEventListener('input', function (e) {
+    touched = true;
+    if (at !== 4) setDay(4);
+    nameIt(e.target.value);
+  });
+  $$('[data-paint]', tryBox).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = b.getAttribute('data-paint');
+      touched = true;
+      if (at !== 4) setDay(4);
+      site.style.setProperty('--mine', 'var(--b-' + c + ')');
+      site.style.setProperty('--on', 'var(--b-' + (c === 'cobalt' || c === 'pine' ? 'white' : 'ink') + ')');
+      $$('[data-paint]', tryBox).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      if (motion) gsap.fromTo($('.mw-site__pic', site), { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'back.out(2.6)', clearProps: 'transform' });
+    });
+  });
 
   /* 2. One plan, chosen anywhere, shown everywhere: buttons, dates, totals, terms and the form */
   var plans = JSON.parse(root.getAttribute('data-mw'));
   var form = $('.mw-form');
+  var bookIt = $('.mw-book');
+  var tint = motion ? B.wall(bookIt, [$('.mw-book__grid')]) : function (f) { B.wear([bookIt], f); };
+  var chosen = '';
   var setPlan = function (key, quiet) {
     var p = plans[key];
     if (!p) return;
+    if (chosen && chosen !== key) {
+      // The wall behind the form takes the plan's colour, from the answer that was tapped.
+      var r = bookIt.getBoundingClientRect();
+      var opt = $('input[name="plan"][value="' + key + '"]', bookIt);
+      if (opt && r.top < window.innerHeight && r.bottom > 0) { var m = middle(opt.parentNode); tint(field(p.wall), m[0], m[1]); }
+      else B.wear([bookIt], field(p.wall));
+    }
+    chosen = key;
     $$('[data-mw-price]').forEach(function (el) { el.textContent = p.price; });
     $$('[data-mw-six]').forEach(function (el) { el.textContent = p.six; });
     $$('[data-mw-name]').forEach(function (el) { el.textContent = p.name; });
@@ -79,6 +142,36 @@
     var on = form.querySelector('input[name="plan"]:checked');
     if (on) setPlan(on.value, true);
   }
+
+  /* How many pages: the plan that fits steps forward, and the rest of the page follows it */
+  var count = $('.mw-count');
+  var say = $('.mw-count__say');
+  var grid = $('.mw-plans__grid');
+  var NUM = ['', 'One page', 'Two pages', 'Three pages', 'Four pages', 'Five pages'];
+  count.hidden = false;
+  $$('button', count).forEach(function (b, i, all) {
+    b.addEventListener('click', function () {
+      var n = i + 1;
+      var fit = Object.keys(plans).filter(function (k) { return n <= 5 && plans[k].pages >= n; })[0];
+      all.forEach(function (x, k) { x.classList.toggle('is-on', k < n); x.setAttribute('aria-pressed', String(x === b)); });
+      grid.classList.add('is-counted');
+      $$('.mw-plan', grid).forEach(function (c) { c.classList.toggle('is-fit', c.getAttribute('data-plan-card') === fit); });
+      $('[data-bigger]').classList.toggle('is-on', !fit);
+      say.textContent = fit ? NUM[n] + ': the ' + plans[fit].short + ' plan, ' + plans[fit].price + ' a month.' : 'More than five is a project of its own. Send a short brief below and we’ll price it.';
+      if (fit) setPlan(fit, true);
+      if (motion) gsap.fromTo(all.slice(0, n), { y: 0 }, { keyframes: { y: [0, -14, 0] }, duration: 0.45, ease: 'power2.out', stagger: 0.04, clearProps: 'transform' });
+    });
+  });
+
+  if (form) {
+    var org = form.querySelector('[autocomplete="organization"]');
+    org.addEventListener('input', function () { typedName = true; });
+  }
+  // A name typed on another page is on the example already.
+  try {
+    var known = sessionStorage.getItem('banks-name');
+    if (known) { $('input', tryBox).value = known; nameIt(known); }
+  } catch (err) {}
 
   if (form) book();
 
@@ -190,16 +283,15 @@
   if (!motion) return;
 
   /* 4. Opening: the headline rises, the site slides up empty, and the week plays through once */
-  setDay(0);
-  week.style.setProperty('--at', 0);
+  setDay(0, true);
   B.heroIn($('.mw-hero__title'))
-    .from('.mw-hero .p-crumbs, .mw-hero .p-lede, .mw-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.3)
+    .from('.mw-hero .p-crumbs, .mw-hero .p-lede, .mw-hero .p-actions > *, .mw-try', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.3)
     .from('.mw-site', { yPercent: 40, rotation: 4, opacity: 0, duration: 1.25, ease: 'expo.out', transformOrigin: '0% 100%', clearProps: 'transform,opacity' }, 0.3)
     .from('.mw-week', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity' }, 0.6);
   var play = function (i) {
     if (touched) return;
     setDay(i);
-    if (i < 4) gsap.delayedCall(i === 3 ? 2.6 : 1.5, play, [i + 1]);
+    if (i < 4) gsap.delayedCall(i === 3 ? 2.6 : 1.7, play, [i + 1]);
   };
   gsap.delayedCall(2.4, play, [1]);
 

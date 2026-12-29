@@ -1,8 +1,9 @@
 <?php
 /*
- * Glossary (/glossary/), every term on one page, built as scenes: a band under the headline
- * that translates one term after another, an A to Z bar that follows you down, the terms grouped
- * by letter with a search (added by JS; without it everything shows), closing call. Terms
+ * Glossary (/glossary/), every term on one page, built as scenes: sentences the way an agency says them,
+ * which the dot (or the visitor) puts into plain words one term at a time, the wall taking each word's
+ * colour; an A to Z bar that follows you down, the terms beside coloured letter tiles with a search (added
+ * by JS; without it everything shows), closing call. Terms
  * keep the old site's fields (bs_definition, bs_short_label). Motion lives in glossary.js.
  */
 get_header();
@@ -19,6 +20,7 @@ $b_terms = get_posts(
 
 // Grouped by first letter; digits and symbols go under #.
 $b_groups = array();
+$b_known  = array();
 foreach ( $b_terms as $b_t ) {
 	$b_title = get_the_title( $b_t );
 	$b_first = strtoupper( substr( preg_replace( '/[^a-z0-9]/i', '', $b_title ), 0, 1 ) );
@@ -30,40 +32,65 @@ foreach ( $b_terms as $b_t ) {
 		'def'   => $b_def,
 		'url'   => get_permalink( $b_t ),
 	);
+	$b_known[ $b_t->post_name ] = end( $b_groups[ $b_key ] );
 }
 ksort( $b_groups );
 
-// The hero card cycles through a handful of terms that have a definition.
-$b_cycle = array();
-foreach ( $b_groups as $b_list ) {
-	foreach ( $b_list as $b_i ) {
-		if ( $b_i['def'] && count( $b_cycle ) < 8 && strlen( $b_i['def'] ) < 200 ) {
-			$b_cycle[] = $b_i;
+// What an agency might say. A word in it is [ term slug, the word, the same thing in plain words ].
+$b_says = array(
+	array( 'Your', array( 'bounce-rate', 'bounce rate', 'crowd that leaves straight away' ), 'is high because the', array( 'cms', 'CMS', 'tool you edit the site with' ), 'runs on cheap', array( 'hosting', 'hosting', 'rented computer space' ) ),
+	array( 'You need a', array( 'landing-page', 'landing page', 'page with one job' ), 'with an', array( 'api', 'API', 'open door' ), 'to your', array( 'crm', 'CRM', 'customer records' ), 'and better', array( 'ux', 'UX', 'ease of use' ) ),
+	array( 'We’ll point your', array( 'domain-name', 'domain name', 'web address' ), 'at a', array( 'vps', 'VPS', 'server of your own' ), 'and fix your', array( 'seo', 'SEO', 'chances of being found on Google' ) ),
+);
+$b_tones = array( 'coral', 'lilac', 'signal', 'sky' );
+$b_turn  = 0;
+$b_lines = array();
+foreach ( $b_says as $b_s ) {
+	$b_line = array();
+	foreach ( $b_s as $b_part ) {
+		if ( is_array( $b_part ) && isset( $b_known[ $b_part[0] ] ) ) {
+			$b_line[] = array(
+				'word'  => $b_part[1],
+				'plain' => $b_part[2],
+				'title' => $b_known[ $b_part[0] ]['title'],
+				'def'   => $b_known[ $b_part[0] ]['def'],
+				'url'   => $b_known[ $b_part[0] ]['url'],
+				'tone'  => $b_tones[ $b_turn++ % count( $b_tones ) ],
+			);
+		} else {
+			$b_line[] = is_array( $b_part ) ? $b_part[2] : $b_part;
 		}
 	}
+	$b_lines[] = $b_line;
 }
-$b_first = $b_cycle ? $b_cycle[0] : null;
-$b_brief = banks_route( '/start/', '/contact/' );
 ?>
-<section class="gl-hero p-hero f-foam" data-hero>
+<section class="gl-hero p-hero p-show f-sky" data-hero>
 	<div class="b-wrap">
 		<h1 class="p-title gl-title">The jargon, translated<span class="s-dot">.</span></h1>
-		<div class="gl-hero__row">
+		<div class="gl-hero__row p-un">
 			<p class="p-lede">The words developers, agencies and software sellers use, each explained in plain English for Nigerian business owners, with why it matters to you.</p>
-			<a class="b-btn b-btn--signal b-btn--lg" href="#terms" data-magnetic>Browse all <?php echo esc_html( count( $b_terms ) ); ?> terms</a>
+			<div class="p-actions">
+				<a class="b-btn b-btn--signal b-btn--lg" href="#terms" data-magnetic>Browse all <?php echo esc_html( count( $b_terms ) ); ?> terms</a>
+			</div>
 		</div>
 	</div>
-	<?php if ( $b_first ) : ?>
-		<figure class="gl-card f-ink" aria-label="An example definition">
-			<p class="gl-card__term" style="--n:<?php echo esc_attr( max( array_map( 'strlen', explode( ' ', $b_first['title'] ) ) ) ); ?>"><?php echo esc_html( $b_first['title'] ); ?></p>
-			<div class="gl-card__say">
-				<p class="gl-card__def"><?php echo esc_html( $b_first['def'] ); ?></p>
-				<a class="gl-card__go" href="<?php echo esc_url( $b_first['url'] ); ?>">Why it matters</a>
-			</div>
-			<span class="gl-card__bar" aria-hidden="true"><i></i></span>
-			<script type="application/json" class="gl-card__data"><?php echo wp_json_encode( $b_cycle, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ); ?></script>
-		</figure>
-	<?php endif; ?>
+	<?php // An example sentence and its plain version. With JS each word turns over in place, and "Another one" brings the next sentence. ?>
+	<div class="gl-say f-black" data-dark data-lines="<?php echo esc_attr( wp_json_encode( $b_lines ) ); ?>">
+		<div class="gl-say__top">
+			<p class="gl-say__who">What they say</p>
+			<button type="button" class="b-btn b-btn--on gl-say__next" hidden>Another one</button>
+		</div>
+		<p class="gl-say__line">
+			<?php foreach ( $b_lines[0] as $b_part ) : ?>
+				<?php if ( is_array( $b_part ) ) : ?>
+					<a class="gl-word" style="--c:var(--b-<?php echo esc_attr( $b_part['tone'] ); ?>)" href="<?php echo esc_url( $b_part['url'] ); ?>"><?php echo esc_html( $b_part['word'] ); ?></a>
+				<?php else : ?>
+					<?php echo esc_html( $b_part ); ?>
+				<?php endif; ?>
+			<?php endforeach; ?>
+		</p>
+		<p class="gl-say__def"><b>What it means</b> <?php echo esc_html( implode( ' ', array_map( function ( $b_part ) { return is_array( $b_part ) ? $b_part['plain'] : $b_part; }, $b_lines[0] ) ) . '.' ); ?></p>
+	</div>
 </section>
 
 <section class="gl-body" id="terms">
@@ -71,7 +98,7 @@ $b_brief = banks_route( '/start/', '/contact/' );
 		<div class="b-wrap gl-az__in">
 			<ol class="gl-az__list">
 				<?php foreach ( $b_groups as $b_k => $b_list ) : ?>
-					<li><a href="#letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>"><?php echo esc_html( $b_k ); ?></a></li>
+					<li style="<?php echo esc_attr( banks_row_style( banks_letter_field( $b_k ) ) ); ?>"><a href="#letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>"><?php echo esc_html( $b_k ); ?></a></li>
 				<?php endforeach; ?>
 			</ol>
 			<label class="gl-search" hidden>
@@ -81,10 +108,11 @@ $b_brief = banks_route( '/start/', '/contact/' );
 		</div>
 	</nav>
 
-	<div class="b-wrap">
+	<div class="b-wrap gl-groups">
 		<?php foreach ( $b_groups as $b_k => $b_list ) : ?>
-			<section class="gl-group" id="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>" aria-labelledby="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>-h">
-				<h2 class="gl-letter" id="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>-h"><?php echo esc_html( $b_k ); ?></h2>
+			<?php $b_f = banks_letter_field( $b_k ); ?>
+			<section class="gl-group" style="<?php echo esc_attr( banks_row_style( $b_f ) ); ?>" id="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>" aria-labelledby="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>-h">
+				<h2 class="gl-letter f-<?php echo esc_attr( $b_f ); ?>" id="letter-<?php echo esc_attr( '#' === $b_k ? 'num' : strtolower( $b_k ) ); ?>-h"><?php echo esc_html( $b_k ); ?></h2>
 				<ul class="gl-list">
 					<?php foreach ( $b_list as $b_i ) : ?>
 						<li class="gl-item p-row" data-text="<?php echo esc_attr( strtolower( $b_i['title'] . ' ' . $b_i['short'] . ' ' . $b_i['def'] ) ); ?>">
@@ -100,17 +128,27 @@ $b_brief = banks_route( '/start/', '/contact/' );
 				</ul>
 			</section>
 		<?php endforeach; ?>
+	</div>
+	<div class="b-wrap">
 		<p class="gl-empty" hidden>No term matches that. <a href="<?php echo esc_url( $b_brief ); ?>">Ask us what it means</a>, and we’ll add it.</p>
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Heard a word you didn’t know?</h2>
-		<p>Ask us. We’ll explain it, and tell you honestly whether it matters for your business.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Heard a word you didn’t know?',
+		'text'   => 'Ask us. We’ll explain it, and tell you honestly whether it matters for your business.',
+		'button' => 'Ask us',
+		'field'  => 'lilac',
+		'tag'    => 'still googling it',
+		'label'  => 'Which word was it?',
+		'hints'  => array( 'What is a webhook?', 'What does “headless” mean?', 'Is SSL the same as hosting?', 'What is an SLA?' ),
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

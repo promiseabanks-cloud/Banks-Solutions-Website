@@ -113,7 +113,7 @@ $b_faqs = array(
 		<span class="sl-reel__ball"></span>
 		<div class="sl-reel__row">
 			<?php $b_s = $b_solutions[ 0 ]; ?>
-			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?> is-on">
+			<div <?php echo banks_field_attr( $b_s['field'], 'sl-slab is-on' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
 				<div class="sl-slab__open">
 					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
@@ -129,7 +129,7 @@ $b_faqs = array(
 				</div>
 			</div>
 			<?php $b_s = $b_solutions[ 1 ]; ?>
-			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+			<div <?php echo banks_field_attr( $b_s['field'], 'sl-slab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
 				<div class="sl-slab__open">
 					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
@@ -144,7 +144,7 @@ $b_faqs = array(
 				</div>
 			</div>
 			<?php $b_s = $b_solutions[ 2 ]; ?>
-			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+			<div <?php echo banks_field_attr( $b_s['field'], 'sl-slab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
 				<div class="sl-slab__open">
 					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
@@ -160,7 +160,7 @@ $b_faqs = array(
 				</div>
 			</div>
 			<?php $b_s = $b_solutions[ 3 ]; ?>
-			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+			<div <?php echo banks_field_attr( $b_s['field'], 'sl-slab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
 				<div class="sl-slab__open">
 					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
@@ -175,7 +175,7 @@ $b_faqs = array(
 				</div>
 			</div>
 			<?php $b_s = $b_solutions[ 4 ]; ?>
-			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+			<div <?php echo banks_field_attr( $b_s['field'], 'sl-slab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
 				<div class="sl-slab__open">
 					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
@@ -191,7 +191,7 @@ $b_faqs = array(
 				</div>
 			</div>
 			<?php $b_s = $b_solutions[ 5 ]; ?>
-			<div class="sl-slab f-<?php echo esc_attr( $b_s['field'] ); ?>">
+			<div <?php echo banks_field_attr( $b_s['field'], 'sl-slab' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 				<button type="button" tabindex="-1" class="sl-slab__tab"><span><?php echo esc_html( $b_s['short'] ); ?></span></button>
 				<div class="sl-slab__open">
 					<p class="sl-slab__line"><?php echo esc_html( $b_s['line'] ); ?></p>
@@ -229,7 +229,7 @@ $b_faqs = array(
 		<h2 class="p-h2" data-split>Six systems, each built to do one job well.</h2>
 	</div>
 	<?php foreach ( $b_solutions as $b_i => $b_s ) : ?>
-		<article class="sl-card f-<?php echo esc_attr( $b_s['field'] ); ?>" id="sl-<?php echo esc_attr( $b_i + 1 ); ?>"<?php echo in_array( $b_s['field'], array( 'lagoon', 'current', 'ink' ), true ) ? ' data-dark' : ''; ?>>
+		<article <?php echo banks_field_attr( $b_s['field'], 'sl-card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> id="sl-<?php echo esc_attr( $b_i + 1 ); ?>">
 			<div class="b-wrap sl-card__in">
 				<h3 class="sl-card__title"><?php echo esc_html( $b_s['title'] ); ?></h3>
 				<div class="sl-card__main">
@@ -276,7 +276,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="sl-fields f-lagoon" data-dark>
+<section class="sl-fields f-black" data-dark>
 	<div class="b-wrap sl-fields__head">
 		<h2 class="p-h2" data-split>Built for businesses in any field.</h2>
 		<p>Banks Solutions, a technology company based in Lagos and Ilorin, Nigeria, has built for businesses in 6 countries. Projects run through the client portal, so distance never slows the work.</p>
@@ -304,13 +304,19 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Not sure where to start? Start with the brief<span class="s-dot">.</span></h2>
-		<p>Ten minutes on the brief, and within two working days we’ll tell you what we’d build, how long it takes and what it costs.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start a project</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title' => 'Not sure where to start? Start with the brief.',
+		'text'  => 'Ten minutes on the brief, and within two working days we’ll tell you what we’d build, how long it takes and what it costs.',
+		'url'   => $b_start,
+		'field' => 'signal',
+		'tag'   => 'still choosing',
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

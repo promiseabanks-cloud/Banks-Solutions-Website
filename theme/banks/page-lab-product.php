@@ -14,8 +14,9 @@ if ( ! $b_p ) {
 	return;
 }
 $b_labs = banks_route( '/labs/' );
+$b_mix  = $b_p['mix'];
 ?>
-<section class="lp-hero p-hero p-show f-<?php echo esc_attr( $b_p['field'] ); ?>" data-hero<?php echo 'foam' === $b_p['field'] ? '' : ' data-dark'; ?>>
+<section <?php echo banks_field_attr( $b_p['field'], 'lp-hero p-hero p-show' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 	<div class="b-wrap">
 		<?php if ( $b_labs ) : ?><p class="p-crumbs"><a href="<?php echo esc_url( $b_labs ); ?>">Banks Labs</a><span aria-hidden="true">/</span><span><?php echo esc_html( $b_p['name'] ); ?></span></p><?php endif; ?>
 		<h1 class="p-title"><?php echo esc_html( $b_p['title'] ); ?><span class="s-dot">.</span></h1>
@@ -35,14 +36,12 @@ $b_labs = banks_route( '/labs/' );
 	</div>
 </section>
 
-<section class="lp-facts f-white" aria-label="<?php echo esc_attr( $b_p['name'] . ' at a glance' ); ?>">
-	<div class="b-wrap">
-		<dl class="lp-facts__row">
-			<?php foreach ( $b_p['facts'] as $b_f ) : ?>
-				<div class="lp-fact"><dt><?php echo esc_html( $b_f[0] ); ?></dt><dd><?php echo esc_html( $b_f[1] ); ?></dd></div>
-			<?php endforeach; ?>
-		</dl>
-	</div>
+<section class="lp-facts" aria-label="<?php echo esc_attr( $b_p['name'] . ' at a glance' ); ?>">
+	<dl class="lp-facts__row">
+		<?php foreach ( $b_p['facts'] as $b_i => $b_f ) : ?>
+			<div <?php echo banks_field_attr( $b_mix['facts'][ $b_i ], 'lp-fact' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>><dt><?php echo esc_html( $b_f[0] ); ?></dt><dd><?php echo esc_html( $b_f[1] ); ?></dd></div>
+		<?php endforeach; ?>
+	</dl>
 </section>
 
 <section class="p-say">
@@ -52,16 +51,16 @@ $b_labs = banks_route( '/labs/' );
 	</div>
 </section>
 
-<section class="lp-flow f-lagoon" data-dark>
+<section <?php echo banks_field_attr( $b_mix['flow'], 'lp-flow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split><?php echo esc_html( $b_p['flow']['title'] ); ?></h2>
 		<?php get_template_part( 'template-parts/steps', null, array( 'steps' => $b_p['flow']['steps'] ) ); ?>
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => $b_p['name'], 'groups' => $b_p['groups'] ) ); ?>
+<?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => $b_p['name'], 'groups' => $b_p['groups'], 'fields' => $b_mix['groups'] ) ); ?>
 
-<section class="lp-trust f-soft">
+<section <?php echo banks_field_attr( $b_mix['trust'], 'lp-trust' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
 	<div class="b-wrap lp-trust__grid">
 		<div class="p-orbit" aria-hidden="true">
 			<span class="p-orbit__ring"></span><span class="p-orbit__ring"></span><span class="p-orbit__ring"></span>
@@ -101,7 +100,7 @@ foreach ( banks_products() as $b_o ) {
 	if ( ! empty( $b_o['url'] ) && trim( $b_o['url'], '/' ) !== 'labs/' . $b_slug && 'soon' !== $b_o['status'] ) {
 		$b_url = banks_route( $b_o['url'] );
 		if ( $b_url ) {
-			$b_others[] = array( $b_o['name'], $b_o['kind'], $b_url );
+			$b_others[] = array( $b_o['name'], $b_o['kind'], $b_url, $b_o['slug'] );
 		}
 	}
 }
@@ -112,20 +111,29 @@ if ( $b_others ) :
 		<h2 class="p-h2" data-split>More from Banks Labs.</h2>
 		<ul class="p-rows">
 			<?php foreach ( $b_others as $b_o ) : ?>
-				<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( $b_o[2] ); ?>"><span class="p-row__name"><?php echo esc_html( $b_o[0] ); ?></span><span class="p-row__text"><?php echo esc_html( $b_o[1] ); ?></span><span class="p-row__go" aria-hidden="true"></span></a></li>
+				<li class="p-row" style="<?php echo esc_attr( banks_row_style( banks_product_look( $b_o[3] )['field'] ) ); ?>"><a class="p-row__in p-row__in--app" href="<?php echo esc_url( $b_o[2] ); ?>"><?php banks_product_tile( $b_o[3] ); ?><span class="p-row__name"><?php echo esc_html( $b_o[0] ); ?></span><span class="p-row__text"><?php echo esc_html( $b_o[1] ); ?></span><span class="p-row__go" aria-hidden="true"></span></a></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>
 </section>
 <?php endif; ?>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split><?php echo esc_html( $b_p['cta'][0] ); ?><span class="s-dot"><?php echo false === strpos( $b_p['cta'][0], '?' ) ? '.' : ''; ?></span></h2>
-		<p><?php echo esc_html( $b_p['cta'][1] ); ?></p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_p['cta'][3] ); ?>" data-magnetic="0.45"><?php echo esc_html( $b_p['cta'][2] ); ?></a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => rtrim( $b_p['cta'][0], '.' ) . ( false === strpos( $b_p['cta'][0], '?' ) ? '.' : '' ),
+		'text'   => $b_p['cta'][1],
+		'button' => $b_p['cta'][2],
+		'url'    => $b_p['cta'][3],
+		'field'  => $b_mix['closing'],
+		'tag'    => $b_mix['tag'],
+		'label'  => empty( $b_mix['hints'] ) ? '' : 'What’s slowing you down?',
+		'hints'  => empty( $b_mix['hints'] ) ? array() : $b_mix['hints'],
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

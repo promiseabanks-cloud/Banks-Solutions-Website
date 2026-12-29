@@ -1,10 +1,8 @@
 /* One industry (/industries/<slug>/) and the city pages. Each field has its own colour and its own
-   drawing (template-parts/field-hero.php). Phone sizes are set by hand. */
+   drawing (template-parts/field-hero.php); the colours are in banks_field_look(). Phone sizes are set by hand. */
 
 /* 1. Opening: the promise, the drawing on the bottom edge, and the day's jobs being handled */
-.in-hero{--t:7vw;--tm:11.4vw;--fa:var(--b-foam);--fb:var(--b-current);--fc:var(--b-paper);display:flex;flex-direction:column;min-height:100svh;overflow:clip}
-.in-hero:is(.f-foam,.f-soft){--fa:var(--b-lagoon);--fb:var(--b-current);--fc:var(--b-white)}
-.in-hero.f-current{--fb:var(--b-lagoon)}
+.in-hero{--t:7vw;--tm:11.4vw;display:flex;flex-direction:column;min-height:100svh;overflow:clip}
 .in-hero > .b-wrap{width:100%;position:relative;z-index:2}
 .in-hero .p-title{max-width:12.4em}
 .in-hero__row{display:grid;gap:36px}
@@ -15,16 +13,13 @@
 .in-note{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:1.1em;padding:1.15em 1.4em;border-radius:1.7em;background:var(--b-white);color:var(--b-ink)}
 .in-note strong{display:block;font:700 1.65em/1.05 var(--b-head);letter-spacing:-.045em}
 .in-note__tick,.in-feed__ball{width:2.5em;height:2.5em;border-radius:50%}
-.in-note__tick{position:relative;background:var(--b-foam)}
-.in-note__tick::after{content:"";position:absolute;left:39%;top:23%;width:22%;height:42%;border:solid var(--b-ink);border-width:0 .2em .2em 0;rotate:45deg}
-.in-note.is-open .in-note__tick{background:var(--b-soft)}
+.in-note__tick{position:relative;background:var(--f);color:var(--k)}
+.in-note__tick::after{content:"";position:absolute;left:39%;top:23%;width:22%;height:42%;border:solid currentColor;border-width:0 .2em .2em 0;rotate:45deg}
+.in-note.is-open .in-note__tick{background:var(--b-cloud)}
 .in-note.is-open .in-note__tick::after{opacity:0}
 .in-feed__ball{position:absolute;left:0;top:0;z-index:3;background:var(--b-signal);visibility:hidden}
+.f-signal .in-feed__ball{background:var(--b-ink)}
 .fd{display:block;position:relative;z-index:1;align-self:center;width:min(100% - 40px,440px);height:auto;margin-top:auto;overflow:visible}
-.fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--b-signal)}
-.fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
-.fd-pulse{stroke:var(--fa);stroke-width:12}
 @media (min-width:1000px){
  .in-hero__row{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(40px,6vw,120px)}
  .fd{position:absolute;left:calc(var(--b-gut) + 1vw);bottom:0;width:min(36vw,40svh*2.1)}
@@ -57,13 +52,13 @@
 .in-work .p-head .b-btn--on{--k:var(--b-fg);--f:var(--b-bg)}
 .in-work .p-head:last-child{margin-bottom:0}
 .in-work__list{display:grid;gap:clamp(14px,1.4vw,22px);list-style:none;margin:0;padding:0}
-.in-proj{display:grid;gap:36px;padding:clamp(28px,3.4vw,64px);border-radius:clamp(24px,2.6vw,36px);background:var(--g);color:var(--b-paper);text-decoration:none;overflow:clip}
+.in-proj{display:grid;gap:36px;padding:clamp(28px,3.4vw,64px);border-radius:clamp(24px,2.6vw,36px);text-decoration:none;overflow:clip}
 .in-proj__info{display:flex;flex-direction:column;align-items:flex-start}
 .in-proj__field,.in-proj__go{font-weight:600}
 .in-proj__name{margin:.2em 0 .3em;font:700 clamp(2.4rem,5vw,5.8rem)/.9 var(--b-head);letter-spacing:-.055em}
 .in-proj__text{max-width:32em}
 .in-proj__go{display:inline-flex;align-items:center;gap:14px;margin-top:26px}
-.in-proj:is(:hover,:focus-visible) .p-row__go{background:var(--b-signal);color:var(--b-ink)}
+.in-proj:is(:hover,:focus-visible) .p-row__go{background:var(--k);color:var(--f)}
 .in-proj__rig{position:relative;display:block;padding:0 12% 6% 5%}
 .in-proj__laptop,.in-proj__phone{display:block}
 .in-proj__phone{position:absolute;right:0;bottom:0;width:21%}

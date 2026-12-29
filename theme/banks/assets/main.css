@@ -1,14 +1,19 @@
-/* Banks Solutions brand tokens (brand guide v1.0). Signal yellow is for action, and for the dot:
-   the one moving part of the brand. Colour is always flat: no gradients, no glows, no glass. */
+/* Banks Solutions look: a mix. Some sections are white, some black, some grey, and some a living colour, one
+   colour to a section, so a page never turns into a single tint. The Signal dot is the dot in the mark: it
+   stands for an enquiry waiting for an answer, and it fills a button under the pointer.
+   Colour is always flat: no gradients, no glows, no glass. */
 :root{
- --b-lagoon:#0B3B40;--b-paper:#F4F5F1;--b-signal:#F5B72E;--b-ink:#0E1A1B;
- --b-current:#16756C;--b-foam:#7FD6C6;--b-soft:#CFE0DB;--b-mist:#5E6E6E;--b-rule:#D9DEDA;--b-white:#FFFFFF;
- /* Not a brand colour: the green of a WhatsApp message, for mock-ups of one only */
+ --b-black:#0A0A0A;--b-ink:#0A0A0A;--b-graphite:#2B2B2B;--b-grey:#636363;--b-silver:#D2D2D2;--b-cloud:#E9E9E9;--b-wall:#EFEFEF;--b-paper:#F7F7F7;--b-white:#FFFFFF;--b-rule:#DEDEDE;
+ --b-signal:#F5B72E;
+ /* Living colours. Sky, coral, lilac and clay take Ink text; cobalt and pine take white. */
+ --b-sky:#9BD0FA;--b-coral:#FF7450;--b-lilac:#C9BBFF;--b-clay:#D29873;--b-cobalt:#2546F0;--b-pine:#0B3B40;
+ /* Not ours: the green of a WhatsApp message, for mock-ups of one only */
  --b-wa:#25D366;
- --b-bg:var(--b-paper);--b-fg:var(--b-ink);--b-muted:var(--b-mist);--b-line:var(--b-rule);--b-surface:var(--b-white);--b-link:var(--b-current);
  /* Semantic tokens: page CSS uses these so light and dark themes come for free */
- --b-strong:var(--b-lagoon);--b-hero:var(--b-lagoon);--b-hero-soft:#CFE0DB;--b-tint:rgba(11,59,64,.06);--b-glow:rgba(127,214,198,.22);
- --b-shadow:0 30px 60px -30px rgba(14,26,27,.35);color-scheme:light;
+ --b-bg:var(--b-white);--b-fg:var(--b-ink);--b-muted:var(--b-grey);--b-line:var(--b-rule);--b-surface:#F3F3F3;--b-link:var(--b-ink);
+ --b-strong:var(--b-black);--b-hero:var(--b-black);--b-hero-soft:#C9C9C9;--b-tint:rgba(10,10,10,.06);
+ --b-act:var(--b-ink);--b-act-on:var(--b-white);
+ color-scheme:light;
  --b-head:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
  --b-body:"Public Sans","Segoe UI",Roboto,Arial,sans-serif;
  --b-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -19,9 +24,10 @@
 }
 /* Dark theme: set on <html data-theme> before first paint (see banks_theme_boot) */
 :root[data-theme="dark"]{
- --b-bg:#071719;--b-fg:var(--b-paper);--b-muted:#9DB2AE;--b-line:rgba(244,245,241,.12);--b-surface:#0E2427;--b-link:var(--b-foam);
- --b-strong:var(--b-foam);--b-hero:#041012;--b-hero-soft:#B5CCC7;--b-tint:rgba(127,214,198,.08);--b-glow:rgba(127,214,198,.16);
- --b-shadow:0 30px 60px -30px rgba(0,0,0,.7);color-scheme:dark;
+ --b-bg:#0A0A0A;--b-fg:var(--b-paper);--b-muted:#A3A3A3;--b-line:rgba(255,255,255,.15);--b-surface:#181818;--b-link:var(--b-paper);
+ --b-strong:var(--b-paper);--b-wall:#303030;--b-hero:#161616;--b-hero-soft:#BDBDBD;--b-tint:rgba(255,255,255,.09);
+ --b-act:var(--b-white);--b-act-on:var(--b-ink);
+ color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -43,22 +49,16 @@ p{margin:0 0 1em}
 .b-more{font-weight:600;color:var(--b-fg);text-decoration-thickness:2px;text-underline-offset:.35em;transition:text-underline-offset .3s var(--b-ease-out)}
 .b-more:hover{text-underline-offset:.6em}
 
-/* Buttons: on hover the fill opens from a point, the way the dot does; Signal is the primary action */
+/* Buttons: black on light, white on dark. Under the pointer a Signal fill opens from where it came in. */
 .b-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;font:600 15.5px/1.1 var(--b-body);text-decoration:none;border:1.5px solid transparent;overflow:hidden;isolation:isolate;transition:color var(--b-dur),border-color var(--b-dur);will-change:transform}
-.b-btn::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:circle(0 at var(--bx,14%) var(--by,50%));transition:clip-path .55s var(--b-ease-inout)}
+.b-btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--dot,var(--b-signal));clip-path:circle(0 at var(--bx,14%) var(--by,50%));transition:clip-path .55s var(--b-ease-inout)}
 .b-btn:hover::before,.b-btn:focus-visible::before{clip-path:circle(150% at var(--bx,14%) var(--by,50%))}
+.b-btn[hidden]{display:none}
 .b-btn--lg{padding:19px 30px;font-size:17px}
-.b-btn--signal{background:var(--b-signal);color:var(--b-ink)!important}
-.b-btn--signal::before{background:var(--b-ink)}
-.b-btn--signal:hover,.b-btn--signal:focus-visible{color:var(--b-signal)!important}
-.b-btn--lagoon{background:var(--b-lagoon);color:var(--b-paper)!important}
-.b-btn--lagoon::before{background:var(--b-current)}
-.b-btn--ghost{border-color:var(--b-lagoon);color:var(--b-lagoon)}
-.b-btn--ghost::before{background:var(--b-lagoon)}
-.b-btn--ghost:hover,.b-btn--ghost:focus-visible{color:var(--b-paper)}
-.b-btn--line{border-color:rgba(244,245,241,.4);color:var(--b-paper)!important}
-.b-btn--line::before{background:var(--b-paper)}
-.b-btn--line:hover{color:var(--b-lagoon)!important;border-color:var(--b-paper)}
+.b-btn--signal,.b-btn--black{background:var(--b-act);color:var(--b-act-on)!important}
+.b-btn--ghost{border-color:var(--b-fg);color:var(--b-fg)}
+.b-btn--line{border-color:color-mix(in srgb,currentColor 45%,transparent);color:var(--b-paper)!important}
+.b-btn:hover,.b-btn:focus-visible{color:var(--b-ink)!important;border-color:var(--b-signal)}
 
 /* Header */
 .b-header{position:sticky;top:0;z-index:50;background:var(--b-bg);border-bottom:1px solid var(--b-line)}
@@ -67,7 +67,7 @@ p{margin:0 0 1em}
 .b-header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--b-header);min-width:0}
 .b-brand{display:inline-flex;align-items:center;line-height:0;flex-shrink:0}
 .b-brand__img{height:34px;width:auto}
-/* Header mark: Lagoon on light, Paper on dark heroes, the island, dark mode and the open menu */
+/* Header mark: black on light, white on dark heroes, the island, dark mode and the open menu */
 .b-mark{display:block;height:34px;width:auto;overflow:visible;color:var(--b-strong)}
 .b-mark__bank{fill:currentColor}
 .b-mark__dot{fill:var(--b-signal)}
@@ -82,7 +82,7 @@ p{margin:0 0 1em}
 .b-theme__sun{display:none}
 [data-theme="dark"] .b-theme__sun{display:block}[data-theme="dark"] .b-theme__moon{display:none}
 .b-header .b-theme{color:var(--b-fg)}
-.b-hero-dark .b-header:not(.is-scrolled) .b-theme,.b-header.is-scrolled .b-theme{color:var(--b-paper);border-color:rgba(244,245,241,.28)}
+.b-hero-dark .b-header:not(.is-scrolled) .b-theme,.b-header.is-scrolled .b-theme{color:var(--b-paper);border-color:rgba(255,255,255,.3)}
 /* The switch spreads the new theme out from the button (View Transitions, where supported) */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:b-theme-in .8s var(--b-ease-inout)}
@@ -104,7 +104,7 @@ p{margin:0 0 1em}
 .b-panel__glass{display:grid;gap:4px;padding:10px;border-radius:22px}
 .b-panel__list{display:grid;gap:2px;list-style:none;margin:0;padding:0}
 .b-panel__list--split{grid-template-columns:1fr 1fr}
-.b-panel__title{margin:6px 14px 4px;font:600 14px/1.2 var(--b-body);color:var(--b-current)}
+.b-panel__title{margin:6px 14px 4px;font:600 14px/1.2 var(--b-body);color:var(--b-muted)}
 .b-panel__link{display:grid;gap:3px;padding:11px 14px;border-radius:14px;text-decoration:none;color:var(--b-fg);transition:background .3s,color .3s}
 .b-panel__link span{font:600 16px/1.25 var(--b-head);letter-spacing:-.005em}
 .b-panel__link small{font-size:14px;line-height:1.4;color:var(--b-muted)}
@@ -119,7 +119,7 @@ p{margin:0 0 1em}
  .b-panel__glass{min-width:320px;background:var(--b-white)}
  .b-panel--wide .b-panel__glass{grid-template-columns:repeat(2,minmax(250px,1fr));column-gap:8px;min-width:580px}
  .b-hero-dark .b-header:not(.is-scrolled) .b-panel__glass,.b-header.is-scrolled .b-panel__glass,[data-theme="dark"] .b-panel__glass{background:var(--b-ink)}
- .b-hero-dark .b-header:not(.is-scrolled) .b-panel__glass *,.b-header.is-scrolled .b-panel__glass *,[data-theme="dark"] .b-panel__glass *{--b-fg:var(--b-paper);--b-muted:rgba(244,245,241,.62);--b-tint:rgba(244,245,241,.08);--b-link:var(--b-foam);--b-current:var(--b-foam);--b-line:rgba(244,245,241,.12)}
+ .b-hero-dark .b-header:not(.is-scrolled) .b-panel__glass *,.b-header.is-scrolled .b-panel__glass *,[data-theme="dark"] .b-panel__glass *{--b-fg:var(--b-paper);--b-muted:rgba(255,255,255,.62);--b-tint:rgba(255,255,255,.1);--b-link:var(--b-white);--b-line:rgba(255,255,255,.14)}
 }
 @media (min-width:1181px) and (hover:hover){
  .has-panel:hover>.b-panel{visibility:visible;opacity:1;transform:translate(-50%,0);transition:opacity .25s,transform .45s var(--b-ease-out)}
@@ -155,6 +155,8 @@ p{margin:0 0 1em}
    carry their own top and bottom spacing). Backgrounds still run edge to edge. */
 @media (max-width:767px){
  .b-main>:not([class*="-hero"]):not(:has(>[class*="-hero"])),.b-main>:has(>[class*="-hero"])>:not([class*="-hero"]){padding-inline:10px}
+ /* A section that is its own wrap has no wrap inside to add the usual margin: give it both. */
+ .b-main>.b-wrap.b-wrap.b-wrap:not([class*="-hero"]){padding-inline:30px}
 }
 .b-content{padding-block:64px 96px}
 .b-entry__title{margin-bottom:28px;max-width:20ch}
@@ -167,11 +169,10 @@ p{margin:0 0 1em}
 .b-card__title{font:600 1.25rem/1.2 var(--b-head);letter-spacing:-.01em}
 .b-card__excerpt{color:var(--b-muted);font-size:15.5px}
 
-/* Footer: flat and full width in the deep lagoon, with a hairline where it meets the page */
-.b-footer{position:relative;background:var(--b-hero);color:#C9DAD6;padding-block:clamp(56px,6vw,96px) 28px;font-size:16px}
+/* Footer: flat, full width, black */
+.b-footer{--b-act:var(--b-white);--b-act-on:var(--b-ink);position:relative;background:var(--b-hero);color:#B9B9B9;padding-block:clamp(56px,6vw,96px) 28px;font-size:16px}
 .b-footer a{color:var(--b-paper);text-decoration:none}
 .b-footer a:hover{color:var(--b-signal)}
-.b-footer .b-btn--signal:hover{color:var(--b-ink)}
 .b-footer__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 48px;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid color-mix(in srgb,var(--b-paper) 14%,transparent)}
 .b-footer__line{margin:0;max-width:13ch;font:700 clamp(2rem,3.8vw,3.8rem)/.98 var(--b-head);letter-spacing:-.045em;color:var(--b-paper)}
 .b-footer__mail{font:700 clamp(1.3rem,3.8vw,3.8rem)/1 var(--b-head);letter-spacing:-.045em}
@@ -180,10 +181,10 @@ p{margin:0 0 1em}
 .b-footer__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start;padding-block:clamp(40px,5vw,64px)}
 .b-footer__brand p{max-width:34ch;margin:22px 0 0}
 .b-footer__links{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:28px}
-.b-footer__title{font:600 16px/1.2 var(--b-body);letter-spacing:0;color:var(--b-foam);margin:0 0 14px}
+.b-footer__title{font:600 16px/1.2 var(--b-body);letter-spacing:0;color:var(--b-paper);margin:0 0 14px}
 .b-footer__list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .b-footer__list a{display:inline-block;padding-block:5px}
-.b-footer__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--b-paper) 14%,transparent);font-size:14px;line-height:1.5;color:#A9C4BE}
+.b-footer__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--b-paper) 14%,transparent);font-size:14px;line-height:1.5;color:#9A9A9A}
 .b-footer__legal{display:flex;gap:18px}.b-footer__legal a{color:inherit;text-decoration:none}.b-footer__legal a:hover{color:var(--b-paper)}
 @media (max-width:960px){.b-footer__grid{grid-template-columns:minmax(0,1fr)}}
 /* Phones: centred, with the links in two columns */

@@ -1,27 +1,48 @@
 <?php
 /*
  * Banks Business Engine (/banks-business-engine/), the product page, built as scenes: a console
- * where an enquiry becomes a qualified lead and a booking, the 9pm problem, the three things it
- * does (pinned on wide screens), everything inside, data protection, how to get it, questions,
- * closing call. Every capability uses the shared map (template-parts/lab-capabilities.php). Copy: "Banks Solutions website: sitemap and copy" doc, the old homepage copy and
+ * where an enquiry becomes a qualified lead and a booking (visitors pick the business), the 9pm
+ * problem on a wall that turns to night, the three things it does (one colour each, pinned on wide
+ * screens), everything inside, data protection, how to get it, questions, closing call. Every capability uses the shared map (template-parts/lab-capabilities.php). Copy: "Banks Solutions website: sitemap and copy" doc, the old homepage copy and
  * the plugin's own changelog. Motion lives in engine.js; every state is in the HTML.
  */
 get_header();
 
 $b_setup = add_query_arg( 'need', 'ai', banks_route( '/start/', '/contact/' ) );
 
-// The conversation in the console, and the lead it turns into.
-$b_chat = array(
-	array( 'in', 'Hi, do you have a room for two this Friday? And can I pay online?' ),
-	array( 'out', 'Yes, a deluxe double is free on Friday at ₦85,000 a night. I can hold it and send a payment link. What name should I book it under?' ),
-	array( 'in', 'Adaeze Okafor. Two nights please.' ),
+// The conversations in the console, one for each business a visitor can pick, and the lead each turns into.
+// The first one is in the HTML; engine.js plays the others. All of them are examples.
+$b_scenes = array(
+	array(
+		'pick'   => 'Hotel',
+		'wall'   => 'cobalt',
+		'chat'   => array( 'Hi, do you have a room for two this Friday? And can I pay online?', 'Yes, a deluxe double is free on Friday at ₦85,000 a night. I can hold it and send a payment link. What name should I book it under?', 'Adaeze Okafor. Two nights please.' ),
+		'lead'   => array( 'Adaeze Okafor', 'Deluxe double, 2 nights', '₦170,000', 'This Friday' ),
+		'score'  => 86,
+		'booked' => 'Booked for Friday, payment link sent',
+		'toast'  => 'New lead: Adaeze Okafor, deluxe double, ₦170,000, this Friday',
+	),
+	array(
+		'pick'   => 'Salon',
+		'wall'   => 'coral',
+		'chat'   => array( 'How much is knotless braids, waist length? I need it before Saturday.', 'Waist-length knotless braids are ₦45,000 and take about five hours. Friday at 10am is open. Shall I hold it with a ₦10,000 deposit?', 'Yes please. It’s Tomi Bello.' ),
+		'lead'   => array( 'Tomi Bello', 'Knotless braids, waist', '₦45,000', 'Friday, 10am' ),
+		'score'  => 92,
+		'booked' => 'Friday 10am held, deposit link sent',
+		'toast'  => 'New lead: Tomi Bello, knotless braids, ₦45,000, Friday 10am',
+	),
+	array(
+		'pick'   => 'Shop',
+		'wall'   => 'lilac',
+		'chat'   => array( 'Do you deliver to Abuja? I want two of the leather bags.', 'Yes, in two to three working days for ₦6,500. Two bags come to ₦96,500 with delivery. What name is the order for?', 'Musa Ibrahim. Send me the link.' ),
+		'lead'   => array( 'Musa Ibrahim', 'Leather bags, two', '₦96,500', 'This week' ),
+		'score'  => 88,
+		'booked' => 'Order started, payment link sent',
+		'toast'  => 'New lead: Musa Ibrahim, two leather bags, ₦96,500, this week',
+	),
 );
-$b_lead = array(
-	'Name'     => 'Adaeze Okafor',
-	'Service'  => 'Deluxe double, 2 nights',
-	'Budget'   => '₦170,000',
-	'Timeline' => 'This Friday',
-);
+$b_ex   = $b_scenes[0];
+$b_lead = array_combine( array( 'Name', 'Service', 'Budget', 'Timeline' ), $b_ex['lead'] );
 
 $b_does = array(
 	array(
@@ -168,7 +189,7 @@ $b_faqs = array(
 	array( 'What happens if I stop paying?', 'The public assistant pauses, but you keep full access to your dashboard, leads, customers and bookings. Nothing is deleted.' ),
 );
 ?>
-<section class="en-hero p-hero p-show f-ink" data-dark data-hero>
+<section class="en-hero p-hero p-show f-cobalt" data-dark data-hero>
 	<div class="b-wrap">
 		<?php if ( banks_route( '/labs/' ) ) : ?><p class="p-crumbs"><span>A <a href="<?php echo esc_url( banks_route( '/labs/' ) ); ?>">Banks Labs</a> product</span></p><?php endif; ?>
 		<h1 class="p-title en-title">Every enquiry answered, qualified and followed up<span class="s-dot">.</span></h1>
@@ -183,16 +204,23 @@ $b_faqs = array(
 	</div>
 
 	<?php // Two halves of the screen: the chat on the website, the dashboard behind it. When the visitor is done, the dot carries the enquiry across and fills in the lead. Example data. ?>
-	<figure class="en-console" aria-label="An example: a website enquiry becomes a lead and a booking">
-		<div class="en-console__chat f-lagoon">
-			<p class="en-console__label">On your website</p>
+	<figure class="en-console" data-scenes="<?php echo esc_attr( wp_json_encode( $b_scenes ) ); ?>" aria-label="An example: a website enquiry becomes a lead and a booking">
+		<div class="en-console__chat f-black">
+			<div class="en-console__top">
+				<p class="en-console__label">On your website</p>
+				<div class="en-pick" role="group" aria-label="Pick a business to try it on" hidden>
+					<?php foreach ( $b_scenes as $b_i => $b_s ) : ?>
+						<button type="button" style="--c:var(--b-<?php echo esc_attr( $b_s['wall'] ); ?>)" aria-pressed="<?php echo $b_i ? 'false' : 'true'; ?>"><?php echo esc_html( $b_s['pick'] ); ?></button>
+					<?php endforeach; ?>
+				</div>
+			</div>
 			<ol class="en-chat">
-				<?php foreach ( $b_chat as $b_m ) : ?>
-					<li class="en-msg en-msg--<?php echo esc_attr( $b_m[0] ); ?>"><span class="b-sr"><?php echo 'in' === $b_m[0] ? 'Visitor:' : 'Assistant:'; ?> </span><?php echo esc_html( $b_m[1] ); ?></li>
+				<?php foreach ( $b_ex['chat'] as $b_i => $b_m ) : ?>
+					<li class="en-msg en-msg--<?php echo 1 === $b_i ? 'out' : 'in'; ?>"><span class="b-sr"><?php echo 1 === $b_i ? 'Assistant:' : 'Visitor:'; ?> </span><span class="en-msg__t"><?php echo esc_html( $b_m ); ?></span></li>
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<div class="en-console__lead f-foam">
+		<div class="en-console__lead f-sky">
 			<p class="en-console__label">In your dashboard</p>
 			<div class="en-lead">
 				<dl class="en-lead__fields">
@@ -200,29 +228,38 @@ $b_faqs = array(
 						<div class="en-field"><dt><?php echo esc_html( $b_k ); ?></dt><dd><?php echo esc_html( $b_v ); ?></dd></div>
 					<?php endforeach; ?>
 				</dl>
-				<p class="en-score" style="--p:.86"><span class="en-score__n" data-score="86">86</span><span class="en-score__t">out of 100, ready to buy</span></p>
-				<p class="en-booked"><span class="en-booked__tick" aria-hidden="true"></span>Booked for Friday, payment link sent</p>
+				<p class="en-score"><span class="en-score__n"><?php echo esc_html( $b_ex['score'] ); ?></span><span class="en-score__t">out of 100, ready to buy</span></p>
+				<p class="en-booked"><span class="en-booked__tick" aria-hidden="true"></span><span class="en-booked__t"><?php echo esc_html( $b_ex['booked'] ); ?></span></p>
 			</div>
-			<p class="en-toast"><b>WhatsApp</b>New lead: Adaeze Okafor, deluxe double, ₦170,000, this Friday</p>
+			<p class="en-toast"><b>WhatsApp</b><span class="en-toast__t"><?php echo esc_html( $b_ex['toast'] ); ?></span></p>
 		</div>
 		<span class="en-console__ball" aria-hidden="true"></span>
 	</figure>
 </section>
 
-<section class="p-say en-night">
+<section class="p-say en-night f-lilac">
 	<div class="b-wrap">
-		<p class="en-clock" aria-hidden="true"><span class="en-clock__t">9:00</span><span class="en-clock__m">pm</span></p>
+		<?php // The clock runs from 9pm to 3am as you read, the moon goes over, and the messages nobody answers come in. ?>
+		<div class="en-sky" aria-hidden="true">
+			<p class="en-clock"><span class="en-clock__t">9:00</span><span class="en-clock__m">pm</span></p>
+			<svg class="en-moon" viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="50"/><circle class="en-moon__c" cx="33" cy="36" r="11"/><circle class="en-moon__c" cx="66" cy="60" r="15"/><circle class="en-moon__c" cx="60" cy="22" r="6"/></svg>
+			<ul class="en-missed">
+				<li data-min="2"><b>Hi, are you open?</b>9:02 pm</li>
+				<li data-min="40"><b>Hello?</b>9:40 pm</li>
+				<li data-min="150"><b>Never mind, I found someone.</b>11:30 pm</li>
+			</ul>
+		</div>
 		<p class="p-say__text" data-scrub-words>A customer messages at 9pm. They ask three questions before they’ll trust you enough to call. By the time someone on your team sees it, they’ve already messaged your competitor.</p>
 		<p class="p-say__note">It isn’t a traffic problem. It’s a response problem, and no amount of extra marketing spend fixes it. Banks Business Engine replies at 9pm, and at 3am, in your voice.</p>
 	</div>
 </section>
 
-<section class="en-does" data-dark>
+<section class="en-does f-black" data-dark>
 	<div class="en-does__pin">
 		<div class="b-wrap en-does__in">
 			<h2 class="en-does__h">Three jobs, done the moment a visitor asks.</h2>
 			<ol class="en-steps">
-				<li class="en-step" data-step="<?php echo esc_attr( $b_does[0]['key'] ); ?>">
+				<li class="en-step f-sky" data-step="<?php echo esc_attr( $b_does[0]['key'] ); ?>">
 					<div class="en-step__copy"><h3><?php echo esc_html( $b_does[0]['title'] ); ?></h3><div class="en-step__more"><p><?php echo esc_html( $b_does[0]['text'] ); ?></p></div></div>
 					<div class="en-screen en-screen--answer" aria-hidden="true">
 						<p class="en-q">Do you deliver to Abuja?</p>
@@ -230,7 +267,7 @@ $b_faqs = array(
 						<p class="en-screen__meta">Answered on the spot</p>
 					</div>
 				</li>
-				<li class="en-step" data-step="<?php echo esc_attr( $b_does[1]['key'] ); ?>">
+				<li class="en-step f-coral" data-step="<?php echo esc_attr( $b_does[1]['key'] ); ?>">
 					<div class="en-step__copy"><h3><?php echo esc_html( $b_does[1]['title'] ); ?></h3><div class="en-step__more"><p><?php echo esc_html( $b_does[1]['text'] ); ?></p></div></div>
 					<div class="en-screen en-screen--qualify" aria-hidden="true">
 						<ul class="en-checks">
@@ -242,7 +279,7 @@ $b_faqs = array(
 						<p class="en-screen__meta">Ready for you</p>
 					</div>
 				</li>
-				<li class="en-step" data-step="<?php echo esc_attr( $b_does[2]['key'] ); ?>">
+				<li class="en-step f-signal" data-step="<?php echo esc_attr( $b_does[2]['key'] ); ?>">
 					<div class="en-step__copy"><h3><?php echo esc_html( $b_does[2]['title'] ); ?></h3><div class="en-step__more"><p><?php echo esc_html( $b_does[2]['text'] ); ?></p></div></div>
 					<div class="en-screen en-screen--pattern" aria-hidden="true">
 						<div class="en-bars">
@@ -262,9 +299,9 @@ $b_faqs = array(
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => 'Banks Business Engine', 'groups' => $b_caps ) ); ?>
+<?php get_template_part( 'template-parts/lab-capabilities', null, array( 'name' => 'Banks Business Engine', 'groups' => $b_caps, 'fields' => array( 'cobalt', 'sky', 'coral', 'lilac', 'signal', 'silver' ) ) ); ?>
 
-<section class="lp-trust f-soft">
+<section class="lp-trust f-lilac">
 	<div class="b-wrap lp-trust__grid">
 		<div class="p-orbit" aria-hidden="true">
 			<span class="p-orbit__ring"></span><span class="p-orbit__ring"></span><span class="p-orbit__ring"></span>
@@ -277,7 +314,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="en-get">
+<section class="en-get f-black" data-dark>
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>Set up for you, then yours to run.</h2>
@@ -316,13 +353,21 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Stop losing the 9pm enquiry<span class="s-dot">.</span></h2>
-		<p>Tell us about your business and we’ll come back within two working days with the setup, the timeline and the price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_setup ); ?>" data-magnetic="0.45">Book a setup</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Stop losing the 9pm enquiry.',
+		'text'   => 'Tell us about your business and we’ll come back within two working days with the setup, the timeline and the price.',
+		'button' => 'Book a setup',
+		'url'    => $b_setup,
+		'field'  => 'coral',
+		'tag'    => 'typing at 9pm',
+		'hints'  => array( 'Enquiries come in after we close', 'We reply the next morning', 'The same five questions all day', 'Nobody follows up twice' ),
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

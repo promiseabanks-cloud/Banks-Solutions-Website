@@ -1,5 +1,6 @@
-/* Banks Business Engine. Night, a chat and the dashboard behind it. The capability map and the rings
-   are shared with the Labs product pages (product.css, scenes.css). Phone sizes are set by hand. */
+/* Banks Business Engine. A chat and the dashboard behind it, a night of missed messages, and three jobs in
+   three colours. The capability map and the rings are shared with the Labs product pages (product.css,
+   scenes.css). Phone sizes are set by hand. */
 
 /* 1. Opening: the chat on the left half, the dashboard on the right, and the dot carrying the enquiry
    from one to the other */
@@ -8,15 +9,25 @@
 .en-hero__row .p-lede{max-width:46em}
 .en-hero__row [hidden]{display:none}
 @media (min-width:1000px){.en-hero__row{grid-template-columns:minmax(0,7fr) auto;gap:48px;align-items:end}.en-hero__row .p-lede{margin:0}}
-.en-console{position:relative;display:grid;margin:0;font-size:clamp(15px,1.28vw,22px);line-height:1.38}
+.en-hero > .b-wrap{position:relative;z-index:1}
+.en-console{position:relative;z-index:1;display:grid;margin:0;font-size:clamp(15px,1.28vw,22px);line-height:1.38}
 .en-console__chat,.en-console__lead{padding:clamp(24px,2.6vw,48px) var(--b-gut) clamp(32px,3.4vw,64px)}
 .en-console__label{margin:0 0 1.2em;font-weight:600}
+/* Pick a business: the chat, the lead and the wall behind the headline change with it */
+.en-console__top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:1.2em}
+.en-console__top .en-console__label{margin:0}
+.en-pick{display:flex;gap:8px}
+.en-pick[hidden]{display:none}
+.en-pick button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--b-graphite);color:var(--b-paper);font:600 15px/1 var(--b-body);cursor:pointer;transition:background .25s,color .25s}
+.en-pick button:hover{background:var(--b-grey)}
+.en-pick button[aria-pressed="true"]{background:var(--c);color:var(--b-ink)}
+.en-pick button[style*="cobalt"][aria-pressed="true"]{color:var(--b-white)}
 .en-chat{display:grid;gap:.75em;align-content:start;list-style:none;margin:0;padding:0}
 .en-msg{max-width:min(86%,26em);padding:.85em 1.25em;border-radius:1.5em;text-wrap:pretty}
-.en-msg--in{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-foam);color:var(--b-ink)}
+.en-msg--in{justify-self:end;border-bottom-right-radius:.4em;background:var(--b-sky);color:var(--b-ink)}
 .en-msg--out{justify-self:start;border-bottom-left-radius:.4em;background:var(--b-white);color:var(--b-ink)}
 .en-typing{display:inline-flex;gap:.4em;padding:1.2em 1.4em}
-.en-typing i{width:.5em;height:.5em;border-radius:50%;background:var(--b-current)}
+.en-typing i{width:.5em;height:.5em;border-radius:50%;background:var(--b-graphite)}
 .en-lead__fields{margin:0;border-bottom:2px solid var(--kl)}
 .en-field{display:grid;grid-template-columns:6em minmax(0,1fr) 1.6em;align-items:baseline;padding:.62em 0;border-top:2px solid var(--kl)}
 .en-field dd{margin:0;font:700 1.55em/1.1 var(--b-head);letter-spacing:-.035em}
@@ -26,7 +37,7 @@
 .en-booked{display:flex;align-items:center;gap:.7em;margin:1.4em 0 0;font-weight:600}
 .en-booked__tick{flex:none;position:relative;width:1.6em;height:1.6em;border-radius:50%;background:var(--b-signal)}
 .en-booked__tick::after{content:"";position:absolute;left:38%;top:22%;width:24%;height:42%;border:solid var(--b-ink);border-width:0 2.5px 2.5px 0;rotate:45deg}
-.en-toast{max-width:22em;margin:1.4em 0 0;padding:1em 1.3em;border-radius:1.4em;background:var(--b-lagoon);color:var(--b-paper)}
+.en-toast{max-width:22em;margin:1.4em 0 0;padding:1em 1.3em;border-radius:1.4em;background:var(--b-black);color:var(--b-paper)}
 .en-toast b{display:block;font:700 1.2em/1.2 var(--b-head);letter-spacing:-.02em}
 .en-console__ball{position:absolute;left:0;top:0;z-index:4;width:1.6em;height:1.6em;border-radius:50%;background:var(--b-signal);visibility:hidden}
 @media (min-width:900px){
@@ -38,40 +49,51 @@
  .en-booked{grid-column:1;grid-row:3}
  .en-score{grid-column:1/-1}
 }
-@media (max-width:767px){.b-main .en-hero .en-console.en-console{padding-inline:0}.en-console__chat,.en-console__lead{padding-inline:20px}}
+@media (max-width:767px){.b-main .en-hero .en-console.en-console{padding-inline:0}.en-console__chat,.en-console__lead{padding-inline:20px}.en-pick button{padding-inline:15px}}
 
-/* 2. The night: the clock runs from 9pm to 3am as you read ----------------------------------------- */
-.en-clock{display:flex;align-items:baseline;gap:.06em;margin:0 0 clamp(20px,3vw,56px) -.05em;font:700 clamp(7rem,31vw,36rem)/.78 var(--b-head);letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:var(--b-strong)}
+/* 2. The night: the clock runs from 9pm to 3am as you read, the moon goes over, and three messages come in ---- */
+.en-night{position:relative;overflow:clip}
+.en-night > .b-wrap{position:relative;z-index:1}
+.en-sky{position:relative;margin-bottom:clamp(36px,5vw,90px);padding-top:clamp(104px,10vw,170px)}
+.en-clock{display:flex;align-items:baseline;gap:.06em;margin:0 0 0 -.05em;font:700 clamp(7rem,25vw,30rem)/.78 var(--b-head);letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:var(--k)}
+.en-moon{position:absolute;right:0;top:-2vw;width:clamp(76px,9.5vw,165px);fill:var(--b-white)}
+.en-moon__c{fill:var(--b-silver)}
+.en-missed{display:grid;justify-items:start;gap:12px;list-style:none;margin:34px 0 0;padding:0;font-size:clamp(14px,1vw,17px)}
+.en-missed li{transform-origin:0 100%}
+.en-missed b{display:block;width:max-content;max-width:100%;margin-bottom:.35em;padding:.7em 1.1em;border-radius:1.4em 1.4em 1.4em .35em;background:var(--b-white);color:var(--b-ink);font-size:clamp(16px,1.35vw,23px);font-weight:600}
+.en-missed li:last-child b{background:var(--b-coral)}
+@media (min-width:900px){.en-clock{font-size:min(23.5vw,30rem)}.en-missed{position:absolute;right:0;bottom:-1vw;width:max-content;margin:0}.en-missed li:nth-child(2){margin-left:3vw}}
 .en-clock__m{font-size:.3em;letter-spacing:-.05em}
 
-/* 3. What it does: three jobs, one colour each ---------------------------------------------------- */
-.en-does{--k:var(--b-paper);background:var(--b-lagoon);color:var(--b-paper);transition:background-color .7s}
-.en-does__in{padding-block:clamp(88px,10vw,160px)}
-.en-does__h{max-width:20em;margin:0 0 clamp(36px,4vw,64px);font:600 clamp(1.2rem,1.7vw,1.7rem)/1.2 var(--b-head);letter-spacing:-.02em}
-.en-steps{display:grid;gap:clamp(56px,7vw,100px);list-style:none;margin:0;padding:0}
-.en-step{display:grid;gap:28px}
+/* 3. What it does: three jobs, each on a colour of its own ------------------------------------------- */
+.en-does{position:relative;overflow:clip}
+.en-does__in.en-does__in{position:relative;z-index:1;padding:0}
+.en-does__h{max-width:20em;margin:0;padding:clamp(64px,8vw,120px) var(--b-gut) clamp(30px,4vw,60px);font:600 clamp(1.2rem,1.7vw,1.7rem)/1.2 var(--b-head);letter-spacing:-.02em}
+.en-steps{display:grid;list-style:none;margin:0;padding:0}
+.en-step{display:grid;gap:28px;padding:clamp(52px,7vw,120px) var(--b-gut)}
 .en-step h3{margin:0;font-size:clamp(2.2rem,5.6vw,6.4rem);line-height:.92;letter-spacing:-.055em;font-weight:700}
 .en-step__more p{max-width:32em;margin:0;padding-top:18px;font-size:clamp(1rem,1.25vw,1.3rem)}
 .en-screen{width:100%;max-width:34em;padding:2em 2.1em;border-radius:clamp(24px,2.6vw,36px);background:var(--b-white);color:var(--b-ink);font-size:clamp(15px,1.4vw,23px);line-height:1.38}
 .en-screen p{margin:0}
-.en-q{width:max-content;max-width:88%;margin:0 0 .8em auto!important;padding:.85em 1.25em;border-radius:1.5em 1.5em .4em 1.5em;background:var(--b-foam)}
-.en-a{max-width:92%;padding:.95em 1.3em;border-radius:1.5em 1.5em 1.5em .4em;background:var(--b-soft)}
-.en-screen .en-screen__meta{margin-top:1.4em;font-weight:600;color:var(--b-current)}
+.en-q{width:max-content;max-width:88%;margin:0 0 .8em auto!important;padding:.85em 1.25em;border-radius:1.5em 1.5em .4em 1.5em;background:var(--b-cobalt);color:var(--b-white)}
+.en-a{max-width:92%;padding:.95em 1.3em;border-radius:1.5em 1.5em 1.5em .4em;background:var(--b-cloud)}
+.en-screen .en-screen__meta{margin-top:1.4em;font-weight:600;color:var(--b-graphite)}
 .en-checks{list-style:none;margin:0;padding:0}
 .en-checks li{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:baseline;padding:.6em 0;border-bottom:2px solid var(--b-rule)}
-.en-checks span{color:var(--b-mist)}
+.en-checks span{color:var(--b-grey)}
 .en-checks strong{font:700 1.4em/1.1 var(--b-head);letter-spacing:-.035em}
 .en-bars{display:flex;align-items:flex-end;gap:.5em;height:10em;margin-bottom:1em}
-.en-bars span{flex:1;height:var(--h);border-radius:.5em;background:var(--b-soft);transform-origin:50% 100%}
-.en-bars span:nth-last-child(2){background:var(--b-current)}
-.en-bars span:last-child{background:var(--b-signal)}
-@media (min-width:900px){.en-step{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(40px,6vw,110px)}}
+.en-bars span{flex:1;height:var(--h);border-radius:.5em;background:var(--b-sky);transform-origin:50% 100%}
+.en-bars span:nth-child(3n+2){background:var(--b-lilac)}
+.en-bars span:nth-child(3n){background:var(--b-coral)}
+.en-bars span:last-child{background:var(--b-cobalt)}
+@media (max-width:767px){.b-main .en-does.en-does.en-does{padding-inline:0}.en-does__h,.en-step{padding-inline:30px}}
+@media (min-width:700px){.en-step{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:clamp(40px,6vw,110px)}}
 /* Held still on wide screens (set by engine.js): the job you are on opens, the others wait */
-.en-does.is-pinned[data-at="1"]{background:var(--b-current)}
-.en-does.is-pinned[data-at="2"]{background:var(--b-ink)}
-.en-does.is-pinned .en-does__in{position:relative;display:grid;align-content:center;height:100svh;padding-block:calc(var(--b-header) + 8px) 32px}
+.en-does.is-pinned .en-does__in{display:grid;align-content:center;height:100svh;padding:calc(var(--b-header) + 8px) var(--b-gut) 32px}
+.en-does.is-pinned .en-does__h{padding:0;margin-bottom:clamp(28px,3vw,48px)}
 .en-does.is-pinned .en-steps{gap:clamp(12px,1.6vw,26px)}
-.en-does.is-pinned .en-step{display:block}
+.en-does.is-pinned .en-step{display:block;padding:0;background:none;color:inherit}
 .en-does.is-pinned .en-step__copy{width:52%}
 .en-does.is-pinned .en-step h3{opacity:.4;transition:opacity .5s}
 .en-does.is-pinned .en-step.is-on h3{opacity:1}
@@ -81,7 +103,7 @@
 .en-does.is-pinned .en-screen{position:absolute;right:var(--b-gut);top:calc(50% + 24px);width:36%}
 
 /* 5. How to get it -------------------------------------------------------------------------------- */
-.en-get{padding-block:clamp(96px,12vw,190px) 0}
+.en-get{padding-block:clamp(88px,10vw,170px)}
 .en-get__cta{margin:clamp(40px,5vw,80px) 0 0}
 @media (prefers-reduced-motion:reduce){.en-does,.en-step *{transition:none}}
 @media (max-width:767px){.en-try:not([hidden]) ~ .b-btn:not(.en-setup){display:none}}

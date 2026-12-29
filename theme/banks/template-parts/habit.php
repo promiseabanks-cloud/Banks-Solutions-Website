@@ -16,7 +16,7 @@ $b_i = isset( $args['i'] ) ? (int) $args['i'] : 0;
 <svg class="ab-draw ab-draw--<?php echo esc_attr( $b_i ); ?>" viewBox="0 0 520 480" aria-hidden="true" focusable="false">
 	<?php if ( 0 === $b_i ) : // A list, a magnifier, and the one thing that is stuck. ?>
 		<?php foreach ( array( 360, 440, 300, 400, 340 ) as $b_n => $b_w ) : ?>
-			<rect class="d-mid ab-draw__row" x="20" y="<?php echo esc_attr( 30 + $b_n * 88 ); ?>" width="<?php echo esc_attr( $b_w ); ?>" height="52" rx="26"/>
+			<rect class="d-paper ab-draw__row" x="20" y="<?php echo esc_attr( 30 + $b_n * 88 ); ?>" width="<?php echo esc_attr( $b_w ); ?>" height="52" rx="26"/>
 		<?php endforeach; ?>
 		<circle class="d-dot ab-draw__dot" cx="278" cy="232" r="30"/>
 		<g class="ab-draw__lens"><path class="d-line" d="M372 326L472 426" stroke-width="44"/><circle class="d-line" cx="278" cy="232" r="128" stroke-width="30"/></g>
@@ -35,13 +35,13 @@ $b_i = isset( $args['i'] ) ? (int) $args['i'] : 0;
 		<circle class="d-dot ab-draw__dot" cx="383" cy="385" r="37"/>
 	<?php elseif ( 2 === $b_i ) : // A page going up in stages, in full view. ?>
 		<rect class="d-paper" x="10" y="20" width="500" height="380" rx="36"/>
-		<circle class="d-softfill" cx="50" cy="56" r="9"/><circle class="d-softfill" cx="78" cy="56" r="9"/><circle class="d-softfill" cx="106" cy="56" r="9"/>
+		<circle class="d-window" cx="50" cy="56" r="9"/><circle class="d-window" cx="78" cy="56" r="9"/><circle class="d-window" cx="106" cy="56" r="9"/>
 		<rect class="d-deep ab-draw__block" x="40" y="92" width="440" height="126" rx="22"/>
-		<rect class="d-foam ab-draw__block" x="40" y="236" width="136" height="134" rx="22"/>
-		<rect class="d-soft ab-draw__block" x="192" y="236" width="136" height="134" rx="22"/>
-		<rect class="d-foam ab-draw__block" x="344" y="236" width="136" height="134" rx="22"/>
+		<rect class="d-soft ab-draw__block" x="40" y="236" width="136" height="134" rx="22"/>
+		<rect class="d-4 ab-draw__block" x="192" y="236" width="136" height="134" rx="22"/>
+		<rect class="d-5 ab-draw__block" x="344" y="236" width="136" height="134" rx="22"/>
 		<path class="d-track" d="M30 446H490" stroke-width="10"/>
-		<path class="d-foamline ab-draw__done" pathLength="1" d="M30 446H490" stroke-width="10"/>
+		<path class="d-doneline ab-draw__done" pathLength="1" d="M30 446H490" stroke-width="10"/>
 		<circle class="d-dot ab-draw__dot" cx="490" cy="446" r="22"/>
 	<?php else : // Every piece gets a person's tick. ?>
 		<?php for ( $b_n = 0; $b_n < 9; $b_n++ ) : ?>
@@ -49,7 +49,7 @@ $b_i = isset( $args['i'] ) ? (int) $args['i'] : 0;
 			$b_x = 40 + ( $b_n % 3 ) * 152;
 			$b_y = 40 + intdiv( $b_n, 3 ) * 148;
 			?>
-			<rect class="d-foam ab-draw__tile" x="<?php echo esc_attr( $b_x ); ?>" y="<?php echo esc_attr( $b_y ); ?>" width="136" height="132" rx="30"/>
+			<rect class="d-paper ab-draw__tile" x="<?php echo esc_attr( $b_x ); ?>" y="<?php echo esc_attr( $b_y ); ?>" width="136" height="132" rx="30"/>
 			<?php if ( 8 !== $b_n ) : ?>
 				<path class="d-ink ab-draw__tick" pathLength="1" d="M<?php echo esc_attr( $b_x + 42 ); ?> <?php echo esc_attr( $b_y + 68 ); ?>l19 19 34-40" stroke-width="13"/>
 			<?php endif; ?>

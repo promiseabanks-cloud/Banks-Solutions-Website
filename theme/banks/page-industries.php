@@ -1,7 +1,7 @@
 <?php
 /*
- * Industries hub (/industries/), built as scenes: hero with the fields rolling through the
- * headline, an index of every field (hovering one floats a preview of what we'd run for it),
+ * Industries hub (/industries/), built as scenes: hero with the fields rolling through the headline, each on
+ * its own colour and with its own drawing, an index of every field (hovering one floats a preview of what we'd run for it),
  * the standards that stay the same in every field, questions, closing call. Copy for each field
  * is in inc/industries.php. Motion lives in industries.js; everything reads without JS.
  */
@@ -17,7 +17,16 @@ foreach ( $b_all as $b_k => $b_i ) {
 	$b_count[ $b_k ] = count( array_intersect( $b_i['work'], $b_slugs ) );
 }
 
-$b_roll = array( 'finance', 'law firms', 'hotels', 'schools', 'clinics', 'foundations', 'fashion' );
+// The words that roll through the headline, by the field whose colour and drawing they bring.
+$b_roll = array(
+	'finance'     => 'finance',
+	'legal'       => 'law firms',
+	'hospitality' => 'hotels',
+	'education'   => 'schools',
+	'health'      => 'clinics',
+	'non-profit'  => 'foundations',
+	'fashion'     => 'fashion',
+);
 
 $b_faqs = array(
 	array( 'Which industries does Banks Solutions work with?', 'Any field. We have pages for finance, legal, hospitality, education, health, non-profits and fashion because that is where most of our clients are, and we also work with retail, coaching, entertainment, beauty and professional services.' ),
@@ -26,13 +35,13 @@ $b_faqs = array(
 	array( 'Do you work with businesses outside Nigeria?', 'Yes. We work with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia.' ),
 );
 ?>
-<section class="ix-hero p-hero p-show f-lagoon" data-dark data-hero>
+<section <?php echo banks_field_attr( banks_field_look( 'finance' )['field'], 'ix-hero p-hero p-show' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 	<div class="b-wrap">
 		<h1 class="ix-title">
 			<span class="ix-title__line">Technology built for</span>
 			<span class="ix-roll" aria-hidden="true">
-				<?php foreach ( $b_roll as $b_n => $b_w ) : ?>
-					<span class="ix-roll__word<?php echo 0 === $b_n ? ' is-on' : ''; ?>" style="--n:<?php echo esc_attr( mb_strlen( $b_w ) ); ?>"><?php echo esc_html( $b_w ); ?><span class="ix-stop"></span></span>
+				<?php foreach ( $b_roll as $b_k => $b_w ) : ?>
+					<span class="ix-roll__word<?php echo 'finance' === $b_k ? ' is-on' : ''; ?>" data-field="<?php echo esc_attr( banks_field_look( $b_k )['field'] ); ?>"<?php echo banks_field_dark( banks_field_look( $b_k )['field'] ) ? ' data-deep' : ''; ?> style="--n:<?php echo esc_attr( mb_strlen( $b_w ) ); ?>"><?php echo esc_html( $b_w ); ?><span class="ix-stop"></span></span>
 				<?php endforeach; ?>
 				<span class="ix-ball"></span>
 			</span>
@@ -43,11 +52,11 @@ $b_faqs = array(
 			<div class="p-actions"><a class="b-btn b-btn--signal b-btn--lg" href="#fields" data-magnetic>Find your field</a></div>
 		</div>
 	</div>
-	<?php // On phones the drawing of each field stands under the headline and changes with it. Same order as the words. ?>
+	<?php // The drawing of each field stands on the bottom edge and changes with the word. Same order. ?>
 	<div class="ix-art" aria-hidden="true">
 		<?php
-		foreach ( array( 'finance', 'legal', 'hospitality', 'education', 'health', 'non-profit', 'fashion' ) as $b_n => $b_k ) {
-			get_template_part( 'template-parts/field-drawing', null, array( 'key' => $b_k, 'on' => 0 === $b_n ) );
+		foreach ( array_keys( $b_roll ) as $b_k ) {
+			get_template_part( 'template-parts/field-drawing', null, array( 'key' => $b_k, 'on' => 'finance' === $b_k ) );
 		}
 		?>
 	</div>
@@ -59,7 +68,7 @@ $b_faqs = array(
 		<ul class="p-rows">
 			<?php $b_n = 0; ?>
 			<?php foreach ( $b_all as $b_k => $b_i ) : ?>
-				<li class="p-row">
+				<li class="p-row" style="<?php echo esc_attr( banks_row_style( banks_field_look( $b_k )['field'] ) ); ?>">
 					<a class="p-row__in" href="<?php echo esc_url( banks_route( '/industries/' . $b_k . '/', '/industries/' ) ); ?>" data-peek="<?php echo esc_attr( $b_n++ ); ?>">
 						<span class="p-row__name"><?php echo esc_html( $b_i['name'] ); ?></span>
 						<span class="p-row__text"><?php echo esc_html( $b_i['short'] ); ?><?php echo $b_count[ $b_k ] ? '<b>' . esc_html( sprintf( _n( '%d project', '%d projects', $b_count[ $b_k ], 'banks' ), $b_count[ $b_k ] ) ) . '</b>' : ''; ?></span>
@@ -67,7 +76,7 @@ $b_faqs = array(
 					</a>
 				</li>
 			<?php endforeach; ?>
-			<li class="p-row">
+			<li class="p-row" style="<?php echo esc_attr( banks_row_style( 'silver' ) ); ?>">
 				<a class="p-row__in" href="<?php echo esc_url( $b_start ); ?>">
 					<span class="p-row__name">Something else</span>
 					<span class="p-row__text">Retail, coaching, logistics, entertainment, professional services. Tell us how yours runs.</span>
@@ -77,7 +86,7 @@ $b_faqs = array(
 		</ul>
 		<div class="ix-peek" aria-hidden="true">
 			<?php foreach ( $b_all as $b_k => $b_i ) : ?>
-				<div class="ix-peek__card">
+				<div class="ix-peek__card"<?php echo 'black' === banks_field_look( $b_k )['field'] ? ' style="--pn:var(--b-coral);--pk:var(--b-ink)"' : ''; ?>>
 					<?php foreach ( $b_i['feed'] as $b_f ) : ?>
 						<p class="ix-peek__note"><strong><?php echo esc_html( $b_f[0] ); ?></strong><?php echo esc_html( $b_f[1] ); ?></p>
 					<?php endforeach; ?>
@@ -87,7 +96,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="ix-same f-foam">
+<section class="ix-same f-black" data-dark>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Different problems. Same standard.</h2>
 		<ul class="p-cols">
@@ -114,13 +123,20 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Tell us how your business runs<span class="s-dot">.</span></h2>
-		<p>Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_start ); ?>" data-magnetic="0.45">Start a brief</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Tell us how your business runs.',
+		'text'   => 'Within two working days you’ll have what we’d build, how long it takes and a fixed price.',
+		'button' => 'Start a brief',
+		'url'    => $b_start,
+		'field'  => 'lilac',
+		'tag'    => 'in logistics',
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

@@ -4,14 +4,13 @@
  * the day's small jobs being handled beside it, one after the other. Example data. industry.js
  * plays it; every state is in the HTML.
  *
- * Args: key (names the drawing), field (colour), crumbs (label, url, current), title, answer, go, feed, feed_label.
+ * Args: key (names the drawing and its colours), crumbs (label, url, current), title, answer, go, feed, feed_label.
  *
  * @package Banks
  */
 
-$b_dark = ! in_array( $args['field'], array( 'foam', 'soft' ), true );
 ?>
-<section class="in-hero p-hero p-show f-<?php echo esc_attr( $args['field'] ); ?>" data-hero<?php echo $b_dark ? ' data-dark' : ''; ?>>
+<section <?php echo banks_field_attr( banks_field_look( $args['key'] )['field'], 'in-hero p-hero p-show' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-hero>
 	<div class="b-wrap">
 		<nav class="p-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( $args['crumbs'][1] ); ?>"><?php echo esc_html( $args['crumbs'][0] ); ?></a><span aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $args['crumbs'][2] ); ?></span></nav>
 		<h1 class="p-title"><?php echo esc_html( $args['title'] ); ?><span class="s-dot">.</span></h1>

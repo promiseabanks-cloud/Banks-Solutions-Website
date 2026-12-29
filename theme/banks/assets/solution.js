@@ -3,7 +3,38 @@
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
   var B = window.Banks || {};
-  if (!gsap || B.reduce) return;
+  var calm = !gsap || B.reduce;
+
+  /* Sound familiar: the visitor's own ticks. The disc grows with the count, the line beside it answers, and what
+     they ticked is kept for the brief at /start/ (start.js fills it in). Works with motion off. */
+  var check = document.querySelector('.so-check');
+  var tally = function () {};
+  if (check) {
+    var ticks = Array.prototype.slice.call(check.querySelectorAll('.so-sym__tick'));
+    var score = check.querySelector('.so-score');
+    var figure = score.querySelector('b');
+    var said = score.querySelector('[role="status"]');
+    var brief = score.querySelector('.b-btn');
+    var was = 0;
+    tally = function () {
+      var on = ticks.filter(function (t) { return t.checked; });
+      var n = on.length;
+      score.style.setProperty('--n', n);
+      brief.hidden = !n;
+      if (n !== was) {
+        figure.textContent = n;
+        said.textContent = !n ? 'Tick the ones you recognise.' : n === 1 ? 'One of ' + ticks.length + '. Worth fixing before it brings a friend.' : n < ticks.length ? n + ' of ' + ticks.length + '. That is a pattern, and we fix patterns.' : 'All ' + n + '. Good news: they usually have one cause.';
+        if (!calm) gsap.fromTo(figure, { yPercent: n > was ? 60 : -60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'back.out(2.4)' });
+      }
+      was = n;
+      try { sessionStorage.setItem('banks-ticks', on.map(function (t) { return t.value; }).join(' ')); } catch (err) {}
+    };
+    score.hidden = false;
+    ticks.forEach(function (t) { t.addEventListener('change', tally); });
+    tally();
+  }
+
+  if (calm) return;
 
   // How each drawing arrives: thrown up from the bottom corner, landing flat.
   var RISE = { yPercent: 46, rotation: 6, opacity: 0, duration: 1.25, ease: 'expo.out', transformOrigin: '0% 100%' };
@@ -15,11 +46,27 @@
     .from('.so-hero__facts li', { y: 24, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07 }, 0.75);
 
   var visuals = {
-    /* Websites: a wireframe draws, the blocks paint in, the phone version slides in with its load time */
+    /* Websites: a wireframe draws, the blocks paint in, the phone version slides in with its load time. Then
+       everything goes back to wireframe and is painted again for the next business. */
     websites: function (vis) {
       var blocks = vis.querySelectorAll('.vw-browser .vw-b');
       var grid = vis.querySelector('.vw-grid');
       var speed = vis.querySelector('[data-vw-speed]');
+      var phone = vis.querySelector('.vw-phone');
+      var lead = vis.querySelector('.vw-badge--lead');
+      var words = Array.prototype.slice.call(vis.querySelectorAll('[data-vw]'));
+      var first = {};
+      words.forEach(function (w) { first[w.getAttribute('data-vw')] = w.textContent; });
+      first.s = 1.2;
+      var sites = [
+        first,
+        { url: 'yourchambers.com', name: 'Your Chambers', l1: 'Practice', l2: 'Fees', pill: 'Book', h1: 'Straight answers,', h2: 'fixed fees', t: 'First call booked in two minutes.', btn: 'Book a call', c1: 'Company', c2: 'Property', c3: 'Family', band: 'Advising in Lagos and Abuja', c4: 'Our lawyers', c5: 'Articles', c6: 'Offices', lead: 'New booking', ask: 'Company advice, Tuesday at 10', s: 1.1 },
+        { url: 'youratelier.ng', name: 'Your Atelier', l1: 'Dresses', l2: 'Fittings', pill: 'Visit', h1: 'Made for you,', h2: 'ready by Friday', t: 'Fittings in Surulere, or on video.', btn: 'Book a fitting', c1: 'Evening', c2: 'Bridal', c3: 'Everyday', band: 'Every stitch done in Surulere', c4: 'Fabrics', c5: 'Aftercare', c6: 'Gift cards', lead: 'New order', ask: 'Evening dress, fitting on Thursday', s: 1.3 }
+      ];
+      var clockIn = function (t, to, at) {
+        var o = { s: 4.8 };
+        t.to(o, { s: to, duration: 1.4, ease: 'power3.out', onUpdate: function () { speed.textContent = o.s.toFixed(1); } }, at);
+      };
       var v = gsap.timeline();
       gsap.set(blocks, { '--f': 0 });
       vis.classList.add('is-wire');
@@ -30,19 +77,49 @@
         .to(blocks, { '--f': 1, duration: 0.6, ease: 'expo.inOut', stagger: 0.045 }, 1.5)
         .call(function () { vis.classList.remove('is-wire'); }, null, 1.9)
         .to(grid, { opacity: 0, duration: 0.6 }, 2.2)
-        .from(vis.querySelector('.vw-phone'), { yPercent: 60, rotate: 14, opacity: 0, duration: 1.2, ease: 'expo.out' }, 2.3)
+        .from(phone, { yPercent: 60, rotation: 14, opacity: 0, duration: 1.2, ease: 'expo.out' }, 2.3)
         .from(vis.querySelectorAll('.vw-phone .vw-b'), { opacity: 0, y: 10, duration: 0.5, stagger: 0.05 }, 2.6)
         .from(vis.querySelector('.vw-badge--speed'), { y: 30, scale: 0.8, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' }, 2.9)
-        .from(vis.querySelector('.vw-badge--lead'), { x: 50, opacity: 0, duration: 0.9, ease: 'expo.out' }, 3.5);
-      if (speed) {
-        var o = { s: 4.8 };
-        v.to(o, { s: 1.2, duration: 1.4, ease: 'power3.out', onUpdate: function () { speed.textContent = o.s.toFixed(1); } }, 3);
-      }
+        .from(lead, { x: -50, opacity: 0, duration: 0.9, ease: 'expo.out' }, 3.5);
+      clockIn(v, 1.2, 3);
       tl.add(v, 0.3);
+
+      var k = 0;
+      var busy = true;
+      var wait = null;
+      var live = true;
+      if (ST) ST.create({ trigger: vis, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
+      var later = function (sec) { if (wait) wait.kill(); wait = gsap.delayedCall(sec, function () { if (live && !document.hidden) paint(); else later(2); }); };
+      var paint = function () {
+        if (busy) return;
+        busy = true;
+        if (wait) wait.kill();
+        k = (k + 1) % sites.length;
+        var t = gsap.timeline({ onComplete: function () { busy = false; later(6); } });
+        vis.style.setProperty('--fo', '100%');
+        t.to(lead, { x: -50, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0)
+          .to(blocks, { '--f': 0, duration: 0.45, ease: 'expo.in', stagger: { each: 0.018, from: 'end' } }, 0)
+          .call(function () { vis.classList.add('is-wire'); }, null, 0.4)
+          .to(grid, { opacity: 1, duration: 0.3 }, 0.4)
+          .to(phone, { rotationY: 90, duration: 0.45, ease: 'power2.in' }, 0.55)
+          .call(function () {
+            vis.setAttribute('data-site', k);
+            vis.style.setProperty('--fo', '0%');
+            words.forEach(function (w) { w.textContent = sites[k][w.getAttribute('data-vw')]; });
+          }, null, 1.02)
+          .fromTo(phone, { rotationY: -90 }, { rotationY: 0, duration: 0.9, ease: 'back.out(1.5)', immediateRender: false }, 1.04)
+          .to(blocks, { '--f': 1, duration: 0.6, ease: 'expo.inOut', stagger: 0.045 }, 1.25)
+          .call(function () { vis.classList.remove('is-wire'); }, null, 1.65)
+          .to(grid, { opacity: 0, duration: 0.6 }, 2)
+          .to(lead, { x: 0, opacity: 1, duration: 0.9, ease: 'expo.out' }, 2.4);
+        clockIn(t, sites[k].s, 1.3);
+      };
+      v.eventCallback('onComplete', function () { busy = false; later(3.5); });
+      vis.querySelector('.v-try').addEventListener('click', paint);
 
       // The cards float a little, and the browser leans towards the cursor.
       if (!B.lite) {
-        [vis.querySelector('.vw-phone'), vis.querySelector('.vw-badge--speed'), vis.querySelector('.vw-badge--lead')].forEach(function (el, i) {
+        [phone, vis.querySelector('.vw-badge--speed'), lead].forEach(function (el, i) {
           if (el) gsap.to(el, { yPercent: i % 2 ? -5 : 5, duration: 3 + i * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 4.5 });
         });
         B.lean(vis.querySelector('.vw-browser'));
@@ -51,8 +128,9 @@
       if (ST) gsap.to(vis.querySelector('.vw-page'), { yPercent: -28, ease: 'none', scrollTrigger: { trigger: '.so-hero', start: 'top top', end: 'bottom top', scrub: true } });
     },
 
-    /* Web apps: a booking board that runs itself. A cursor drags each new booking to Confirmed,
-       the numbers tick up, a deposit lands, and confirmed bookings move on to Done. */
+    /* Web apps: a booking board that runs itself. A cursor drags each new booking to Confirmed, the numbers tick
+       up, a deposit lands, and confirmed bookings move on to Done. With a mouse any booking can be dragged by hand;
+       a tap moves it one column on. */
     'web-apps': function (vis) {
       var app = vis.querySelector('.va-app');
       var cursor = vis.querySelector('.va-cursor');
@@ -61,9 +139,10 @@
       var kBook = vis.querySelector('[data-va-kpi="bookings"]');
       var kPaid = vis.querySelector('[data-va-kpi="paid"]');
       var lists = {};
-      vis.querySelectorAll('.va-col').forEach(function (c) { lists[c.getAttribute('data-col')] = c.querySelector('.va-col__list'); });
+      var cols = Array.prototype.slice.call(vis.querySelectorAll('.va-col'));
+      cols.forEach(function (c) { lists[c.getAttribute('data-col')] = c.querySelector('.va-col__list'); });
       var heads = function () {
-        vis.querySelectorAll('.va-col').forEach(function (c) { c.querySelector('.va-col__head span').textContent = c.querySelectorAll('.va-card').length; });
+        cols.forEach(function (c) { c.querySelector('.va-col__head span').textContent = c.querySelectorAll('.va-card').length; });
       };
       heads();
       var cards = function () { return Array.prototype.slice.call(vis.querySelectorAll('.va-card')); };
@@ -94,24 +173,35 @@
       v.from(app, RISE)
         .from(vis.querySelectorAll('.va-side span'), { x: -14, opacity: 0, duration: 0.5, stagger: 0.05 }, 0.5)
         .from(vis.querySelectorAll('.va-kpi'), { y: 20, opacity: 0, duration: 0.7, ease: 'expo.out', stagger: 0.08 }, 0.6)
-        .from(vis.querySelectorAll('.va-col'), { y: 30, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08 }, 0.8)
+        .from(cols, { y: 30, opacity: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08, clearProps: 'transform,opacity' }, 0.8)
         .from(cards(), { y: -16, opacity: 0, duration: 0.6, ease: 'back.out(1.6)', stagger: 0.06, clearProps: 'opacity' }, 1.1);
       tl.add(v, 0.3);
 
       var live = true;
       if (ST) ST.create({ trigger: vis, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
+      var busy = false;
+      var wait = null;
+      var later = function (sec) { if (wait) wait.kill(); wait = gsap.delayedCall(sec, step); };
+      var paidBy = function (name) {
+        bump(kBook, (parseInt(kBook.textContent, 10) || 0) + 1);
+        bump(kPaid, (parseInt(kPaid.textContent, 10) || 0) + 45);
+        toastText.textContent = '₦45,000 from ' + name;
+        gsap.fromTo(toast, { autoAlpha: 0, y: 20, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.8)', overwrite: true });
+      };
       var step = function () {
-        if (!live || document.hidden) { gsap.delayedCall(1, step); return; }
+        if (busy) return;
+        if (!live || document.hidden) { later(1); return; }
         var card = lists['new'].querySelector('.va-card');
         if (!card) {
           // Board cleared: everything done goes back to New and the week starts again.
           flip(function () { Array.prototype.slice.call(lists['done'].querySelectorAll('.va-card')).forEach(function (c) { lists['new'].appendChild(c); }); }, 0.9);
-          gsap.delayedCall(1.6, step);
+          later(1.6);
           return;
         }
+        busy = true;
+        if (wait) wait.kill();
         var from = at(card);
-        var name = card.querySelector('b').textContent;
-        var t = gsap.timeline({ onComplete: function () { gsap.delayedCall(2.2, step); } });
+        var t = gsap.timeline({ onComplete: function () { busy = false; later(2.2); } });
         t.set(cursor, { x: from.x + 40, y: from.y + 50 })
           .to(cursor, { opacity: 1, duration: 0.3 })
           .to(cursor, { x: from.x, y: from.y, duration: 0.8, ease: 'power3.inOut' }, '<')
@@ -125,10 +215,7 @@
             card.classList.remove('is-held');
             gsap.to(card, { scale: 1, rotate: 0, duration: 0.3, ease: 'back.out(2)' });
             gsap.to(cursor, { scale: 1, opacity: 0, duration: 0.4, delay: 0.2 });
-            bump(kBook, (parseInt(kBook.textContent, 10) || 0) + 1);
-            bump(kPaid, (parseInt(kPaid.textContent, 10) || 0) + 45);
-            toastText.textContent = '₦45,000 from ' + name;
-            gsap.fromTo(toast, { autoAlpha: 0, y: 20, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.8)' });
+            paidBy(card.querySelector('b').textContent);
           }, '+=0.95')
           .add(function () {
             var oldest = lists.confirmed.querySelector('.va-card');
@@ -136,7 +223,56 @@
           }, '+=1.2')
           .to(toast, { autoAlpha: 0, y: 12, duration: 0.4 }, '+=1.2');
       };
-      gsap.delayedCall(3.4, step);
+      later(3.4);
+      vis.querySelector('.v-try').addEventListener('click', step);
+
+      // By hand: the card lands in the column it is let go over.
+      var land = function (card, col) {
+        var home = card.closest('.va-col');
+        flip(function () { gsap.set(card, { x: 0, y: 0, scale: 1, rotation: 0 }); col.querySelector('.va-col__list').appendChild(card); }, 0.5);
+        if (col !== home && col.getAttribute('data-col') === 'confirmed') { paidBy(card.querySelector('b').textContent); gsap.to(toast, { autoAlpha: 0, y: 12, duration: 0.4, delay: 2.4 }); }
+      };
+      var mouse = false;
+      app.addEventListener('pointerdown', function (e) {
+        var card = e.target.closest('.va-card');
+        mouse = e.pointerType === 'mouse';
+        if (!card || busy || !mouse) return;
+        e.preventDefault();
+        busy = true;
+        if (wait) wait.kill();
+        var x0 = e.clientX;
+        var y0 = e.clientY;
+        var over = null;
+        var moved = false;
+        card.classList.add('is-held');
+        gsap.to(card, { scale: 1.05, rotation: -2, duration: 0.2 });
+        var drag = function (m) {
+          gsap.set(card, { x: m.clientX - x0, y: m.clientY - y0 });
+          moved = moved || Math.abs(m.clientX - x0) + Math.abs(m.clientY - y0) > 6;
+          over = cols.filter(function (c) { var r = c.getBoundingClientRect(); return m.clientX > r.left && m.clientX < r.right && m.clientY > r.top && m.clientY < r.bottom; })[0] || null;
+          cols.forEach(function (c) { c.classList.toggle('is-over', c === over); });
+        };
+        var drop = function () {
+          window.removeEventListener('pointermove', drag);
+          window.removeEventListener('pointerup', drop);
+          window.removeEventListener('pointercancel', drop);
+          cols.forEach(function (c) { c.classList.remove('is-over'); });
+          card.classList.remove('is-held');
+          var home = card.closest('.va-col');
+          land(card, moved ? over || home : cols[(cols.indexOf(home) + 1) % cols.length]);
+          busy = false;
+          later(4.5);
+        };
+        window.addEventListener('pointermove', drag);
+        window.addEventListener('pointerup', drop);
+        window.addEventListener('pointercancel', drop);
+      });
+      app.addEventListener('click', function (e) {
+        var card = e.target.closest('.va-card');
+        if (mouse || busy || !card) return;
+        land(card, cols[(cols.indexOf(card.closest('.va-col')) + 1) % cols.length]);
+        later(4.5);
+      });
 
       B.lean(app);
     },
@@ -185,13 +321,13 @@
         n.classList.add('is-hot');
         gsap.delayedCall(0.3, function () { n.classList.remove('is-hot'); });
       };
-      var spawn = function () {
+      var spawn = function (sure) {
         var dot = document.createElement('span');
         dot.className = 'vf-dot';
         dots.appendChild(dot);
         var w = river.clientWidth / 520;
         var h = river.clientHeight / 300;
-        var fate = Math.random();
+        var fate = sure ? 0 : Math.random();
         var end = fate < 0.45 ? 1 : (fate < 0.85 ? 0.82 : 0.5);
         var hit = 0;
         var o = { p: 0 };
@@ -217,20 +353,28 @@
           onComplete: function () { gsap.to(dot, { scale: end === 1 ? 2.4 : 0.2, opacity: 0, duration: 0.6, onComplete: function () { dot.remove(); } }); }
         });
       };
+      var say = function (text) {
+        gsap.timeline().to(msg, { autoAlpha: 0, y: -8, duration: 0.3, overwrite: true }).add(function () { msgText.textContent = text; }).fromTo(msg, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)' });
+      };
       var live = true;
       if (ST) ST.create({ trigger: vis, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
       var tick = function () {
         if (live && !document.hidden) {
-          spawn();
+          spawn(false);
           // Every few enquiries, the WhatsApp bubble shows the next one arriving.
           if (Math.random() < 0.4) {
             ai = (ai + 1) % asks.length;
-            gsap.timeline().to(msg, { autoAlpha: 0, y: -8, duration: 0.3 }).add(function () { msgText.textContent = asks[ai]; }).fromTo(msg, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)' });
+            say(asks[ai]);
           }
         }
         gsap.delayedCall(B.lite ? 2.6 : 1.5, tick);
       };
       gsap.delayedCall(2.6, tick);
+      // Send one yourself, and it goes all the way to paid.
+      vis.querySelector('.v-try').addEventListener('click', function () {
+        say('That one is yours. Watch it go.');
+        spawn(true);
+      });
 
       B.lean(panel);
     },
@@ -256,7 +400,6 @@
         ['G', 'Gbemi L.', 'The app logged me out again', 'support', 91, null]
       ];
       var k = 0;
-      var sentText = 'Approved by you, sent';
 
       var v = gsap.timeline();
       v.from(panel, RISE)
@@ -275,22 +418,34 @@
       };
 
       // The draft card writes the reply, waits, then a person approves it.
+      var pen = null;
       var write = function (text) {
+        if (pen) pen.kill();
         draft.classList.remove('is-sent');
         approve.textContent = 'Approve & send';
         state.textContent = 'Writing a draft…';
         var t = { n: 0 };
-        gsap.timeline()
+        pen = gsap.timeline()
           .fromTo(draft, { y: 10 }, { y: 0, duration: 0.5, ease: 'expo.out' })
           .to(t, { n: text.length, duration: Math.min(2.2, text.length * 0.022), ease: 'none', onUpdate: function () { draftText.textContent = text.slice(0, Math.round(t.n)); } }, 0)
           .add(function () { state.textContent = 'Draft ready, waiting for you'; })
           .fromTo(approve, { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, '+=0.4')
-          .add(function () {
-            draft.classList.add('is-sent');
-            approve.textContent = 'Sent ✓';
-            state.textContent = sentText;
-          }, '+=0.2');
+          .add(sent, '+=0.2');
       };
+      var sent = function () {
+        if (pen) pen.kill();
+        pen = null;
+        draft.classList.add('is-sent');
+        approve.textContent = 'Sent ✓';
+        state.textContent = 'Approved by you, sent';
+      };
+      // The button is real: press it before the drawing does.
+      approve.addEventListener('click', function () {
+        if (draft.classList.contains('is-sent')) return;
+        if (pen) pen.progress(1);
+        else sent();
+        gsap.fromTo(draft, { scale: 1 }, { scale: 1.04, duration: 0.14, yoyo: true, repeat: 1 });
+      });
 
       var arrive = function () {
         var m = inbox[k];
@@ -335,11 +490,13 @@
 
       var live = true;
       if (ST) ST.create({ trigger: vis, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
+      var wait = null;
       var tick = function () {
         if (live && !document.hidden) arrive();
-        gsap.delayedCall(B.lite ? 6.5 : 4.8, tick);
+        wait = gsap.delayedCall(B.lite ? 6.5 : 4.8, tick);
       };
-      gsap.delayedCall(3.4, tick);
+      wait = gsap.delayedCall(3.4, tick);
+      vis.querySelector('.v-try').addEventListener('click', function () { if (wait.time() < 1 && wait.totalDuration() > 4) return; wait.kill(); tick(); });
 
       B.lean(panel);
     },
@@ -376,9 +533,33 @@
       tl.add(v, 0.3);
 
       // The heartbeat: two drawn copies slide left forever, a dot rides the leading edge.
+      var line = vis.querySelector('.vc-beat path');
       gsap.to(vis.querySelector('.vc-beat'), { x: -600, duration: B.lite ? 9 : 6, ease: 'none', repeat: -1 });
       gsap.to(dot, { opacity: 1, duration: 0.6, delay: 1.6 });
       gsap.to(dot, { scale: 1.5, duration: 0.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      // The full stop of the headline is its heart: it beats along with the line.
+      var heart = gsap.timeline({ repeat: -1, repeatDelay: 1, delay: 2.4 })
+        .to(title.querySelector('.s-dot'), { scale: 1.32, duration: 0.14, ease: 'power2.out' })
+        .to(title.querySelector('.s-dot'), { scale: 1, duration: 0.36, ease: 'power2.in' });
+
+      // Something breaks: the line goes flat, somebody is on it, and it beats again.
+      var pulse = vis.querySelector('.vc-pulse');
+      var say = vis.querySelector('[data-vc-say]');
+      var tell = function (text) { say.textContent = text; gsap.fromTo(say, { y: -8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'back.out(2)' }); };
+      var broken = null;
+      gsap.set(line, { transformOrigin: '50% 50%' });
+      vis.querySelector('.v-try').addEventListener('click', function () {
+        if (broken && broken.isActive()) return;
+        heart.pause();
+        broken = gsap.timeline()
+          .add(function () { pulse.classList.add('is-down'); tell('Checkout stopped at 02:14'); })
+          .to(line, { scaleY: 0.02, duration: 0.25, ease: 'power3.out' }, 0)
+          .to(pulse, { x: 5, duration: 0.05, yoyo: true, repeat: 7, clearProps: 'x' }, 0)
+          .add(function () { tell('Your care lead is on it'); }, 1.5)
+          .add(function () { pulse.classList.remove('is-down'); tell('Fixed in 4 minutes'); heart.restart(); }, 3.2)
+          .to(line, { scaleY: 1, duration: 0.9, ease: 'elastic.out(1.2, 0.4)' }, 3.2)
+          .add(function () { tell('All systems normal'); }, 5.6);
+      });
 
       var hot = function (el, text) {
         el.textContent = text;
@@ -558,11 +739,14 @@
 
       var live = true;
       if (ST) ST.create({ trigger: vis, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
+      var wait = null;
+      var asked = null;
       var cycle = function () {
-        if (live && !document.hidden) round();
-        gsap.delayedCall(B.lite ? 11 : 8.5, cycle);
+        if (live && !document.hidden) asked = round();
+        wait = gsap.delayedCall(B.lite ? 11 : 8.5, cycle);
       };
-      gsap.delayedCall(4, cycle);
+      wait = gsap.delayedCall(4, cycle);
+      vis.querySelector('.v-try').addEventListener('click', function () { if (asked && asked.isActive()) return; wait.kill(); cycle(); });
 
       B.lean(chat);
     }
@@ -584,37 +768,16 @@
     gsap.to('.so-vis', { y: -70, ease: 'none', scrollTrigger: Object.assign({}, scrub) });
   }
 
-  /* 2. Sound familiar: each mark fills as its row reaches the middle of the screen; the figure keeps count */
-  B.near($('.so-check'), function () {
-    var score = $('[data-so-score]');
-    var syms = $$('.so-sym');
-    var was = 0;
-    if (score) score.textContent = '0';
-    var tally = function () {
-      var n = syms.filter(function (s) { return s.classList.contains('is-on'); }).length;
-      if (!score || n === was) return;
-      gsap.fromTo(score, { yPercent: n > was ? 40 : -40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'back.out(2)' });
-      score.textContent = n;
-      was = n;
-    };
-    syms.forEach(function (row) {
-      var tick = $('.so-sym__box path', row);
-      var len = tick && tick.getTotalLength ? tick.getTotalLength() : 0;
-      if (len) gsap.set(tick, { strokeDasharray: len, strokeDashoffset: len });
-      gsap.from(row.children[1], { x: 70, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once(row, 'top 90%') });
-      gsap.from(row.children[0], { scale: 0, duration: 0.8, ease: 'back.out(2)', scrollTrigger: once(row, 'top 90%') });
-      ST.create({
-        trigger: row, start: 'top 58%', end: 'max',
-        onToggle: function (self) {
-          var on = self.isActive;
-          row.classList.toggle('is-on', on);
-          if (len) gsap.to(tick, { strokeDashoffset: on ? 0 : len, duration: on ? 0.45 : 0.2, ease: 'power2.out', delay: on ? 0.1 : 0 });
-          if (on) gsap.fromTo(row.children[0], { scale: 0.6 }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
-          tally();
-        }
-      });
+  /* 2. Sound familiar: the rows arrive, and the dot drops from box to box as they are read */
+  B.near(check, function () {
+    if (!check) return;
+    $$('.so-sym', check).forEach(function (row) {
+      gsap.from($('.so-sym__text', row), { x: 70, opacity: 0, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: once(row, 'top 90%') });
+      gsap.from($('.so-sym__box', row), { clipPath: 'circle(0% at 50% 50%)', duration: 0.8, ease: 'expo.out', clearProps: 'clipPath', scrollTrigger: once(row, 'top 90%') });
     });
-    gsap.from('.so-check__text, .so-check__score', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: once('.so-check__head', 'top 70%') });
+    gsap.from('.so-check__text', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: once('.so-check__head', 'top 70%') });
+    gsap.from('.so-score__disc', { scale: 0, duration: 1.2, ease: 'elastic.out(1, 0.6)', delay: 0.2, clearProps: 'transform', scrollTrigger: once('.so-check__head', 'top 60%') });
+    if (!B.lite) B.hop($('.so-check__track'), '.so-sym', '.so-sym__box', '.so-check__ball', Infinity);
   });
 
   /* 3. The statement: its words light up (scenes.js), then the supporting paragraphs rise */

@@ -46,10 +46,16 @@ $b_days = array(
 );
 
 $b_both = array(
-	array( 'Hosting and SSL', 'The site stays online and shows as secure.' ),
-	array( 'A .com.ng domain', 'Registered in your name, and renewed while you subscribe.' ),
-	array( 'Maintenance and backups', 'Updates and copies are our job, every month.' ),
-	array( 'One round of changes', 'You see it on a private link and tell us what to fix before launch.' ),
+	array( 'Hosting and SSL', 'The site stays online and shows as secure.', '<path d="M3 4h34v14H3zM3 22h34v14H3z"/><path class="w" d="M9 9h14v4H9zM9 27h14v4H9z"/><circle class="d" cx="30" cy="11" r="3.500"/><circle class="w" cx="30" cy="29" r="3"/>' ),
+	array( 'A .com.ng domain', 'Registered in your name, and renewed while you subscribe.', '<circle cx="20" cy="20" r="18"/><path class="w" d="M3 18h34v4H3zM18 3h4v34h-4z"/><path class="l" d="M20 4c-9 9-9 23 0 32 9-9 9-23 0-32z"/><circle class="d" cx="20" cy="20" r="6"/>' ),
+	array( 'Maintenance and backups', 'Updates and copies are our job, every month.', '<path d="M20 4a16 16 0 1 1-15 10l5 2a11 11 0 1 0 10-7v6L9 7l11-7z"/><circle class="d" cx="20" cy="20" r="5"/>' ),
+	array( 'One round of changes', 'You see it on a private link and tell us what to fix before launch.', '<path d="M27 3l10 10-21 21-12 3 3-12z"/><path class="w" d="M24 9l7 7-2 2-7-7z"/><circle class="d" cx="8" cy="32" r="4"/>' ),
+);
+// The wall behind a plan where it is booked, and its card.
+$b_walls = array(
+	'launch'   => 'sky',
+	'business' => 'cobalt',
+	'store'    => 'coral',
 );
 
 $b_steps = array(
@@ -101,6 +107,9 @@ foreach ( $b_plans as $b_k => $b_p ) {
 		'price' => $b_n( $b_p['price'] ),
 		'six'   => $b_n( $b_p['price'] * 6 ),
 		'days'  => $b_p['days'],
+		'short' => $b_p['short'],
+		'pages' => $b_p['pages'],
+		'wall'  => $b_walls[ $b_k ],
 		'dates' => $b_cal[ $b_k ],
 	);
 }
@@ -109,7 +118,7 @@ $b_choose = function ( $key ) {
 };
 ?>
 <div class="mw" data-mw="<?php echo esc_attr( wp_json_encode( $b_js ) ); ?>">
-<section class="mw-hero p-hero p-show f-current" data-dark data-hero>
+<section class="mw-hero p-hero p-show f-silver" data-hero>
 	<div class="b-wrap">
 		<nav class="p-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url( banks_main_url( '/solutions/' ) ); ?>">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">Managed websites</span></nav>
 		<h1 class="p-title mw-hero__title">A business website you pay for by the month<span class="s-dot">.</span></h1>
@@ -119,6 +128,16 @@ $b_choose = function ( $key ) {
 				<div class="p-actions">
 					<a class="b-btn b-btn--signal b-btn--lg" href="#plans" data-magnetic>Choose a plan</a>
 					<a class="b-btn b-btn--on b-btn--lg" href="#payments">See when you pay</a>
+				</div>
+				<div class="mw-try" hidden>
+					<label for="mw-name">See it with your name on it</label>
+					<input id="mw-name" type="text" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Business name">
+					<div class="mw-try__paint" role="group" aria-label="Colour of the example">
+						<?php foreach ( array( 'cobalt', 'coral', 'pine', 'lilac', 'signal' ) as $b_i => $b_c ) : ?>
+							<button type="button" class="f-<?php echo esc_attr( $b_c ); ?>" data-paint="<?php echo esc_attr( $b_c ); ?>" aria-pressed="<?php echo $b_i ? 'false' : 'true'; ?>"><span class="b-sr"><?php echo esc_html( ucfirst( 'signal' === $b_c ? 'yellow' : ( 'pine' === $b_c ? 'green' : ( 'cobalt' === $b_c ? 'blue' : $b_c ) ) ) ); ?></span></button>
+						<?php endforeach; ?>
+					</div>
+					<p class="mw-try__note" hidden>An example. We check that the address is free before we register it.</p>
 				</div>
 			</div>
 			<div class="mw-vis" data-day="5">
@@ -143,12 +162,19 @@ $b_choose = function ( $key ) {
 			<h2 class="p-h2" data-split>How many pages do you need?</h2>
 			<p>Start there. One page is enough to say what you do and get a message. Go for more when each service needs room of its own.</p>
 		</div>
+		<div class="mw-count" hidden>
+			<div class="mw-count__row" role="group" aria-label="How many pages do you need?">
+				<?php for ( $b_i = 1; $b_i <= 6; $b_i++ ) : ?>
+					<button type="button" data-pages="<?php echo esc_attr( $b_i ); ?>" aria-pressed="false"><?php echo esc_html( 6 === $b_i ? '6+' : $b_i ); ?></button>
+				<?php endfor; ?>
+			</div>
+			<p class="mw-count__say" aria-live="polite">Tap how many you need.</p>
+		</div>
 		<div class="mw-plans__grid">
 			<?php
 			foreach ( $b_plans as $b_k => $b_p ) :
-				$b_dark = 'business' === $b_k;
 				?>
-				<article class="mw-plan f-<?php echo $b_dark ? 'lagoon' : 'foam'; ?><?php echo $b_k === $b_pick ? ' is-picked' : ''; ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-plan-card="<?php echo esc_attr( $b_k ); ?>">
+				<article <?php echo banks_field_attr( $b_walls[ $b_k ], 'mw-plan' . ( $b_k === $b_pick ? ' is-picked' : '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> data-plan-card="<?php echo esc_attr( $b_k ); ?>">
 					<div class="mw-plan__top">
 						<h3><?php echo esc_html( $b_p['name'] ); ?></h3>
 						<p><?php echo esc_html( $b_p['line'] ); ?></p>
@@ -173,21 +199,21 @@ $b_choose = function ( $key ) {
 			<h3 class="mw-both__title">Every plan includes</h3>
 			<ul class="mw-both__list">
 				<?php foreach ( $b_both as $b_b ) : ?>
-					<li><strong><?php echo esc_html( $b_b[0] ); ?></strong> <?php echo esc_html( $b_b[1] ); ?></li>
+					<li><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><?php echo $b_b[2]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup from the list above. ?></svg><strong><?php echo esc_html( $b_b[0] ); ?></strong> <?php echo esc_html( $b_b[1] ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
 
 		<ul class="p-rows mw-else">
 			<?php if ( ! isset( $b_plans['store'] ) ) : ?>
-				<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( add_query_arg( 'need', 'store', $b_start ) ); ?>"><span class="p-row__name">Selling online?</span><span class="p-row__text">A Managed Online Store will be ₦54,900 a month, with up to 20 products to start. It isn’t open yet. Tell us what you sell and we’ll let you know when it is.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
+				<li class="p-row" style="<?php echo esc_attr( banks_row_style( 'coral' ) ); ?>"><a class="p-row__in" href="<?php echo esc_url( add_query_arg( 'need', 'store', $b_start ) ); ?>"><span class="p-row__name">Selling online?</span><span class="p-row__text">A Managed Online Store will be ₦54,900 a month, with up to 20 products to start. It isn’t open yet. Tell us what you sell and we’ll let you know when it is.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
 			<?php endif; ?>
-			<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( $b_start ); ?>"><span class="p-row__name">Need more than five pages?</span><span class="p-row__text">Bookings, customer logins or a bigger site are a project of their own. Send a short brief and we’ll price it.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
+			<li class="p-row" data-bigger style="<?php echo esc_attr( banks_row_style( 'lilac' ) ); ?>"><a class="p-row__in" href="<?php echo esc_url( $b_start ); ?>"><span class="p-row__name">Need more than five pages?</span><span class="p-row__text">Bookings, customer logins or a bigger site are a project of their own. Send a short brief and we’ll price it.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
 		</ul>
 	</div>
 </section>
 
-<section class="mw-steps f-soft">
+<section class="mw-steps f-coral">
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>What happens after you book.</h2>
@@ -197,7 +223,7 @@ $b_choose = function ( $key ) {
 	</div>
 </section>
 
-<section class="mw-money f-lagoon" id="payments" data-dark>
+<section class="mw-money f-black" id="payments" data-dark>
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>What you pay, and when.</h2>
@@ -258,11 +284,11 @@ $b_choose = function ( $key ) {
 			<p>Send a change through Project Desk whenever you need one. Launch covers up to 30 minutes of edits a month and Business up to 60.</p>
 		</div>
 		<div class="mw-edits__grid">
-			<div class="mw-edits__col f-foam">
+			<div class="mw-edits__col f-lilac">
 				<h3>In your plan</h3>
 				<ul class="mw-tick"><?php foreach ( $b_in_plan as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 			</div>
-			<div class="mw-edits__col f-ink" data-dark>
+			<div class="mw-edits__col f-black" data-dark>
 				<h3>Priced separately</h3>
 				<ul class="mw-tag"><?php foreach ( $b_quoted as $b_l ) : ?><li><?php echo esc_html( $b_l ); ?></li><?php endforeach; ?></ul>
 			</div>
@@ -270,7 +296,7 @@ $b_choose = function ( $key ) {
 	</div>
 </section>
 
-<section class="mw-versus">
+<section class="mw-versus f-silver">
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>Pay monthly, or buy it outright?</h2>
@@ -304,10 +330,10 @@ $b_choose = function ( $key ) {
 	</div>
 </section>
 
-<section class="s-cta mw-book" id="book">
-	<div class="b-wrap s-cta__inner mw-book__grid">
+<section <?php echo banks_field_attr( $b_walls[ $b_pick ], 'mw-book' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?> id="book">
+	<div class="b-wrap mw-book__grid">
 		<div class="mw-book__say">
-			<h2 class="s-cta__title">Book your build<span class="s-dot">.</span></h2>
+			<h2 class="mw-book__title">Book your build<span class="s-dot">.</span></h2>
 			<dl class="mw-sum">
 				<div><dt>Your plan</dt><dd data-mw-name><?php echo esc_html( $b_now['name'] ); ?></dd></div>
 				<div><dt><?php echo $b_pay ? 'You pay now' : 'First payment, before we build'; ?></dt><dd data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></dd></div>

@@ -80,7 +80,7 @@ get_header();
 				<p class="sx-kicker"><span>Order</span></p>
 				<h1 class="sx-thanks__title">We could not find that order<span class="s-dot">.</span></h1>
 				<p class="sx-thanks__lede">Use the link in your confirmation email to come back to this page. If you have paid and cannot find it, write to <a href="mailto:<?php echo esc_attr( $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a> and we will help straight away.</p>
-				<p><a class="b-btn b-btn--lagoon b-btn--lg" href="<?php echo esc_url( home_url( '/' ) ); ?>">Back to the home page</a></p>
+				<p><a class="b-btn b-btn--black b-btn--lg" href="<?php echo esc_url( home_url( '/' ) ); ?>">Back to the home page</a></p>
 			</div>
 		<?php endif; ?>
 	</div>

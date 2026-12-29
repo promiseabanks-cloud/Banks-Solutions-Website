@@ -1,8 +1,9 @@
 <?php
 /*
- * Banks Labs (/labs/), the home our software links back to, built as scenes: a release log
- * running across the foot of the hero, the catalogue (from Banks Core), docs and support, how we build,
- * building for you, questions, closing call. Motion lives in labs.js; every state is in the HTML.
+ * Banks Labs (/labs/), the home our software links back to, built as scenes: a release running through
+ * its checks in the hero (visitors can sneak a bug into it), the catalogue (from Banks Core), docs and
+ * support, how we build, a flask to mix an idea of your own in, questions, closing call. Motion lives in
+ * labs.js; every state is in the HTML.
  */
 get_header();
 
@@ -12,21 +13,32 @@ $b_brief    = add_query_arg( 'need', 'web-app', banks_route( '/start/', '/contac
 $b_webapps  = banks_route( '/solutions/web-apps/', '/solutions/' );
 $b_1904     = banks_route( '/labs/1904-car-wash/', banks_route( '/work/1904-solutions/', '/work/' ) );
 
-// The release log in the hero: what every release goes through before it reaches a site.
+// The release in the hero: what every release goes through before it reaches a site.
 $b_log = array(
-	array( 'cmd', 'release banks-business-engine' ),
-	array( 'ok', 'Coding standards', 'pass' ),
-	array( 'ok', 'Inputs checked, output escaped', 'pass' ),
-	array( 'ok', 'Secrets encrypted (AES-256-GCM)', 'pass' ),
-	array( 'ok', 'Speed on a mid-range phone, 4G', 'pass' ),
-	array( 'go', 'Shipped to every licensed site', 'live' ),
+	array( 'sky', 'Coding standards', 'pass' ),
+	array( 'lilac', 'Inputs checked, output escaped', 'pass' ),
+	array( 'signal', 'Secrets encrypted (AES-256-GCM)', 'pass' ),
+	array( 'silver', 'Speed on a mid-range phone, 4G', 'pass' ),
+	array( 'cobalt', 'Shipped to every licensed site', 'live' ),
+);
+
+// What visitors can pour into the flask, and the colour each one brings.
+$b_mix = array(
+	'bookings' => array( 'Bookings', 'sky' ),
+	'payments' => array( 'Payments', 'coral' ),
+	'accounts' => array( 'Customer accounts', 'signal' ),
+	'staff'    => array( 'Staff logins', 'cobalt' ),
+	'stock'    => array( 'Stock', 'clay' ),
+	'invoices' => array( 'Invoices', 'pine' ),
+	'whatsapp' => array( 'WhatsApp alerts', 'silver' ),
+	'reports'  => array( 'Reports', 'ink' ),
 );
 
 $b_principles = array(
-	array( 'Your data stays yours', 'Leads, customers and settings live with your own website, not on a shared platform. If you ever leave, everything comes with you.' ),
-	array( 'Secure by default', 'Every input is checked, every output is escaped and every key or password is encrypted before it is stored.' ),
-	array( 'Fast on real phones', 'Each release is held to a budget: usable in under 2.5 seconds on a mid-range Android on 4G.' ),
-	array( 'Built to be extended', 'Clean code with hooks and filters, so a developer can build on our tools instead of around them.' ),
+	array( 'signal', 'Your data stays yours', 'Leads, customers and settings live with your own website, not on a shared platform. If you ever leave, everything comes with you.' ),
+	array( 'sky', 'Secure by default', 'Every input is checked, every output is escaped and every key or password is encrypted before it is stored.' ),
+	array( 'coral', 'Fast on real phones', 'Each release is held to a budget: usable in under 2.5 seconds on a mid-range Android on 4G.' ),
+	array( 'lilac', 'Built to be extended', 'Clean code with hooks and filters, so a developer can build on our tools instead of around them.' ),
 );
 
 $b_faqs = array(
@@ -37,10 +49,10 @@ $b_faqs = array(
 	array( 'Can you build software for my business?', 'Yes. Most of what we build is custom: web apps and custom solutions shaped around how a business works, priced from a spec. Start a brief and we come back within two working days.' ),
 );
 ?>
-<section class="lb-hero p-hero f-foam" data-hero>
+<section class="lb-hero p-hero p-show f-black" data-hero data-dark>
 	<div class="b-wrap">
 		<h1 class="p-title lb-title">Where we build the tools<span class="s-dot">.</span></h1>
-		<div class="lb-hero__row">
+		<div class="lb-hero__row p-un">
 			<p class="p-lede">Banks Labs is the software side of Banks Solutions. It’s where our products are made, documented and supported, and where you can see how we work.</p>
 			<div class="p-actions">
 				<a class="b-btn b-btn--signal b-btn--lg" href="#catalogue" data-magnetic>See the software</a>
@@ -49,17 +61,16 @@ $b_faqs = array(
 		</div>
 	</div>
 
-	<?php // A release, typed out line by line across the foot of the screen. The dot is the cursor, then it checks off each line. ?>
-	<figure class="lb-term f-ink" aria-label="What every release goes through before it reaches a website">
-		<ol class="lb-log">
+	<?php // A release running through its checks: the dot is the cursor, then it falls from check to check and each one it passes lights up in its own colour. ?>
+	<figure class="lb-run" aria-label="What every release goes through before it reaches a website">
+		<p class="lb-cmd"><span class="lb-type">release banks-business-engine</span></p>
+		<ol class="lb-bars" data-part>
 			<?php foreach ( $b_log as $b_l ) : ?>
-				<?php if ( 'cmd' === $b_l[0] ) : ?>
-					<li class="lb-line lb-line--cmd"><span class="lb-type"><?php echo esc_html( $b_l[1] ); ?></span></li>
-				<?php else : ?>
-					<li class="lb-line lb-line--<?php echo esc_attr( $b_l[0] ); ?>"><span class="lb-mark" aria-hidden="true"></span><span class="lb-line__t"><?php echo esc_html( $b_l[1] ); ?></span><span class="lb-line__s"><?php echo esc_html( $b_l[2] ); ?></span></li>
-				<?php endif; ?>
+				<li <?php echo banks_field_attr( $b_l[0], 'lb-bar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>><div class="lb-bar__in"><span class="lb-mark" aria-hidden="true"></span><span class="lb-bar__t"><?php echo esc_html( $b_l[1] ); ?></span><span class="lb-bar__s"><?php echo esc_html( $b_l[2] ); ?></span></div></li>
 			<?php endforeach; ?>
 		</ol>
+		<div class="lb-toy" hidden><button class="lb-sneak" type="button"><svg viewBox="0 0 60 44" aria-hidden="true" focusable="false"><use href="#lb-bug"/></svg><span>Sneak a bug in</span></button><p class="lb-toy__say" role="status">Go on. See if it gets through.</p></div>
+		<svg class="lb-bug" viewBox="0 0 60 44" aria-hidden="true" focusable="false"><g id="lb-bug"><path class="lb-legs" d="M24 32l-7 9M35 34v9M46 31l7 8"/><path class="lb-legs" d="M24 12L17 3M35 10V1M46 13l7-8"/><path class="lb-feel" d="M12 17L4 10M12 27l-8 7"/><ellipse cx="37" cy="22" rx="20" ry="14"/><circle cx="14" cy="22" r="8"/><path class="lb-back" d="M20 22h35"/></g></svg>
 		<span class="lb-ball" aria-hidden="true"></span>
 	</figure>
 </section>
@@ -81,8 +92,9 @@ $b_faqs = array(
 				$b_page = $b_p['url'] ? banks_route( $b_p['url'] ) : '';
 				$b_tag  = $b_page ? 'a' : 'div';
 				?>
-				<li class="p-row">
+				<li class="p-row" style="<?php echo esc_attr( banks_row_style( banks_product_look( $b_p['slug'] )['field'] ) ); ?>">
 					<<?php echo $b_page ? 'a href="' . esc_url( $b_page ) . '"' : 'div'; ?> class="p-row__in">
+						<?php banks_product_tile( $b_p['slug'] ); ?>
 						<span class="p-row__name"><?php echo esc_html( $b_p['name'] ); ?></span>
 						<span class="p-row__text"><?php echo esc_html( $b_p['kind'] ); ?><b><?php echo esc_html( $b_state ); ?></b></span>
 						<?php if ( $b_page ) : ?><span class="p-row__go" aria-hidden="true"></span><?php endif; ?>
@@ -93,19 +105,22 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="lb-support f-soft" id="support">
+<section class="lb-support f-sky" id="support">
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Help from the people who wrote the code.</h2>
 		<div class="p-cols">
 			<article class="p-col">
+				<svg class="lb-draw" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M3 7h14a7 7 0 0 1 7 7 7 7 0 0 1 7-7h14v31H31a7 7 0 0 0-7 5 7 7 0 0 0-7-5H3z"/><path class="n" d="M24 15v26M10 16h7M10 23h7"/><circle class="d" cx="35" cy="19" r="4.500"/></svg>
 				<h3>Setup guide</h3>
 				<p>Every product comes with a guide written for your business, handed over when we set it up. Public documentation is being written and will live here.</p>
 			</article>
 			<article class="p-col">
+				<svg class="lb-draw" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 3h22l11 11v31H8z"/><path class="n" d="M15 21h18M15 29h18"/><circle class="d" cx="18" cy="37" r="4"/></svg>
 				<h3>Updates and release notes</h3>
 				<p>New versions reach your website as they’re released, with notes on what changed. Each one is tested before it ships.</p>
 			</article>
 			<article class="p-col">
+				<svg class="lb-draw" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 5h32a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H25L14 44v-9H8a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z"/><path class="n" d="M12 16h24"/><circle class="d" cx="16" cy="26" r="4"/></svg>
 				<h3>Talk to us</h3>
 				<p>Questions, bugs or ideas go straight to the team that built it. Included for as long as your licence is active.</p>
 				<?php if ( $b_email ) : ?>
@@ -116,7 +131,7 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="lb-how f-lagoon" data-dark>
+<section class="lb-how f-black" data-dark>
 	<div class="b-wrap">
 		<h2 class="p-h2" data-split>Four rules every release has to pass.</h2>
 		<div class="lb-gates">
@@ -124,9 +139,9 @@ $b_faqs = array(
 			<ol class="lb-rules">
 				<?php foreach ( $b_principles as $b_r ) : ?>
 					<li class="lb-rule">
-						<span class="lb-gate" aria-hidden="true"></span>
-						<h3><?php echo esc_html( $b_r[0] ); ?></h3>
-						<p><?php echo esc_html( $b_r[1] ); ?></p>
+						<span class="lb-gate" style="--c:var(--b-<?php echo esc_attr( $b_r[0] ); ?>)" aria-hidden="true"></span>
+						<h3><?php echo esc_html( $b_r[1] ); ?></h3>
+						<p><?php echo esc_html( $b_r[2] ); ?></p>
 					</li>
 				<?php endforeach; ?>
 			</ol>
@@ -134,14 +149,36 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="lb-build">
+<section class="lb-build f-lilac">
 	<div class="b-wrap">
-		<div class="p-head">
-			<h2 class="p-h2" data-split>Need something that doesn’t exist yet?</h2>
-			<div>
+		<div class="lb-mix">
+			<div class="lb-mix__say">
+				<h2 class="p-h2" data-split>Need something that doesn’t exist yet?</h2>
 				<p>Most of what we build is made for one business. Some of it becomes a product. Either way it starts with a short brief.</p>
+				<fieldset class="lb-parts" hidden>
+					<legend>Pour in what it should do</legend>
+					<?php foreach ( $b_mix as $b_k => $b_m ) : ?>
+						<label style="--c:var(--b-<?php echo esc_attr( $b_m[1] ); ?>)"><input type="checkbox" value="<?php echo esc_attr( $b_k ); ?>"><span><?php echo esc_html( $b_m[0] ); ?></span></label>
+					<?php endforeach; ?>
+				</fieldset>
+				<p class="lb-mix__line" role="status" hidden></p>
 				<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic>Start a brief</a>
 			</div>
+			<?php // Every part is a layer of its own colour. Drawn from the top one down, so a lower layer covers the foot of the one above it. ?>
+			<svg class="lb-flask" viewBox="0 0 300 384" aria-hidden="true" focusable="false">
+				<defs><clipPath id="lb-glass"><path d="M118 22v112L31 316q-20 50 32 50h174q52 0 32-50l-87-182V22z"/></clipPath></defs>
+				<path class="lb-flask__in" d="M118 22v112L31 316q-20 50 32 50h174q52 0 32-50l-87-182V22z"/>
+				<g clip-path="url(#lb-glass)">
+					<circle class="lb-drop" cx="150" cy="-30" r="13"/>
+					<g class="lb-float" transform="translate(0 78)"><circle cx="150" cy="-4" r="17"/></g>
+					<?php foreach ( array_reverse( array_keys( $b_mix ) ) as $b_i => $b_k ) : ?>
+						<g class="lb-layer" data-mix="<?php echo esc_attr( $b_k ); ?>" transform="translate(0 <?php echo esc_attr( 78 + 36 * $b_i ); ?>)"><path fill="var(--b-<?php echo esc_attr( $b_mix[ $b_k ][1] ); ?>)" d="M-150 0q37.500-11 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0 75 0V400H-150z"/></g>
+					<?php endforeach; ?>
+				</g>
+				<path class="lb-flask__glass" d="M118 22v112L31 316q-20 50 32 50h174q52 0 32-50l-87-182V22z"/>
+				<rect class="lb-flask__lip" x="98" y="6" width="104" height="22" rx="11"/>
+				<g transform="rotate(-5 150 276)"><rect class="lb-flask__tag" x="86" y="238" width="128" height="76" rx="10"/><text x="150" y="272">Your idea</text><text class="lb-flask__n" x="150" y="297">8 parts</text></g>
+			</svg>
 		</div>
 		<ul class="p-rows">
 			<?php
@@ -174,13 +211,21 @@ $b_faqs = array(
 	</div>
 </section>
 
-<section class="s-cta">
-	<div class="b-wrap s-cta__inner">
-		<h2 class="s-cta__title" data-split>Tell us what you need built<span class="s-dot">.</span></h2>
-		<p>Send a short brief and we’ll come back within two working days with how we’d build it, the timeline and the price.</p>
-		<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_brief ); ?>" data-magnetic="0.45">Start a brief</a>
-	</div>
-</section>
+<?php
+get_template_part(
+	'template-parts/closing',
+	null,
+	array(
+		'title'  => 'Tell us what you need built.',
+		'text'   => 'Send a short brief and we’ll come back within two working days with how we’d build it, the timeline and the price.',
+		'button' => 'Start a brief',
+		'url'    => $b_brief,
+		'field'  => 'coral',
+		'tag'    => 'one tool short',
+		'hints'  => array( 'Stock lives in a notebook', 'Bookings come in from four places', 'Staff text each other the rota', 'Customers can’t see their orders' ),
+	)
+);
+?>
 
 <script type="application/ld+json">
 <?php

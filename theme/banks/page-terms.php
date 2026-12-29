@@ -18,6 +18,8 @@ get_template_part(
 		'h1'       => 'Terms of service',
 		'lede'     => 'The terms for using bankssolution.ng and for working with Banks Solutions: quotes, projects, payments, ownership and the software licences we sell.',
 		'updated'  => '2026-10-28',
+		'field'    => 'clay',
+		'plain'    => 'cobalt',
 		'summary'  => array(
 			'Every project starts with a written quote. If a quote or agreement we both accepted says something different from these terms, the quote or agreement wins.',
 			'Prices are in naira unless we agree otherwise, and work starts once the first payment is made.',

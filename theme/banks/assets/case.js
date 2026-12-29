@@ -8,8 +8,8 @@
   var saver = !!(navigator.connection && navigator.connection.saveData);
 
   /* Recordings in the opening frame load only when the frame is on screen, and pause off it.
-     Reduced motion, weak phones and data saver keep the still frame. */
-  var vids = document.querySelectorAll('.cx-film__vid');
+     Reduced motion, weak phones, data saver and a frame too small to follow a film in keep the still. */
+  var vids = Array.prototype.filter.call(document.querySelectorAll('.cx-film__vid'), function (v) { return v.clientWidth >= 130; });
   if (vids.length && !B.reduce && !B.lite && !saver && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -77,7 +77,7 @@
     if (B.lite) {
       gsap.from(w, { opacity: 0.15, duration: 0.6, stagger: 0.02, scrollTrigger: { trigger: words, start: 'top 80%', once: true } });
     } else {
-      gsap.fromTo(w, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: words, start: 'top 78%', end: 'bottom 45%', scrub: 0.5 } });
+      gsap.fromTo(w, { opacity: 0.48 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: words, start: 'top 78%', end: 'bottom 45%', scrub: 0.5 } });
     }
   }
 

@@ -1,15 +1,16 @@
 <?php
 /**
  * InvoiceNaija opening: a naira invoice on paper. The dot lands on it as the Paid stamp, and the
- * receipt slides out from behind. Example data. product.js plays it; every state is in the HTML.
+ * receipt slides out from behind. Visitors can change a quantity and the whole invoice follows.
+ * Example data. product.js plays it; every state is in the HTML.
  *
  * @package Banks
  */
 
 $b_lines = array(
-	array( 'Upholstered lobby armchair', '8', '₦1,480,000.00' ),
-	array( 'Mahogany side table', '8', '₦496,000.00' ),
-	array( 'Delivery and installation', '1', '₦85,000.00' ),
+	array( 'Upholstered lobby armchair', 8, 185000 ),
+	array( 'Mahogany side table', 8, 62000 ),
+	array( 'Delivery and installation', 1, 85000 ),
 );
 ?>
 <figure class="lv lv--in" aria-label="An example: a naira invoice with VAT and bank details, marked paid, and its receipt">
@@ -22,7 +23,7 @@ $b_lines = array(
 			<thead><tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead>
 			<tbody>
 				<?php foreach ( $b_lines as $b_l ) : ?>
-					<tr class="lv-line"><td><?php echo esc_html( $b_l[0] ); ?></td><td><?php echo esc_html( $b_l[1] ); ?></td><td><?php echo esc_html( $b_l[2] ); ?></td></tr>
+					<tr class="lv-line" data-q="<?php echo esc_attr( $b_l[1] ); ?>" data-p="<?php echo esc_attr( $b_l[2] ); ?>"><td><?php echo esc_html( $b_l[0] ); ?></td><td><?php echo esc_html( $b_l[1] ); ?></td><td><?php echo esc_html( '₦' . number_format( $b_l[1] * $b_l[2], 2 ) ); ?></td></tr>
 				<?php endforeach; ?>
 			</tbody>
 		</table>
@@ -35,6 +36,8 @@ $b_lines = array(
 		<p class="lv-words">Two Million, One Hundred and Four Thousand, Seven Hundred and Ninety-Six Naira, Twenty-Five Kobo Only</p>
 		<p class="lv-bank"><b>Pay by transfer</b>GTBank 0234567890, narration INV-2026-0009</p>
 		<span class="lv-stamp" aria-hidden="true">Paid</span>
+		<span class="lv-try" aria-hidden="true" hidden>Change a quantity</span>
 	</div>
-	<p class="lv-rcpt"><b>Receipt RCP-2026-0003</b>Emailed to your customer, with a copy to you.</p>
+	<p class="lv-rcpt"><b class="lv-rcpt__no">Receipt RCP-2026-0003</b>Emailed to your customer, with a copy to you.</p>
+	<span class="lv-ball" aria-hidden="true"></span>
 </figure>

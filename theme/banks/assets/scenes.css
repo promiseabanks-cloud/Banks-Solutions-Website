@@ -1,10 +1,10 @@
 /* Scene parts shared by every page built on the theme: dark-scene tokens, the live dot, questions and the closing call. Page files add their own scenes on top. */
-.s-dot{color:var(--b-signal)}
+.s-dot{color:var(--dot,var(--b-signal))}
 [data-dark]{--b-on:var(--b-paper);--b-on-soft:var(--b-hero-soft);--b-on-line:color-mix(in srgb,var(--b-paper) 14%,transparent)}
 /* The old cursor light. Colour is flat now, so the element draws nothing. */
 .s-glow{display:none}
-.s-live{display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--b-foam);box-shadow:0 0 0 0 var(--b-foam);vertical-align:1px;animation:s-live 2.4s ease-out infinite}
-@keyframes s-live{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--b-foam) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.s-live{display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--b-silver);box-shadow:0 0 0 0 var(--b-silver);vertical-align:1px;animation:s-live 2.4s ease-out infinite}
+@keyframes s-live{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--b-silver) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 
 /* Questions */
 .s-faq{padding-block:clamp(88px,11vw,170px)}
@@ -12,67 +12,131 @@
 .s-faq h2{margin:0;font-size:clamp(2.4rem,5vw,5rem);line-height:.94;letter-spacing:-.05em;max-width:9em}
 @media (min-width:901px){.s-faq__grid>:first-child{position:sticky;top:calc(var(--b-header) + 48px);align-self:start}}
 @media (max-width:900px){.s-faq__grid{grid-template-columns:minmax(0,1fr);gap:24px}}
-.s-qa{border-bottom:2px solid var(--b-line)}
+.s-qa{--q:var(--b-sky);border-bottom:2px solid var(--b-line);transition:background-color .4s,color .4s,border-color .4s,border-radius .4s,padding .5s var(--b-ease-out)}
+.s-qa:nth-child(4n+2){--q:var(--b-coral)}
+.s-qa:nth-child(4n+3){--q:var(--b-lilac)}
+.s-qa:nth-child(4n){--q:var(--b-signal)}
 .s-qa summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.2vw,34px) 0;cursor:pointer;list-style:none;font:600 clamp(1.2rem,2.1vw,2rem)/1.15 var(--b-head);letter-spacing:-.025em}
 .s-qa summary::-webkit-details-marker{display:none}
 .s-qa__icon{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:var(--b-tint);transition:rotate .5s var(--b-ease-inout),background .3s,color .3s}
 .s-qa__icon::before,.s-qa__icon::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:currentColor}
 .s-qa__icon::after{transform:rotate(90deg);transition:transform .5s var(--b-ease-inout)}
-.s-qa summary:hover .s-qa__icon{background:var(--b-foam);color:var(--b-ink)}
-.s-qa[open] .s-qa__icon{rotate:180deg;background:var(--b-current);color:var(--b-white)}
-.s-qa[open] .s-qa__icon::after{transform:rotate(0)}
+.s-qa summary:hover .s-qa__icon{background:var(--q);color:var(--b-ink)}
 .s-qa__a{overflow:hidden}
 .s-qa__a p{color:var(--b-muted);max-width:58ch;padding-bottom:32px;margin:0}
+/* An open question takes a colour of its own */
+.s-qa[open]:not(.is-shut){padding-inline:clamp(18px,2.2vw,36px);border-color:transparent;border-radius:clamp(20px,2vw,30px);background:var(--q);color:var(--b-ink)}
+.s-qa[open]:not(.is-shut) .s-qa__a p{color:var(--b-ink)}
+.s-qa[open]:not(.is-shut) .s-qa__icon{rotate:180deg;background:var(--b-ink);color:var(--b-white)}
+.s-qa[open]:not(.is-shut) .s-qa__icon::after{transform:rotate(0)}
 
-/* Closing call: the dot, opened to fill the page. scenes.js grows it from a point; without JS the
-   section is simply yellow. The whole section is one action, so Signal is the right colour here. */
-.s-cta{--b-on:var(--b-ink);--b-on-soft:var(--b-ink);position:relative;z-index:1;overflow:clip;background:var(--b-signal);color:var(--b-ink);text-align:left;padding-block:clamp(88px,11vw,180px)}
+/* Closing call: one point opens to fill the page. scenes.js grows it; without JS the section is simply there.
+   Every page may pick its own colour with --c. */
+.s-cta{--b-on:var(--b-ink);--b-on-soft:var(--b-ink);position:relative;z-index:1;overflow:clip;background:var(--c,var(--b-coral));color:var(--b-ink);text-align:left;padding-block:clamp(88px,11vw,180px)}
 .s-cta__inner{position:relative;z-index:1}
-.s-cta__title{font-size:clamp(3rem,10.4vw,11rem);line-height:.86;letter-spacing:-.06em;max-width:8.4em;margin:0 0 .42em}
-.s-cta .s-dot{color:var(--b-white)}
+.s-cta__title{font-size:clamp(3rem,9vw,9.6rem);line-height:.88;letter-spacing:-.058em;max-width:7.4em;margin:0 0 .42em}
+.s-cta .s-dot{color:var(--b-signal)}
+.s-cta[style*="signal"] .s-dot{color:var(--b-white)}
 .s-cta p{max-width:34em;margin:0 0 34px;font-size:clamp(1rem,1.4vw,1.35rem);line-height:1.45;color:var(--b-ink)}
-.s-cta .b-btn--signal{background:var(--b-lagoon);color:var(--b-paper)!important}
+.s-cta .b-btn--signal{background:var(--b-black);color:var(--b-paper)!important}
 .s-cta .b-btn--signal::before{background:var(--b-white)}
 .s-cta .b-btn--signal:hover,.s-cta .b-btn--signal:focus-visible{color:var(--b-ink)!important}
 .s-cta :focus-visible{outline-color:var(--b-ink)}
-
-@media (prefers-reduced-motion:reduce){.s-live{animation:none}.s-qa__icon{transition:none}}
-
-/* Client reviews (template-parts/testimonials.php): home and About. Four flat blocks, big words. */
-.b-reviews{padding-block:0 clamp(24px,3vw,48px)}
-.b-reviews__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,56px)}
-.b-reviews h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
-.b-reviews__grid{display:grid;gap:16px}
-.b-review{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,64px);margin:0;padding:clamp(24px,3vw,46px);border-radius:clamp(24px,2.6vw,36px);background:var(--f);color:var(--k)}
-.b-review:nth-child(1){--f:var(--b-lagoon);--k:var(--b-paper)}
-.b-review:nth-child(2){--f:var(--b-foam);--k:var(--b-ink)}
-.b-review:nth-child(3){--f:#CFE0DB;--k:var(--b-ink)}
-.b-review:nth-child(4){--f:var(--b-current);--k:var(--b-paper)}
-.b-review blockquote{margin:0}
-.b-review p{margin:0;font:600 clamp(1.25rem,1.9vw,1.9rem)/1.24 var(--b-head);letter-spacing:-.022em}
-.b-review figcaption{display:grid;gap:2px}
-.b-review figcaption strong{font-weight:600}
+/* The field: what they type goes into their brief */
+.s-ask{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:44em;margin:0 0 26px}
+.s-ask__field{position:relative;width:100%}
+.s-ask__field[hidden]{display:none}
+.s-ask label{position:absolute;left:28px;top:13px;z-index:1;font-size:14px;line-height:1.2;color:var(--b-grey);pointer-events:none}
+.s-ask input[type=text]{width:100%;height:84px;padding:26px 26px 0;border:0;border-radius:24px;background:var(--b-white);color:var(--b-ink);font:600 clamp(1.15rem,1.9vw,1.75rem)/1.2 var(--b-head);letter-spacing:-.025em;text-overflow:ellipsis}
+.s-ask input::placeholder{color:var(--b-grey);opacity:1}
+.s-ask input:focus-visible{outline:3px solid var(--b-ink);outline-offset:3px}
+@media (max-width:767px){.s-ask,.s-ask .b-btn{width:100%}}
+@media (min-width:768px){.s-ask:has(.s-ask__field:not([hidden])){position:relative}.s-ask__field:not([hidden])~.b-btn::before{background:var(--b-signal)}.s-ask__field:not([hidden])~.b-btn{position:absolute;right:12px;top:12px;height:60px}.s-ask__field:not([hidden]) input{border-radius:99px;padding-left:36px;padding-right:240px}.s-ask label{left:36px}}
+/* The customer from the homepage. The section cuts him off, so he stands on its lower edge. */
+.s-man{--mh:min(150vw,640px);position:relative;width:calc(var(--mh)*.4205);height:calc(var(--mh)*.68);margin:26px auto calc(clamp(88px,11vw,180px)*-1);pointer-events:none}
+.s-man img{position:absolute;left:0;top:0;width:auto;height:var(--mh);max-width:none}
+.s-cta .s-tag{position:absolute;left:4.5%;top:calc(var(--mh)*.385);width:62%;max-width:none;margin:0;overflow:hidden;border-radius:.62em;background:var(--b-white);font:700 calc(var(--mh)*.0275)/1 var(--b-head);letter-spacing:-.035em;text-align:center;white-space:nowrap;rotate:-5deg}
+.s-tag span{display:block;padding:.5em 0 .46em;background:var(--b-cobalt);color:var(--b-white);font-size:.72em;letter-spacing:-.01em}
+.s-tag b{position:relative;display:block;height:2.1em;overflow:clip}
+.s-tag i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;transition:translate .45s var(--b-ease-inout)}
+.s-tag i+i{translate:0 101%}
+.is-heard .s-tag i{translate:0 -101%}
+.is-heard .s-tag i+i{translate:0 0}
 @media (min-width:900px){
- .b-reviews__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
- .b-review:nth-child(4n+1),.b-review:nth-child(4n){grid-column:span 7}
- .b-review:nth-child(4n+2),.b-review:nth-child(4n+3){grid-column:span 5}
+ .s-cta:has(.s-man){padding-block:0}
+ .s-cta:has(.s-man) .s-cta__inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(20px,3vw,60px);align-items:stretch}
+ .s-cta__say{padding-block:clamp(110px,10vw,170px)}
+ .s-cta__say>p:last-child{margin-bottom:0}
+ .s-man{--mh:min(66vw,1080px);align-self:end;height:min(46vw,740px,94%);margin:0 2vw 0 0}
 }
+
+@media (prefers-reduced-motion:reduce){.s-live{animation:none}.s-qa,.s-qa__icon,.s-tag i{transition:none}}
+
+/* Client reviews (template-parts/testimonials.php): home and About. A conversation: each one is a bubble that
+   pops up on its own side. The section takes any colour field. */
+.b-reviews{padding-block:clamp(88px,10vw,160px)}
+.b-reviews__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(36px,5vw,76px)}
+.b-reviews h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
+.b-reviews .b-more{color:inherit}
+.b-reviews__list{display:grid;gap:clamp(30px,3.4vw,54px)}
+.b-review{--s:0%;--b:var(--b-white);--bk:var(--b-ink);display:grid;gap:14px;max-width:min(100%,56em);margin:0 5% 0 0}
+.b-review:nth-child(even){--s:100%;justify-self:end;justify-items:end;margin:0 0 0 5%}
+.b-review:nth-child(2){--b:var(--b-black);--bk:var(--b-white)}
+.b-review:nth-child(3){--b:var(--b-coral)}
+.b-review:nth-child(4){--b:var(--b-cobalt);--bk:var(--b-white)}
+.b-review blockquote{margin:0;padding:clamp(22px,2.6vw,44px) clamp(24px,3vw,50px);border-radius:clamp(26px,3vw,48px);background:var(--b);color:var(--bk);transform-origin:var(--s) 100%}
+.b-review:nth-child(odd) blockquote{border-bottom-left-radius:6px}
+.b-review:nth-child(even) blockquote{border-bottom-right-radius:6px}
+.b-review p{margin:0;font:600 clamp(1.25rem,2.1vw,2.3rem)/1.2 var(--b-head);letter-spacing:-.026em;text-wrap:pretty}
+.b-review figcaption{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:0 14px;line-height:1.35}
+.b-review figcaption i{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--b);color:var(--bk);font:700 17px/1 var(--b-head);font-style:normal;letter-spacing:-.02em}
+.b-review figcaption strong{font-weight:600}
+@media (min-width:900px){.b-review{margin-right:16%}.b-review:nth-child(even){margin-left:22%}}
 
 /* Colour fields. Any section, block or page opening picks one; everything inside reads --k (text),
    --ks (quiet text) and --kl (hairlines), so a field never needs its own overrides. */
-.f-foam,.f-soft,.f-lagoon,.f-current,.f-ink,.f-white,.f-paper{background:var(--f);color:var(--k)}
-.f-foam{--f:var(--b-foam);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 86%,var(--b-foam));--kl:color-mix(in srgb,var(--b-ink) 18%,var(--b-foam))}
-.f-soft{--f:var(--b-soft);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 80%,var(--b-soft));--kl:color-mix(in srgb,var(--b-ink) 16%,var(--b-soft))}
-.f-lagoon{--f:var(--b-lagoon);--k:var(--b-paper);--ks:var(--b-soft);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-lagoon))}
-.f-current{--f:var(--b-current);--k:var(--b-paper);--ks:var(--b-paper);--kl:color-mix(in srgb,var(--b-paper) 26%,var(--b-current))}
-.f-ink{--f:var(--b-ink);--k:var(--b-paper);--ks:var(--b-soft);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-ink))}
+.f-silver,.f-cloud,.f-black,.f-graphite,.f-ink,.f-white,.f-paper,.f-sky,.f-coral,.f-lilac,.f-clay,.f-cobalt,.f-pine,.f-signal{background:var(--f);color:var(--k)}
+.f-sky{--f:var(--b-sky)}
+.f-coral{--f:var(--b-coral)}
+.f-lilac{--f:var(--b-lilac)}
+.f-clay{--f:var(--b-clay)}
+.f-signal{--f:var(--b-signal)}
+.f-cobalt{--f:var(--b-cobalt)}
+.f-pine{--f:var(--b-pine)}
+.f-sky,.f-coral,.f-lilac,.f-clay,.f-signal{--k:var(--b-ink);--ks:var(--b-ink);--kl:color-mix(in srgb,var(--b-ink) 22%,var(--f))}
+.f-cobalt,.f-pine{--k:var(--b-white);--ks:var(--b-white);--kl:color-mix(in srgb,var(--b-white) 30%,var(--f))}
+.f-silver{--f:var(--b-silver);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 86%,var(--b-silver));--kl:color-mix(in srgb,var(--b-ink) 18%,var(--b-silver))}
+.f-cloud{--f:var(--b-cloud);--k:var(--b-ink);--ks:color-mix(in srgb,var(--b-ink) 80%,var(--b-cloud));--kl:color-mix(in srgb,var(--b-ink) 16%,var(--b-cloud))}
+.f-black{--f:var(--b-black);--k:var(--b-paper);--ks:var(--b-cloud);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-black))}
+.f-graphite{--f:var(--b-graphite);--k:var(--b-paper);--ks:var(--b-paper);--kl:color-mix(in srgb,var(--b-paper) 26%,var(--b-graphite))}
+.f-ink{--f:var(--b-ink);--k:var(--b-paper);--ks:var(--b-cloud);--kl:color-mix(in srgb,var(--b-paper) 18%,var(--b-ink))}
 .f-white{--f:var(--b-surface);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
 .f-paper{--f:var(--b-bg);--k:var(--b-fg);--ks:var(--b-muted);--kl:var(--b-line)}
+/* The main button turns white on a deep field, and the dot turns white where its yellow would sink in */
+:is(.f-sky,.f-coral,.f-lilac,.f-clay,.f-signal,.f-silver,.f-cloud){--b-act:var(--b-ink);--b-act-on:var(--b-white)}
+:is(.f-black,.f-graphite,.f-ink,.f-cobalt,.f-pine){--b-act:var(--b-white);--b-act-on:var(--b-ink)}
+:is(.f-signal,.f-clay){--dot:var(--b-white)}
+body:not(.b-nav-open):has([data-hero]:is(.f-signal,.f-clay)) .b-header:not(.is-scrolled) .b-mark__dot{fill:var(--b-white)}
+/* The layer that floods an opening with its next colour, and the boxes that change tone with it (B.wall) */
+.s-wall{position:absolute;inset:0;z-index:0}
+.s-tone.s-tone{background:none}
+
+/* The flat drawings of template-parts/field-drawing.php: three colours from the page, ink, and the dot */
+.fd-a{fill:var(--fa)}.fd-b{fill:var(--fb)}.fd-c{fill:var(--fc)}.fd-k{fill:var(--b-ink)}.fd-dot{fill:var(--fd,var(--b-signal))}
+.fd-line,.fd-stem,.fd-pulse{fill:none;stroke:var(--fc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.fd-stem{stroke:var(--fa);stroke-width:12;stroke-linecap:butt}
+.fd-pulse{stroke:var(--fa);stroke-width:12}
+
+/* A product's drawing on a tile of its colour (banks_product_tile) */
+.b-app{display:grid;place-items:center;flex:none;width:var(--app,clamp(56px,6.2vw,104px));aspect-ratio:1;border-radius:24%}
+.b-app svg{width:60%;height:auto;fill:var(--k);overflow:visible}
+.b-app .d{fill:var(--dot,var(--b-signal))}
+.b-app .n{fill:none;stroke:var(--f);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 /* Page openings: one colour, one very large headline, and the full stop is the dot itself */
 .p-hero{position:relative;z-index:1;padding-top:calc(var(--b-header) + clamp(28px,5.6svh,64px))}
 .p-title{margin:0 0 clamp(26px,4svh,48px);font-size:max(2.7rem,min(var(--t,8vw),15.5svh,150px));line-height:.89;letter-spacing:-.058em}
-[data-hero] h1 .s-dot,.s-ball{border-radius:50%;background:var(--b-signal)}
+[data-hero] h1 .s-dot,.s-ball{border-radius:50%;background:var(--dot,var(--b-signal))}
 [data-hero] h1 .s-dot{display:inline-block;width:.2em;height:.2em;margin-left:.05em;color:transparent;overflow:hidden;line-height:.2em;letter-spacing:0;vertical-align:baseline}
 .s-ball{position:absolute;z-index:6;pointer-events:none}
 .p-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(14px,2.4svh,26px);font-weight:600}
@@ -86,6 +150,13 @@
 .b-btn--on:hover,.b-btn--on:focus-visible{color:var(--f)}
 .p-h2{margin:0;font-size:var(--b-h2);line-height:.92;letter-spacing:-.05em}
 @media (max-width:767px){.p-title{font-size:min(var(--tm,12.6vw),5rem)}.p-hero{padding-top:calc(var(--b-header) + 26px)}.p-actions .b-btn{flex:1 1 auto}}
+/* A low window (a small laptop with a full browser bar): the buttons still make the first screen */
+@media (min-width:900px) and (max-height:660px){
+ .p-hero{padding-top:calc(var(--b-header) + 14px)}
+ .p-crumbs{margin-bottom:10px}
+ .p-title{margin-bottom:18px;font-size:max(2.7rem,min(var(--t,8vw),13.6svh))}
+ .p-lede{margin-bottom:18px;line-height:1.42}
+}
 
 /* Openings with a drawing (.p-show), on phones: headline, buttons and the drawing at work share the
    first screen. The introduction follows on the page's own colour, right under the drawing. The
@@ -143,31 +214,32 @@
 
 /* Rings around one dot: what is protected sits in the middle, and the rings turn around it */
 .p-orbit{position:relative;display:grid;place-items:center;width:min(100%,680px);aspect-ratio:1;margin-inline:auto}
-.p-orbit__ring{position:absolute;inset:0;border-radius:50%;background:var(--b-lagoon)}
-.p-orbit__ring:nth-child(2){inset:14%;background:var(--b-current)}
-.p-orbit__ring:nth-child(3){inset:28%;background:var(--b-foam)}
+.p-orbit__ring{position:absolute;inset:0;border-radius:50%;background:var(--b-black)}
+.p-orbit__ring:nth-child(2){inset:14%;background:var(--b-graphite)}
+.p-orbit__ring:nth-child(3){inset:28%;background:var(--b-silver)}
 .p-orbit__ring::after{content:"";position:absolute;left:50%;top:3.4%;width:7%;aspect-ratio:1;border-radius:50%;background:var(--b-paper);translate:-50% 0}
 .p-orbit__ring:nth-child(2)::after{top:auto;bottom:4%;width:9%}
 .p-orbit__ring:nth-child(3)::after{display:none}
 .p-orbit__core{position:relative;z-index:1;display:grid;place-items:center;width:32%;aspect-ratio:1;padding:6px;border-radius:50%;background:var(--b-signal);color:var(--b-ink);font:700 clamp(1rem,2vw,2rem)/.95 var(--b-head);letter-spacing:-.04em;text-align:center}
 
-/* Large rows that lead somewhere: the row fills from the side the pointer came in */
+/* Large rows that lead somewhere: the row fills from the side the pointer came in, with the row's own colour
+   when it has one (banks_row_style()). On a touch screen the row being read fills instead (scenes.js). */
 .p-rows{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--kl,var(--b-line))}
 .p-row{position:relative;isolation:isolate;border-top:2px solid var(--kl,var(--b-line))}
-.p-row::before{content:"";position:absolute;inset:-2px 0;z-index:-1;background:var(--b-lagoon);transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
+.p-row::before{content:"";position:absolute;inset:-2px calc(clamp(14px,1.9vw,32px)*-1);z-index:-1;border-radius:clamp(18px,1.9vw,30px);background:var(--rf,var(--b-black));transform:scaleY(0);transform-origin:50% var(--from,100%);transition:transform .45s var(--b-ease-out)}
 .p-row__in{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:4px 24px;padding-block:clamp(18px,1.9vw,32px);color:inherit;text-decoration:none;transition:color .3s}
 .p-row__name{font:700 clamp(1.6rem,3.7vw,4.2rem)/1 var(--b-head);letter-spacing:-.05em;text-wrap:balance;transition:translate .6s var(--b-ease-out)}
 .p-row__text{grid-column:1;max-width:36em}
 .p-row__go{grid-column:2;grid-row:1/span 3;position:relative;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,currentColor 12%,transparent);transition:background .3s,color .3s}
 .p-row__go::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-6px 0 0 -8px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:-45deg}
-:is(.f-lagoon,.f-ink) .p-row::before{background:var(--b-current)}
-.p-row:has(a:hover)::before,.p-row:has(a:focus-visible)::before{transform:none}
-a.p-row__in:is(:hover,:focus-visible){color:var(--b-paper)}
-a.p-row__in:is(:hover,:focus-visible) .p-row__name{translate:.25em 0}
-a.p-row__in:is(:hover,:focus-visible) .p-row__go{background:var(--b-signal);color:var(--b-ink)}
+:is(.f-black,.f-ink) .p-row::before{background:var(--rf,var(--b-graphite))}
+.p-row:has(a:hover)::before,.p-row:has(a:focus-visible)::before,.p-row.is-on::before{transform:none}
+a.p-row__in:is(:hover,:focus-visible),.is-on>.p-row__in{color:var(--rk,var(--b-paper))}
+:is(a.p-row__in:is(:hover,:focus-visible),.is-on>.p-row__in) .p-row__name{translate:.25em 0}
+:is(a.p-row__in:is(:hover,:focus-visible),.is-on>.p-row__in) .p-row__go{background:var(--rk,var(--b-signal));color:var(--rf,var(--b-ink))}
 @media (min-width:900px){.p-row__in{grid-template-columns:minmax(0,6fr) minmax(0,5fr) 52px;gap:24px clamp(24px,3vw,56px)}.p-row__text{grid-column:2}.p-row__go{grid-column:3;grid-row:1;width:52px;height:52px}}
 @media (max-width:767px){.p-row__go{width:40px;height:40px;align-self:start}.p-row__in{grid-template-columns:minmax(0,1fr) 40px}}
 @media (prefers-reduced-motion:reduce){.p-row::before,.p-row__name,.p-row__go,.p-step__num{transition:none}}
 
 /* Phones */
-@media (max-width:767px){.s-qa__icon{width:40px;height:40px}}
+@media (max-width:767px){.s-qa__icon{width:40px;height:40px}.s-qa[open]:not(.is-shut){margin-inline:-14px}}

@@ -12,6 +12,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * The colours of one industry or city. The page opens on "field"; "builds" and "care" are its two other colour
+ * sections; the closing call has a colour and a line for the customer's sticker ("Hello, I'm ..."). "art" gives
+ * the drawing its main shape, its shade, its light parts and, where yellow would not show, its dot.
+ */
+function banks_field_look( $slug ) {
+	$looks = array(
+		'finance'              => array( 'field' => 'cobalt', 'builds' => 'black', 'care' => 'sky', 'closing' => 'coral', 'tag' => 'opening an account', 'art' => array( 'white', 'sky', 'white' ) ),
+		'legal'                => array( 'field' => 'lilac', 'builds' => 'black', 'care' => 'sky', 'closing' => 'signal', 'tag' => 'asking about fees', 'art' => array( 'ink', 'cobalt', 'ink' ) ),
+		'hospitality'          => array( 'field' => 'coral', 'builds' => 'black', 'care' => 'lilac', 'closing' => 'sky', 'tag' => 'here for two nights', 'art' => array( 'cobalt', 'ink', 'white' ) ),
+		'education'            => array( 'field' => 'sky', 'builds' => 'cobalt', 'care' => 'cloud', 'closing' => 'coral', 'tag' => 'enrolling a child', 'art' => array( 'ink', 'cobalt', 'white' ) ),
+		'health'               => array( 'field' => 'pine', 'builds' => 'sky', 'care' => 'coral', 'closing' => 'lilac', 'tag' => 'your 10:15', 'art' => array( 'coral', 'white', 'sky' ) ),
+		'non-profit'           => array( 'field' => 'signal', 'builds' => 'black', 'care' => 'lilac', 'closing' => 'sky', 'tag' => 'ready to donate', 'art' => array( 'cobalt', 'ink', 'coral', 'white' ) ),
+		'fashion'              => array( 'field' => 'black', 'builds' => 'lilac', 'care' => 'cloud', 'closing' => 'coral', 'tag' => 'a size 14', 'art' => array( 'coral', 'lilac', 'white' ) ),
+		'web-design-lagos'     => array( 'field' => 'sky', 'builds' => 'black', 'care' => 'signal', 'closing' => 'coral', 'tag' => 'stuck in traffic', 'art' => array( 'signal', 'ink', 'white', 'coral' ) ),
+		'web-developer-ilorin' => array( 'field' => 'lilac', 'builds' => 'cobalt', 'care' => 'cloud', 'closing' => 'signal', 'tag' => 'round the corner', 'art' => array( 'cobalt', 'coral', 'white' ) ),
+	);
+	return isset( $looks[ $slug ] ) ? $looks[ $slug ] : $looks['finance'];
+}
+
+/**
  * Every field we write a page for, in the order the hub shows them.
  *
  * @return array[] slug => copy
@@ -19,7 +39,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function banks_industries() {
 	$list = array(
 		'finance'     => array(
-			'field'   => 'lagoon',
 			'name'    => 'Finance',
 			'label'   => 'Finance and microfinance',
 			'short'   => 'Banks, microfinance banks, cooperatives, lenders and investment firms.',
@@ -57,7 +76,6 @@ function banks_industries() {
 			'seo'     => array( 'Websites & Web Apps for Banks and Microfinance in Nigeria | Banks Solutions', 'Websites, loan and account-opening flows, customer portals and internal tools for banks, microfinance banks and lenders in Nigeria. Websites from ₦380,000.', 'microfinance bank website Nigeria' ),
 		),
 		'legal'       => array(
-			'field'   => 'soft',
 			'name'    => 'Legal',
 			'label'   => 'Law firms',
 			'short'   => 'Law firms, chambers and legal practitioners, in Nigeria and abroad.',
@@ -95,7 +113,6 @@ function banks_industries() {
 			'seo'     => array( 'Law Firm Websites & Client Portals in Nigeria | Banks Solutions', 'Websites, client intake and secure client portals for law firms and chambers in Nigeria and abroad. Websites from ₦380,000.', 'law firm website Nigeria' ),
 		),
 		'hospitality' => array(
-			'field'   => 'current',
 			'name'    => 'Hospitality',
 			'label'   => 'Hotels and hospitality',
 			'short'   => 'Hotels, short-lets, restaurants, lounges and service businesses.',
@@ -133,7 +150,6 @@ function banks_industries() {
 			'seo'     => array( 'Hotel Websites & Direct Booking Systems in Nigeria | Banks Solutions', 'Hotel and hospitality websites with direct booking, online payments and automated guest messages, built in Nigeria. Websites from ₦380,000.', 'hotel website Nigeria' ),
 		),
 		'education'   => array(
-			'field'   => 'foam',
 			'name'    => 'Education',
 			'label'   => 'Education',
 			'short'   => 'Schools, training providers, tutors, coaches and course creators.',
@@ -171,7 +187,6 @@ function banks_industries() {
 			'seo'     => array( 'School Websites, Admission Portals & Course Platforms in Nigeria | Banks Solutions', 'Websites, online admission and fee payment, and course platforms for schools, training providers and coaches in Nigeria. Websites from ₦380,000.', 'school website Nigeria' ),
 		),
 		'health'      => array(
-			'field'   => 'ink',
 			'name'    => 'Health',
 			'label'   => 'Health',
 			'short'   => 'Clinics, hospitals, pharmacies, labs and wellness practices.',
@@ -209,7 +224,6 @@ function banks_industries() {
 			'seo'     => array( 'Clinic & Hospital Websites and Appointment Booking in Nigeria | Banks Solutions', 'Websites, online appointment booking, patient intake and reminders for clinics, hospitals, pharmacies and labs in Nigeria. Websites from ₦380,000.', 'clinic website Nigeria' ),
 		),
 		'non-profit'  => array(
-			'field'   => 'foam',
 			'name'    => 'Non-profit',
 			'label'   => 'Non-profits and foundations',
 			'short'   => 'Foundations, NGOs, charities, churches and community groups.',
@@ -247,7 +261,6 @@ function banks_industries() {
 			'seo'     => array( 'NGO & Foundation Websites with Online Donations in Nigeria | Banks Solutions', 'Websites, online donations, volunteer sign-up and grant applications for foundations, NGOs and charities in Nigeria. Websites from ₦380,000.', 'NGO website Nigeria' ),
 		),
 		'fashion'     => array(
-			'field'   => 'current',
 			'name'    => 'Fashion',
 			'label'   => 'Fashion and beauty',
 			'short'   => 'Fashion designers, clothing brands, salons and beauty businesses.',

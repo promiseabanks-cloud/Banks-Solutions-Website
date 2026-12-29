@@ -1,15 +1,19 @@
 <?php
 /**
  * The drawing of one field or city. They share one stage, 480 by 220, standing on its bottom edge.
- * Colours: --fa the main shape, --fb its shade, --fc the light parts (industry.css, industries.css).
+ * Colours come from banks_field_look(): --fa the main shape, --fb its shade, --fc the light parts, --fd the dot.
  *
  * Args: key (an industry or city slug), on (true for the one the Industries page starts with).
  *
  * @package Banks
  */
 
+$b_art = array();
+foreach ( banks_field_look( $args['key'] )['art'] as $b_n => $b_c ) {
+	$b_art[] = '--f' . 'abcd'[ $b_n ] . ':var(--b-' . $b_c . ')';
+}
 ?>
-<svg class="fd fd--<?php echo esc_attr( $args['key'] ); ?><?php echo empty( $args['on'] ) ? '' : ' is-on'; ?>" viewBox="0 0 480 220" aria-hidden="true" focusable="false">
+<svg class="fd fd--<?php echo esc_attr( $args['key'] ); ?><?php echo empty( $args['on'] ) ? '' : ' is-on'; ?>" style="<?php echo esc_attr( implode( ';', $b_art ) ); ?>" viewBox="0 0 480 220" aria-hidden="true" focusable="false">
 	<?php if ( 'finance' === $args['key'] ) : ?>
 		<g class="fd-a"><path class="fd-rise" d="M56 202h368v18H56zM78 184h324v18H78z"/></g>
 		<g class="fd-b"><path class="fd-grow" d="M104 90h32v94h-32z"/><path class="fd-grow" d="M184 90h32v94h-32z"/><path class="fd-grow" d="M264 90h32v94h-32z"/><path class="fd-grow" d="M344 90h32v94h-32z"/></g>

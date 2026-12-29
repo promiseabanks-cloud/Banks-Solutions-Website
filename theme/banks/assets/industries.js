@@ -1,6 +1,6 @@
-/* Industries hub. Without JS (or with reduced motion) the headline keeps its first field and the
-   index is a plain list. Motion: the fields roll through the headline letter by letter while the
-   full stop hops to the end of the next one, and a preview of each field follows the pointer. */
+/* Industries hub. Without JS (or with reduced motion) the headline keeps its first field and the index is a
+   plain list. Motion: the fields roll through the headline letter by letter while the full stop hops to the end
+   of the next one; where it lands, the wall takes that field's colour. A preview of each field follows the pointer. */
 (function () {
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
@@ -55,7 +55,15 @@
       .to(ball, { y: function () { return spot(0).y; }, duration: 0.18, ease: 'power2.in' })
       .from('.ix-hero .p-lede, .ix-hero .p-actions > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.45);
 
-    // Phones: the drawing under the headline sinks and the next field's rises in its place.
+    // The wall takes the next field's colour from where the dot lands. The text changes tone halfway through.
+    var wall = B.wall(hero, [$('.ix-hero > .b-wrap')]);
+    var fields = words.map(function (w) { return { name: w.getAttribute('data-field'), deep: w.hasAttribute('data-deep') }; });
+    var flood = function (i) {
+      var b = ball.getBoundingClientRect();
+      wall(fields[i], b.left + b.width / 2, b.top + b.height / 2);
+    };
+
+    // The drawing sinks and the next field's rises in its place.
     var arts = $$('.ix-art .fd');
     var swap = function (from, to) {
       if (arts.length !== words.length || !arts[from].getBoundingClientRect().width) return;
@@ -74,11 +82,12 @@
       var t = gsap.timeline({ onComplete: function () { gsap.delayedCall(1.5, next); } });
       t.to(chars[from], { yPercent: -115, duration: 0.55, ease: 'power3.in', stagger: 0.025 }, 0)
         .fromTo(chars[at], { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'expo.out', stagger: 0.03 }, 0.45);
-      if (B.lite) { t.to(ball, { x: b.x, y: b.y, scale: b.k, duration: 0.7, ease: 'power2.inOut' }, 0.2); return; }
+      if (B.lite) { t.to(ball, { x: b.x, y: b.y, scale: b.k, duration: 0.7, ease: 'power2.inOut' }, 0.2).add(function () { flood(at); }, 0.9); return; }
       t.to(ball, { x: b.x, scale: b.k, duration: 0.95, ease: 'none' }, 0.15)
         .to(ball, { y: Math.min(a.y, b.y) - window.innerHeight * 0.3, duration: 0.47, ease: 'power2.out' }, 0.15)
         .to(ball, { y: b.y, duration: 0.48, ease: 'power2.in' }, 0.62)
-        .to(ball, { y: b.y - 34, duration: 0.14, ease: 'power2.out' })
+        .add(function () { flood(at); }, 1.1)
+        .to(ball, { y: b.y - 34, duration: 0.14, ease: 'power2.out' }, 1.1)
         .to(ball, { y: b.y, duration: 0.13, ease: 'power2.in' });
     };
     gsap.delayedCall(3, next);

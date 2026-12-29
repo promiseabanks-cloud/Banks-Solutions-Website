@@ -17,34 +17,67 @@
     tryBtn.addEventListener('click', function () { launcher.click(); });
   }
 
+  /* The console: pick a business, and the conversation, the lead and the wall behind the headline are its own */
+  var con = $('.en-console');
+  var hero = $('.en-hero');
+  var scenes = con ? JSON.parse(con.getAttribute('data-scenes')) : [];
+  var picks = $$('.en-pick button');
+  var chat = $('.en-chat');
+  var msgs = $$('.en-msg', chat);
+  var fields = $$('.en-field dd');
+  var scoreN = $('.en-score__n');
+  var now = 0;
+  var full;
+  var end;
+  var load = function (i) {
+    var s = scenes[i];
+    now = i;
+    full = s.lead;
+    end = s.score;
+    msgs.forEach(function (m, k) { $('.en-msg__t', m).textContent = s.chat[k]; });
+    $('.en-booked__t', con).textContent = s.booked;
+    $('.en-toast__t', con).textContent = s.toast;
+    picks.forEach(function (p, k) { p.setAttribute('aria-pressed', String(k === i)); });
+  };
+  var tone = function (i) { return { name: scenes[i].wall, deep: scenes[i].wall === 'cobalt' }; };
+  if (scenes.length && picks.length) picks[0].parentNode.hidden = false;
+  if (B.reduce && B.wear) {
+    // Without motion the finished lead is simply there.
+    picks.forEach(function (p, i) {
+      p.addEventListener('click', function () {
+        load(i);
+        fields.forEach(function (f, k) { f.textContent = full[k]; });
+        scoreN.textContent = end;
+        B.wear([hero], tone(i));
+      });
+    });
+  }
+
   if (!gsap || B.reduce) return;
 
-  /* 1. Opening: the headline rises, the two halves of the screen slide up, and an enquiry plays through */
+  /* 1. Opening: the headline rises, the two halves of the screen slide up, and an enquiry plays through. */
   var title = $('.en-title');
   var tl = B.heroIn(title);
   tl.from('.en-hero .p-crumbs, .en-hero .p-lede, .en-hero .p-actions > *:not([hidden])', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.35)
     .from('.en-console__chat, .en-console__lead', { yPercent: 104, duration: 1.2, ease: 'expo.out', stagger: 0.1, clearProps: 'transform' }, 0.4);
 
-  var con = $('.en-console');
-  var chat = $('.en-chat');
-  var msgs = $$('.en-msg', chat);
-  var fields = $$('.en-field dd');
   var score = $('.en-score');
-  var scoreN = $('.en-score__n');
   var booked = $('.en-booked');
   var tick = $('.en-booked__tick');
   var toast = $('.en-toast');
   var ball = $('.en-console__ball');
   if (msgs.length) {
-    var full = fields.map(function (f) { return f.textContent; });
-    var end = parseInt(scoreN.getAttribute('data-score'), 10) || 0;
+    var wall = B.wall(hero, [$('.b-wrap', hero)]);
+    var run = null;
     var dots = document.createElement('li');
     dots.className = 'en-msg en-typing';
     dots.setAttribute('aria-hidden', 'true');
     dots.innerHTML = '<i></i><i></i><i></i>';
     var bob = gsap.to(dots.children, { y: -5, duration: 0.32, ease: 'sine.inOut', stagger: 0.12, yoyo: true, repeat: -1, paused: true });
     var live = true;
-    chat.style.minHeight = chat.offsetHeight + 'px';
+    // The chat keeps the height of its longest conversation, so nothing below it moves.
+    chat.style.minHeight = Math.max.apply(null, scenes.map(function (s, i) { load(i); return chat.offsetHeight; })) + 'px';
+    load(0);
 
     // Where the dot has to be, inside the console, to sit at the right end of an element
     var spot = function (el, left) {
@@ -70,7 +103,7 @@
     };
     var play = function () {
       reset();
-      var t = gsap.timeline({ onComplete: function () { gsap.delayedCall(5, again); } });
+      var t = run = gsap.timeline({ onComplete: function () { gsap.delayedCall(5, again); } });
       msgs.forEach(function (m) {
         var mine = m.classList.contains('en-msg--in');
         t.add(function () {
@@ -105,8 +138,20 @@
     };
     var again = function () {
       if (!live || document.hidden) { gsap.delayedCall(2, again); return; }
-      gsap.to(msgs.concat([score, booked, toast]), { opacity: 0, duration: 0.4, stagger: 0.03, onComplete: play });
+      pick((now + 1) % scenes.length);
     };
+    var pick = function (i) {
+      if (run) run.kill();
+      gsap.killTweensOf(again);
+      gsap.killTweensOf(play);
+      bob.pause();
+      if (dots.parentNode) dots.parentNode.removeChild(dots);
+      var r = picks[i].getBoundingClientRect();
+      if (i !== now) wall(tone(i), r.left + r.width / 2, r.top + r.height / 2);
+      gsap.set(ball, { autoAlpha: 0 });
+      run = gsap.timeline().to(msgs.concat([score, booked, toast]), { opacity: 0, duration: 0.3, stagger: 0.02 }).add(function () { load(i); play(); });
+    };
+    picks.forEach(function (p, i) { p.addEventListener('click', function () { pick(i); }); });
     reset();
     gsap.delayedCall(1.4, play);
     if (ST) ST.create({ trigger: con, start: 'top bottom', end: 'bottom top', onToggle: function (self) { live = self.isActive; } });
@@ -115,13 +160,25 @@
   if (!ST) return;
   B.part(title);
 
-  /* 2. The night: the clock runs from 9pm to 3am with the scroll */
+  /* 2. The night: the clock runs from 9pm to 3am with the scroll. The moon goes over, the wall gets darker
+     from where it stands, and the messages nobody answers come in at their time. */
   var clock = $('.en-clock');
   if (clock) {
     B.near(clock, function () {
       var t = $('.en-clock__t', clock);
       var m = $('.en-clock__m', clock);
       var o = { v: 0 };
+      var night = $('.en-night');
+      var moon = $('.en-moon', night);
+      var missed = $$('.en-missed li', night);
+      var dusk = B.wall(night, [$('.b-wrap', night)]);
+      var HOURS = [[0, 'lilac', false], [110, 'cobalt', true], [235, 'black', true]];
+      var dark = 0;
+      gsap.set(missed, { autoAlpha: 0, scale: 0.5 });
+      gsap.timeline({ scrollTrigger: { trigger: night, start: 'top 70%', end: 'bottom 70%', scrub: B.lite ? true : 0.6, invalidateOnRefresh: true } })
+        .fromTo(moon, { x: function () { return moon.getBoundingClientRect().width - moon.parentNode.offsetWidth; }, rotation: -300 }, { x: 0, rotation: 0, duration: 1, ease: 'none' }, 0)
+        .fromTo(moon, { y: 40 }, { y: -14, duration: 0.55, ease: 'sine.out' }, 0)
+        .to(moon, { y: 0, duration: 0.45, ease: 'sine.in' }, 0.55);
       gsap.from(clock, { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: clock, start: 'top 88%', once: true } });
       gsap.to(o, {
         v: 360, ease: 'none',
@@ -131,6 +188,17 @@
           var h = Math.floor(min / 60) % 24;
           t.textContent = (h % 12 || 12) + ':' + ('0' + (min % 60)).slice(-2);
           m.textContent = h < 12 ? 'am' : 'pm';
+          missed.forEach(function (l) {
+            var here = o.v >= +l.getAttribute('data-min');
+            if (here === !!l.here) return;
+            l.here = here;
+            gsap.to(l, { autoAlpha: here ? 1 : 0, scale: here ? 1 : 0.5, duration: here ? 0.5 : 0.25, ease: here ? 'back.out(2)' : 'power2.in', overwrite: true });
+          });
+          var d = o.v >= HOURS[2][0] ? 2 : o.v >= HOURS[1][0] ? 1 : 0;
+          if (d === dark) return;
+          dark = d;
+          var r = moon.getBoundingClientRect();
+          dusk({ name: HOURS[d][1], deep: HOURS[d][2] }, r.left + r.width / 2, r.top + r.height / 2);
         }
       });
     });
@@ -147,9 +215,12 @@
   };
   if (does && steps.length === screens.length) {
     var mm = gsap.matchMedia();
+    var JOBS = ['sky', 'coral', 'signal'];
+    var room = B.wall(does, [$('.en-does__in', does)]);
     mm.add('(min-width: 961px) and (min-height: 640px)', function () {
       var at = -1;
       does.classList.add('is-pinned');
+      B.wear([does, $('.en-does__in', does)], { name: JOBS[0], deep: false });
       gsap.set(screens, { autoAlpha: 0, yPercent: -50 });
       var show = function (i) {
         if (i === at) return;
@@ -158,6 +229,7 @@
         at = i;
         does.setAttribute('data-at', i);
         steps.forEach(function (s, k) { s.classList.toggle('is-on', k === i); });
+        if (from) { var h = $('h3', steps[i]).getBoundingClientRect(); room({ name: JOBS[i], deep: false }, h.left + 40, h.top + h.height / 2); }
         if (from) gsap.to(from, { autoAlpha: 0, y: -90 * up, rotation: -5 * up, duration: 0.45, ease: 'power2.in' });
         gsap.fromTo(screens[i], { autoAlpha: 0, y: 140 * up, rotation: 6 * up }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.9, ease: 'expo.out', delay: from ? 0.2 : 0 });
         enter(screens[i]);
@@ -173,6 +245,7 @@
       return function () {
         does.classList.remove('is-pinned');
         does.removeAttribute('data-at');
+        B.wear([does, $('.en-does__in', does)], { name: 'black', deep: true });
         steps.forEach(function (s) { s.classList.remove('is-on'); });
         gsap.set(screens, { clearProps: 'all' });
       };
