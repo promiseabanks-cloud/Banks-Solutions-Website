@@ -298,11 +298,13 @@
         .fromTo(ask, { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.15, immediateRender: false }, 0.02)
         .fromTo(index, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.85);
 
+      var frame = stage.getBoundingClientRect();
       var looks = worlds.map(function (w) {
         var css = getComputedStyle(w);
         // Where the styles put the picture inside its card
         var put = new DOMMatrixReadOnly(getComputedStyle($('.h-scene', w)).transform);
-        return { x: put.e, y: put.f, s: put.a, k: css.getPropertyValue('--k').trim() };
+        var words = $('.h-say', w).getBoundingClientRect();
+        return { x: put.e, y: put.f, s: put.a, k: css.getPropertyValue('--k').trim(), left: words.left - frame.left, top: words.top - frame.top };
       });
       worlds.forEach(function (w, i) {
         var t = at(i);
@@ -340,9 +342,12 @@
           }
         });
 
-        // The story: who, what we built, then his question and the answer to it.
+        // The story: who, what we built, then his question and the answer to it. The words belong to the new
+        // picture and only show where it has arrived, so they never run through the words of the last one.
         later(function () {
-          tl.set(say, { visibility: 'visible' }, t + 0.6);
+          var arrived = function (top, left) { return 'inset(' + (top - look.top) + 'px -3000px -3000px ' + (left - look.left) + 'px)'; };
+          tl.set(say, { visibility: 'visible' }, t + 0.6)
+            .fromTo(say, { clipPath: arrived(c.y, i ? edge : c.x) }, { clipPath: arrived(0, 0), duration: 1, ease: 'power2.inOut', immediateRender: false }, t);
           var who = $('.h-say__who', w);
           if (who) tl.from(who, { y: 26, opacity: 0, duration: 0.3, ease: 'power2.out' }, t + 0.6);
           tl.from(B.split($('.h-say__line', w)), { yPercent: 112, duration: 0.42, ease: 'power3.out', stagger: 0.025 }, t + 0.62);
@@ -357,7 +362,7 @@
             .from($$('.h-say__foot, .h-name', w), { opacity: 0, y: 12, duration: 0.18, stagger: 0.05 }, w === you ? t + 0.95 : t + 1.44);
 
           tl.fromTo(marks[i], { '--p': 0 }, { '--p': 1, duration: BEAT }, i ? t : 0.15)
-            .set(index, { color: look.k }, t + (i ? 0.55 : 0));
+            .set(index, { color: look.k }, t + (i ? 0.66 : 0)); // as the picture's edge runs under it
         });
       });
       // 1904: the farm comes up last, the book and the cup turn, and the suds blow up one by one.
