@@ -1,0 +1,70 @@
+{
+ "html": "<div> <section> <div> <p><span><a href=\"/work/\">Work</a>, project 9 of 10</span></p> <h1>The Stanley Jegede Foundation<span>.</span></h1> <div> <p>Banks Solutions built the website for The Stanley Jegede Foundation, in NGO. It is live at thestanleyjegedefoundation.org.</p> <div> <a href=\"https://thestanleyjegedefoundation.org/\">Visit thestanleyjegedefoundation.org<span> ↗</span><span> (opens in a new tab)</span></a> <a href=\"/start/\">Start a project like this</a> </div> </div> </div> <div> <div><div> <div> <div> <div><span></span><span></span><span></span><em>thestanleyjegedefoundation.org</em></div> <div> <img src=\"/media/work__thestanleyjegedefoundation-desktop-poster.webp\" alt=\"The The Stanley Jegede Foundation website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </div> <div><div> <div> <div> <div></div> <div> <img src=\"/media/work__thestanleyjegedefoundation-phone-poster.webp\" alt=\"The The Stanley Jegede Foundation website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Field</dt><dd>NGO</dd></div> <div><dt>Live at</dt><dd><a href=\"https://thestanleyjegedefoundation.org/\">thestanleyjegedefoundation.org<span> (opens in a new tab)</span></a></dd></div> </dl> </div> </section> <section> <a href=\"/work/amor-hotels/\"> <span> <span> <span>Next project</span> <span>The Amor Hotels</span> <span>Hospitality<span> →</span></span> </span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>theamorhotels.com</em></div> <div> <img src=\"/media/work__theamorhotels-desktop-poster.webp\" alt=\"The The Amor Hotels website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> </span> </a> </section> <section> <div> <h2>Want one like this<span>?</span></h2> <p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p> <a href=\"/start/\">Start a project</a> </div> </section> </div>",
+ "path": "/work/stanley-jegede-foundation/",
+ "url": "https://bankssolution.ng/work/stanley-jegede-foundation/",
+ "status": 200,
+ "title": "The Stanley Jegede Foundation website, a case study",
+ "description": "The The Stanley Jegede Foundation website, built by Banks Solutions. See it on a laptop and a phone, then visit it live at thestanleyjegedefoundation.org.",
+ "canonical": "https://bankssolution.ng/work/stanley-jegede-foundation/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "The Stanley Jegede Foundation website, a case study",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Work, project 9 of 10"
+  },
+  {
+   "tag": "h1",
+   "t": "The Stanley Jegede Foundation."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions built the website for The Stanley Jegede Foundation, in NGO. It is live at thestanleyjegedefoundation.org."
+  },
+  {
+   "tag": "a",
+   "t": "Visit thestanleyjegedefoundation.org ↗ (opens in a new tab)",
+   "href": "https://thestanleyjegedefoundation.org/"
+  },
+  {
+   "tag": "a",
+   "t": "Start a project like this",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Want one like this?"
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/thestanleyjegedefoundation-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/thestanleyjegedefoundation-phone-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/theamorhotels-desktop-poster.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/work/",
+  "https://thestanleyjegedefoundation.org/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/work/amor-hotels/"
+ ]
+}

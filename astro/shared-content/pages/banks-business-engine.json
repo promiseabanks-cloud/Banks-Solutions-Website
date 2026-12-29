@@ -1,0 +1,982 @@
+{
+ "html": "<section> <div> <p><span>A <a href=\"/labs/\">Banks Labs</a> product</span></p> <h1>Every enquiry answered, qualified and followed up<span>.</span></h1> <div> <p>Banks Business Engine is an AI assistant from Banks Solutions that answers your website visitors in real time, qualifies them and sends ready leads to a built-in dashboard with bookings and automations. It works on your website, in your voice.</p> <div> <a href=\"/start/?need=ai\">Book a setup</a> <a href=\"#capabilities\">See every capability</a> </div> </div> </div> <figure> <div> <p>On your website</p> <ol> <li><span>Visitor: </span>Hi, do you have a room for two this Friday? And can I pay online?</li> <li><span>Assistant: </span>Yes, a deluxe double is free on Friday at ₦85,000 a night. I can hold it and send a payment link. What name should I book it under?</li> <li><span>Visitor: </span>Adaeze Okafor. Two nights please.</li> </ol> </div> <div> <p>In your dashboard</p> <div> <dl> <div><dt>Name</dt><dd>Adaeze Okafor</dd></div> <div><dt>Service</dt><dd>Deluxe double, 2 nights</dd></div> <div><dt>Budget</dt><dd>₦170,000</dd></div> <div><dt>Timeline</dt><dd>This Friday</dd></div> </dl> <p><span>86</span><span>out of 100, ready to buy</span></p> <p><span></span>Booked for Friday, payment link sent</p> </div> <p><b>WhatsApp</b>New lead: Adaeze Okafor, deluxe double, ₦170,000, this Friday</p> </div> <span></span> </figure> </section> <section> <div> <p><span>9:00</span><span>pm</span></p> <p>A customer messages at 9pm. They ask three questions before they’ll trust you enough to call. By the time someone on your team sees it, they’ve already messaged your competitor.</p> <p>It isn’t a traffic problem. It’s a response problem, and no amount of extra marketing spend fixes it. Banks Business Engine replies at 9pm, and at 3am, in your voice.</p> </div> </section> <section> <div> <div> <h2>Three jobs, done the moment a visitor asks.</h2> <ol> <li> <div><h3>Answers in real time</h3><div><p>No “we’ll get back to you.” Every question gets answered the moment it’s asked, from what you’ve told it about your services, prices and hours, in your voice.</p></div></div> <div> <p>Do you deliver to Abuja?</p> <p>Yes. Delivery to Abuja takes two to three working days and costs ₦6,500. Would you like me to start an order?</p> <p>Answered on the spot</p> </div> </li> <li> <div><h3>Qualifies while it talks</h3><div><p>It picks up what the visitor wants, their budget and their timeline as the conversation goes, books a slot from your real hours, and hands you a lead that’s ready.</p></div></div> <div> <ul> <li><span>Service</span><strong>Website for a clinic</strong></li> <li><span>Budget</span><strong>₦500k to ₦1m</strong></li> <li><span>Timeline</span><strong>Within a month</strong></li> <li><span>Booked</span><strong>Tue 10:00, call</strong></li> </ul> <p>Ready for you</p> </div> </li> <li> <div><h3>Shows you the pattern</h3><div><p>A dashboard of every enquiry, your most-asked questions, every lead’s status, win rates, which sources bring paying customers and what has been collected.</p></div></div> <div> <div> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> </div> <ul> <li><span>Most asked</span><strong>Prices and delivery</strong></li> <li><span>Top source</span><strong>Google search</strong></li> </ul> <p>Last 30 days, example data</p> </div> </li> </ol> </div> </div> </section> <section id=\"capabilities\"> <div> <div> <h2>Everything after the first hello.</h2> <p>One tool on your website, doing the work that usually needs a receptionist, a CRM, a booking app, a payment link and a few automations stitched together.</p> </div> <div> <div> <section id=\"cap-assistant\"> <header> <h3 id=\"cap-assistant-t\">The AI assistant</h3> <p>A chat on your website that answers in your voice, from what you have told it.</p> </header> <ul> <li><h4>Answers in real time</h4><p>Every question answered the moment it is asked, at 9pm and at 3am.</p></li> <li><h4>Only from approved knowledge</h4><p>It answers from the business information you approve, never invented, and offers only real, available times.</p></li> <li><h4>Its own name and playbook</h4><p>Name the assistant and tell it in plain words who to send where, what to ask and what the next step is.</p></li> <li><h4>Your choice of AI</h4><p>Runs on OpenAI or Groq with your own key, so you see and pay the real model cost. Demo mode works with no setup.</p></li> <li><h4>Knowledge that keeps itself current</h4><p>Your blog posts and glossary sync into its knowledge on their own, with a link back to the full article.</p></li> <li><h4>Voice typing</h4><p>Visitors can speak their message instead of typing it, tuned for Nigerian English. They still check it before sending.</p></li> <li><h4>Welcome and suggested questions</h4><p>A welcome message and up to four suggested questions, so visitors know what to ask.</p></li> <li><h4>Enquiry form inside the chat</h4><p>One tap and the chat asks for name, service, contact and message, one question at a time, and files a proper enquiry.</p></li> <li><h4>Your look and sound</h4><p>Brand colours, launcher position and three message tones. Visitors can mute them.</p></li> <li><h4>Test before you go live</h4><p>Try real customer conversations, qualification and booking in the dashboard before switching the public assistant on.</p></li> </ul> </section> <section id=\"cap-inbox\"> <header> <h3 id=\"cap-inbox-t\">Inbox</h3> <p>Every conversation and enquiry, in one place you can step into.</p> </header> <ul> <li><h4>Every chat, live</h4><p>Read along with every conversation your assistant has had.</p></li> <li><h4>Reply or take over</h4><p>Answer a visitor yourself, or take the conversation over from the assistant.</p></li> <li><h4>Form enquiries</h4><p>Enquiries from the chat form arrive as their own entries, with unread ones marked.</p></li> </ul> </section> <section id=\"cap-crm\"> <header> <h3 id=\"cap-crm-t\">Leads and CRM</h3> <p>Every visitor who asks becomes a lead you can act on.</p> </header> <ul> <li><h4>Qualifies while it talks</h4><p>Picks up the service, budget and timeline as the conversation goes, and hands you a lead that is ready.</p></li> <li><h4>Intent score</h4><p>Each lead is scored out of 100 and labelled high, medium or low, with the next step suggested.</p></li> <li><h4>Pipeline, as a list or a board</h4><p>Move leads through your stages and see each lead’s full journey and next action.</p></li> <li><h4>Customers</h4><p>Customer history, connected leads and recent activity in one place.</p></li> <li><h4>Your services</h4><p>The services you sell power the qualification and what the assistant recommends.</p></li> </ul> </section> <section id=\"cap-bookings\"> <header> <h3 id=\"cap-bookings-t\">Bookings</h3> <p>Appointments booked inside the conversation, from your real hours.</p> </header> <ul> <li><h4>Booked in the chat</h4><p>The assistant offers slots from your own working hours and books the visitor in.</p></li> <li><h4>Google Calendar sync</h4><p>Confirmed bookings appear in your calendar, and cancelled ones are removed again.</p></li> <li><h4>Reminder emails</h4><p>Customers get a reminder before their booking, with a private link to reschedule or cancel. You are told when they do.</p></li> <li><h4>Reschedule from the dashboard</h4><p>Move a booking yourself, or send the customer their manage-my-booking link.</p></li> <li><h4>Availability controls</h4><p>Set your hours and check any slot before you promise it.</p></li> </ul> </section> <section id=\"cap-payments\"> <header> <h3 id=\"cap-payments-t\">Payments</h3> <p>Get paid from the same place the lead came in.</p> </header> <ul> <li><h4>Payment links</h4><p>Send a payment link from any lead. Money goes straight to your own payment account.</p></li> <li><h4>Payments that trigger the next step</h4><p>A payment received can start an automation, such as a thank-you or a task for the team.</p></li> </ul> </section> <section id=\"cap-automations\"> <header> <h3 id=\"cap-automations-t\">Automations</h3> <p>Turn business events into notifications and follow-ups, without another manual step.</p> </header> <ul> <li><h4>Eight ready recipes</h4><p>New lead alert, qualified lead follow-up, booking confirmation, post-booking and completed consultation follow-ups, inactive lead reminder and two WhatsApp confirmations.</p></li> <li><h4>A builder for your own</h4><p>Start from a lead created, qualified, gone quiet, a booking made or completed, or a payment received. Add conditions, then actions.</p></li> <li><h4>Actions</h4><p>Email you or the customer, WhatsApp the customer, post to Slack, move the lead’s status, call a webhook or create a task.</p></li> <li><h4>Tasks</h4><p>Follow-ups land as tasks for the team, so nothing depends on memory.</p></li> <li><h4>A record of every run</h4><p>Email activity and every automation run are logged, so you can see what went out and when.</p></li> </ul> </section> <section id=\"cap-alerts\"> <header> <h3 id=\"cap-alerts-t\">WhatsApp, SMS and Slack</h3> <p>You hear about every lead where you already are.</p> </header> <ul> <li><h4>WhatsApp through Meta</h4><p>Notifications through Meta’s own WhatsApp Cloud API, free for up to five verified numbers.</p></li> <li><h4>SMS and WhatsApp through Twilio</h4><p>A second route for alerts and customer confirmations.</p></li> <li><h4>Slack</h4><p>New leads posted to a Slack channel for the team.</p></li> <li><h4>Test every channel</h4><p>Send a test message from the dashboard before you rely on it.</p></li> </ul> </section> <section id=\"cap-insights\"> <header> <h3 id=\"cap-insights-t\">Command center and insights</h3> <p>What is happening today, and what is working over time.</p> </header> <ul> <li><h4>Today at a glance</h4><p>What needs attention, the lead journey and the latest movement, the moment you open the dashboard.</p></li> <li><h4>Conversion funnel</h4><p>How many leads reached each stage and how long they stayed, over 30 days, 90 days or 12 months.</p></li> <li><h4>Sources that pay</h4><p>Which sources bring leads, and which bring paying customers.</p></li> <li><h4>Pipeline and bookings trends</h4><p>Where your pipeline stands, and leads and bookings over the last 30 days.</p></li> <li><h4>Automation reliability</h4><p>How each automation is performing, so a broken follow-up never goes unnoticed.</p></li> <li><h4>Website analytics</h4><p>Visitors, page views and Google searches from Google Analytics and Search Console, in the same dashboard.</p></li> </ul> </section> <section id=\"cap-setup\"> <header> <h3 id=\"cap-setup-t\">Setup, updates and safety</h3> <p>Quick to start, kept current, and your data stays yours.</p> </header> <ul> <li><h4>Five-minute setup</h4><p>A guided wizard: your business, one service, what the assistant should know, your booking hours and going live.</p></li> <li><h4>Updates built in</h4><p>New versions arrive on your website’s own Plugins page, ready to install like any other update.</p></li> <li><h4>Encrypted keys</h4><p>Every API key and credential is encrypted with AES-256-GCM before it is stored.</p></li> <li><h4>Your data stays on your site</h4><p>Leads and customers live with your own website. Setups follow Nigeria’s Data Protection Act 2023.</p></li> <li><h4>Nothing is lost if you stop</h4><p>If the licence lapses, the public assistant pauses but your dashboard, leads and bookings stay.</p></li> </ul> </section> </div> </div> </div> </section> <section> <div> <div> <span></span><span></span><span></span> <span>Your data</span> </div> <div> <h2>Your data stays on your site.</h2> <p>Banks Business Engine keeps your leads and customers with your own business, not on a shared platform you don’t control. Every API key and credential is encrypted with AES-256-GCM before it touches the database, and every setup follows Nigeria’s Data Protection Act 2023.</p> </div> </div> </section> <section> <div> <div> <h2>Set up for you, then yours to run.</h2> <p>Coming to the Banks Solutions shop soon, with a licence key, updates and documentation.</p> </div> <div> <span></span> <ol> <li> <span>1</span> <div> <h3>Tell us about your business</h3> <p>Your services, prices, hours and the questions customers ask most. The brief takes about 10 minutes.</p> </div> </li> <li> <span>2</span> <div> <h3>We set it up</h3> <p>Installed on your site, trained on your business, connected to WhatsApp, online payments and your calendar, and tested with real questions.</p> </div> </li> <li> <span>3</span> <div> <h3>It goes to work</h3> <p>A monthly licence keeps the assistant live and the updates coming. Your leads, customers and data are always yours.</p> </div> </li> </ol> </div> <p><a href=\"/start/?need=ai\">Book a setup</a></p> </div> </section> <section> <div> <div> <h2>About Banks Business Engine.</h2> </div> <div> <details> <summary>What is Banks Business Engine?<span></span></summary> <div><p>Banks Business Engine is an AI assistant and lead CRM from Banks Solutions. It adds an assistant to your website that answers visitors in real time, qualifies them, books appointments and sends ready leads to a dashboard with a CRM, automations, WhatsApp alerts, payment links and insights.</p></div> </details> <details> <summary>Does it work on WhatsApp?<span></span></summary> <div><p>Yes, for notifications. You get each new lead on WhatsApp with the service, budget and timeline, and customers get their confirmation on WhatsApp too, through Meta’s WhatsApp Cloud API or Twilio. The conversation itself happens on your website.</p></div> </details> <details> <summary>Which AI does it use?<span></span></summary> <div><p>It runs on OpenAI or Groq, using your own API key, which is encrypted before it is stored. The assistant answers from what you tell it about your business, and it only offers appointment times from your real booking hours.</p></div> </details> <details> <summary>What does it cost a month?<span></span></summary> <div><p>It’s priced on scope: what the assistant needs to do on your website, from answering questions to taking bookings, payments and WhatsApp follow-ups. It runs on a monthly licence per website, and we quote both with the setup. AI model usage is billed by the provider on your own key, never marked up. Start the brief and the quote comes back within two working days.</p></div> </details> <details> <summary>Does it work with my website?<span></span></summary> <div><p>Yes. We set it up on your website, whatever it was built with, and connect it to WhatsApp, your online payments and your calendar. If you don’t have a website yet, we can build one with it included.</p></div> </details> <details> <summary>Where is my data kept?<span></span></summary> <div><p>With your own website and business, not on a shared platform you don’t control. API keys and credentials are encrypted with AES-256-GCM, and the setup follows Nigeria’s Data Protection Act 2023.</p></div> </details> <details> <summary>What happens if I stop paying?<span></span></summary> <div><p>The public assistant pauses, but you keep full access to your dashboard, leads, customers and bookings. Nothing is deleted.</p></div> </details> </div> </div> </section> <section> <div> <h2>Stop losing the 9pm enquiry<span>.</span></h2> <p>Tell us about your business and we’ll come back within two working days with the setup, the timeline and the price.</p> <a href=\"/start/?need=ai\">Book a setup</a> </div> </section>",
+ "path": "/banks-business-engine/",
+ "url": "https://bankssolution.ng/banks-business-engine/",
+ "status": 200,
+ "title": "Banks Business Engine: AI Assistant & Lead CRM for Your Website",
+ "description": "Banks Business Engine answers every website enquiry, qualifies the lead, books it and follows up. An AI assistant and lead CRM, set up for you.",
+ "canonical": "https://bankssolution.ng/banks-business-engine/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Banks Business Engine: AI Assistant & Lead CRM for Your Website",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "A Banks Labs product"
+  },
+  {
+   "tag": "h1",
+   "t": "Every enquiry answered, qualified and followed up."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Business Engine is an AI assistant from Banks Solutions that answers your website visitors in real time, qualifies them and sends ready leads to a built-in dashboard with bookings and automations. It works on your website, in your voice."
+  },
+  {
+   "tag": "button",
+   "t": "Try it live"
+  },
+  {
+   "tag": "a",
+   "t": "Book a setup",
+   "href": "https://bankssolution.ng/start/?need=ai"
+  },
+  {
+   "tag": "a",
+   "t": "See every capability",
+   "href": "#capabilities"
+  },
+  {
+   "tag": "p",
+   "t": "On your website"
+  },
+  {
+   "tag": "li",
+   "t": "Visitor: Hi, do you have a room for two this Friday? And can I pay online?"
+  },
+  {
+   "tag": "li",
+   "t": "Assistant: Yes, a deluxe double is free on Friday at ₦85,000 a night. I can hold it and send a payment link. What name should I book it under?"
+  },
+  {
+   "tag": "li",
+   "t": "Visitor: Adaeze Okafor. Two nights please."
+  },
+  {
+   "tag": "p",
+   "t": "In your dashboard"
+  },
+  {
+   "tag": "p",
+   "t": "86out of 100, ready to buy"
+  },
+  {
+   "tag": "p",
+   "t": "Booked for Friday, payment link sent"
+  },
+  {
+   "tag": "p",
+   "t": "WhatsAppNew lead: Adaeze Okafor, deluxe double, ₦170,000, this Friday"
+  },
+  {
+   "tag": "p",
+   "t": "9:00pm"
+  },
+  {
+   "tag": "p",
+   "t": "A customer messages at 9pm. They ask three questions before they’ll trust you enough to call. By the time someone on your team sees it, they’ve already messaged your competitor."
+  },
+  {
+   "tag": "p",
+   "t": "It isn’t a traffic problem. It’s a response problem, and no amount of extra marketing spend fixes it. Banks Business Engine replies at 9pm, and at 3am, in your voice."
+  },
+  {
+   "tag": "h2",
+   "t": "Three jobs, done the moment a visitor asks."
+  },
+  {
+   "tag": "li",
+   "t": "Answers in real timeNo “we’ll get back to you.” Every question gets answered the moment it’s asked, from what you’ve told it about your services, prices and hours, in your voice. Do you deliver to Abuja? Yes. Delivery to Abuja takes two to three working days and costs ₦6,500. Would you like me to start an order? Answered on the spot"
+  },
+  {
+   "tag": "h3",
+   "t": "Answers in real time"
+  },
+  {
+   "tag": "p",
+   "t": "No “we’ll get back to you.” Every question gets answered the moment it’s asked, from what you’ve told it about your services, prices and hours, in your voice."
+  },
+  {
+   "tag": "p",
+   "t": "Do you deliver to Abuja?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Delivery to Abuja takes two to three working days and costs ₦6,500. Would you like me to start an order?"
+  },
+  {
+   "tag": "p",
+   "t": "Answered on the spot"
+  },
+  {
+   "tag": "li",
+   "t": "Qualifies while it talksIt picks up what the visitor wants, their budget and their timeline as the conversation goes, books a slot from your real hours, and hands you a lead that’s ready. ServiceWebsite for a clinic Budget₦500k to ₦1m TimelineWithin a month BookedTue 10:00, call Ready for you"
+  },
+  {
+   "tag": "h3",
+   "t": "Qualifies while it talks"
+  },
+  {
+   "tag": "p",
+   "t": "It picks up what the visitor wants, their budget and their timeline as the conversation goes, books a slot from your real hours, and hands you a lead that’s ready."
+  },
+  {
+   "tag": "li",
+   "t": "ServiceWebsite for a clinic"
+  },
+  {
+   "tag": "li",
+   "t": "Budget₦500k to ₦1m"
+  },
+  {
+   "tag": "li",
+   "t": "TimelineWithin a month"
+  },
+  {
+   "tag": "li",
+   "t": "BookedTue 10:00, call"
+  },
+  {
+   "tag": "p",
+   "t": "Ready for you"
+  },
+  {
+   "tag": "li",
+   "t": "Shows you the patternA dashboard of every enquiry, your most-asked questions, every lead’s status, win rates, which sources bring paying customers and what has been collected. Most askedPrices and delivery Top sourceGoogle search Last 30 days, example data"
+  },
+  {
+   "tag": "h3",
+   "t": "Shows you the pattern"
+  },
+  {
+   "tag": "p",
+   "t": "A dashboard of every enquiry, your most-asked questions, every lead’s status, win rates, which sources bring paying customers and what has been collected."
+  },
+  {
+   "tag": "li",
+   "t": "Most askedPrices and delivery"
+  },
+  {
+   "tag": "li",
+   "t": "Top sourceGoogle search"
+  },
+  {
+   "tag": "p",
+   "t": "Last 30 days, example data"
+  },
+  {
+   "tag": "h2",
+   "t": "Everything after the first hello."
+  },
+  {
+   "tag": "p",
+   "t": "One tool on your website, doing the work that usually needs a receptionist, a CRM, a booking app, a payment link and a few automations stitched together."
+  },
+  {
+   "tag": "p",
+   "t": "45 capabilities in 9 areas"
+  },
+  {
+   "tag": "li",
+   "t": "The AI assistant"
+  },
+  {
+   "tag": "li",
+   "t": "Inbox"
+  },
+  {
+   "tag": "li",
+   "t": "Leads and CRM"
+  },
+  {
+   "tag": "li",
+   "t": "Bookings"
+  },
+  {
+   "tag": "li",
+   "t": "Payments"
+  },
+  {
+   "tag": "li",
+   "t": "Automations"
+  },
+  {
+   "tag": "li",
+   "t": "WhatsApp, SMS and Slack"
+  },
+  {
+   "tag": "li",
+   "t": "Command center and insights"
+  },
+  {
+   "tag": "li",
+   "t": "Setup, updates and safety"
+  },
+  {
+   "tag": "h3",
+   "t": "The AI assistant"
+  },
+  {
+   "tag": "p",
+   "t": "A chat on your website that answers in your voice, from what you have told it."
+  },
+  {
+   "tag": "li",
+   "t": "Answers in real timeEvery question answered the moment it is asked, at 9pm and at 3am."
+  },
+  {
+   "tag": "h4",
+   "t": "Answers in real time"
+  },
+  {
+   "tag": "p",
+   "t": "Every question answered the moment it is asked, at 9pm and at 3am."
+  },
+  {
+   "tag": "li",
+   "t": "Only from approved knowledgeIt answers from the business information you approve, never invented, and offers only real, available times."
+  },
+  {
+   "tag": "h4",
+   "t": "Only from approved knowledge"
+  },
+  {
+   "tag": "p",
+   "t": "It answers from the business information you approve, never invented, and offers only real, available times."
+  },
+  {
+   "tag": "li",
+   "t": "Its own name and playbookName the assistant and tell it in plain words who to send where, what to ask and what the next step is."
+  },
+  {
+   "tag": "h4",
+   "t": "Its own name and playbook"
+  },
+  {
+   "tag": "p",
+   "t": "Name the assistant and tell it in plain words who to send where, what to ask and what the next step is."
+  },
+  {
+   "tag": "li",
+   "t": "Your choice of AIRuns on OpenAI or Groq with your own key, so you see and pay the real model cost. Demo mode works with no setup."
+  },
+  {
+   "tag": "h4",
+   "t": "Your choice of AI"
+  },
+  {
+   "tag": "p",
+   "t": "Runs on OpenAI or Groq with your own key, so you see and pay the real model cost. Demo mode works with no setup."
+  },
+  {
+   "tag": "li",
+   "t": "Knowledge that keeps itself currentYour blog posts and glossary sync into its knowledge on their own, with a link back to the full article."
+  },
+  {
+   "tag": "h4",
+   "t": "Knowledge that keeps itself current"
+  },
+  {
+   "tag": "p",
+   "t": "Your blog posts and glossary sync into its knowledge on their own, with a link back to the full article."
+  },
+  {
+   "tag": "li",
+   "t": "Voice typingVisitors can speak their message instead of typing it, tuned for Nigerian English. They still check it before sending."
+  },
+  {
+   "tag": "h4",
+   "t": "Voice typing"
+  },
+  {
+   "tag": "p",
+   "t": "Visitors can speak their message instead of typing it, tuned for Nigerian English. They still check it before sending."
+  },
+  {
+   "tag": "li",
+   "t": "Welcome and suggested questionsA welcome message and up to four suggested questions, so visitors know what to ask."
+  },
+  {
+   "tag": "h4",
+   "t": "Welcome and suggested questions"
+  },
+  {
+   "tag": "p",
+   "t": "A welcome message and up to four suggested questions, so visitors know what to ask."
+  },
+  {
+   "tag": "li",
+   "t": "Enquiry form inside the chatOne tap and the chat asks for name, service, contact and message, one question at a time, and files a proper enquiry."
+  },
+  {
+   "tag": "h4",
+   "t": "Enquiry form inside the chat"
+  },
+  {
+   "tag": "p",
+   "t": "One tap and the chat asks for name, service, contact and message, one question at a time, and files a proper enquiry."
+  },
+  {
+   "tag": "li",
+   "t": "Your look and soundBrand colours, launcher position and three message tones. Visitors can mute them."
+  },
+  {
+   "tag": "h4",
+   "t": "Your look and sound"
+  },
+  {
+   "tag": "p",
+   "t": "Brand colours, launcher position and three message tones. Visitors can mute them."
+  },
+  {
+   "tag": "li",
+   "t": "Test before you go liveTry real customer conversations, qualification and booking in the dashboard before switching the public assistant on."
+  },
+  {
+   "tag": "h4",
+   "t": "Test before you go live"
+  },
+  {
+   "tag": "p",
+   "t": "Try real customer conversations, qualification and booking in the dashboard before switching the public assistant on."
+  },
+  {
+   "tag": "h3",
+   "t": "Inbox"
+  },
+  {
+   "tag": "p",
+   "t": "Every conversation and enquiry, in one place you can step into."
+  },
+  {
+   "tag": "li",
+   "t": "Every chat, liveRead along with every conversation your assistant has had."
+  },
+  {
+   "tag": "h4",
+   "t": "Every chat, live"
+  },
+  {
+   "tag": "p",
+   "t": "Read along with every conversation your assistant has had."
+  },
+  {
+   "tag": "li",
+   "t": "Reply or take overAnswer a visitor yourself, or take the conversation over from the assistant."
+  },
+  {
+   "tag": "h4",
+   "t": "Reply or take over"
+  },
+  {
+   "tag": "p",
+   "t": "Answer a visitor yourself, or take the conversation over from the assistant."
+  },
+  {
+   "tag": "li",
+   "t": "Form enquiriesEnquiries from the chat form arrive as their own entries, with unread ones marked."
+  },
+  {
+   "tag": "h4",
+   "t": "Form enquiries"
+  },
+  {
+   "tag": "p",
+   "t": "Enquiries from the chat form arrive as their own entries, with unread ones marked."
+  },
+  {
+   "tag": "h3",
+   "t": "Leads and CRM"
+  },
+  {
+   "tag": "p",
+   "t": "Every visitor who asks becomes a lead you can act on."
+  },
+  {
+   "tag": "li",
+   "t": "Qualifies while it talksPicks up the service, budget and timeline as the conversation goes, and hands you a lead that is ready."
+  },
+  {
+   "tag": "h4",
+   "t": "Qualifies while it talks"
+  },
+  {
+   "tag": "p",
+   "t": "Picks up the service, budget and timeline as the conversation goes, and hands you a lead that is ready."
+  },
+  {
+   "tag": "li",
+   "t": "Intent scoreEach lead is scored out of 100 and labelled high, medium or low, with the next step suggested."
+  },
+  {
+   "tag": "h4",
+   "t": "Intent score"
+  },
+  {
+   "tag": "p",
+   "t": "Each lead is scored out of 100 and labelled high, medium or low, with the next step suggested."
+  },
+  {
+   "tag": "li",
+   "t": "Pipeline, as a list or a boardMove leads through your stages and see each lead’s full journey and next action."
+  },
+  {
+   "tag": "h4",
+   "t": "Pipeline, as a list or a board"
+  },
+  {
+   "tag": "p",
+   "t": "Move leads through your stages and see each lead’s full journey and next action."
+  },
+  {
+   "tag": "li",
+   "t": "CustomersCustomer history, connected leads and recent activity in one place."
+  },
+  {
+   "tag": "h4",
+   "t": "Customers"
+  },
+  {
+   "tag": "p",
+   "t": "Customer history, connected leads and recent activity in one place."
+  },
+  {
+   "tag": "li",
+   "t": "Your servicesThe services you sell power the qualification and what the assistant recommends."
+  },
+  {
+   "tag": "h4",
+   "t": "Your services"
+  },
+  {
+   "tag": "p",
+   "t": "The services you sell power the qualification and what the assistant recommends."
+  },
+  {
+   "tag": "h3",
+   "t": "Bookings"
+  },
+  {
+   "tag": "p",
+   "t": "Appointments booked inside the conversation, from your real hours."
+  },
+  {
+   "tag": "li",
+   "t": "Booked in the chatThe assistant offers slots from your own working hours and books the visitor in."
+  },
+  {
+   "tag": "h4",
+   "t": "Booked in the chat"
+  },
+  {
+   "tag": "p",
+   "t": "The assistant offers slots from your own working hours and books the visitor in."
+  },
+  {
+   "tag": "li",
+   "t": "Google Calendar syncConfirmed bookings appear in your calendar, and cancelled ones are removed again."
+  },
+  {
+   "tag": "h4",
+   "t": "Google Calendar sync"
+  },
+  {
+   "tag": "p",
+   "t": "Confirmed bookings appear in your calendar, and cancelled ones are removed again."
+  },
+  {
+   "tag": "li",
+   "t": "Reminder emailsCustomers get a reminder before their booking, with a private link to reschedule or cancel. You are told when they do."
+  },
+  {
+   "tag": "h4",
+   "t": "Reminder emails"
+  },
+  {
+   "tag": "p",
+   "t": "Customers get a reminder before their booking, with a private link to reschedule or cancel. You are told when they do."
+  },
+  {
+   "tag": "li",
+   "t": "Reschedule from the dashboardMove a booking yourself, or send the customer their manage-my-booking link."
+  },
+  {
+   "tag": "h4",
+   "t": "Reschedule from the dashboard"
+  },
+  {
+   "tag": "p",
+   "t": "Move a booking yourself, or send the customer their manage-my-booking link."
+  },
+  {
+   "tag": "li",
+   "t": "Availability controlsSet your hours and check any slot before you promise it."
+  },
+  {
+   "tag": "h4",
+   "t": "Availability controls"
+  },
+  {
+   "tag": "p",
+   "t": "Set your hours and check any slot before you promise it."
+  },
+  {
+   "tag": "h3",
+   "t": "Payments"
+  },
+  {
+   "tag": "p",
+   "t": "Get paid from the same place the lead came in."
+  },
+  {
+   "tag": "li",
+   "t": "Payment linksSend a payment link from any lead. Money goes straight to your own payment account."
+  },
+  {
+   "tag": "h4",
+   "t": "Payment links"
+  },
+  {
+   "tag": "p",
+   "t": "Send a payment link from any lead. Money goes straight to your own payment account."
+  },
+  {
+   "tag": "li",
+   "t": "Payments that trigger the next stepA payment received can start an automation, such as a thank-you or a task for the team."
+  },
+  {
+   "tag": "h4",
+   "t": "Payments that trigger the next step"
+  },
+  {
+   "tag": "p",
+   "t": "A payment received can start an automation, such as a thank-you or a task for the team."
+  },
+  {
+   "tag": "h3",
+   "t": "Automations"
+  },
+  {
+   "tag": "p",
+   "t": "Turn business events into notifications and follow-ups, without another manual step."
+  },
+  {
+   "tag": "li",
+   "t": "Eight ready recipesNew lead alert, qualified lead follow-up, booking confirmation, post-booking and completed consultation follow-ups, inactive lead reminder and two WhatsApp confirmations."
+  },
+  {
+   "tag": "h4",
+   "t": "Eight ready recipes"
+  },
+  {
+   "tag": "p",
+   "t": "New lead alert, qualified lead follow-up, booking confirmation, post-booking and completed consultation follow-ups, inactive lead reminder and two WhatsApp confirmations."
+  },
+  {
+   "tag": "li",
+   "t": "A builder for your ownStart from a lead created, qualified, gone quiet, a booking made or completed, or a payment received. Add conditions, then actions."
+  },
+  {
+   "tag": "h4",
+   "t": "A builder for your own"
+  },
+  {
+   "tag": "p",
+   "t": "Start from a lead created, qualified, gone quiet, a booking made or completed, or a payment received. Add conditions, then actions."
+  },
+  {
+   "tag": "li",
+   "t": "ActionsEmail you or the customer, WhatsApp the customer, post to Slack, move the lead’s status, call a webhook or create a task."
+  },
+  {
+   "tag": "h4",
+   "t": "Actions"
+  },
+  {
+   "tag": "p",
+   "t": "Email you or the customer, WhatsApp the customer, post to Slack, move the lead’s status, call a webhook or create a task."
+  },
+  {
+   "tag": "li",
+   "t": "TasksFollow-ups land as tasks for the team, so nothing depends on memory."
+  },
+  {
+   "tag": "h4",
+   "t": "Tasks"
+  },
+  {
+   "tag": "p",
+   "t": "Follow-ups land as tasks for the team, so nothing depends on memory."
+  },
+  {
+   "tag": "li",
+   "t": "A record of every runEmail activity and every automation run are logged, so you can see what went out and when."
+  },
+  {
+   "tag": "h4",
+   "t": "A record of every run"
+  },
+  {
+   "tag": "p",
+   "t": "Email activity and every automation run are logged, so you can see what went out and when."
+  },
+  {
+   "tag": "h3",
+   "t": "WhatsApp, SMS and Slack"
+  },
+  {
+   "tag": "p",
+   "t": "You hear about every lead where you already are."
+  },
+  {
+   "tag": "li",
+   "t": "WhatsApp through MetaNotifications through Meta’s own WhatsApp Cloud API, free for up to five verified numbers."
+  },
+  {
+   "tag": "h4",
+   "t": "WhatsApp through Meta"
+  },
+  {
+   "tag": "p",
+   "t": "Notifications through Meta’s own WhatsApp Cloud API, free for up to five verified numbers."
+  },
+  {
+   "tag": "li",
+   "t": "SMS and WhatsApp through TwilioA second route for alerts and customer confirmations."
+  },
+  {
+   "tag": "h4",
+   "t": "SMS and WhatsApp through Twilio"
+  },
+  {
+   "tag": "p",
+   "t": "A second route for alerts and customer confirmations."
+  },
+  {
+   "tag": "li",
+   "t": "SlackNew leads posted to a Slack channel for the team."
+  },
+  {
+   "tag": "h4",
+   "t": "Slack"
+  },
+  {
+   "tag": "p",
+   "t": "New leads posted to a Slack channel for the team."
+  },
+  {
+   "tag": "li",
+   "t": "Test every channelSend a test message from the dashboard before you rely on it."
+  },
+  {
+   "tag": "h4",
+   "t": "Test every channel"
+  },
+  {
+   "tag": "p",
+   "t": "Send a test message from the dashboard before you rely on it."
+  },
+  {
+   "tag": "h3",
+   "t": "Command center and insights"
+  },
+  {
+   "tag": "p",
+   "t": "What is happening today, and what is working over time."
+  },
+  {
+   "tag": "li",
+   "t": "Today at a glanceWhat needs attention, the lead journey and the latest movement, the moment you open the dashboard."
+  },
+  {
+   "tag": "h4",
+   "t": "Today at a glance"
+  },
+  {
+   "tag": "p",
+   "t": "What needs attention, the lead journey and the latest movement, the moment you open the dashboard."
+  },
+  {
+   "tag": "li",
+   "t": "Conversion funnelHow many leads reached each stage and how long they stayed, over 30 days, 90 days or 12 months."
+  },
+  {
+   "tag": "h4",
+   "t": "Conversion funnel"
+  },
+  {
+   "tag": "p",
+   "t": "How many leads reached each stage and how long they stayed, over 30 days, 90 days or 12 months."
+  },
+  {
+   "tag": "li",
+   "t": "Sources that payWhich sources bring leads, and which bring paying customers."
+  },
+  {
+   "tag": "h4",
+   "t": "Sources that pay"
+  },
+  {
+   "tag": "p",
+   "t": "Which sources bring leads, and which bring paying customers."
+  },
+  {
+   "tag": "li",
+   "t": "Pipeline and bookings trendsWhere your pipeline stands, and leads and bookings over the last 30 days."
+  },
+  {
+   "tag": "h4",
+   "t": "Pipeline and bookings trends"
+  },
+  {
+   "tag": "p",
+   "t": "Where your pipeline stands, and leads and bookings over the last 30 days."
+  },
+  {
+   "tag": "li",
+   "t": "Automation reliabilityHow each automation is performing, so a broken follow-up never goes unnoticed."
+  },
+  {
+   "tag": "h4",
+   "t": "Automation reliability"
+  },
+  {
+   "tag": "p",
+   "t": "How each automation is performing, so a broken follow-up never goes unnoticed."
+  },
+  {
+   "tag": "li",
+   "t": "Website analyticsVisitors, page views and Google searches from Google Analytics and Search Console, in the same dashboard."
+  },
+  {
+   "tag": "h4",
+   "t": "Website analytics"
+  },
+  {
+   "tag": "p",
+   "t": "Visitors, page views and Google searches from Google Analytics and Search Console, in the same dashboard."
+  },
+  {
+   "tag": "h3",
+   "t": "Setup, updates and safety"
+  },
+  {
+   "tag": "p",
+   "t": "Quick to start, kept current, and your data stays yours."
+  },
+  {
+   "tag": "li",
+   "t": "Five-minute setupA guided wizard: your business, one service, what the assistant should know, your booking hours and going live."
+  },
+  {
+   "tag": "h4",
+   "t": "Five-minute setup"
+  },
+  {
+   "tag": "p",
+   "t": "A guided wizard: your business, one service, what the assistant should know, your booking hours and going live."
+  },
+  {
+   "tag": "li",
+   "t": "Updates built inNew versions arrive on your website’s own Plugins page, ready to install like any other update."
+  },
+  {
+   "tag": "h4",
+   "t": "Updates built in"
+  },
+  {
+   "tag": "p",
+   "t": "New versions arrive on your website’s own Plugins page, ready to install like any other update."
+  },
+  {
+   "tag": "li",
+   "t": "Encrypted keysEvery API key and credential is encrypted with AES-256-GCM before it is stored."
+  },
+  {
+   "tag": "h4",
+   "t": "Encrypted keys"
+  },
+  {
+   "tag": "p",
+   "t": "Every API key and credential is encrypted with AES-256-GCM before it is stored."
+  },
+  {
+   "tag": "li",
+   "t": "Your data stays on your siteLeads and customers live with your own website. Setups follow Nigeria’s Data Protection Act 2023."
+  },
+  {
+   "tag": "h4",
+   "t": "Your data stays on your site"
+  },
+  {
+   "tag": "p",
+   "t": "Leads and customers live with your own website. Setups follow Nigeria’s Data Protection Act 2023."
+  },
+  {
+   "tag": "li",
+   "t": "Nothing is lost if you stopIf the licence lapses, the public assistant pauses but your dashboard, leads and bookings stay."
+  },
+  {
+   "tag": "h4",
+   "t": "Nothing is lost if you stop"
+  },
+  {
+   "tag": "p",
+   "t": "If the licence lapses, the public assistant pauses but your dashboard, leads and bookings stay."
+  },
+  {
+   "tag": "h2",
+   "t": "Your data stays on your site."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Business Engine keeps your leads and customers with your own business, not on a shared platform you don’t control. Every API key and credential is encrypted with AES-256-GCM before it touches the database, and every setup follows Nigeria’s Data Protection Act 2023."
+  },
+  {
+   "tag": "h2",
+   "t": "Set up for you, then yours to run."
+  },
+  {
+   "tag": "p",
+   "t": "Coming to the Banks Solutions shop soon, with a licence key, updates and documentation."
+  },
+  {
+   "tag": "li",
+   "t": "1 Tell us about your business Your services, prices, hours and the questions customers ask most. The brief takes about 10 minutes."
+  },
+  {
+   "tag": "h3",
+   "t": "Tell us about your business"
+  },
+  {
+   "tag": "p",
+   "t": "Your services, prices, hours and the questions customers ask most. The brief takes about 10 minutes."
+  },
+  {
+   "tag": "li",
+   "t": "2 We set it up Installed on your site, trained on your business, connected to WhatsApp, online payments and your calendar, and tested with real questions."
+  },
+  {
+   "tag": "h3",
+   "t": "We set it up"
+  },
+  {
+   "tag": "p",
+   "t": "Installed on your site, trained on your business, connected to WhatsApp, online payments and your calendar, and tested with real questions."
+  },
+  {
+   "tag": "li",
+   "t": "3 It goes to work A monthly licence keeps the assistant live and the updates coming. Your leads, customers and data are always yours."
+  },
+  {
+   "tag": "h3",
+   "t": "It goes to work"
+  },
+  {
+   "tag": "p",
+   "t": "A monthly licence keeps the assistant live and the updates coming. Your leads, customers and data are always yours."
+  },
+  {
+   "tag": "p",
+   "t": "Book a setup"
+  },
+  {
+   "tag": "h2",
+   "t": "About Banks Business Engine."
+  },
+  {
+   "tag": "summary",
+   "t": "What is Banks Business Engine?"
+  },
+  {
+   "tag": "p",
+   "t": "Banks Business Engine is an AI assistant and lead CRM from Banks Solutions. It adds an assistant to your website that answers visitors in real time, qualifies them, books appointments and sends ready leads to a dashboard with a CRM, automations, WhatsApp alerts, payment links and insights."
+  },
+  {
+   "tag": "summary",
+   "t": "Does it work on WhatsApp?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes, for notifications. You get each new lead on WhatsApp with the service, budget and timeline, and customers get their confirmation on WhatsApp too, through Meta’s WhatsApp Cloud API or Twilio. The conversation itself happens on your website."
+  },
+  {
+   "tag": "summary",
+   "t": "Which AI does it use?"
+  },
+  {
+   "tag": "p",
+   "t": "It runs on OpenAI or Groq, using your own API key, which is encrypted before it is stored. The assistant answers from what you tell it about your business, and it only offers appointment times from your real booking hours."
+  },
+  {
+   "tag": "summary",
+   "t": "What does it cost a month?"
+  },
+  {
+   "tag": "p",
+   "t": "It’s priced on scope: what the assistant needs to do on your website, from answering questions to taking bookings, payments and WhatsApp follow-ups. It runs on a monthly licence per website, and we quote both with the setup. AI model usage is billed by the provider on your own key, never marked up. Start the brief and the quote comes back within two working days."
+  },
+  {
+   "tag": "summary",
+   "t": "Does it work with my website?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We set it up on your website, whatever it was built with, and connect it to WhatsApp, your online payments and your calendar. If you don’t have a website yet, we can build one with it included."
+  },
+  {
+   "tag": "summary",
+   "t": "Where is my data kept?"
+  },
+  {
+   "tag": "p",
+   "t": "With your own website and business, not on a shared platform you don’t control. API keys and credentials are encrypted with AES-256-GCM, and the setup follows Nigeria’s Data Protection Act 2023."
+  },
+  {
+   "tag": "summary",
+   "t": "What happens if I stop paying?"
+  },
+  {
+   "tag": "p",
+   "t": "The public assistant pauses, but you keep full access to your dashboard, leads, customers and bookings. Nothing is deleted."
+  },
+  {
+   "tag": "h2",
+   "t": "Stop losing the 9pm enquiry."
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business and we’ll come back within two working days with the setup, the timeline and the price."
+  },
+  {
+   "tag": "a",
+   "t": "Book a setup",
+   "href": "https://bankssolution.ng/start/?need=ai"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/labs/",
+  "https://bankssolution.ng/start/?need=ai",
+  "#capabilities",
+  "#cap-assistant",
+  "#cap-inbox",
+  "#cap-crm",
+  "#cap-bookings",
+  "#cap-payments",
+  "#cap-automations",
+  "#cap-alerts",
+  "#cap-insights",
+  "#cap-setup"
+ ]
+}

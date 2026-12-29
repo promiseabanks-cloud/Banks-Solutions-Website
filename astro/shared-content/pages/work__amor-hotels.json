@@ -1,0 +1,70 @@
+{
+ "html": "<div> <section> <div> <p><span><a href=\"/work/\">Work</a>, project 10 of 10</span></p> <h1>The Amor Hotels<span>.</span></h1> <div> <p>Banks Solutions built the website for The Amor Hotels, in hospitality. It is live at theamorhotels.com.</p> <div> <a href=\"https://theamorhotels.com/\">Visit theamorhotels.com<span> ↗</span><span> (opens in a new tab)</span></a> <a href=\"/start/\">Start a project like this</a> </div> </div> </div> <div> <div><div> <div> <div> <div><span></span><span></span><span></span><em>theamorhotels.com</em></div> <div> <img src=\"/media/work__theamorhotels-desktop-poster.webp\" alt=\"The The Amor Hotels website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </div> <div><div> <div> <div> <div></div> <div> <img src=\"/media/work__theamorhotels-phone-poster.webp\" alt=\"The The Amor Hotels website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Field</dt><dd>Hospitality</dd></div> <div><dt>Live at</dt><dd><a href=\"https://theamorhotels.com/\">theamorhotels.com<span> (opens in a new tab)</span></a></dd></div> </dl> </div> </section> <section> <a href=\"/work/1904-solutions/\"> <span> <span> <span>Next project</span> <span>1904 Solutions</span> <span>Automobile &amp; hospitality<span> →</span></span> </span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>1904solutions.com</em></div> <div> <img src=\"/media/work__1904solutions-desktop-poster-v2.webp\" alt=\"The 1904 Solutions website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> </span> </a> </section> <section> <div> <h2>Want one like this<span>?</span></h2> <p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p> <a href=\"/start/\">Start a project</a> </div> </section> </div>",
+ "path": "/work/amor-hotels/",
+ "url": "https://bankssolution.ng/work/amor-hotels/",
+ "status": 200,
+ "title": "The Amor Hotels website, a case study | Banks Solutions",
+ "description": "The The Amor Hotels website, built by Banks Solutions. See it on a laptop and a phone, then visit it live at theamorhotels.com.",
+ "canonical": "https://bankssolution.ng/work/amor-hotels/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "The Amor Hotels website, a case study | Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Work, project 10 of 10"
+  },
+  {
+   "tag": "h1",
+   "t": "The Amor Hotels."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions built the website for The Amor Hotels, in hospitality. It is live at theamorhotels.com."
+  },
+  {
+   "tag": "a",
+   "t": "Visit theamorhotels.com ↗ (opens in a new tab)",
+   "href": "https://theamorhotels.com/"
+  },
+  {
+   "tag": "a",
+   "t": "Start a project like this",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Want one like this?"
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/theamorhotels-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/theamorhotels-phone-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/1904solutions-desktop-poster-v2.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/work/",
+  "https://theamorhotels.com/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/work/1904-solutions/"
+ ]
+}

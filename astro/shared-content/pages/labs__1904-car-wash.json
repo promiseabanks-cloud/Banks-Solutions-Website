@@ -1,0 +1,488 @@
+{
+ "html": "<section> <div> <p><a href=\"/labs/\">Banks Labs</a><span>/</span><span>1904 Car Wash system</span></p> <h1>A car wash that fits in a customer’s pocket<span>.</span></h1> <div> <div> <p>We built the booking app, customer accounts and wallet behind 1904 Solutions, a premium car care business in Ogba, Lagos. Customers book a wash in under a minute, keep their cars on file and pay from a wallet at the counter.</p> <div> <a href=\"/start/?need=web-app\">Build one for my business</a> <a href=\"https://app.1904solutions.com/\">See the app</a> </div> </div> <div> <figure> <div> <span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> </div> <div> <div> <p>1904 Car Wash</p> <div> <p>Your wallet</p> <p>₦12,500</p> </div> <ul> <li><span>Normal wash, Sedan</span><b>₦1,500</b></li> <li><span>Normal wash, SUV</span><b>₦2,000</b></li> <li><span>Engine wash, Sedan</span><b>₦2,000</b></li> </ul> <div> <span></span> <div><p>Booked, Saturday 10:00</p>Toyota Corolla, LND 482 KJ</div> </div> <div><span>Home</span><span>Book</span><span>Cars</span><span>Wallet</span></div> </div> </div> <p><b>1904 Car Wash</b>Receipt for your wash is in your email.</p> <span></span> </figure> </div> </div> </div> </section> <section> <div> <dl> <div><dt>&lt; 1 min</dt><dd>to book a wash</dd></div> <div><dt>3</dt><dd>ways to pay: cash, POS, wallet</dd></div> <div><dt>Every</dt><dd>wash recorded, with a receipt</dd></div> <div><dt>Live</dt><dd>at app.1904solutions.com</dd></div> </dl> </div> </section> <section> <div> <p>A busy car wash runs on a queue, a notebook and change for the POS. Regulars wait behind walk-ins, nobody knows which car came in when, and a receipt means writing one by hand.</p> <p>1904 Solutions wanted the polish of the wash to carry into everything around it. So we built the system around how the business actually runs, from the booking to the counter.</p> </div> </section> <section> <div> <h2>Booked on the phone, settled at the counter.</h2> <div> <span></span> <ol> <li> <span>1</span> <div> <h3>Book</h3> <p>The customer picks a wash and a time in the app, in under a minute. Walk-ins are still welcome.</p> </div> </li> <li> <span>2</span> <div> <h3>Log the car</h3> <p>Each car is logged by plate, make and colour, and stays on file for next time.</p> </div> </li> <li> <span>3</span> <div> <h3>Pay</h3> <p>By cash, POS or the 1904 Wallet, topped up ahead so paying at the counter is quick.</p> </div> </li> <li> <span>4</span> <div> <h3>Receipt</h3> <p>Every wash is recorded and a receipt goes to the customer by email.</p> </div> </li> </ol> </div> </div> </section> <section id=\"capabilities\"> <div> <div> <h2>One system, from the website to the counter.</h2> <p>A customer app, a wallet and the records behind them, on the same hand-built WordPress setup we use for our own site.</p> </div> <div> <div> <section id=\"cap-app\"> <header> <h3 id=\"cap-app-t\">The customer app</h3> <p>“Your car wash, in your pocket.”</p> </header> <ul> <li><h4>Book a wash</h4><p>Choose the service and a time in under a minute, straight from the website or the app.</p></li> <li><h4>Customer accounts</h4><p>Create an account, log in and reset a forgotten password, all on the phone.</p></li> <li><h4>Prices up front</h4><p>The full price list is one tap away, before anyone signs in.</p></li> <li><h4>Installs like an app</h4><p>Add it to the home screen and it opens full-screen, with its own icon.</p></li> </ul> </section> <section id=\"cap-cars\"> <header> <h3 id=\"cap-cars-t\">Cars and records</h3> <p>Every car and every wash, on file.</p> </header> <ul> <li><h4>Cars on file</h4><p>Each customer’s cars are saved by plate, make and colour, ready for the next booking.</p></li> <li><h4>Every wash recorded</h4><p>Each visit is logged against the car and the customer, so nothing relies on memory.</p></li> <li><h4>Every vehicle size</h4><p>Sedans, SUVs, buses and trucks, with prices by service and car type.</p></li> </ul> </section> <section id=\"cap-pay\"> <header> <h3 id=\"cap-pay-t\">Payments and wallet</h3> <p>Paying takes seconds, however the customer likes to pay.</p> </header> <ul> <li><h4>1904 Wallet</h4><p>Customers keep a wallet balance and pay from it at the counter.</p></li> <li><h4>Cash and POS</h4><p>Both still work, recorded the same way as wallet payments.</p></li> <li><h4>Emailed receipts</h4><p>A receipt goes out by email after every wash.</p></li> </ul> </section> <section id=\"cap-site\"> <header> <h3 id=\"cap-site-t\">The website around it</h3> <p>The brand, the services and the booking, joined up.</p> </header> <ul> <li><h4>1904solutions.com</h4><p>The business website, with car wash, 1904 Kids and the coming 1904 Cafe.</p></li> <li><h4>Services and prices</h4><p>Body wash, vacuuming, engine wash, interior cleaning, buffing and hand wax, with prices.</p></li> <li><h4>Book from any page</h4><p>Every “Book a wash” button leads straight into the app.</p></li> </ul> </section> </div> </div> </div> </section> <section> <div> <div> <span></span><span></span><span></span> <span>Your data</span> </div> <div> <h2>Hand-built, so it fits the business.</h2> <p>Not a template with a booking plugin bolted on. A hand-coded WordPress theme for the brand and a custom plugin for the business logic, the same pattern our own website is built on.</p> <ul> <li><h3>Custom theme</h3><p>The 1904 Solutions website, coded for the brand and fast on a phone.</p></li> <li><h3>Custom plugin</h3><p>Bookings, accounts, cars, wallet and receipts live in their own plugin, separate from the design.</p></li> <li><h3>Phone first</h3><p>The app was designed for the phone in a customer’s hand at the counter.</p></li> <li><h3>Theirs to keep</h3><p>Customer records live on the business’s own website, not on a shared platform.</p></li> </ul> </div> </div> </section> <section> <div> <div> <h2>About 1904 Car Wash system.</h2> </div> <div> <details> <summary>What is the 1904 Car Wash system?<span></span></summary> <div><p>It is the booking app, customer accounts and wallet that Banks Solutions built for 1904 Solutions, a car care business in Ogba, Lagos. Customers book a wash, keep their cars on file and pay by cash, POS or wallet, with every wash recorded and a receipt emailed.</p></div> </details> <details> <summary>Can I get one for my car wash?<span></span></summary> <div><p>Yes. We build systems like this around how each business runs, priced from a spec. Start a brief and we come back within two working days.</p></div> </details> <details> <summary>Does it only work for car washes?<span></span></summary> <div><p>No. The same idea fits any business that books, serves and takes payment at a counter: salons, laundries, clinics, workshops and more.</p></div> </details> <details> <summary>Can customers still walk in?<span></span></summary> <div><p>Yes. Walk-ins are welcome at 1904 Solutions, and booking ahead is there for those who want it.</p></div> </details> </div> </div> </section> <section> <div> <h2>More from Banks Labs.</h2> <ul> <li><a href=\"/banks-business-engine/\"><span>Banks Business Engine</span><span>AI assistant and lead CRM</span><span></span></a></li> <li><a href=\"/labs/project-desk/\"><span>Project Desk</span><span>Client portal and studio desk</span><span></span></a></li> <li><a href=\"/labs/invoicenaija/\"><span>InvoiceNaija</span><span>Invoices and receipts</span><span></span></a></li> </ul> </div> </section> <section> <div> <h2>Want a system like this for your business<span>.</span></h2> <p>Tell us how your business runs today. We’ll come back within two working days with how we’d build it, the timeline and the price.</p> <a href=\"/start/?need=web-app\">Start a brief</a> </div> </section>",
+ "path": "/labs/1904-car-wash/",
+ "url": "https://bankssolution.ng/labs/1904-car-wash/",
+ "status": 200,
+ "title": "1904 Car Wash system: booking app and wallet",
+ "description": "The booking app, accounts and wallet Banks Solutions built for 1904 Solutions in Ogba, Lagos: book a wash in a minute, pay by cash, POS or wallet.",
+ "canonical": "https://bankssolution.ng/labs/1904-car-wash/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "1904 Car Wash system: booking app and wallet",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Banks Labs/1904 Car Wash system"
+  },
+  {
+   "tag": "h1",
+   "t": "A car wash that fits in a customer’s pocket."
+  },
+  {
+   "tag": "p",
+   "t": "We built the booking app, customer accounts and wallet behind 1904 Solutions, a premium car care business in Ogba, Lagos. Customers book a wash in under a minute, keep their cars on file and pay from a wallet at the counter."
+  },
+  {
+   "tag": "a",
+   "t": "Build one for my business",
+   "href": "https://bankssolution.ng/start/?need=web-app"
+  },
+  {
+   "tag": "a",
+   "t": "See the app",
+   "href": "https://app.1904solutions.com/"
+  },
+  {
+   "tag": "p",
+   "t": "1904 Car Wash"
+  },
+  {
+   "tag": "p",
+   "t": "Your wallet"
+  },
+  {
+   "tag": "p",
+   "t": "₦12,500"
+  },
+  {
+   "tag": "li",
+   "t": "Normal wash, Sedan₦1,500"
+  },
+  {
+   "tag": "li",
+   "t": "Normal wash, SUV₦2,000"
+  },
+  {
+   "tag": "li",
+   "t": "Engine wash, Sedan₦2,000"
+  },
+  {
+   "tag": "p",
+   "t": "Booked, Saturday 10:00"
+  },
+  {
+   "tag": "p",
+   "t": "1904 Car WashReceipt for your wash is in your email."
+  },
+  {
+   "tag": "p",
+   "t": "A busy car wash runs on a queue, a notebook and change for the POS. Regulars wait behind walk-ins, nobody knows which car came in when, and a receipt means writing one by hand."
+  },
+  {
+   "tag": "p",
+   "t": "1904 Solutions wanted the polish of the wash to carry into everything around it. So we built the system around how the business actually runs, from the booking to the counter."
+  },
+  {
+   "tag": "h2",
+   "t": "Booked on the phone, settled at the counter."
+  },
+  {
+   "tag": "li",
+   "t": "1 Book The customer picks a wash and a time in the app, in under a minute. Walk-ins are still welcome."
+  },
+  {
+   "tag": "h3",
+   "t": "Book"
+  },
+  {
+   "tag": "p",
+   "t": "The customer picks a wash and a time in the app, in under a minute. Walk-ins are still welcome."
+  },
+  {
+   "tag": "li",
+   "t": "2 Log the car Each car is logged by plate, make and colour, and stays on file for next time."
+  },
+  {
+   "tag": "h3",
+   "t": "Log the car"
+  },
+  {
+   "tag": "p",
+   "t": "Each car is logged by plate, make and colour, and stays on file for next time."
+  },
+  {
+   "tag": "li",
+   "t": "3 Pay By cash, POS or the 1904 Wallet, topped up ahead so paying at the counter is quick."
+  },
+  {
+   "tag": "h3",
+   "t": "Pay"
+  },
+  {
+   "tag": "p",
+   "t": "By cash, POS or the 1904 Wallet, topped up ahead so paying at the counter is quick."
+  },
+  {
+   "tag": "li",
+   "t": "4 Receipt Every wash is recorded and a receipt goes to the customer by email."
+  },
+  {
+   "tag": "h3",
+   "t": "Receipt"
+  },
+  {
+   "tag": "p",
+   "t": "Every wash is recorded and a receipt goes to the customer by email."
+  },
+  {
+   "tag": "h2",
+   "t": "One system, from the website to the counter."
+  },
+  {
+   "tag": "p",
+   "t": "A customer app, a wallet and the records behind them, on the same hand-built WordPress setup we use for our own site."
+  },
+  {
+   "tag": "p",
+   "t": "13 capabilities in 4 areas"
+  },
+  {
+   "tag": "li",
+   "t": "The customer app"
+  },
+  {
+   "tag": "li",
+   "t": "Cars and records"
+  },
+  {
+   "tag": "li",
+   "t": "Payments and wallet"
+  },
+  {
+   "tag": "li",
+   "t": "The website around it"
+  },
+  {
+   "tag": "h3",
+   "t": "The customer app"
+  },
+  {
+   "tag": "p",
+   "t": "“Your car wash, in your pocket.”"
+  },
+  {
+   "tag": "li",
+   "t": "Book a washChoose the service and a time in under a minute, straight from the website or the app."
+  },
+  {
+   "tag": "h4",
+   "t": "Book a wash"
+  },
+  {
+   "tag": "p",
+   "t": "Choose the service and a time in under a minute, straight from the website or the app."
+  },
+  {
+   "tag": "li",
+   "t": "Customer accountsCreate an account, log in and reset a forgotten password, all on the phone."
+  },
+  {
+   "tag": "h4",
+   "t": "Customer accounts"
+  },
+  {
+   "tag": "p",
+   "t": "Create an account, log in and reset a forgotten password, all on the phone."
+  },
+  {
+   "tag": "li",
+   "t": "Prices up frontThe full price list is one tap away, before anyone signs in."
+  },
+  {
+   "tag": "h4",
+   "t": "Prices up front"
+  },
+  {
+   "tag": "p",
+   "t": "The full price list is one tap away, before anyone signs in."
+  },
+  {
+   "tag": "li",
+   "t": "Installs like an appAdd it to the home screen and it opens full-screen, with its own icon."
+  },
+  {
+   "tag": "h4",
+   "t": "Installs like an app"
+  },
+  {
+   "tag": "p",
+   "t": "Add it to the home screen and it opens full-screen, with its own icon."
+  },
+  {
+   "tag": "h3",
+   "t": "Cars and records"
+  },
+  {
+   "tag": "p",
+   "t": "Every car and every wash, on file."
+  },
+  {
+   "tag": "li",
+   "t": "Cars on fileEach customer’s cars are saved by plate, make and colour, ready for the next booking."
+  },
+  {
+   "tag": "h4",
+   "t": "Cars on file"
+  },
+  {
+   "tag": "p",
+   "t": "Each customer’s cars are saved by plate, make and colour, ready for the next booking."
+  },
+  {
+   "tag": "li",
+   "t": "Every wash recordedEach visit is logged against the car and the customer, so nothing relies on memory."
+  },
+  {
+   "tag": "h4",
+   "t": "Every wash recorded"
+  },
+  {
+   "tag": "p",
+   "t": "Each visit is logged against the car and the customer, so nothing relies on memory."
+  },
+  {
+   "tag": "li",
+   "t": "Every vehicle sizeSedans, SUVs, buses and trucks, with prices by service and car type."
+  },
+  {
+   "tag": "h4",
+   "t": "Every vehicle size"
+  },
+  {
+   "tag": "p",
+   "t": "Sedans, SUVs, buses and trucks, with prices by service and car type."
+  },
+  {
+   "tag": "h3",
+   "t": "Payments and wallet"
+  },
+  {
+   "tag": "p",
+   "t": "Paying takes seconds, however the customer likes to pay."
+  },
+  {
+   "tag": "li",
+   "t": "1904 WalletCustomers keep a wallet balance and pay from it at the counter."
+  },
+  {
+   "tag": "h4",
+   "t": "1904 Wallet"
+  },
+  {
+   "tag": "p",
+   "t": "Customers keep a wallet balance and pay from it at the counter."
+  },
+  {
+   "tag": "li",
+   "t": "Cash and POSBoth still work, recorded the same way as wallet payments."
+  },
+  {
+   "tag": "h4",
+   "t": "Cash and POS"
+  },
+  {
+   "tag": "p",
+   "t": "Both still work, recorded the same way as wallet payments."
+  },
+  {
+   "tag": "li",
+   "t": "Emailed receiptsA receipt goes out by email after every wash."
+  },
+  {
+   "tag": "h4",
+   "t": "Emailed receipts"
+  },
+  {
+   "tag": "p",
+   "t": "A receipt goes out by email after every wash."
+  },
+  {
+   "tag": "h3",
+   "t": "The website around it"
+  },
+  {
+   "tag": "p",
+   "t": "The brand, the services and the booking, joined up."
+  },
+  {
+   "tag": "li",
+   "t": "1904solutions.comThe business website, with car wash, 1904 Kids and the coming 1904 Cafe."
+  },
+  {
+   "tag": "h4",
+   "t": "1904solutions.com"
+  },
+  {
+   "tag": "p",
+   "t": "The business website, with car wash, 1904 Kids and the coming 1904 Cafe."
+  },
+  {
+   "tag": "li",
+   "t": "Services and pricesBody wash, vacuuming, engine wash, interior cleaning, buffing and hand wax, with prices."
+  },
+  {
+   "tag": "h4",
+   "t": "Services and prices"
+  },
+  {
+   "tag": "p",
+   "t": "Body wash, vacuuming, engine wash, interior cleaning, buffing and hand wax, with prices."
+  },
+  {
+   "tag": "li",
+   "t": "Book from any pageEvery “Book a wash” button leads straight into the app."
+  },
+  {
+   "tag": "h4",
+   "t": "Book from any page"
+  },
+  {
+   "tag": "p",
+   "t": "Every “Book a wash” button leads straight into the app."
+  },
+  {
+   "tag": "h2",
+   "t": "Hand-built, so it fits the business."
+  },
+  {
+   "tag": "p",
+   "t": "Not a template with a booking plugin bolted on. A hand-coded WordPress theme for the brand and a custom plugin for the business logic, the same pattern our own website is built on."
+  },
+  {
+   "tag": "li",
+   "t": "Custom themeThe 1904 Solutions website, coded for the brand and fast on a phone."
+  },
+  {
+   "tag": "h3",
+   "t": "Custom theme"
+  },
+  {
+   "tag": "p",
+   "t": "The 1904 Solutions website, coded for the brand and fast on a phone."
+  },
+  {
+   "tag": "li",
+   "t": "Custom pluginBookings, accounts, cars, wallet and receipts live in their own plugin, separate from the design."
+  },
+  {
+   "tag": "h3",
+   "t": "Custom plugin"
+  },
+  {
+   "tag": "p",
+   "t": "Bookings, accounts, cars, wallet and receipts live in their own plugin, separate from the design."
+  },
+  {
+   "tag": "li",
+   "t": "Phone firstThe app was designed for the phone in a customer’s hand at the counter."
+  },
+  {
+   "tag": "h3",
+   "t": "Phone first"
+  },
+  {
+   "tag": "p",
+   "t": "The app was designed for the phone in a customer’s hand at the counter."
+  },
+  {
+   "tag": "li",
+   "t": "Theirs to keepCustomer records live on the business’s own website, not on a shared platform."
+  },
+  {
+   "tag": "h3",
+   "t": "Theirs to keep"
+  },
+  {
+   "tag": "p",
+   "t": "Customer records live on the business’s own website, not on a shared platform."
+  },
+  {
+   "tag": "h2",
+   "t": "About 1904 Car Wash system."
+  },
+  {
+   "tag": "summary",
+   "t": "What is the 1904 Car Wash system?"
+  },
+  {
+   "tag": "p",
+   "t": "It is the booking app, customer accounts and wallet that Banks Solutions built for 1904 Solutions, a car care business in Ogba, Lagos. Customers book a wash, keep their cars on file and pay by cash, POS or wallet, with every wash recorded and a receipt emailed."
+  },
+  {
+   "tag": "summary",
+   "t": "Can I get one for my car wash?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We build systems like this around how each business runs, priced from a spec. Start a brief and we come back within two working days."
+  },
+  {
+   "tag": "summary",
+   "t": "Does it only work for car washes?"
+  },
+  {
+   "tag": "p",
+   "t": "No. The same idea fits any business that books, serves and takes payment at a counter: salons, laundries, clinics, workshops and more."
+  },
+  {
+   "tag": "summary",
+   "t": "Can customers still walk in?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Walk-ins are welcome at 1904 Solutions, and booking ahead is there for those who want it."
+  },
+  {
+   "tag": "h2",
+   "t": "More from Banks Labs."
+  },
+  {
+   "tag": "li",
+   "t": "Banks Business EngineAI assistant and lead CRM"
+  },
+  {
+   "tag": "li",
+   "t": "Project DeskClient portal and studio desk"
+  },
+  {
+   "tag": "li",
+   "t": "InvoiceNaijaInvoices and receipts"
+  },
+  {
+   "tag": "h2",
+   "t": "Want a system like this for your business."
+  },
+  {
+   "tag": "p",
+   "t": "Tell us how your business runs today. We’ll come back within two working days with how we’d build it, the timeline and the price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/?need=web-app"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/labs/",
+  "https://bankssolution.ng/start/?need=web-app",
+  "https://app.1904solutions.com/",
+  "#cap-app",
+  "#cap-cars",
+  "#cap-pay",
+  "#cap-site",
+  "https://bankssolution.ng/banks-business-engine/",
+  "https://bankssolution.ng/labs/project-desk/",
+  "https://bankssolution.ng/labs/invoicenaija/"
+ ]
+}

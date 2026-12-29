@@ -1,0 +1,145 @@
+{
+ "html": "<section> <div> <h1>Talk to a person<span>.</span></h1> <div> <p>Email <a href=\"/cdn-cgi/l/email-protection#3159545d5d5e7153505f5a42425e5d4445585e5f1f5f56\"><span>[email&nbsp;protected]</span></a> and we reply within one working day, Monday to Friday. Starting a project? The brief at <a href=\"/start/\">/start/</a> gets you a proposal faster.</p> <div> <a href=\"/start/\">Start the brief</a> <a href=\"/cdn-cgi/l/email-protection#39515c555556795b5857524a4a56554c4d50565717575e\">Send an email</a> </div> </div> </div> <div> <div> <p><span>21</span><i></i><span>50</span></p> <p>The time in our Lagos office</p> </div> <figure> <ol> <li><span>Client: </span>Hi, we run a hotel in Ilorin. Can you help us take bookings on our website?</li> <li><span>Banks Solutions: </span>Hello! Yes, we build booking websites with online payments. What happens with bookings now?</li> <li><span>Client: </span>Mostly phone calls and WhatsApp, and we miss a lot of them.</li> <li><span>Banks Solutions: </span>That’s fixable. Fill in the brief and within two working days you’ll have what we’d build, the timeline and a fixed price.</li> </ol> </figure> </div> </section> <section> <div> <h2 id=\"ct-ways-h\">Two ways in. Pick whichever suits you.</h2> <ul> <li><a href=\"/cdn-cgi/l/email-protection#f59d9099999ab597949b9e86869a9980819c9a9bdb9b92\"><span><span>[email&nbsp;protected]</span></span><span><b>Email</b>Best for details, files and anything long.</span><span></span></a></li> <li><a href=\"/start/\"><span>The 10-minute brief</span><span><b>Start a project</b>The fastest way to a proposal and a fixed price.</span><span></span></a></li> </ul> </div> </section> <section> <div> <div> <h2>Two offices, clients in six countries.</h2> <p>We work from Lagos and Ilorin, and with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia.</p> </div> </div> <ul> <li><span>Lagos</span><span>Lagos State, Nigeria</span></li> <li><span>Ilorin</span><span>Kwara State, Nigeria</span></li> </ul> </section> <section> <div> <div> <h2>Before you write.</h2> </div> <div> <details> <summary>How quickly does Banks Solutions reply?<span></span></summary> <div><p>Within one working day, Monday to Friday, by email. Briefs sent through the form at /start/ get a full reply within two working days, with what we would build, how long it takes and what it costs.</p></div> </details> <details> <summary>What is the fastest way to get a quote?<span></span></summary> <div><p>Fill in the brief at /start/. It takes about 10 minutes and asks the questions we would ask on a call, so the reply can include a fixed price rather than a range.</p></div> </details> <details> <summary>Where is Banks Solutions based?<span></span></summary> <div><p>In Nigeria, with offices in Lagos and Ilorin. We work with businesses across Nigeria and in the United States, the United Kingdom, Canada, Kenya and Australia.</p></div> </details> </div> </div> </section> <section> <div> <h2>Rather skip the back and forth?</h2> <p>The brief asks what we would ask on a call. Ten minutes, and within two working days you’ll have a fixed price.</p> <a href=\"/start/\">Start the brief</a> </div> </section>",
+ "path": "/contact/",
+ "url": "https://bankssolution.ng/contact/",
+ "status": 200,
+ "title": "Contact Banks Solutions | Lagos & Ilorin, Nigeria",
+ "description": "Talk to Banks Solutions about a website, web app, automation or AI project. Send a brief or email us. Based in Lagos and Ilorin, Nigeria.",
+ "canonical": "https://bankssolution.ng/contact/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Contact Banks Solutions | Lagos & Ilorin, Nigeria",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [
+  "ProfessionalService",
+  "ProfessionalService"
+ ],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Talk to a person."
+  },
+  {
+   "tag": "p",
+   "t": "Email [email protected] and we reply within one working day, Monday to Friday. Starting a project? The brief at /start/ gets you a proposal faster."
+  },
+  {
+   "tag": "a",
+   "t": "Start the brief",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "a",
+   "t": "Send an email",
+   "href": "/cdn-cgi/l/email-protection#39515c555556795b5857524a4a56554c4d50565717575e"
+  },
+  {
+   "tag": "p",
+   "t": "2150"
+  },
+  {
+   "tag": "p",
+   "t": "The time in our Lagos office"
+  },
+  {
+   "tag": "li",
+   "t": "Client: Hi, we run a hotel in Ilorin. Can you help us take bookings on our website?"
+  },
+  {
+   "tag": "li",
+   "t": "Banks Solutions: Hello! Yes, we build booking websites with online payments. What happens with bookings now?"
+  },
+  {
+   "tag": "li",
+   "t": "Client: Mostly phone calls and WhatsApp, and we miss a lot of them."
+  },
+  {
+   "tag": "li",
+   "t": "Banks Solutions: That’s fixable. Fill in the brief and within two working days you’ll have what we’d build, the timeline and a fixed price."
+  },
+  {
+   "tag": "h2",
+   "t": "Two ways in. Pick whichever suits you."
+  },
+  {
+   "tag": "li",
+   "t": "[email protected]EmailBest for details, files and anything long."
+  },
+  {
+   "tag": "li",
+   "t": "The 10-minute briefStart a projectThe fastest way to a proposal and a fixed price."
+  },
+  {
+   "tag": "h2",
+   "t": "Two offices, clients in six countries."
+  },
+  {
+   "tag": "p",
+   "t": "We work from Lagos and Ilorin, and with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia."
+  },
+  {
+   "tag": "li",
+   "t": "LagosLagos State, Nigeria"
+  },
+  {
+   "tag": "li",
+   "t": "IlorinKwara State, Nigeria"
+  },
+  {
+   "tag": "h2",
+   "t": "Before you write."
+  },
+  {
+   "tag": "summary",
+   "t": "How quickly does Banks Solutions reply?"
+  },
+  {
+   "tag": "p",
+   "t": "Within one working day, Monday to Friday, by email. Briefs sent through the form at /start/ get a full reply within two working days, with what we would build, how long it takes and what it costs."
+  },
+  {
+   "tag": "summary",
+   "t": "What is the fastest way to get a quote?"
+  },
+  {
+   "tag": "p",
+   "t": "Fill in the brief at /start/. It takes about 10 minutes and asks the questions we would ask on a call, so the reply can include a fixed price rather than a range."
+  },
+  {
+   "tag": "summary",
+   "t": "Where is Banks Solutions based?"
+  },
+  {
+   "tag": "p",
+   "t": "In Nigeria, with offices in Lagos and Ilorin. We work with businesses across Nigeria and in the United States, the United Kingdom, Canada, Kenya and Australia."
+  },
+  {
+   "tag": "h2",
+   "t": "Rather skip the back and forth?"
+  },
+  {
+   "tag": "p",
+   "t": "The brief asks what we would ask on a call. Ten minutes, and within two working days you’ll have a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start the brief",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "/cdn-cgi/l/email-protection#3159545d5d5e7153505f5a42425e5d4445585e5f1f5f56",
+  "https://bankssolution.ng/start/",
+  "/cdn-cgi/l/email-protection#39515c555556795b5857524a4a56554c4d50565717575e",
+  "/cdn-cgi/l/email-protection#f59d9099999ab597949b9e86869a9980819c9a9bdb9b92"
+ ]
+}

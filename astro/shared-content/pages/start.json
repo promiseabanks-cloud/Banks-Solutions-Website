@@ -1,0 +1,250 @@
+{
+ "html": "<section id=\"brief\"> <div> <div> <h1>Tell us what you’re building<span>.</span></h1> <p>Answer a few questions about your business and what’s not working. It takes about 10 minutes. We reply within two working days with what we’d build, how long it takes and what it costs.</p> <ol> <li> <span>1</span> <span>About 10 minutes</span> <strong>You answer six short questions</strong> <span>What you need, your business, what is not working, budget, timeline and how to reach you.</span> </li> <li> <span>2</span> <span>Within two working days</span> <strong>We reply with a proposal</strong> <span>What we would build, how long it takes and what it costs. If a smaller fix would do, we say so.</span> </li> <li> <span>3</span> <span>When you accept</span> <strong>It becomes your project</strong> <span>Your brief opens as a project in your client portal, with files, progress and payments in one place.</span> </li> </ol> <p>Rather talk first? Email <a href=\"/cdn-cgi/l/email-protection#dbb3beb7b7b49bb9bab5b0a8a8b4b7aeafb2b4b5f5b5bc\"><span>[email&nbsp;protected]</span></a>.</p> </div> <div> </div> </div> </section> <section> <div> <div> <h2>Before you send it.</h2> </div> <div> <details> <summary>What happens after I send the brief?<span></span></summary> <div><p>You get an email with your reference straight away. Within two working days a person at Banks Solutions replies with what we would build, how long it would take and a fixed price, or tells you plainly if a smaller fix would do.</p></div> </details> <details> <summary>Do I need to know exactly what I want?<span></span></summary> <div><p>No. Pick \"Not sure yet\" and describe what is not working. Working out the right fix is our job, and the answer is sometimes smaller than people expect.</p></div> </details> <details> <summary>Why do you ask about budget?<span></span></summary> <div><p>So we can suggest something that fits. A budget range lets us tell you what is realistic, and what to leave for later, instead of sending a quote you have to reject.</p></div> </details> <details> <summary>What do you do with my details?<span></span></summary> <div><p>We use them only to reply to your brief and prepare a proposal. We do not sell or share them, and you can ask us to delete them at any time by emailing <a href=\"/cdn-cgi/l/email-protection\">[email&nbsp;protected]</a>.</p></div> </details> </div> </div> </section>",
+ "path": "/start/",
+ "url": "https://bankssolution.ng/start/",
+ "status": 200,
+ "title": "Start a Project: Get a Proposal in 2 Working Days",
+ "description": "Answer a few questions about your business. We reply within two working days with what we would build, how long it takes and what it costs.",
+ "canonical": "https://bankssolution.ng/start/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Start a Project: Get a Proposal in 2 Working Days",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Tell us what you’re building."
+  },
+  {
+   "tag": "p",
+   "t": "Answer a few questions about your business and what’s not working. It takes about 10 minutes. We reply within two working days with what we’d build, how long it takes and what it costs."
+  },
+  {
+   "tag": "li",
+   "t": "1 About 10 minutes You answer six short questions What you need, your business, what is not working, budget, timeline and how to reach you."
+  },
+  {
+   "tag": "li",
+   "t": "2 Within two working days We reply with a proposal What we would build, how long it takes and what it costs. If a smaller fix would do, we say so."
+  },
+  {
+   "tag": "li",
+   "t": "3 When you accept It becomes your project Your brief opens as a project in your client portal, with files, progress and payments in one place."
+  },
+  {
+   "tag": "p",
+   "t": "Rather talk first? Email [email protected]."
+  },
+  {
+   "tag": "label",
+   "t": "Leave this empty"
+  },
+  {
+   "tag": "label",
+   "t": "A website"
+  },
+  {
+   "tag": "label",
+   "t": "An online store"
+  },
+  {
+   "tag": "label",
+   "t": "A web app or custom solution"
+  },
+  {
+   "tag": "label",
+   "t": "Automation & CRM"
+  },
+  {
+   "tag": "label",
+   "t": "AI for a specific job"
+  },
+  {
+   "tag": "label",
+   "t": "Looking after what I have"
+  },
+  {
+   "tag": "label",
+   "t": "Getting found on Google and in AI"
+  },
+  {
+   "tag": "label",
+   "t": "Not sure yet"
+  },
+  {
+   "tag": "label",
+   "t": "Business name"
+  },
+  {
+   "tag": "label",
+   "t": "Industry Choose one Finance and microfinance Legal Hotels and hospitality Education Health Non-profit Fashion Retail and e-commerce Professional services Something else"
+  },
+  {
+   "tag": "label",
+   "t": "Current website if you have one"
+  },
+  {
+   "tag": "label",
+   "t": "The problem"
+  },
+  {
+   "tag": "label",
+   "t": "What would success look like? optional"
+  },
+  {
+   "tag": "label",
+   "t": "Under ₦500,000"
+  },
+  {
+   "tag": "label",
+   "t": "₦500,000 to ₦1 million"
+  },
+  {
+   "tag": "label",
+   "t": "₦1 million to ₦3 million"
+  },
+  {
+   "tag": "label",
+   "t": "₦3 million to ₦10 million"
+  },
+  {
+   "tag": "label",
+   "t": "Over ₦10 million"
+  },
+  {
+   "tag": "label",
+   "t": "Not sure yet"
+  },
+  {
+   "tag": "label",
+   "t": "As soon as possible"
+  },
+  {
+   "tag": "label",
+   "t": "Within a month"
+  },
+  {
+   "tag": "label",
+   "t": "In the next 1 to 3 months"
+  },
+  {
+   "tag": "label",
+   "t": "Just exploring for now"
+  },
+  {
+   "tag": "label",
+   "t": "Your name"
+  },
+  {
+   "tag": "label",
+   "t": "Email"
+  },
+  {
+   "tag": "label",
+   "t": "Phone or WhatsApp optional"
+  },
+  {
+   "tag": "label",
+   "t": "Banks Solutions may use these details to reply to this brief. We never sell them."
+  },
+  {
+   "tag": "button",
+   "t": "Send the brief"
+  },
+  {
+   "tag": "button",
+   "t": "Back"
+  },
+  {
+   "tag": "button",
+   "t": "Next"
+  },
+  {
+   "tag": "h2",
+   "t": "Before you send it."
+  },
+  {
+   "tag": "summary",
+   "t": "What happens after I send the brief?"
+  },
+  {
+   "tag": "p",
+   "t": "You get an email with your reference straight away. Within two working days a person at Banks Solutions replies with what we would build, how long it would take and a fixed price, or tells you plainly if a smaller fix would do."
+  },
+  {
+   "tag": "summary",
+   "t": "Do I need to know exactly what I want?"
+  },
+  {
+   "tag": "p",
+   "t": "No. Pick \"Not sure yet\" and describe what is not working. Working out the right fix is our job, and the answer is sometimes smaller than people expect."
+  },
+  {
+   "tag": "summary",
+   "t": "Why do you ask about budget?"
+  },
+  {
+   "tag": "p",
+   "t": "So we can suggest something that fits. A budget range lets us tell you what is realistic, and what to leave for later, instead of sending a quote you have to reject."
+  },
+  {
+   "tag": "summary",
+   "t": "What do you do with my details?"
+  },
+  {
+   "tag": "p",
+   "t": "We use them only to reply to your brief and prepare a proposal. We do not sell or share them, and you can ask us to delete them at any time by emailing [email protected]."
+  }
+ ],
+ "forms": [
+  {
+   "action": "https://bankssolution.ng/wp-admin/admin-post.php",
+   "method": "post",
+   "fields": [
+    "action",
+    "banks_return",
+    "banks_t",
+    "banks_hp",
+    "needs[]",
+    "needs[]",
+    "needs[]",
+    "needs[]",
+    "needs[]",
+    "needs[]",
+    "needs[]",
+    "needs[]",
+    "business",
+    "industry",
+    "website",
+    "problem",
+    "success",
+    "budget",
+    "budget",
+    "budget",
+    "budget",
+    "budget",
+    "budget",
+    "timeline",
+    "timeline",
+    "timeline",
+    "timeline",
+    "name",
+    "email",
+    "phone",
+    "consent"
+   ]
+  },
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "/cdn-cgi/l/email-protection#dbb3beb7b7b49bb9bab5b0a8a8b4b7aeafb2b4b5f5b5bc",
+  "/cdn-cgi/l/email-protection"
+ ]
+}

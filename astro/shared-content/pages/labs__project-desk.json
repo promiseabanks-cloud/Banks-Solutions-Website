@@ -1,0 +1,822 @@
+{
+ "html": "<section> <div> <p><a href=\"/labs/\">Banks Labs</a><span>/</span><span>Project Desk</span></p> <h1>Every client project, in one place they can open<span>.</span></h1> <div> <div> <p>Project Desk is the app we run Banks Solutions on. Clients sign their agreement, follow every phase, send files, approve work and pay in one portal on their phone. The team gets the money, leads, tasks and insights behind it.</p> <div> <a href=\"/start/?need=web-app\">Get Project Desk</a> <a href=\"https://clients.bankssolution.ng/\">Client sign-in</a> </div> </div> <div> <figure> <div> <div> <p>Good morning, Adaeze</p> <div> <p>Oak &amp; Ember website</p> <div><span></span></div> <p><span>Phase 3 of 5</span><span>55%</span></p> </div> <ol> <li><i></i>Kick-off</li> <li><i></i>Agreement and deposit</li> <li><i></i>Design</li> <li><i></i>Build</li> <li><i></i>Launch sign-off</li> </ol> <div> <span>Approve the homepage design</span> <span><span>Approve</span><span></span></span> </div> <div><span>Home</span><span>Projects</span><span>Files</span><span>Pay</span></div> </div> </div> <div> <p>Collected this month</p> <p>₦2,450,000</p> <div> <span></span> <span></span> <span></span> <span></span> <span></span> <span></span> </div> <p><span>Awaiting your confirmation</span><b>₦350,000</b></p> <p><span>Homepage design</span><b>With the client</b></p> </div> <span></span> </figure> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Live</dt><dd>running our own client projects</dd></div> <div><dt>v0.3</dt><dd>current release</dd></div> <div><dt>3</dt><dd>roles: owner, project manager, client</dd></div> <div><dt>2 GB</dt><dd>per file, uploaded in pieces</dd></div> </dl> </div> </section> <section> <div> <p>The brief is in an email, the logo is in a WhatsApp chat, the agreement is unsigned and nobody is sure if the deposit landed. The client keeps asking how far along the project is.</p> <p>Every studio loses hours to that. Project Desk puts the whole project in one app both sides can open, so the client can see where things stand and nobody has to ask.</p> </div> </section> <section> <div> <h2>From first enquiry to final sign-off.</h2> <div> <span></span> <ol> <li> <span>1</span> <div> <h3>Enquiry</h3> <p>A prospect fills the public intake form. It lands under Leads, ready to turn into a client in one click.</p> </div> </li> <li> <span>2</span> <div> <h3>Onboard</h3> <p>One step creates their account and invite, the first project with its phases and the agreement to sign.</p> </div> </li> <li> <span>3</span> <div> <h3>Sign and pay</h3> <p>They sign on the screen and pay the deposit. Work cannot start until both are done.</p> </div> </li> <li> <span>4</span> <div> <h3>Build</h3> <p>Phases move along, files go back and forth for review, and every change reaches the client at once.</p> </div> </li> <li> <span>5</span> <div> <h3>Sign off</h3> <p>The client approves the last phase, pays the balance and leaves a review. The project closes itself.</p> </div> </li> </ol> </div> </div> </section> <section id=\"capabilities\"> <div> <div> <h2>A client portal and a studio desk, in one app.</h2> <p>Two faces on one record, so what the team does is what the client sees.</p> </div> <div> <div> <section id=\"cap-portal\"> <header> <h3 id=\"cap-portal-t\">The client portal</h3> <p>An app clients add to their phone. No account to set up, no password to forget.</p> </header> <ul> <li><h4>Home that answers “how far along?”</h4><p>Progress, what is waiting on them and the latest news, the moment they open it.</p></li> <li><h4>Projects, plans and approvals</h4><p>Every phase of every project, with sign-off phases they approve in the portal.</p></li> <li><h4>Send files</h4><p>One button to send a brief, logo, photos or video, straight into the right folder.</p></li> <li><h4>Documents to sign</h4><p>Agreements, retainers and statements of work, read and signed on the phone.</p></li> <li><h4>Payments</h4><p>What is due, what is paid and the balance, with proof of a transfer uploaded in a tap.</p></li> <li><h4>Push notifications</h4><p>Phase changes, file decisions and invoices arrive as phone notifications. On iPhone, after adding it to the Home Screen.</p></li> <li><h4>Installable, light and dark</h4><p>Opens full-screen like an app, follows the phone’s light or dark mode and shows an offline page with no signal.</p></li> </ul> </section> <section id=\"cap-onboard\"> <header> <h3 id=\"cap-onboard-t\">Onboarding and agreements</h3> <p>A new client is set up in one step, and nothing starts before the paperwork is done.</p> </header> <ul> <li><h4>One-step onboarding</h4><p>Creates the client, their sign-in and invite email, the first project with its phases and the agreement.</p></li> <li><h4>Agreement templates</h4><p>Your own wording, filled in with the business, company, service and date for each client.</p></li> <li><h4>Drawn signatures with evidence</h4><p>Each signature records the name, time, IP address, browser and a SHA-256 fingerprint of the text.</p></li> <li><h4>Locked once signed</h4><p>A signed document cannot be edited, so both sides keep the same record.</p></li> <li><h4>Work gate</h4><p>The first work phase only opens once the agreement is signed and the deposit is paid.</p></li> </ul> </section> <section id=\"cap-phases\"> <header> <h3 id=\"cap-phases-t\">Projects and phases</h3> <p>The plan the client sees is the plan the team works to.</p> </header> <ul> <li><h4>A pipeline per service</h4><p>Three opening phases on every project, then the work phases for that service, set in settings.</p></li> <li><h4>One current phase</h4><p>Starting a later phase closes the earlier ones, so there is never a doubt about where things stand.</p></li> <li><h4>Client sign-off</h4><p>Sign-off phases wait for the client’s approval in the portal before the project moves on.</p></li> <li><h4>Monthly services</h4><p>Retainers and care plans run month to month and never close on their own.</p></li> <li><h4>Messages per project</h4><p>A thread on every project, with each message also emailed to the other side.</p></li> </ul> </section> <section id=\"cap-files\"> <header> <h3 id=\"cap-files-t\">Files and deliverables</h3> <p>Big files, kept private, with a clear outcome on every one.</p> </header> <ul> <li><h4>Uploads that survive bad network</h4><p>Files go up in 8 MB pieces and pick up where they stopped, up to 2 GB per file.</p></li> <li><h4>Folders by kind</h4><p>Brief, brand, copy, images, video, references and data, filed as they arrive.</p></li> <li><h4>Review with a reason</h4><p>Each upload is accepted or sent back with a note, and the client is told either way.</p></li> <li><h4>Versions</h4><p>A new copy of a file becomes v2, v3 and on, with the history kept.</p></li> <li><h4>Deliverables hub</h4><p>Latest files grouped by category, with a count and a “to review” badge on each group.</p></li> <li><h4>Videos that play on phones</h4><p>Files stream with seeking, so a client can watch a draft cut on mobile data.</p></li> </ul> </section> <section id=\"cap-money\"> <header> <h3 id=\"cap-money-t\">Payments and money</h3> <p>Naira invoices tied to the project, and a clear view of what has come in.</p> </header> <ul> <li><h4>Deposit, milestone and balance</h4><p>Invoices in naira with due dates. A 50% deposit by default.</p></li> <li><h4>Partial payments</h4><p>Record any amount. Every invoice keeps a running balance of what is still owed.</p></li> <li><h4>Proof of transfer</h4><p>The client uploads their transfer receipt; the owner confirms it and the client is told.</p></li> <li><h4>Overdue detection and reminders</h4><p>Late invoices are flagged and followed up, without anyone chasing by hand.</p></li> <li><h4>Money dashboard</h4><p>Collected, outstanding, overdue and due this month, money awaiting confirmation, a 6-month trend and every client’s balance.</p></li> <li><h4>Works with InvoiceNaija</h4><p>Project invoices sync with InvoiceNaija, so the invoice and the receipt match the project.</p></li> </ul> </section> <section id=\"cap-grow\"> <header> <h3 id=\"cap-grow-t\">Leads, team and insights</h3> <p>The parts of a studio a client never sees, in the same desk.</p> </header> <ul> <li><h4>Public intake form</h4><p>A form on your portal for new enquiries. Each one becomes a lead you can convert to a client.</p></li> <li><h4>Team tasks and workload</h4><p>Internal to-dos assigned to people, with workload grouped by person. Clients never see them.</p></li> <li><h4>Studio insights</h4><p>Pipeline and win rate, project health, delivery turnaround, client satisfaction and team load.</p></li> <li><h4>Milestone reviews</h4><p>Clients rate a finished milestone from 1 to 5 and write a review the team sees per project.</p></li> <li><h4>Roles</h4><p>Owners see everything. Project managers run projects, files and messages, without money, settings or staff.</p></li> <li><h4>Branded email for every event</h4><p>Phase changes, invoices, receipts and messages go out in your brand, from your own domain.</p></li> </ul> </section> </div> </div> </div> </section> <section> <div> <div> <span></span><span></span><span></span> <span>Your data</span> </div> <div> <h2>Your business, your install, your data.</h2> <p>Project Desk runs on your own WordPress website, one install per business, with a setup wizard for the first run. Nothing sits on a shared platform.</p> <ul> <li><h3>First-run setup wizard</h3><p>Business basics, branding, billing, contact and emails in four short steps.</p></li> <li><h3>Invite-only sign-in</h3><p>Email and password, a one-time email link or Google, only for people you invited.</p></li> <li><h3>Private files</h3><p>Files sit in a private folder and are only served after an access check. Program files are refused.</p></li> <li><h3>Careful with every link</h3><p>Sign-in is rate limited. Email links are hashed, single use and expire in 15 minutes.</p></li> </ul> </div> </div> </section> <section> <div> <div> <h2>About Project Desk.</h2> </div> <div> <details> <summary>What is Project Desk?<span></span></summary> <div><p>Project Desk is a client portal and studio desk from Banks Solutions. Clients sign agreements, follow phases, send files, approve work and pay in one app on their phone, while the team runs projects, money, leads, tasks and insights from the same place.</p></div> </details> <details> <summary>Is it in use today?<span></span></summary> <div><p>Yes. Banks Solutions runs its own client projects on it at clients.bankssolution.ng.</p></div> </details> <details> <summary>Do my clients need to download anything?<span></span></summary> <div><p>No. They open the link from their invite and can add it to their home screen, where it opens full-screen like an app.</p></div> </details> <details> <summary>Can my business use it?<span></span></summary> <div><p>Yes. Each business gets its own install on its own WordPress website, with a setup wizard for its name, brand, billing and emails. Talk to us and we will set it up.</p></div> </details> <details> <summary>How do clients sign in?<span></span></summary> <div><p>With the email you invited them on, using a password, a one-time email link or Google. Nobody can sign themselves up.</p></div> </details> <details> <summary>Does it handle part payments?<span></span></summary> <div><p>Yes. Any amount can be recorded against an invoice, and the running balance shows what is still owed.</p></div> </details> </div> </div> </section> <section> <div> <h2>More from Banks Labs.</h2> <ul> <li><a href=\"/banks-business-engine/\"><span>Banks Business Engine</span><span>AI assistant and lead CRM</span><span></span></a></li> <li><a href=\"/labs/invoicenaija/\"><span>InvoiceNaija</span><span>Invoices and receipts</span><span></span></a></li> <li><a href=\"/labs/1904-car-wash/\"><span>1904 Car Wash system</span><span>Car wash booking and wallet app</span><span></span></a></li> </ul> </div> </section> <section> <div> <h2>Run your projects on Project Desk<span>.</span></h2> <p>Tell us about your business and how you work with clients. We’ll come back within two working days with the setup and the price.</p> <a href=\"/start/?need=web-app\">Get Project Desk</a> </div> </section>",
+ "path": "/labs/project-desk/",
+ "url": "https://bankssolution.ng/labs/project-desk/",
+ "status": 200,
+ "title": "Project Desk: client portal and studio desk",
+ "description": "Project Desk is the client portal and studio desk from Banks Solutions: onboarding, e-signed agreements, files, payments, leads and tasks in one app.",
+ "canonical": "https://bankssolution.ng/labs/project-desk/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Project Desk: client portal and studio desk",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Banks Labs/Project Desk"
+  },
+  {
+   "tag": "h1",
+   "t": "Every client project, in one place they can open."
+  },
+  {
+   "tag": "p",
+   "t": "Project Desk is the app we run Banks Solutions on. Clients sign their agreement, follow every phase, send files, approve work and pay in one portal on their phone. The team gets the money, leads, tasks and insights behind it."
+  },
+  {
+   "tag": "a",
+   "t": "Get Project Desk",
+   "href": "https://bankssolution.ng/start/?need=web-app"
+  },
+  {
+   "tag": "a",
+   "t": "Client sign-in",
+   "href": "https://clients.bankssolution.ng/"
+  },
+  {
+   "tag": "p",
+   "t": "Good morning, Adaeze"
+  },
+  {
+   "tag": "p",
+   "t": "Oak & Ember website"
+  },
+  {
+   "tag": "p",
+   "t": "Phase 3 of 555%"
+  },
+  {
+   "tag": "li",
+   "t": "Kick-off"
+  },
+  {
+   "tag": "li",
+   "t": "Agreement and deposit"
+  },
+  {
+   "tag": "li",
+   "t": "Design"
+  },
+  {
+   "tag": "li",
+   "t": "Build"
+  },
+  {
+   "tag": "li",
+   "t": "Launch sign-off"
+  },
+  {
+   "tag": "p",
+   "t": "Collected this month"
+  },
+  {
+   "tag": "p",
+   "t": "₦2,450,000"
+  },
+  {
+   "tag": "p",
+   "t": "Awaiting your confirmation₦350,000"
+  },
+  {
+   "tag": "p",
+   "t": "Homepage designWith the client"
+  },
+  {
+   "tag": "p",
+   "t": "The brief is in an email, the logo is in a WhatsApp chat, the agreement is unsigned and nobody is sure if the deposit landed. The client keeps asking how far along the project is."
+  },
+  {
+   "tag": "p",
+   "t": "Every studio loses hours to that. Project Desk puts the whole project in one app both sides can open, so the client can see where things stand and nobody has to ask."
+  },
+  {
+   "tag": "h2",
+   "t": "From first enquiry to final sign-off."
+  },
+  {
+   "tag": "li",
+   "t": "1 Enquiry A prospect fills the public intake form. It lands under Leads, ready to turn into a client in one click."
+  },
+  {
+   "tag": "h3",
+   "t": "Enquiry"
+  },
+  {
+   "tag": "p",
+   "t": "A prospect fills the public intake form. It lands under Leads, ready to turn into a client in one click."
+  },
+  {
+   "tag": "li",
+   "t": "2 Onboard One step creates their account and invite, the first project with its phases and the agreement to sign."
+  },
+  {
+   "tag": "h3",
+   "t": "Onboard"
+  },
+  {
+   "tag": "p",
+   "t": "One step creates their account and invite, the first project with its phases and the agreement to sign."
+  },
+  {
+   "tag": "li",
+   "t": "3 Sign and pay They sign on the screen and pay the deposit. Work cannot start until both are done."
+  },
+  {
+   "tag": "h3",
+   "t": "Sign and pay"
+  },
+  {
+   "tag": "p",
+   "t": "They sign on the screen and pay the deposit. Work cannot start until both are done."
+  },
+  {
+   "tag": "li",
+   "t": "4 Build Phases move along, files go back and forth for review, and every change reaches the client at once."
+  },
+  {
+   "tag": "h3",
+   "t": "Build"
+  },
+  {
+   "tag": "p",
+   "t": "Phases move along, files go back and forth for review, and every change reaches the client at once."
+  },
+  {
+   "tag": "li",
+   "t": "5 Sign off The client approves the last phase, pays the balance and leaves a review. The project closes itself."
+  },
+  {
+   "tag": "h3",
+   "t": "Sign off"
+  },
+  {
+   "tag": "p",
+   "t": "The client approves the last phase, pays the balance and leaves a review. The project closes itself."
+  },
+  {
+   "tag": "h2",
+   "t": "A client portal and a studio desk, in one app."
+  },
+  {
+   "tag": "p",
+   "t": "Two faces on one record, so what the team does is what the client sees."
+  },
+  {
+   "tag": "p",
+   "t": "35 capabilities in 6 areas"
+  },
+  {
+   "tag": "li",
+   "t": "The client portal"
+  },
+  {
+   "tag": "li",
+   "t": "Onboarding and agreements"
+  },
+  {
+   "tag": "li",
+   "t": "Projects and phases"
+  },
+  {
+   "tag": "li",
+   "t": "Files and deliverables"
+  },
+  {
+   "tag": "li",
+   "t": "Payments and money"
+  },
+  {
+   "tag": "li",
+   "t": "Leads, team and insights"
+  },
+  {
+   "tag": "h3",
+   "t": "The client portal"
+  },
+  {
+   "tag": "p",
+   "t": "An app clients add to their phone. No account to set up, no password to forget."
+  },
+  {
+   "tag": "li",
+   "t": "Home that answers “how far along?”Progress, what is waiting on them and the latest news, the moment they open it."
+  },
+  {
+   "tag": "h4",
+   "t": "Home that answers “how far along?”"
+  },
+  {
+   "tag": "p",
+   "t": "Progress, what is waiting on them and the latest news, the moment they open it."
+  },
+  {
+   "tag": "li",
+   "t": "Projects, plans and approvalsEvery phase of every project, with sign-off phases they approve in the portal."
+  },
+  {
+   "tag": "h4",
+   "t": "Projects, plans and approvals"
+  },
+  {
+   "tag": "p",
+   "t": "Every phase of every project, with sign-off phases they approve in the portal."
+  },
+  {
+   "tag": "li",
+   "t": "Send filesOne button to send a brief, logo, photos or video, straight into the right folder."
+  },
+  {
+   "tag": "h4",
+   "t": "Send files"
+  },
+  {
+   "tag": "p",
+   "t": "One button to send a brief, logo, photos or video, straight into the right folder."
+  },
+  {
+   "tag": "li",
+   "t": "Documents to signAgreements, retainers and statements of work, read and signed on the phone."
+  },
+  {
+   "tag": "h4",
+   "t": "Documents to sign"
+  },
+  {
+   "tag": "p",
+   "t": "Agreements, retainers and statements of work, read and signed on the phone."
+  },
+  {
+   "tag": "li",
+   "t": "PaymentsWhat is due, what is paid and the balance, with proof of a transfer uploaded in a tap."
+  },
+  {
+   "tag": "h4",
+   "t": "Payments"
+  },
+  {
+   "tag": "p",
+   "t": "What is due, what is paid and the balance, with proof of a transfer uploaded in a tap."
+  },
+  {
+   "tag": "li",
+   "t": "Push notificationsPhase changes, file decisions and invoices arrive as phone notifications. On iPhone, after adding it to the Home Screen."
+  },
+  {
+   "tag": "h4",
+   "t": "Push notifications"
+  },
+  {
+   "tag": "p",
+   "t": "Phase changes, file decisions and invoices arrive as phone notifications. On iPhone, after adding it to the Home Screen."
+  },
+  {
+   "tag": "li",
+   "t": "Installable, light and darkOpens full-screen like an app, follows the phone’s light or dark mode and shows an offline page with no signal."
+  },
+  {
+   "tag": "h4",
+   "t": "Installable, light and dark"
+  },
+  {
+   "tag": "p",
+   "t": "Opens full-screen like an app, follows the phone’s light or dark mode and shows an offline page with no signal."
+  },
+  {
+   "tag": "h3",
+   "t": "Onboarding and agreements"
+  },
+  {
+   "tag": "p",
+   "t": "A new client is set up in one step, and nothing starts before the paperwork is done."
+  },
+  {
+   "tag": "li",
+   "t": "One-step onboardingCreates the client, their sign-in and invite email, the first project with its phases and the agreement."
+  },
+  {
+   "tag": "h4",
+   "t": "One-step onboarding"
+  },
+  {
+   "tag": "p",
+   "t": "Creates the client, their sign-in and invite email, the first project with its phases and the agreement."
+  },
+  {
+   "tag": "li",
+   "t": "Agreement templatesYour own wording, filled in with the business, company, service and date for each client."
+  },
+  {
+   "tag": "h4",
+   "t": "Agreement templates"
+  },
+  {
+   "tag": "p",
+   "t": "Your own wording, filled in with the business, company, service and date for each client."
+  },
+  {
+   "tag": "li",
+   "t": "Drawn signatures with evidenceEach signature records the name, time, IP address, browser and a SHA-256 fingerprint of the text."
+  },
+  {
+   "tag": "h4",
+   "t": "Drawn signatures with evidence"
+  },
+  {
+   "tag": "p",
+   "t": "Each signature records the name, time, IP address, browser and a SHA-256 fingerprint of the text."
+  },
+  {
+   "tag": "li",
+   "t": "Locked once signedA signed document cannot be edited, so both sides keep the same record."
+  },
+  {
+   "tag": "h4",
+   "t": "Locked once signed"
+  },
+  {
+   "tag": "p",
+   "t": "A signed document cannot be edited, so both sides keep the same record."
+  },
+  {
+   "tag": "li",
+   "t": "Work gateThe first work phase only opens once the agreement is signed and the deposit is paid."
+  },
+  {
+   "tag": "h4",
+   "t": "Work gate"
+  },
+  {
+   "tag": "p",
+   "t": "The first work phase only opens once the agreement is signed and the deposit is paid."
+  },
+  {
+   "tag": "h3",
+   "t": "Projects and phases"
+  },
+  {
+   "tag": "p",
+   "t": "The plan the client sees is the plan the team works to."
+  },
+  {
+   "tag": "li",
+   "t": "A pipeline per serviceThree opening phases on every project, then the work phases for that service, set in settings."
+  },
+  {
+   "tag": "h4",
+   "t": "A pipeline per service"
+  },
+  {
+   "tag": "p",
+   "t": "Three opening phases on every project, then the work phases for that service, set in settings."
+  },
+  {
+   "tag": "li",
+   "t": "One current phaseStarting a later phase closes the earlier ones, so there is never a doubt about where things stand."
+  },
+  {
+   "tag": "h4",
+   "t": "One current phase"
+  },
+  {
+   "tag": "p",
+   "t": "Starting a later phase closes the earlier ones, so there is never a doubt about where things stand."
+  },
+  {
+   "tag": "li",
+   "t": "Client sign-offSign-off phases wait for the client’s approval in the portal before the project moves on."
+  },
+  {
+   "tag": "h4",
+   "t": "Client sign-off"
+  },
+  {
+   "tag": "p",
+   "t": "Sign-off phases wait for the client’s approval in the portal before the project moves on."
+  },
+  {
+   "tag": "li",
+   "t": "Monthly servicesRetainers and care plans run month to month and never close on their own."
+  },
+  {
+   "tag": "h4",
+   "t": "Monthly services"
+  },
+  {
+   "tag": "p",
+   "t": "Retainers and care plans run month to month and never close on their own."
+  },
+  {
+   "tag": "li",
+   "t": "Messages per projectA thread on every project, with each message also emailed to the other side."
+  },
+  {
+   "tag": "h4",
+   "t": "Messages per project"
+  },
+  {
+   "tag": "p",
+   "t": "A thread on every project, with each message also emailed to the other side."
+  },
+  {
+   "tag": "h3",
+   "t": "Files and deliverables"
+  },
+  {
+   "tag": "p",
+   "t": "Big files, kept private, with a clear outcome on every one."
+  },
+  {
+   "tag": "li",
+   "t": "Uploads that survive bad networkFiles go up in 8 MB pieces and pick up where they stopped, up to 2 GB per file."
+  },
+  {
+   "tag": "h4",
+   "t": "Uploads that survive bad network"
+  },
+  {
+   "tag": "p",
+   "t": "Files go up in 8 MB pieces and pick up where they stopped, up to 2 GB per file."
+  },
+  {
+   "tag": "li",
+   "t": "Folders by kindBrief, brand, copy, images, video, references and data, filed as they arrive."
+  },
+  {
+   "tag": "h4",
+   "t": "Folders by kind"
+  },
+  {
+   "tag": "p",
+   "t": "Brief, brand, copy, images, video, references and data, filed as they arrive."
+  },
+  {
+   "tag": "li",
+   "t": "Review with a reasonEach upload is accepted or sent back with a note, and the client is told either way."
+  },
+  {
+   "tag": "h4",
+   "t": "Review with a reason"
+  },
+  {
+   "tag": "p",
+   "t": "Each upload is accepted or sent back with a note, and the client is told either way."
+  },
+  {
+   "tag": "li",
+   "t": "VersionsA new copy of a file becomes v2, v3 and on, with the history kept."
+  },
+  {
+   "tag": "h4",
+   "t": "Versions"
+  },
+  {
+   "tag": "p",
+   "t": "A new copy of a file becomes v2, v3 and on, with the history kept."
+  },
+  {
+   "tag": "li",
+   "t": "Deliverables hubLatest files grouped by category, with a count and a “to review” badge on each group."
+  },
+  {
+   "tag": "h4",
+   "t": "Deliverables hub"
+  },
+  {
+   "tag": "p",
+   "t": "Latest files grouped by category, with a count and a “to review” badge on each group."
+  },
+  {
+   "tag": "li",
+   "t": "Videos that play on phonesFiles stream with seeking, so a client can watch a draft cut on mobile data."
+  },
+  {
+   "tag": "h4",
+   "t": "Videos that play on phones"
+  },
+  {
+   "tag": "p",
+   "t": "Files stream with seeking, so a client can watch a draft cut on mobile data."
+  },
+  {
+   "tag": "h3",
+   "t": "Payments and money"
+  },
+  {
+   "tag": "p",
+   "t": "Naira invoices tied to the project, and a clear view of what has come in."
+  },
+  {
+   "tag": "li",
+   "t": "Deposit, milestone and balanceInvoices in naira with due dates. A 50% deposit by default."
+  },
+  {
+   "tag": "h4",
+   "t": "Deposit, milestone and balance"
+  },
+  {
+   "tag": "p",
+   "t": "Invoices in naira with due dates. A 50% deposit by default."
+  },
+  {
+   "tag": "li",
+   "t": "Partial paymentsRecord any amount. Every invoice keeps a running balance of what is still owed."
+  },
+  {
+   "tag": "h4",
+   "t": "Partial payments"
+  },
+  {
+   "tag": "p",
+   "t": "Record any amount. Every invoice keeps a running balance of what is still owed."
+  },
+  {
+   "tag": "li",
+   "t": "Proof of transferThe client uploads their transfer receipt; the owner confirms it and the client is told."
+  },
+  {
+   "tag": "h4",
+   "t": "Proof of transfer"
+  },
+  {
+   "tag": "p",
+   "t": "The client uploads their transfer receipt; the owner confirms it and the client is told."
+  },
+  {
+   "tag": "li",
+   "t": "Overdue detection and remindersLate invoices are flagged and followed up, without anyone chasing by hand."
+  },
+  {
+   "tag": "h4",
+   "t": "Overdue detection and reminders"
+  },
+  {
+   "tag": "p",
+   "t": "Late invoices are flagged and followed up, without anyone chasing by hand."
+  },
+  {
+   "tag": "li",
+   "t": "Money dashboardCollected, outstanding, overdue and due this month, money awaiting confirmation, a 6-month trend and every client’s balance."
+  },
+  {
+   "tag": "h4",
+   "t": "Money dashboard"
+  },
+  {
+   "tag": "p",
+   "t": "Collected, outstanding, overdue and due this month, money awaiting confirmation, a 6-month trend and every client’s balance."
+  },
+  {
+   "tag": "li",
+   "t": "Works with InvoiceNaijaProject invoices sync with InvoiceNaija, so the invoice and the receipt match the project."
+  },
+  {
+   "tag": "h4",
+   "t": "Works with InvoiceNaija"
+  },
+  {
+   "tag": "p",
+   "t": "Project invoices sync with InvoiceNaija, so the invoice and the receipt match the project."
+  },
+  {
+   "tag": "h3",
+   "t": "Leads, team and insights"
+  },
+  {
+   "tag": "p",
+   "t": "The parts of a studio a client never sees, in the same desk."
+  },
+  {
+   "tag": "li",
+   "t": "Public intake formA form on your portal for new enquiries. Each one becomes a lead you can convert to a client."
+  },
+  {
+   "tag": "h4",
+   "t": "Public intake form"
+  },
+  {
+   "tag": "p",
+   "t": "A form on your portal for new enquiries. Each one becomes a lead you can convert to a client."
+  },
+  {
+   "tag": "li",
+   "t": "Team tasks and workloadInternal to-dos assigned to people, with workload grouped by person. Clients never see them."
+  },
+  {
+   "tag": "h4",
+   "t": "Team tasks and workload"
+  },
+  {
+   "tag": "p",
+   "t": "Internal to-dos assigned to people, with workload grouped by person. Clients never see them."
+  },
+  {
+   "tag": "li",
+   "t": "Studio insightsPipeline and win rate, project health, delivery turnaround, client satisfaction and team load."
+  },
+  {
+   "tag": "h4",
+   "t": "Studio insights"
+  },
+  {
+   "tag": "p",
+   "t": "Pipeline and win rate, project health, delivery turnaround, client satisfaction and team load."
+  },
+  {
+   "tag": "li",
+   "t": "Milestone reviewsClients rate a finished milestone from 1 to 5 and write a review the team sees per project."
+  },
+  {
+   "tag": "h4",
+   "t": "Milestone reviews"
+  },
+  {
+   "tag": "p",
+   "t": "Clients rate a finished milestone from 1 to 5 and write a review the team sees per project."
+  },
+  {
+   "tag": "li",
+   "t": "RolesOwners see everything. Project managers run projects, files and messages, without money, settings or staff."
+  },
+  {
+   "tag": "h4",
+   "t": "Roles"
+  },
+  {
+   "tag": "p",
+   "t": "Owners see everything. Project managers run projects, files and messages, without money, settings or staff."
+  },
+  {
+   "tag": "li",
+   "t": "Branded email for every eventPhase changes, invoices, receipts and messages go out in your brand, from your own domain."
+  },
+  {
+   "tag": "h4",
+   "t": "Branded email for every event"
+  },
+  {
+   "tag": "p",
+   "t": "Phase changes, invoices, receipts and messages go out in your brand, from your own domain."
+  },
+  {
+   "tag": "h2",
+   "t": "Your business, your install, your data."
+  },
+  {
+   "tag": "p",
+   "t": "Project Desk runs on your own WordPress website, one install per business, with a setup wizard for the first run. Nothing sits on a shared platform."
+  },
+  {
+   "tag": "li",
+   "t": "First-run setup wizardBusiness basics, branding, billing, contact and emails in four short steps."
+  },
+  {
+   "tag": "h3",
+   "t": "First-run setup wizard"
+  },
+  {
+   "tag": "p",
+   "t": "Business basics, branding, billing, contact and emails in four short steps."
+  },
+  {
+   "tag": "li",
+   "t": "Invite-only sign-inEmail and password, a one-time email link or Google, only for people you invited."
+  },
+  {
+   "tag": "h3",
+   "t": "Invite-only sign-in"
+  },
+  {
+   "tag": "p",
+   "t": "Email and password, a one-time email link or Google, only for people you invited."
+  },
+  {
+   "tag": "li",
+   "t": "Private filesFiles sit in a private folder and are only served after an access check. Program files are refused."
+  },
+  {
+   "tag": "h3",
+   "t": "Private files"
+  },
+  {
+   "tag": "p",
+   "t": "Files sit in a private folder and are only served after an access check. Program files are refused."
+  },
+  {
+   "tag": "li",
+   "t": "Careful with every linkSign-in is rate limited. Email links are hashed, single use and expire in 15 minutes."
+  },
+  {
+   "tag": "h3",
+   "t": "Careful with every link"
+  },
+  {
+   "tag": "p",
+   "t": "Sign-in is rate limited. Email links are hashed, single use and expire in 15 minutes."
+  },
+  {
+   "tag": "h2",
+   "t": "About Project Desk."
+  },
+  {
+   "tag": "summary",
+   "t": "What is Project Desk?"
+  },
+  {
+   "tag": "p",
+   "t": "Project Desk is a client portal and studio desk from Banks Solutions. Clients sign agreements, follow phases, send files, approve work and pay in one app on their phone, while the team runs projects, money, leads, tasks and insights from the same place."
+  },
+  {
+   "tag": "summary",
+   "t": "Is it in use today?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Banks Solutions runs its own client projects on it at clients.bankssolution.ng."
+  },
+  {
+   "tag": "summary",
+   "t": "Do my clients need to download anything?"
+  },
+  {
+   "tag": "p",
+   "t": "No. They open the link from their invite and can add it to their home screen, where it opens full-screen like an app."
+  },
+  {
+   "tag": "summary",
+   "t": "Can my business use it?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Each business gets its own install on its own WordPress website, with a setup wizard for its name, brand, billing and emails. Talk to us and we will set it up."
+  },
+  {
+   "tag": "summary",
+   "t": "How do clients sign in?"
+  },
+  {
+   "tag": "p",
+   "t": "With the email you invited them on, using a password, a one-time email link or Google. Nobody can sign themselves up."
+  },
+  {
+   "tag": "summary",
+   "t": "Does it handle part payments?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Any amount can be recorded against an invoice, and the running balance shows what is still owed."
+  },
+  {
+   "tag": "h2",
+   "t": "More from Banks Labs."
+  },
+  {
+   "tag": "li",
+   "t": "Banks Business EngineAI assistant and lead CRM"
+  },
+  {
+   "tag": "li",
+   "t": "InvoiceNaijaInvoices and receipts"
+  },
+  {
+   "tag": "li",
+   "t": "1904 Car Wash systemCar wash booking and wallet app"
+  },
+  {
+   "tag": "h2",
+   "t": "Run your projects on Project Desk."
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business and how you work with clients. We’ll come back within two working days with the setup and the price."
+  },
+  {
+   "tag": "a",
+   "t": "Get Project Desk",
+   "href": "https://bankssolution.ng/start/?need=web-app"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/labs/",
+  "https://bankssolution.ng/start/?need=web-app",
+  "https://clients.bankssolution.ng/",
+  "#cap-portal",
+  "#cap-onboard",
+  "#cap-phases",
+  "#cap-files",
+  "#cap-money",
+  "#cap-grow",
+  "https://bankssolution.ng/banks-business-engine/",
+  "https://bankssolution.ng/labs/invoicenaija/",
+  "https://bankssolution.ng/labs/1904-car-wash/"
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "brand": {
+  "name": "Banks Solutions",
+  "legal": "Banks Solution Limited",
+  "rc": "RC 8259372",
+  "offices": [
+   "Lagos",
+   "Ilorin"
+  ],
+  "email": "contact@bankssolution.ng",
+  "domain": "bankssolution.ng"
+ },
+ "hero": {
+  "h1": "Make every customer enquiry count.",
+  "lede": "We build the websites and connected business systems that help your business attract the right customers, respond faster, keep follow-ups moving, and manage work without relying on scattered tools or someone’s memory.",
+  "ctaPrimary": {
+   "label": "Start with a Digital Systems Audit",
+   "href": "/start/"
+  },
+  "ctaSecondary": {
+   "label": "See what we build",
+   "href": "/solutions/"
+  },
+  "assurance": "A clear diagnosis first. The right solution next. No pressure to buy everything.",
+  "figcaption": "Example: an enquiry from your website becomes a lead in your CRM, automation tells your team and the customer, and AI prepares the next step for a person to approve."
+ },
+ "flow": [
+  {
+   "label": "Website",
+   "line": "The enquiry arrives.",
+   "detail": "Daniel Okafor, Toronto, Canada: Fit-out for a 3-floor office, start in March"
+  },
+  {
+   "label": "CRM",
+   "line": "It becomes a lead with an owner.",
+   "detail": "Daniel Okafor, from your website, Toronto. Owner: Sade. Office fit-out, 3 floors, start in March"
+  },
+  {
+   "label": "Automation",
+   "line": "Your team and your customer both hear straight away.",
+   "detail": "WhatsApp to Sade: New lead assigned to you: Daniel Okafor. Email to Daniel: We have your enquiry. Here is a link to book a call. Sade gets a reminder if there is no reply in 2 days"
+  },
+  {
+   "label": "AI",
+   "line": "A reply is drafted. A person approves it.",
+   "detail": "Summary for Sade: Daniel needs a 3-floor office fit-out from March and prefers a call. A reply offering three times this week is ready."
+  }
+ ],
+ "trust": {
+  "label": "Trusted by businesses in 6 countries",
+  "names": [
+   "Cedrus Microfinance Bank",
+   "Peakstone Law",
+   "AUA Legal",
+   "Legacy Legal",
+   "Amor Hotels",
+   "67BC Academy",
+   "Stanley Jegede Foundation",
+   "Dr. Bimbo Mesele"
+  ]
+ },
+ "problem": {
+  "h2": "Most businesses don’t need more software. They need software that fits.",
+  "items": [
+   "quote_final_v7.xlsx, edited by 4 people",
+   "WhatsApp, 43 unread messages",
+   "Re: Re: Re: Invoice, waiting since Tuesday",
+   "The blue notebook, page 14, bottom left",
+   "Ask Tunde, he remembers the price"
+  ],
+  "body": "The website looks fine but brings no enquiries. Leads sit in WhatsApp. Staff copy the same data between three tools. Off-the-shelf apps almost fit, and the gap costs you every week. We start by finding where the work actually breaks, then build the smallest thing that fixes it."
+ },
+ "servicesTitle": "Six ways we make a business run better.",
+ "services": [
+  {
+   "title": "Websites & e-commerce",
+   "summary": "Fast sites built around how your customers decide, including online stores with secure online payments.",
+   "price": "From ₦380,000 · about 5 weeks"
+  },
+  {
+   "title": "Web apps & custom solutions",
+   "summary": "Client portals, booking systems, dashboards, internal tools and custom features for your website, built for how your team works.",
+   "price": "Priced from a written spec"
+  },
+  {
+   "title": "Automation & CRM",
+   "summary": "Every enquiry captured and followed up, from WhatsApp to invoice, without spreadsheets.",
+   "price": "Quoted from your brief"
+  },
+  {
+   "title": "AI solutions",
+   "summary": "Practical AI for named jobs: answering routine questions, sorting enquiries, drafting documents.",
+   "price": "Scoped to one job at a time"
+  },
+  {
+   "title": "Care plans",
+   "summary": "Updates, backups, security and changes, handled by a named person who knows your setup.",
+   "price": "Sized to what you run"
+  },
+  {
+   "title": "SEO & AI search",
+   "summary": "Found on Google and cited by ChatGPT, Gemini and Perplexity when people ask about your field.",
+   "price": "SEO and AEO, built together"
+  }
+ ],
+ "stats": [
+  {
+   "value": "9.0",
+   "label": "client rating out of 10"
+  },
+  {
+   "value": "7+",
+   "label": "brands built"
+  },
+  {
+   "value": "6",
+   "label": "countries: Nigeria, US, UK, Canada, Kenya, Australia"
+  },
+  {
+   "value": "5",
+   "label": "weeks to a live website"
+  }
+ ],
+ "processTitle": "How a project runs.",
+ "processLede": "From the first brief to launch day, everything lives in your client portal: progress, files, approvals and payments.",
+ "process": [
+  {
+   "title": "Brief",
+   "body": "You answer a short guided brief. It takes about 10 minutes."
+  },
+  {
+   "title": "Diagnose",
+   "body": "We look at your market, your customers and what you already have, then recommend what the problem calls for."
+  },
+  {
+   "title": "Build",
+   "body": "You watch progress live in your client portal, upload files there and pay in stages: in full, or half now and half on delivery."
+  },
+  {
+   "title": "Launch and stay",
+   "body": "We launch, test, and keep it running on a care plan if you want one."
+  }
+ ],
+ "workTitle": "Built for real businesses.",
+ "cases": [
+  {
+   "name": "1904 Solutions",
+   "slug": "1904-solutions",
+   "sector": "Automobile & hospitality",
+   "domain": "1904solutions.com",
+   "blurb": "A car wash on Iju Road that became a cafe, a children’s book and a farm on the way, all running on one system we built around how the business really works.",
+   "desktop": {
+    "file": "work__1904solutions-desktop-poster-v2.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 40376
+   },
+   "phone": {
+    "file": "work__1904solutions-phone-poster-v2.webp",
+    "w": 540,
+    "h": 920,
+    "bytes": 31334
+   },
+   "path": "/work/1904-solutions/"
+  },
+  {
+   "name": "67BC",
+   "slug": "67bc",
+   "sector": "Entertainment",
+   "domain": "67bc.org",
+   "blurb": "Banks Solutions built the website for 67BC, in entertainment. It is live at 67bc.org.",
+   "desktop": {
+    "file": "work__67bc-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 26666
+   },
+   "phone": {
+    "file": "work__67bc-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 37902
+   },
+   "path": "/work/67bc/"
+  },
+  {
+   "name": "Bimbo Mesele",
+   "slug": "bimbo-mesele",
+   "sector": "Coaching",
+   "domain": "bimbomesele.com",
+   "blurb": "A minister, leader and author with four pathways, two decades of work and a global audience, who needed one site that makes every visitor feel seen and shows them their next step.",
+   "desktop": {
+    "file": "work__bimbomesele-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 42348
+   },
+   "phone": {
+    "file": "work__bimbomesele-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 36126
+   },
+   "path": "/work/bimbo-mesele/"
+  },
+  {
+   "name": "Peakstone Law",
+   "slug": "peakstone-law",
+   "sector": "Law",
+   "domain": "peakstonelaw.ca",
+   "blurb": "A Calgary law firm that wanted to look as serious as the work it does, and to turn a visitor who is worried into a visitor who books a consultation.",
+   "desktop": {
+    "file": "work__peakstonelaw-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 69434
+   },
+   "phone": {
+    "file": "work__peakstonelaw-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 48562
+   },
+   "path": "/work/peakstone-law/"
+  },
+  {
+   "name": "Umi Hair Braids",
+   "slug": "umi-hair-braids",
+   "sector": "Beauty salon",
+   "domain": "umihairbraids.com",
+   "blurb": "Banks Solutions built the website for Umi Hair Braids, in beauty salon. It is live at umihairbraids.com.",
+   "desktop": {
+    "file": "work__umihairbraids-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 51502
+   },
+   "phone": {
+    "file": "work__umihairbraids-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 43020
+   },
+   "path": "/work/umi-hair-braids/"
+  },
+  {
+   "name": "EJ’s Hair World",
+   "slug": "ejs-hair-world",
+   "sector": "Beauty salon",
+   "domain": "ejshairworld.com",
+   "blurb": "Banks Solutions built the website for EJ’s Hair World, in beauty salon. It is live at ejshairworld.com.",
+   "desktop": {
+    "file": "work__ejshairworld-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 49896
+   },
+   "phone": {
+    "file": "work__ejshairworld-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 27946
+   },
+   "path": "/work/ejs-hair-world/"
+  },
+  {
+   "name": "Cedrus MFB",
+   "slug": "cedrus-mfb",
+   "sector": "Banking",
+   "domain": "cedrusmfb.com",
+   "blurb": "Banks Solutions built the website for Cedrus MFB, in banking. It is live at cedrusmfb.com.",
+   "desktop": {
+    "file": "work__cedrusmfb-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 25248
+   },
+   "phone": {
+    "file": "work__cedrusmfb-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 41734
+   },
+   "path": "/work/cedrus-mfb/"
+  },
+  {
+   "name": "Kuupsy",
+   "slug": "kuupsy",
+   "sector": "Fashion design",
+   "domain": "kuupsy.com",
+   "blurb": "A fashion house for women who are becoming. We built the whole house: three divisions, a shop, a lookbook and an AI stylist, wrapped in quiet luxury.",
+   "desktop": {
+    "file": "work__kuupsy-desktop-poster-v2.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 51538
+   },
+   "phone": {
+    "file": "work__kuupsy-phone-poster-v2.webp",
+    "w": 540,
+    "h": 920,
+    "bytes": 35102
+   },
+   "path": "/work/kuupsy/"
+  },
+  {
+   "name": "The Stanley Jegede Foundation",
+   "slug": "stanley-jegede-foundation",
+   "sector": "NGO",
+   "domain": "thestanleyjegedefoundation.org",
+   "blurb": "Banks Solutions built the website for The Stanley Jegede Foundation, in NGO. It is live at thestanleyjegedefoundation.org.",
+   "desktop": {
+    "file": "work__thestanleyjegedefoundation-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 85452
+   },
+   "phone": {
+    "file": "work__thestanleyjegedefoundation-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 44996
+   },
+   "path": "/work/stanley-jegede-foundation/"
+  },
+  {
+   "name": "The Amor Hotels",
+   "slug": "amor-hotels",
+   "sector": "Hospitality",
+   "domain": "theamorhotels.com",
+   "blurb": "Banks Solutions built the website for The Amor Hotels, in hospitality. It is live at theamorhotels.com.",
+   "desktop": {
+    "file": "work__theamorhotels-desktop-poster.webp",
+    "w": 1280,
+    "h": 800,
+    "bytes": 46406
+   },
+   "phone": {
+    "file": "work__theamorhotels-phone-poster.webp",
+    "w": 540,
+    "h": 1168,
+    "bytes": 28878
+   },
+   "path": "/work/amor-hotels/"
+  }
+ ],
+ "productsTitle": "Things we’ve built for everyone.",
+ "products": [
+  {
+   "title": "Banks Business Engine",
+   "body": "An AI assistant and lead dashboard that answers, qualifies and follows up every enquiry.",
+   "href": "/banks-business-engine/"
+  },
+  {
+   "title": "Shop",
+   "body": "Ready-made software for businesses, starting with Banks Business Engine, with a booking platform coming next.",
+   "href": "/shop/"
+  },
+  {
+   "title": "Labs",
+   "body": "Free tools: a website cost calculator in naira, a speed check for Nigerian networks and an AI-search check.",
+   "href": "/labs/"
+  }
+ ],
+ "testimonialsTitle": "In their words.",
+ "testimonials": [
+  {
+   "quote": "We have had the pleasure of working with Banks Solution on multiple occasions and have consistently been impressed by their level of excellence. They consistently deliver beyond our expectations and have helped us build not one, but three successful websites, and are currently building the fourth.",
+   "by": "Dr. Bimbo Mesele5 stars on Google"
+  },
+  {
+   "quote": "Banks Solution really helped my business to succeed online. The website they did for me boosted my sales and I got a lot of orders and phone calls as a result of their work.",
+   "by": "Helen Osumah5 stars on Google"
+  },
+  {
+   "quote": "From the very beginning, they demonstrated a strong understanding of my vision and translated it into a clean, modern, and highly functional website.",
+   "by": "Legacy Legal5 stars on Google"
+  },
+  {
+   "quote": "I experienced professionalism at its best dealing with Banks Solution Ltd. I love my new website and would easily and gladly recommend its service to anyone wishing to build a website.",
+   "by": "Aituaje Aizenobie5 stars on Google"
+  }
+ ],
+ "faqTitle": "What people ask before they start.",
+ "faqs": [
+  {
+   "q": "What does Banks Solutions do?",
+   "a": "Banks Solutions is a Nigerian technology company based in Lagos and Ilorin that designs and builds websites, web apps and custom solutions, automation and AI systems. We work with businesses in any industry, in Nigeria and abroad, and also sell our own software, starting with the Banks Business Engine AI assistant."
+  },
+  {
+   "q": "How much does a website cost in Nigeria?",
+   "a": "A business website from Banks Solutions starts at ₦380,000 and an online store at ₦450,000. Web apps and custom solutions are priced from a written spec, because the cost depends on what the system has to do. Every price includes structure, copy guidance, mobile performance and launch support."
+  },
+  {
+   "q": "Do you work with businesses outside Nigeria?",
+   "a": "Yes. We have built for clients in 6 countries: Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia. Projects run through the client portal, so you can track progress, share files and pay online from anywhere."
+  },
+  {
+   "q": "Can I pay in instalments?",
+   "a": "Yes. Most projects are paid half at the start and half on delivery, or in full upfront. You pay securely by card or bank transfer through our online payment solutions in your client portal."
+  },
+  {
+   "q": "How long does a project take?",
+   "a": "A website takes about 5 weeks, an online store about 8 weeks, and a website with automation about 8 weeks. Web apps and custom solutions are scoped individually; you see the timeline before you commit."
+  }
+ ],
+ "finalCta": {
+  "h2": "Tell us what’s slowing the business down.",
+  "body": "Ten minutes on the brief, and we’ll come back within two working days with what we’d build, how long it takes and what it costs.",
+  "label": "Start a project",
+  "href": "/start/"
+ },
+ "nav": [
+  {
+   "label": "Solutions",
+   "href": "/solutions/"
+  },
+  {
+   "label": "Work",
+   "href": "/work/"
+  },
+  {
+   "label": "About",
+   "href": "/about/"
+  },
+  {
+   "label": "Knowledge",
+   "href": "/knowledge/"
+  },
+  {
+   "label": "Contact",
+   "href": "/contact/"
+  }
+ ]
+}

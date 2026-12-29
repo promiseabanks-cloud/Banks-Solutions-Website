@@ -1,0 +1,293 @@
+{
+ "html": "<section> <div> <h1>Technology a finance customer can trust<span>.</span></h1> <div> <div> <p>Banks Solutions builds websites, customer portals, loan and account-opening flows, and internal tools for banks, microfinance banks, cooperatives and lenders in Nigeria. Websites start at ₦380,000; web apps and custom systems are priced from a written spec.</p> <div> <a href=\"/start/?industry=finance\">Start a project</a> <a href=\"#in-builds\">What we build</a> </div> </div> <div> <p>Today, handled for you</p> <ol> <li><span></span><span><strong>Loan application</strong>Received online, documents attached</span></li> <li><span></span><span><strong>KYC check</strong>BVN and ID collected, flagged for review</span></li> <li><span></span><span><strong>Officer assigned</strong>Customer told when to expect a call</span></li> </ol> <p>No one had to type, chase or forward any of it.</p> <span></span> </div> </div> </div> </section> <section> <div> <div> <h2>What gets in the way in finance.</h2> <p>We hear these from finance and microfinance more than anything else. Each one has a fix that doesn’t mean changing how you work.</p> </div> <div> <span></span> <ol> <li><h3>Customers still queue for things a form could do.</h3><p>Account opening, loan requests and statement requests arrive on paper, by WhatsApp or in the banking hall.</p></li> <li><h3>The website does not look like a bank.</h3><p>In finance, trust is the product. A dated or slow site makes people wonder what else is out of date.</p></li> <li><h3>Applications get lost between teams.</h3><p>An enquiry lands in one inbox, the documents in another, and nobody can say where it is.</p></li> <li><h3>Staff re-type the same details.</h3><p>Information collected once gets copied into a spreadsheet, then a core system, then an email.</p></li> </ol> </div> </div> </section> <section id=\"in-builds\"> <div> <h2>What we build for finance and microfinance.</h2> <ul> <li><a href=\"/solutions/websites/\"><span>A website that earns trust</span><span>Clear products and rates, branch and contact details, and pages your compliance team can sign off.<b>Websites &amp; e-commerce</b></span><span></span></a></li> <li><a href=\"/solutions/web-apps/\"><span>Online applications and portals</span><span>Account opening, loan applications and document uploads with status updates, so customers stop calling to ask.<b>Web apps &amp; custom solutions</b></span><span></span></a></li> <li><a href=\"/solutions/automation-crm/\"><span>A pipeline for every application</span><span>Each request routed to the right officer, with reminders, so nothing waits in an inbox.<b>Automation &amp; CRM</b></span><span></span></a></li> <li><a href=\"/solutions/ai/\"><span>An assistant for first questions</span><span>Answers about products, requirements and opening hours on your website, day and night, handing real cases to staff.<b>AI solutions</b></span><span></span></a></li> </ul> </div> </section> <section> <div> <div> <h2>Built for finance and microfinance.</h2> <div><a href=\"/work/\">See all our work</a></div> </div> <ul> <li> <a href=\"/work/cedrus-mfb/\"> <span> <span>Banking</span> <span>Cedrus MFB</span> <span>See the project<span></span></span> </span> <span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>cedrusmfb.com</em></div> <div> <img src=\"/media/work__cedrusmfb-desktop-poster.webp\" alt=\"The Cedrus MFB website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> <span><div> <div> <div> <div></div> <div> <img src=\"/media/work__cedrusmfb-phone-poster.webp\" alt=\"The Cedrus MFB website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </span> </span> </a> </li> </ul> </div> </section> <section> <div> <h2>The parts that matter more in finance.</h2> <ul> <li><h3>Customer data</h3><p>Handled in line with the Nigeria Data Protection Act 2023: collected for a stated purpose, stored securely and kept no longer than needed.</p></li> <li><h3>Access</h3><p>Staff see only what their role needs, and every change to an application is logged.</p></li> <li><h3>Sign-off</h3><p>Rates, terms and disclaimers are your content. We build the pages so your compliance team approves them before launch.</p></li> </ul> </div> </section> <section> <div> <div> <h2>What finance and microfinance ask us.</h2> </div> <div> <details> <summary>Can you build an online account opening or loan application form?<span></span></summary> <div><p>Yes. We build application flows that collect the details and documents you need, check them for completeness, and route each one to the right officer with a status the customer can follow.</p></div> </details> <details> <summary>Do you connect to our core banking system?<span></span></summary> <div><p>Where the core system offers an interface for it, yes. We confirm what your provider allows during the spec, before any price is agreed.</p></div> </details> <details> <summary>How do you protect customer data?<span></span></summary> <div><p>Data is collected only for a stated purpose, sent over encrypted connections, kept on secured servers and limited by staff role, in line with the Nigeria Data Protection Act 2023.</p></div> </details> <details> <summary>How much does a website for a microfinance bank cost?<span></span></summary> <div><p>Business websites start at ₦380,000. Portals and application systems are priced from a written spec, because the cost depends on what they need to do.</p></div> </details> </div> </div> </section> <section> <div> <h2>Tell us how your business runs<span>.</span></h2> <p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p> <a href=\"/start/?industry=finance\">Start a brief</a> </div> </section>",
+ "path": "/industries/finance/",
+ "url": "https://bankssolution.ng/industries/finance/",
+ "status": 200,
+ "title": "Websites & Web Apps for Banks and Microfinance in Nigeria",
+ "description": "Websites, loan and account-opening flows, customer portals and internal tools for banks, microfinance banks and lenders in Nigeria. Websites from ₦380,000.",
+ "canonical": "https://bankssolution.ng/industries/finance/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Websites & Web Apps for Banks and Microfinance in Nigeria",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Technology a finance customer can trust."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions builds websites, customer portals, loan and account-opening flows, and internal tools for banks, microfinance banks, cooperatives and lenders in Nigeria. Websites start at ₦380,000; web apps and custom systems are priced from a written spec."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/?industry=finance"
+  },
+  {
+   "tag": "a",
+   "t": "What we build",
+   "href": "#in-builds"
+  },
+  {
+   "tag": "p",
+   "t": "Today, handled for you"
+  },
+  {
+   "tag": "li",
+   "t": "Loan applicationReceived online, documents attached"
+  },
+  {
+   "tag": "li",
+   "t": "KYC checkBVN and ID collected, flagged for review"
+  },
+  {
+   "tag": "li",
+   "t": "Officer assignedCustomer told when to expect a call"
+  },
+  {
+   "tag": "p",
+   "t": "No one had to type, chase or forward any of it."
+  },
+  {
+   "tag": "h2",
+   "t": "What gets in the way in finance."
+  },
+  {
+   "tag": "p",
+   "t": "We hear these from finance and microfinance more than anything else. Each one has a fix that doesn’t mean changing how you work."
+  },
+  {
+   "tag": "li",
+   "t": "Customers still queue for things a form could do.Account opening, loan requests and statement requests arrive on paper, by WhatsApp or in the banking hall."
+  },
+  {
+   "tag": "h3",
+   "t": "Customers still queue for things a form could do."
+  },
+  {
+   "tag": "p",
+   "t": "Account opening, loan requests and statement requests arrive on paper, by WhatsApp or in the banking hall."
+  },
+  {
+   "tag": "li",
+   "t": "The website does not look like a bank.In finance, trust is the product. A dated or slow site makes people wonder what else is out of date."
+  },
+  {
+   "tag": "h3",
+   "t": "The website does not look like a bank."
+  },
+  {
+   "tag": "p",
+   "t": "In finance, trust is the product. A dated or slow site makes people wonder what else is out of date."
+  },
+  {
+   "tag": "li",
+   "t": "Applications get lost between teams.An enquiry lands in one inbox, the documents in another, and nobody can say where it is."
+  },
+  {
+   "tag": "h3",
+   "t": "Applications get lost between teams."
+  },
+  {
+   "tag": "p",
+   "t": "An enquiry lands in one inbox, the documents in another, and nobody can say where it is."
+  },
+  {
+   "tag": "li",
+   "t": "Staff re-type the same details.Information collected once gets copied into a spreadsheet, then a core system, then an email."
+  },
+  {
+   "tag": "h3",
+   "t": "Staff re-type the same details."
+  },
+  {
+   "tag": "p",
+   "t": "Information collected once gets copied into a spreadsheet, then a core system, then an email."
+  },
+  {
+   "tag": "h2",
+   "t": "What we build for finance and microfinance."
+  },
+  {
+   "tag": "li",
+   "t": "A website that earns trustClear products and rates, branch and contact details, and pages your compliance team can sign off.Websites & e-commerce"
+  },
+  {
+   "tag": "li",
+   "t": "Online applications and portalsAccount opening, loan applications and document uploads with status updates, so customers stop calling to ask.Web apps & custom solutions"
+  },
+  {
+   "tag": "li",
+   "t": "A pipeline for every applicationEach request routed to the right officer, with reminders, so nothing waits in an inbox.Automation & CRM"
+  },
+  {
+   "tag": "li",
+   "t": "An assistant for first questionsAnswers about products, requirements and opening hours on your website, day and night, handing real cases to staff.AI solutions"
+  },
+  {
+   "tag": "h2",
+   "t": "Built for finance and microfinance."
+  },
+  {
+   "tag": "a",
+   "t": "See all our work",
+   "href": "https://bankssolution.ng/work/"
+  },
+  {
+   "tag": "li",
+   "t": "Banking Cedrus MFB See the project cedrusmfb.com"
+  },
+  {
+   "tag": "h2",
+   "t": "The parts that matter more in finance."
+  },
+  {
+   "tag": "li",
+   "t": "Customer dataHandled in line with the Nigeria Data Protection Act 2023: collected for a stated purpose, stored securely and kept no longer than needed."
+  },
+  {
+   "tag": "h3",
+   "t": "Customer data"
+  },
+  {
+   "tag": "p",
+   "t": "Handled in line with the Nigeria Data Protection Act 2023: collected for a stated purpose, stored securely and kept no longer than needed."
+  },
+  {
+   "tag": "li",
+   "t": "AccessStaff see only what their role needs, and every change to an application is logged."
+  },
+  {
+   "tag": "h3",
+   "t": "Access"
+  },
+  {
+   "tag": "p",
+   "t": "Staff see only what their role needs, and every change to an application is logged."
+  },
+  {
+   "tag": "li",
+   "t": "Sign-offRates, terms and disclaimers are your content. We build the pages so your compliance team approves them before launch."
+  },
+  {
+   "tag": "h3",
+   "t": "Sign-off"
+  },
+  {
+   "tag": "p",
+   "t": "Rates, terms and disclaimers are your content. We build the pages so your compliance team approves them before launch."
+  },
+  {
+   "tag": "h2",
+   "t": "What finance and microfinance ask us."
+  },
+  {
+   "tag": "summary",
+   "t": "Can you build an online account opening or loan application form?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We build application flows that collect the details and documents you need, check them for completeness, and route each one to the right officer with a status the customer can follow."
+  },
+  {
+   "tag": "summary",
+   "t": "Do you connect to our core banking system?"
+  },
+  {
+   "tag": "p",
+   "t": "Where the core system offers an interface for it, yes. We confirm what your provider allows during the spec, before any price is agreed."
+  },
+  {
+   "tag": "summary",
+   "t": "How do you protect customer data?"
+  },
+  {
+   "tag": "p",
+   "t": "Data is collected only for a stated purpose, sent over encrypted connections, kept on secured servers and limited by staff role, in line with the Nigeria Data Protection Act 2023."
+  },
+  {
+   "tag": "summary",
+   "t": "How much does a website for a microfinance bank cost?"
+  },
+  {
+   "tag": "p",
+   "t": "Business websites start at ₦380,000. Portals and application systems are priced from a written spec, because the cost depends on what they need to do."
+  },
+  {
+   "tag": "p",
+   "t": "Other fields we work in"
+  },
+  {
+   "tag": "li",
+   "t": "Legal"
+  },
+  {
+   "tag": "li",
+   "t": "Hospitality"
+  },
+  {
+   "tag": "li",
+   "t": "Education"
+  },
+  {
+   "tag": "li",
+   "t": "Health"
+  },
+  {
+   "tag": "li",
+   "t": "Non-profit"
+  },
+  {
+   "tag": "li",
+   "t": "Fashion"
+  },
+  {
+   "tag": "li",
+   "t": "All industries"
+  },
+  {
+   "tag": "h2",
+   "t": "Tell us how your business runs."
+  },
+  {
+   "tag": "p",
+   "t": "Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/?industry=finance"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/cedrusmfb-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/cedrusmfb-phone-poster.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/industries/",
+  "https://bankssolution.ng/start/?industry=finance",
+  "#in-builds",
+  "https://bankssolution.ng/solutions/websites/",
+  "https://bankssolution.ng/solutions/web-apps/",
+  "https://bankssolution.ng/solutions/automation-crm/",
+  "https://bankssolution.ng/solutions/ai/",
+  "https://bankssolution.ng/work/",
+  "https://bankssolution.ng/work/cedrus-mfb/",
+  "https://bankssolution.ng/industries/legal/",
+  "https://bankssolution.ng/industries/hospitality/",
+  "https://bankssolution.ng/industries/education/",
+  "https://bankssolution.ng/industries/health/",
+  "https://bankssolution.ng/industries/non-profit/",
+  "https://bankssolution.ng/industries/fashion/"
+ ]
+}

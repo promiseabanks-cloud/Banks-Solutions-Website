@@ -1,0 +1,269 @@
+{
+ "html": "<section> <div> <h1>Where we build the tools<span>.</span></h1> <div> <p>Banks Labs is the software side of Banks Solutions. It’s where our products are made, documented and supported, and where you can see how we work.</p> <div> <a href=\"#catalogue\">See the software</a> <a href=\"#support\">Get support</a> </div> </div> </div> <figure> <ol> <li><span>release banks-business-engine</span></li> <li><span></span><span>Coding standards</span><span>pass</span></li> <li><span></span><span>Inputs checked, output escaped</span><span>pass</span></li> <li><span></span><span>Secrets encrypted (AES-256-GCM)</span><span>pass</span></li> <li><span></span><span>Speed on a mid-range phone, 4G</span><span>pass</span></li> <li><span></span><span>Shipped to every licensed site</span><span>live</span></li> </ol> <span></span> </figure> </section> <section id=\"catalogue\"> <div> <h2>Everything we ship, and where it stands.</h2> <ul> <li> <a href=\"/banks-business-engine/\"> <span>Banks Business Engine</span> <span>AI assistant and lead CRM<b>Available, version 0.12</b></span> <span></span> </a> </li> <li> <a href=\"/labs/project-desk/\"> <span>Project Desk</span> <span>Client portal and studio desk<b>Available, version 0.3</b></span> <span></span> </a> </li> <li> <a href=\"/labs/invoicenaija/\"> <span>InvoiceNaija</span> <span>Invoices and receipts<b>Available, version 1.0</b></span> <span></span> </a> </li> <li> <a href=\"/labs/1904-car-wash/\"> <span>1904 Car Wash system</span> <span>Car wash booking and wallet app<b>In use</b></span> <span></span> </a> </li> <li> <div> <span>Booking platform</span> <span>Online booking<b>In development</b></span> </div> </li> </ul> </div> </section> <section id=\"support\"> <div> <h2>Help from the people who wrote the code.</h2> <div> <article> <h3>Setup guide</h3> <p>Every product comes with a guide written for your business, handed over when we set it up. Public documentation is being written and will live here.</p> </article> <article> <h3>Updates and release notes</h3> <p>New versions reach your website as they’re released, with notes on what changed. Each one is tested before it ships.</p> </article> <article> <h3>Talk to us</h3> <p>Questions, bugs or ideas go straight to the team that built it. Included for as long as your licence is active.</p> <a href=\"/cdn-cgi/l/email-protection#335b565f5f5c7351525d5840405c5f46475a5c5d1d5d540c404651595650470e604643435c414716010341564246564047\">Email us</a> </article> </div> </div> </section> <section> <div> <h2>Four rules every release has to pass.</h2> <div> <span></span> <ol> <li> <span></span> <h3>Your data stays yours</h3> <p>Leads, customers and settings live with your own website, not on a shared platform. If you ever leave, everything comes with you.</p> </li> <li> <span></span> <h3>Secure by default</h3> <p>Every input is checked, every output is escaped and every key or password is encrypted before it is stored.</p> </li> <li> <span></span> <h3>Fast on real phones</h3> <p>Each release is held to a budget: usable in under 2.5 seconds on a mid-range Android on 4G.</p> </li> <li> <span></span> <h3>Built to be extended</h3> <p>Clean code with hooks and filters, so a developer can build on our tools instead of around them.</p> </li> </ol> </div> </div> </section> <section> <div> <div> <h2>Need something that doesn’t exist yet?</h2> <div> <p>Most of what we build is made for one business. Some of it becomes a product. Either way it starts with a short brief.</p> <a href=\"/start/?need=web-app\">Start a brief</a> </div> </div> <ul> <li><a href=\"/labs/1904-car-wash/\"><span>1904 Solutions</span><span>Built for one client. A custom system and web app built around how a car wash and hospitality business actually runs.</span><span></span></a></li> <li><a href=\"/banks-business-engine/\"><span>Banks Business Engine</span><span>Built as a product. It answers, qualifies and books every enquiry on a business’s website, at any hour.</span><span></span></a></li> <li><a href=\"/solutions/web-apps/\"><span>Your idea</span><span>Portals, booking systems, dashboards and tools, priced from a spec. See how we build web apps and custom solutions.</span><span></span></a></li> </ul> </div> </section> <section> <div> <div> <h2>About Banks Labs.</h2> </div> <div> <details> <summary>What is Banks Labs?<span></span></summary> <div><p>Banks Labs is the software side of Banks Solutions. It is where our products, such as Banks Business Engine, are built, documented and supported, and where you can see how we work.</p></div> </details> <details> <summary>Where do I find the documentation?<span></span></summary> <div><p>Every product ships with a setup guide written for your business, handed over at setup. Public documentation for each product is being written and will be published here.</p></div> </details> <details> <summary>How do I get support?<span></span></summary> <div><p>Email us, and the team that built the product answers. Support is included for as long as your licence is active.</p></div> </details> <details> <summary>How are updates delivered?<span></span></summary> <div><p>New versions reach your website as they are released, as part of your licence. We test each release before it ships.</p></div> </details> <details> <summary>Can you build software for my business?<span></span></summary> <div><p>Yes. Most of what we build is custom: web apps and custom solutions shaped around how a business works, priced from a spec. Start a brief and we come back within two working days.</p></div> </details> </div> </div> </section> <section> <div> <h2>Tell us what you need built<span>.</span></h2> <p>Send a short brief and we’ll come back within two working days with how we’d build it, the timeline and the price.</p> <a href=\"/start/?need=web-app\">Start a brief</a> </div> </section>",
+ "path": "/labs/",
+ "url": "https://bankssolution.ng/labs/",
+ "status": 200,
+ "title": "Banks Labs | Software, Docs and Support from Banks Solutions",
+ "description": "Banks Labs is the software side of Banks Solutions: our products, their documentation and support, how we build them, and custom software for your business.",
+ "canonical": "https://bankssolution.ng/labs/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Banks Labs | Software, Docs and Support from Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Where we build the tools."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Labs is the software side of Banks Solutions. It’s where our products are made, documented and supported, and where you can see how we work."
+  },
+  {
+   "tag": "a",
+   "t": "See the software",
+   "href": "#catalogue"
+  },
+  {
+   "tag": "a",
+   "t": "Get support",
+   "href": "#support"
+  },
+  {
+   "tag": "li",
+   "t": "release banks-business-engine"
+  },
+  {
+   "tag": "li",
+   "t": "Coding standardspass"
+  },
+  {
+   "tag": "li",
+   "t": "Inputs checked, output escapedpass"
+  },
+  {
+   "tag": "li",
+   "t": "Secrets encrypted (AES-256-GCM)pass"
+  },
+  {
+   "tag": "li",
+   "t": "Speed on a mid-range phone, 4Gpass"
+  },
+  {
+   "tag": "li",
+   "t": "Shipped to every licensed sitelive"
+  },
+  {
+   "tag": "h2",
+   "t": "Everything we ship, and where it stands."
+  },
+  {
+   "tag": "li",
+   "t": "Banks Business Engine AI assistant and lead CRMAvailable, version 0.12"
+  },
+  {
+   "tag": "li",
+   "t": "Project Desk Client portal and studio deskAvailable, version 0.3"
+  },
+  {
+   "tag": "li",
+   "t": "InvoiceNaija Invoices and receiptsAvailable, version 1.0"
+  },
+  {
+   "tag": "li",
+   "t": "1904 Car Wash system Car wash booking and wallet appIn use"
+  },
+  {
+   "tag": "li",
+   "t": "Booking platform Online bookingIn development"
+  },
+  {
+   "tag": "h2",
+   "t": "Help from the people who wrote the code."
+  },
+  {
+   "tag": "h3",
+   "t": "Setup guide"
+  },
+  {
+   "tag": "p",
+   "t": "Every product comes with a guide written for your business, handed over when we set it up. Public documentation is being written and will live here."
+  },
+  {
+   "tag": "h3",
+   "t": "Updates and release notes"
+  },
+  {
+   "tag": "p",
+   "t": "New versions reach your website as they’re released, with notes on what changed. Each one is tested before it ships."
+  },
+  {
+   "tag": "h3",
+   "t": "Talk to us"
+  },
+  {
+   "tag": "p",
+   "t": "Questions, bugs or ideas go straight to the team that built it. Included for as long as your licence is active."
+  },
+  {
+   "tag": "a",
+   "t": "Email us",
+   "href": "/cdn-cgi/l/email-protection#335b565f5f5c7351525d5840405c5f46475a5c5d1d5d540c404651595650470e604643435c414716010341564246564047"
+  },
+  {
+   "tag": "h2",
+   "t": "Four rules every release has to pass."
+  },
+  {
+   "tag": "li",
+   "t": "Your data stays yours Leads, customers and settings live with your own website, not on a shared platform. If you ever leave, everything comes with you."
+  },
+  {
+   "tag": "h3",
+   "t": "Your data stays yours"
+  },
+  {
+   "tag": "p",
+   "t": "Leads, customers and settings live with your own website, not on a shared platform. If you ever leave, everything comes with you."
+  },
+  {
+   "tag": "li",
+   "t": "Secure by default Every input is checked, every output is escaped and every key or password is encrypted before it is stored."
+  },
+  {
+   "tag": "h3",
+   "t": "Secure by default"
+  },
+  {
+   "tag": "p",
+   "t": "Every input is checked, every output is escaped and every key or password is encrypted before it is stored."
+  },
+  {
+   "tag": "li",
+   "t": "Fast on real phones Each release is held to a budget: usable in under 2.5 seconds on a mid-range Android on 4G."
+  },
+  {
+   "tag": "h3",
+   "t": "Fast on real phones"
+  },
+  {
+   "tag": "p",
+   "t": "Each release is held to a budget: usable in under 2.5 seconds on a mid-range Android on 4G."
+  },
+  {
+   "tag": "li",
+   "t": "Built to be extended Clean code with hooks and filters, so a developer can build on our tools instead of around them."
+  },
+  {
+   "tag": "h3",
+   "t": "Built to be extended"
+  },
+  {
+   "tag": "p",
+   "t": "Clean code with hooks and filters, so a developer can build on our tools instead of around them."
+  },
+  {
+   "tag": "h2",
+   "t": "Need something that doesn’t exist yet?"
+  },
+  {
+   "tag": "p",
+   "t": "Most of what we build is made for one business. Some of it becomes a product. Either way it starts with a short brief."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/?need=web-app"
+  },
+  {
+   "tag": "li",
+   "t": "1904 SolutionsBuilt for one client. A custom system and web app built around how a car wash and hospitality business actually runs."
+  },
+  {
+   "tag": "li",
+   "t": "Banks Business EngineBuilt as a product. It answers, qualifies and books every enquiry on a business’s website, at any hour."
+  },
+  {
+   "tag": "li",
+   "t": "Your ideaPortals, booking systems, dashboards and tools, priced from a spec. See how we build web apps and custom solutions."
+  },
+  {
+   "tag": "h2",
+   "t": "About Banks Labs."
+  },
+  {
+   "tag": "summary",
+   "t": "What is Banks Labs?"
+  },
+  {
+   "tag": "p",
+   "t": "Banks Labs is the software side of Banks Solutions. It is where our products, such as Banks Business Engine, are built, documented and supported, and where you can see how we work."
+  },
+  {
+   "tag": "summary",
+   "t": "Where do I find the documentation?"
+  },
+  {
+   "tag": "p",
+   "t": "Every product ships with a setup guide written for your business, handed over at setup. Public documentation for each product is being written and will be published here."
+  },
+  {
+   "tag": "summary",
+   "t": "How do I get support?"
+  },
+  {
+   "tag": "p",
+   "t": "Email us, and the team that built the product answers. Support is included for as long as your licence is active."
+  },
+  {
+   "tag": "summary",
+   "t": "How are updates delivered?"
+  },
+  {
+   "tag": "p",
+   "t": "New versions reach your website as they are released, as part of your licence. We test each release before it ships."
+  },
+  {
+   "tag": "summary",
+   "t": "Can you build software for my business?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Most of what we build is custom: web apps and custom solutions shaped around how a business works, priced from a spec. Start a brief and we come back within two working days."
+  },
+  {
+   "tag": "h2",
+   "t": "Tell us what you need built."
+  },
+  {
+   "tag": "p",
+   "t": "Send a short brief and we’ll come back within two working days with how we’d build it, the timeline and the price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/?need=web-app"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "#catalogue",
+  "#support",
+  "https://bankssolution.ng/banks-business-engine/",
+  "https://bankssolution.ng/labs/project-desk/",
+  "https://bankssolution.ng/labs/invoicenaija/",
+  "https://bankssolution.ng/labs/1904-car-wash/",
+  "/cdn-cgi/l/email-protection#335b565f5f5c7351525d5840405c5f46475a5c5d1d5d540c404651595650470e604643435c414716010341564246564047",
+  "https://bankssolution.ng/start/?need=web-app",
+  "https://bankssolution.ng/solutions/web-apps/"
+ ]
+}

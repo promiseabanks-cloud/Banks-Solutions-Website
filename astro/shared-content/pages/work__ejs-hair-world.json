@@ -1,0 +1,70 @@
+{
+ "html": "<div> <section> <div> <p><span><a href=\"/work/\">Work</a>, project 6 of 10</span></p> <h1>EJ’s Hair World<span>.</span></h1> <div> <p>Banks Solutions built the website for EJ’s Hair World, in beauty salon. It is live at ejshairworld.com.</p> <div> <a href=\"https://ejshairworld.com/\">Visit ejshairworld.com<span> ↗</span><span> (opens in a new tab)</span></a> <a href=\"/start/\">Start a project like this</a> </div> </div> </div> <div> <div><div> <div> <div> <div><span></span><span></span><span></span><em>ejshairworld.com</em></div> <div> <img src=\"/media/work__ejshairworld-desktop-poster.webp\" alt=\"The EJ’s Hair World website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </div> <div><div> <div> <div> <div></div> <div> <img src=\"/media/work__ejshairworld-phone-poster.webp\" alt=\"The EJ’s Hair World website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Field</dt><dd>Beauty salon</dd></div> <div><dt>Live at</dt><dd><a href=\"https://ejshairworld.com/\">ejshairworld.com<span> (opens in a new tab)</span></a></dd></div> </dl> </div> </section> <section> <a href=\"/work/cedrus-mfb/\"> <span> <span> <span>Next project</span> <span>Cedrus MFB</span> <span>Banking<span> →</span></span> </span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>cedrusmfb.com</em></div> <div> <img src=\"/media/work__cedrusmfb-desktop-poster.webp\" alt=\"The Cedrus MFB website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> </span> </a> </section> <section> <div> <h2>Want one like this<span>?</span></h2> <p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p> <a href=\"/start/\">Start a project</a> </div> </section> </div>",
+ "path": "/work/ejs-hair-world/",
+ "url": "https://bankssolution.ng/work/ejs-hair-world/",
+ "status": 200,
+ "title": "EJ’s Hair World website, a case study | Banks Solutions",
+ "description": "The EJ’s Hair World website, built by Banks Solutions. See it on a laptop and a phone, then visit it live at ejshairworld.com.",
+ "canonical": "https://bankssolution.ng/work/ejs-hair-world/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "EJ’s Hair World website, a case study | Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Work, project 6 of 10"
+  },
+  {
+   "tag": "h1",
+   "t": "EJ’s Hair World."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions built the website for EJ’s Hair World, in beauty salon. It is live at ejshairworld.com."
+  },
+  {
+   "tag": "a",
+   "t": "Visit ejshairworld.com ↗ (opens in a new tab)",
+   "href": "https://ejshairworld.com/"
+  },
+  {
+   "tag": "a",
+   "t": "Start a project like this",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Want one like this?"
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/ejshairworld-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/ejshairworld-phone-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/cedrusmfb-desktop-poster.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/work/",
+  "https://ejshairworld.com/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/work/cedrus-mfb/"
+ ]
+}

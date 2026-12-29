@@ -1,0 +1,70 @@
+{
+ "html": "<div> <section> <div> <p><span><a href=\"/work/\">Work</a>, project 5 of 10</span></p> <h1>Umi Hair Braids<span>.</span></h1> <div> <p>Banks Solutions built the website for Umi Hair Braids, in beauty salon. It is live at umihairbraids.com.</p> <div> <a href=\"https://umihairbraids.com/\">Visit umihairbraids.com<span> ↗</span><span> (opens in a new tab)</span></a> <a href=\"/start/\">Start a project like this</a> </div> </div> </div> <div> <div><div> <div> <div> <div><span></span><span></span><span></span><em>umihairbraids.com</em></div> <div> <img src=\"/media/work__umihairbraids-desktop-poster.webp\" alt=\"The Umi Hair Braids website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </div> <div><div> <div> <div> <div></div> <div> <img src=\"/media/work__umihairbraids-phone-poster.webp\" alt=\"The Umi Hair Braids website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Field</dt><dd>Beauty salon</dd></div> <div><dt>Live at</dt><dd><a href=\"https://umihairbraids.com/\">umihairbraids.com<span> (opens in a new tab)</span></a></dd></div> </dl> </div> </section> <section> <a href=\"/work/ejs-hair-world/\"> <span> <span> <span>Next project</span> <span>EJ’s Hair World</span> <span>Beauty salon<span> →</span></span> </span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>ejshairworld.com</em></div> <div> <img src=\"/media/work__ejshairworld-desktop-poster.webp\" alt=\"The EJ’s Hair World website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> </span> </a> </section> <section> <div> <h2>Want one like this<span>?</span></h2> <p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p> <a href=\"/start/\">Start a project</a> </div> </section> </div>",
+ "path": "/work/umi-hair-braids/",
+ "url": "https://bankssolution.ng/work/umi-hair-braids/",
+ "status": 200,
+ "title": "Umi Hair Braids website, a case study | Banks Solutions",
+ "description": "The Umi Hair Braids website, built by Banks Solutions. See it on a laptop and a phone, then visit it live at umihairbraids.com.",
+ "canonical": "https://bankssolution.ng/work/umi-hair-braids/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Umi Hair Braids website, a case study | Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Work, project 5 of 10"
+  },
+  {
+   "tag": "h1",
+   "t": "Umi Hair Braids."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions built the website for Umi Hair Braids, in beauty salon. It is live at umihairbraids.com."
+  },
+  {
+   "tag": "a",
+   "t": "Visit umihairbraids.com ↗ (opens in a new tab)",
+   "href": "https://umihairbraids.com/"
+  },
+  {
+   "tag": "a",
+   "t": "Start a project like this",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Want one like this?"
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/umihairbraids-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/umihairbraids-phone-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/ejshairworld-desktop-poster.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/work/",
+  "https://umihairbraids.com/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/work/ejs-hair-world/"
+ ]
+}

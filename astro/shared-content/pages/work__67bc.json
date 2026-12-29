@@ -1,0 +1,70 @@
+{
+ "html": "<div> <section> <div> <p><span><a href=\"/work/\">Work</a>, project 2 of 10</span></p> <h1>67BC<span>.</span></h1> <div> <p>Banks Solutions built the website for 67BC, in entertainment. It is live at 67bc.org.</p> <div> <a href=\"https://67bc.org/\">Visit 67bc.org<span> ↗</span><span> (opens in a new tab)</span></a> <a href=\"/start/\">Start a project like this</a> </div> </div> </div> <div> <div><div> <div> <div> <div><span></span><span></span><span></span><em>67bc.org</em></div> <div> <img src=\"/media/work__67bc-desktop-poster.webp\" alt=\"The 67BC website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </div> <div><div> <div> <div> <div></div> <div> <img src=\"/media/work__67bc-phone-poster.webp\" alt=\"The 67BC website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Field</dt><dd>Entertainment</dd></div> <div><dt>Live at</dt><dd><a href=\"https://67bc.org/\">67bc.org<span> (opens in a new tab)</span></a></dd></div> </dl> </div> </section> <section> <a href=\"/work/bimbo-mesele/\"> <span> <span> <span>Next project</span> <span>Bimbo Mesele</span> <span>Coaching<span> →</span></span> </span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>bimbomesele.com</em></div> <div> <img src=\"/media/work__bimbomesele-desktop-poster.webp\" alt=\"The Bimbo Mesele website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> </span> </a> </section> <section> <div> <h2>Want one like this<span>?</span></h2> <p>Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p> <a href=\"/start/\">Start a project</a> </div> </section> </div>",
+ "path": "/work/67bc/",
+ "url": "https://bankssolution.ng/work/67bc/",
+ "status": 200,
+ "title": "67BC website, a case study | Banks Solutions",
+ "description": "The 67BC website, built by Banks Solutions. See it on a laptop and a phone, then visit it live at 67bc.org.",
+ "canonical": "https://bankssolution.ng/work/67bc/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "67BC website, a case study | Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Work, project 2 of 10"
+  },
+  {
+   "tag": "h1",
+   "t": "67BC."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions built the website for 67BC, in entertainment. It is live at 67bc.org."
+  },
+  {
+   "tag": "a",
+   "t": "Visit 67bc.org ↗ (opens in a new tab)",
+   "href": "https://67bc.org/"
+  },
+  {
+   "tag": "a",
+   "t": "Start a project like this",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Want one like this?"
+  },
+  {
+   "tag": "p",
+   "t": "Tell us about your business. Within two working days you’ll have what we’d build, how long it takes and a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/67bc-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/67bc-phone-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/bimbomesele-desktop-poster.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/work/",
+  "https://67bc.org/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/work/bimbo-mesele/"
+ ]
+}

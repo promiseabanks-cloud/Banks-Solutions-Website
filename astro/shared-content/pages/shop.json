@@ -1,0 +1,333 @@
+{
+ "html": "<section> <div> <h1>Ready-made tools for your website<span>.</span></h1> <div> <p>The Banks Solutions shop sells software we built for our own clients, ready to add to your website. Every tool comes with a licence key, updates and a person who sets it up for you.</p> <div><a href=\"#shelf\">See what’s on the shelf</a></div> </div> </div> <figure> <p><span>Banks Business Engine, licence for one website</span><span><i></i><span>Active on yourbusiness.ng</span></span></p> <p><span>Licence key BBE-7Q4M-K2XD-9F8A</span><span>BBE</span><i></i><span>7Q4M</span><i></i><span>K2XD</span><i></i><span>9F8A</span></p> <p><span>A new version is ready</span><b>Updates included</b></p> <span></span> </figure> </section> <section id=\"shelf\"> <div> <div> <h2>Built for our clients first. Now ready for yours.</h2> <p>Each tool started as something a client needed. When it worked, we made it ready for any business.</p> </div> <div> <article> <div> <p>AI assistant and lead CRM, available now</p> <h3>Banks Business Engine</h3> <p>Answers every website enquiry in real time, qualifies the visitor, books them in and sends you a ready lead with WhatsApp alerts, payment links and a CRM.</p> <ul> <li>AI assistant on your site</li> <li>Bookings and CRM</li> <li>WhatsApp and online payments</li> <li>Automations and insights</li> </ul> <p>Priced on scope, monthly licence per site</p> <div> <a href=\"/start/?need=ai\">Book a setup</a> <a href=\"/banks-business-engine/\">See how it works</a> </div> </div> <div> <p>Do you deliver to Abuja?</p> <p>Yes, in two to three days for ₦6,500. Shall I start your order?</p> <div><p>New lead</p><strong>Tunde A.</strong><p>Order to Abuja, this week</p><b>86</b></div> </div> </article> <article> <div> <p>Online booking, in the works</p> <h3>Booking platform</h3> <p>Customers book and pay for your services online, at any hour, without a call or a back-and-forth on WhatsApp.</p> <ul> <li>Online booking</li> <li>Payments</li> <li>Reminders</li> </ul> <p>Pricing at launch</p> <div> <a href=\"/start/\">Tell me when it’s ready</a> </div> </div> </article> <a href=\"/solutions/web-apps/\"> <span>Not on the shelf?</span> <span>We build web apps and custom solutions around how your business works.</span> <span><span>Priced from a spec</span><span></span></span> </a> </div> </div> </section> <section> <div> <div> <h2>Not just a download.</h2> <p>Software is only useful once it’s working on your site. So every licence comes with the people who make that happen.</p> </div> <ol> <li><h3>A licence key</h3><p>One key per website. It switches the software on and ties it to your domain.</p></li> <li><h3>Updates in your dashboard</h3><p>New versions arrive as we release them, so your tools keep getting better.</p></li> <li><h3>Set up for you</h3><p>We install it, shape it to your business, connect your accounts and test it before it goes live.</p></li> <li><h3>A person to ask</h3><p>Support by email from the team that built it, not a ticket queue abroad.</p></li> </ol> </div> </section> <section> <div> <h2>Three steps, and we do the hard one.</h2> <div> <span></span> <ol> <li> <span>1</span> <div> <h3>Pick a tool</h3> <p>Read what it does, then tell us about your business in a short brief.</p> </div> </li> <li> <span>2</span> <div> <h3>Get your quote</h3> <p>We price it on what it needs to do on your site and come back within two working days.</p> </div> </li> <li> <span>3</span> <div> <h3>Pay and go live</h3> <p>Pay the invoice online, we set it up, and your licence key is active.</p> </div> </li> </ol> </div> </div> </section> <section> <div> <div> <h2>About the shop.</h2> </div> <div> <details> <summary>What can I buy in the Banks Solutions shop?<span></span></summary> <div><p>Ready-made software for business websites, built by Banks Solutions. Right now that is Banks Business Engine, an AI assistant and lead CRM that answers enquiries, qualifies visitors and books them in. A booking platform is next.</p></div> </details> <details> <summary>Will it work with my website?<span></span></summary> <div><p>Yes. We set each tool up on your website, whatever it was built with. If you don’t have a website yet, we can build one with the tool included.</p></div> </details> <details> <summary>What does a licence cover?<span></span></summary> <div><p>One website. The licence switches the software on, keeps the updates coming and gives you support from our team for as long as it is active.</p></div> </details> <details> <summary>Who sets it up?<span></span></summary> <div><p>We do. Every product comes with setup on your website: installed, shaped to your business, connected to your accounts and tested before it goes live.</p></div> </details> <details> <summary>How much does it cost?<span></span></summary> <div><p>Each tool is priced on scope, meaning what it needs to do on your website, and runs on a monthly licence per site. Send a brief and the quote comes back within two working days.</p></div> </details> <details> <summary>How do I pay?<span></span></summary> <div><p>We send an invoice, and you can pay online by card, bank transfer or USSD.</p></div> </details> <details> <summary>What happens if I stop renewing?<span></span></summary> <div><p>Updates and support stop, and the software’s public features pause. Your data stays on your own website and nothing is deleted.</p></div> </details> <details> <summary>Can you build something that isn’t in the shop?<span></span></summary> <div><p>Yes. Most of what we build is custom: web apps and custom solutions shaped around how your business works, priced from a spec.</p></div> </details> </div> </div> </section> <section> <div> <h2>Add a tool that works while you sleep<span>.</span></h2> <p>Start with Banks Business Engine. Tell us about your business and we’ll come back within two working days with the setup and the price.</p> <a href=\"/start/?need=ai\">Book a setup</a> </div> </section>",
+ "path": "/shop/",
+ "url": "https://bankssolution.ng/shop/",
+ "status": 200,
+ "title": "Shop | Ready-Made Software for Your Website",
+ "description": "Ready-made tools for your business website, starting with Banks Business Engine. Every tool comes with a licence key, updates and setup by our team.",
+ "canonical": "https://bankssolution.ng/shop/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Shop | Ready-Made Software for Your Website",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Ready-made tools for your website."
+  },
+  {
+   "tag": "p",
+   "t": "The Banks Solutions shop sells software we built for our own clients, ready to add to your website. Every tool comes with a licence key, updates and a person who sets it up for you."
+  },
+  {
+   "tag": "a",
+   "t": "See what’s on the shelf",
+   "href": "#shelf"
+  },
+  {
+   "tag": "p",
+   "t": "Banks Business Engine, licence for one websiteActive on yourbusiness.ng"
+  },
+  {
+   "tag": "p",
+   "t": "Licence key BBE-7Q4M-K2XD-9F8ABBE7Q4MK2XD9F8A"
+  },
+  {
+   "tag": "p",
+   "t": "A new version is readyUpdates included"
+  },
+  {
+   "tag": "h2",
+   "t": "Built for our clients first. Now ready for yours."
+  },
+  {
+   "tag": "p",
+   "t": "Each tool started as something a client needed. When it worked, we made it ready for any business."
+  },
+  {
+   "tag": "p",
+   "t": "AI assistant and lead CRM, available now"
+  },
+  {
+   "tag": "h3",
+   "t": "Banks Business Engine"
+  },
+  {
+   "tag": "p",
+   "t": "Answers every website enquiry in real time, qualifies the visitor, books them in and sends you a ready lead with WhatsApp alerts, payment links and a CRM."
+  },
+  {
+   "tag": "li",
+   "t": "AI assistant on your site"
+  },
+  {
+   "tag": "li",
+   "t": "Bookings and CRM"
+  },
+  {
+   "tag": "li",
+   "t": "WhatsApp and online payments"
+  },
+  {
+   "tag": "li",
+   "t": "Automations and insights"
+  },
+  {
+   "tag": "p",
+   "t": "Priced on scope, monthly licence per site"
+  },
+  {
+   "tag": "a",
+   "t": "Book a setup",
+   "href": "https://bankssolution.ng/start/?need=ai"
+  },
+  {
+   "tag": "a",
+   "t": "See how it works",
+   "href": "https://bankssolution.ng/banks-business-engine/"
+  },
+  {
+   "tag": "p",
+   "t": "Do you deliver to Abuja?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes, in two to three days for ₦6,500. Shall I start your order?"
+  },
+  {
+   "tag": "p",
+   "t": "New lead"
+  },
+  {
+   "tag": "p",
+   "t": "Order to Abuja, this week"
+  },
+  {
+   "tag": "p",
+   "t": "Online booking, in the works"
+  },
+  {
+   "tag": "h3",
+   "t": "Booking platform"
+  },
+  {
+   "tag": "p",
+   "t": "Customers book and pay for your services online, at any hour, without a call or a back-and-forth on WhatsApp."
+  },
+  {
+   "tag": "li",
+   "t": "Online booking"
+  },
+  {
+   "tag": "li",
+   "t": "Payments"
+  },
+  {
+   "tag": "li",
+   "t": "Reminders"
+  },
+  {
+   "tag": "p",
+   "t": "Pricing at launch"
+  },
+  {
+   "tag": "a",
+   "t": "Tell me when it’s ready",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Not just a download."
+  },
+  {
+   "tag": "p",
+   "t": "Software is only useful once it’s working on your site. So every licence comes with the people who make that happen."
+  },
+  {
+   "tag": "li",
+   "t": "A licence keyOne key per website. It switches the software on and ties it to your domain."
+  },
+  {
+   "tag": "h3",
+   "t": "A licence key"
+  },
+  {
+   "tag": "p",
+   "t": "One key per website. It switches the software on and ties it to your domain."
+  },
+  {
+   "tag": "li",
+   "t": "Updates in your dashboardNew versions arrive as we release them, so your tools keep getting better."
+  },
+  {
+   "tag": "h3",
+   "t": "Updates in your dashboard"
+  },
+  {
+   "tag": "p",
+   "t": "New versions arrive as we release them, so your tools keep getting better."
+  },
+  {
+   "tag": "li",
+   "t": "Set up for youWe install it, shape it to your business, connect your accounts and test it before it goes live."
+  },
+  {
+   "tag": "h3",
+   "t": "Set up for you"
+  },
+  {
+   "tag": "p",
+   "t": "We install it, shape it to your business, connect your accounts and test it before it goes live."
+  },
+  {
+   "tag": "li",
+   "t": "A person to askSupport by email from the team that built it, not a ticket queue abroad."
+  },
+  {
+   "tag": "h3",
+   "t": "A person to ask"
+  },
+  {
+   "tag": "p",
+   "t": "Support by email from the team that built it, not a ticket queue abroad."
+  },
+  {
+   "tag": "h2",
+   "t": "Three steps, and we do the hard one."
+  },
+  {
+   "tag": "li",
+   "t": "1 Pick a tool Read what it does, then tell us about your business in a short brief."
+  },
+  {
+   "tag": "h3",
+   "t": "Pick a tool"
+  },
+  {
+   "tag": "p",
+   "t": "Read what it does, then tell us about your business in a short brief."
+  },
+  {
+   "tag": "li",
+   "t": "2 Get your quote We price it on what it needs to do on your site and come back within two working days."
+  },
+  {
+   "tag": "h3",
+   "t": "Get your quote"
+  },
+  {
+   "tag": "p",
+   "t": "We price it on what it needs to do on your site and come back within two working days."
+  },
+  {
+   "tag": "li",
+   "t": "3 Pay and go live Pay the invoice online, we set it up, and your licence key is active."
+  },
+  {
+   "tag": "h3",
+   "t": "Pay and go live"
+  },
+  {
+   "tag": "p",
+   "t": "Pay the invoice online, we set it up, and your licence key is active."
+  },
+  {
+   "tag": "h2",
+   "t": "About the shop."
+  },
+  {
+   "tag": "summary",
+   "t": "What can I buy in the Banks Solutions shop?"
+  },
+  {
+   "tag": "p",
+   "t": "Ready-made software for business websites, built by Banks Solutions. Right now that is Banks Business Engine, an AI assistant and lead CRM that answers enquiries, qualifies visitors and books them in. A booking platform is next."
+  },
+  {
+   "tag": "summary",
+   "t": "Will it work with my website?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We set each tool up on your website, whatever it was built with. If you don’t have a website yet, we can build one with the tool included."
+  },
+  {
+   "tag": "summary",
+   "t": "What does a licence cover?"
+  },
+  {
+   "tag": "p",
+   "t": "One website. The licence switches the software on, keeps the updates coming and gives you support from our team for as long as it is active."
+  },
+  {
+   "tag": "summary",
+   "t": "Who sets it up?"
+  },
+  {
+   "tag": "p",
+   "t": "We do. Every product comes with setup on your website: installed, shaped to your business, connected to your accounts and tested before it goes live."
+  },
+  {
+   "tag": "summary",
+   "t": "How much does it cost?"
+  },
+  {
+   "tag": "p",
+   "t": "Each tool is priced on scope, meaning what it needs to do on your website, and runs on a monthly licence per site. Send a brief and the quote comes back within two working days."
+  },
+  {
+   "tag": "summary",
+   "t": "How do I pay?"
+  },
+  {
+   "tag": "p",
+   "t": "We send an invoice, and you can pay online by card, bank transfer or USSD."
+  },
+  {
+   "tag": "summary",
+   "t": "What happens if I stop renewing?"
+  },
+  {
+   "tag": "p",
+   "t": "Updates and support stop, and the software’s public features pause. Your data stays on your own website and nothing is deleted."
+  },
+  {
+   "tag": "summary",
+   "t": "Can you build something that isn’t in the shop?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Most of what we build is custom: web apps and custom solutions shaped around how your business works, priced from a spec."
+  },
+  {
+   "tag": "h2",
+   "t": "Add a tool that works while you sleep."
+  },
+  {
+   "tag": "p",
+   "t": "Start with Banks Business Engine. Tell us about your business and we’ll come back within two working days with the setup and the price."
+  },
+  {
+   "tag": "a",
+   "t": "Book a setup",
+   "href": "https://bankssolution.ng/start/?need=ai"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "#shelf",
+  "https://bankssolution.ng/start/?need=ai",
+  "https://bankssolution.ng/banks-business-engine/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/solutions/web-apps/"
+ ]
+}

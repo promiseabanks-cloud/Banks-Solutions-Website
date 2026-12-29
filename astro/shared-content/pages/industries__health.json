@@ -1,0 +1,288 @@
+{
+ "html": "<section> <div> <h1>Fewer phone calls, more patients seen<span>.</span></h1> <div> <div> <p>Banks Solutions builds websites, appointment booking, patient intake and reminder systems for clinics, hospitals, pharmacies, labs and wellness practices in Nigeria. Websites start at ₦380,000; booking and patient systems are priced from a written spec.</p> <div> <a href=\"/start/?industry=health\">Start a project</a> <a href=\"#in-builds\">What we build</a> </div> </div> <div> <p>Today, handled for you</p> <ol> <li><span></span><span><strong>Appointment booked</strong>General consultation, Tuesday 11:30</span></li> <li><span></span><span><strong>Intake form</strong>Completed before arrival, not in the waiting room</span></li> <li><span></span><span><strong>Reminder sent</strong>By WhatsApp, the day before. No-shows down</span></li> </ol> <p>No one had to type, chase or forward any of it.</p> <span></span> </div> </div> </div> </section> <section> <div> <div> <h2>What gets in the way in health.</h2> <p>We hear these from health more than anything else. Each one has a fix that doesn’t mean changing how you work.</p> </div> <div> <span></span> <ol> <li><h3>The phone never stops.</h3><p>Opening hours, prices and “is the doctor in today?” take up the front desk’s whole day.</p></li> <li><h3>Patients don’t turn up.</h3><p>A missed appointment is an empty slot nobody else could book.</p></li> <li><h3>Forms are filled in the waiting room.</h3><p>On paper, by hand, and then typed up again.</p></li> <li><h3>People can’t find you when they need you.</h3><p>Someone searches for a clinic near them and your practice isn’t there.</p></li> </ol> </div> </div> </section> <section id=\"in-builds\"> <div> <h2>What we build for health.</h2> <ul> <li><a href=\"/solutions/websites/\"><span>A website patients can use</span><span>Services, doctors, hours, prices where you publish them, and directions, quick to read on a phone.<b>Websites &amp; e-commerce</b></span><span></span></a></li> <li><a href=\"/solutions/web-apps/\"><span>Booking and intake online</span><span>Patients pick a slot and complete their forms before they arrive.<b>Web apps &amp; custom solutions</b></span><span></span></a></li> <li><a href=\"/solutions/automation-crm/\"><span>Reminders that cut no-shows</span><span>Confirmations and reminders by email or WhatsApp, sent on schedule.<b>Automation &amp; CRM</b></span><span></span></a></li> <li><a href=\"/solutions/seo-aeo/\"><span>Found when it matters</span><span>A Google Business Profile and pages that show up for “clinic near me” searches.<b>SEO &amp; AI search</b></span><span></span></a></li> </ul> </div> </section> <section> <div> <div> <h2>Yours could be the first project here.</h2> <div> <p>We haven’t published a project in health yet, so we won’t pretend otherwise. What we bring is the same: a written spec, a fixed price and a build that works on a phone on mobile data. Tell us what you need and we’ll show you how we’d approach it.</p> <a href=\"/start/?industry=health\">Tell us what you need</a> </div> </div> </div> </section> <section> <div> <h2>The parts that matter more in health.</h2> <ul> <li><h3>Health data</h3><p>Health information is sensitive personal data under the Nigeria Data Protection Act 2023. We collect only what the practice needs and keep it behind a login.</p></li> <li><h3>No medical advice</h3><p>An assistant on a health site answers practical questions only, and always points clinical questions to your staff.</p></li> <li><h3>Your records system</h3><p>We connect to the system you already use where it allows it, rather than asking you to replace it.</p></li> </ul> </div> </section> <section> <div> <div> <h2>What health ask us.</h2> </div> <div> <details> <summary>Can patients book appointments on our website?<span></span></summary> <div><p>Yes. We build booking that shows your available slots, takes the patient’s details and sends a confirmation and reminder.</p></div> </details> <details> <summary>Is patient information safe?<span></span></summary> <div><p>We treat it as sensitive data under the Nigeria Data Protection Act 2023: encrypted in transit, kept behind a login and visible only to the staff who need it.</p></div> </details> <details> <summary>Can an AI assistant answer patient questions?<span></span></summary> <div><p>Practical ones, like hours, location, services and how to book. It is set up never to give medical advice and to hand clinical questions to your staff.</p></div> </details> <details> <summary>How much does a clinic website cost?<span></span></summary> <div><p>Business websites start at ₦380,000. Booking and patient systems are priced from a written spec.</p></div> </details> </div> </div> </section> <section> <div> <h2>Tell us how your business runs<span>.</span></h2> <p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p> <a href=\"/start/?industry=health\">Start a brief</a> </div> </section>",
+ "path": "/industries/health/",
+ "url": "https://bankssolution.ng/industries/health/",
+ "status": 200,
+ "title": "Clinic & Hospital Websites and Appointment Booking in Nigeria",
+ "description": "Websites, online appointment booking, patient intake and reminders for clinics, hospitals, pharmacies and labs in Nigeria. Websites from ₦380,000.",
+ "canonical": "https://bankssolution.ng/industries/health/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Clinic & Hospital Websites and Appointment Booking in Nigeria",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Fewer phone calls, more patients seen."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions builds websites, appointment booking, patient intake and reminder systems for clinics, hospitals, pharmacies, labs and wellness practices in Nigeria. Websites start at ₦380,000; booking and patient systems are priced from a written spec."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/?industry=health"
+  },
+  {
+   "tag": "a",
+   "t": "What we build",
+   "href": "#in-builds"
+  },
+  {
+   "tag": "p",
+   "t": "Today, handled for you"
+  },
+  {
+   "tag": "li",
+   "t": "Appointment bookedGeneral consultation, Tuesday 11:30"
+  },
+  {
+   "tag": "li",
+   "t": "Intake formCompleted before arrival, not in the waiting room"
+  },
+  {
+   "tag": "li",
+   "t": "Reminder sentBy WhatsApp, the day before. No-shows down"
+  },
+  {
+   "tag": "p",
+   "t": "No one had to type, chase or forward any of it."
+  },
+  {
+   "tag": "h2",
+   "t": "What gets in the way in health."
+  },
+  {
+   "tag": "p",
+   "t": "We hear these from health more than anything else. Each one has a fix that doesn’t mean changing how you work."
+  },
+  {
+   "tag": "li",
+   "t": "The phone never stops.Opening hours, prices and “is the doctor in today?” take up the front desk’s whole day."
+  },
+  {
+   "tag": "h3",
+   "t": "The phone never stops."
+  },
+  {
+   "tag": "p",
+   "t": "Opening hours, prices and “is the doctor in today?” take up the front desk’s whole day."
+  },
+  {
+   "tag": "li",
+   "t": "Patients don’t turn up.A missed appointment is an empty slot nobody else could book."
+  },
+  {
+   "tag": "h3",
+   "t": "Patients don’t turn up."
+  },
+  {
+   "tag": "p",
+   "t": "A missed appointment is an empty slot nobody else could book."
+  },
+  {
+   "tag": "li",
+   "t": "Forms are filled in the waiting room.On paper, by hand, and then typed up again."
+  },
+  {
+   "tag": "h3",
+   "t": "Forms are filled in the waiting room."
+  },
+  {
+   "tag": "p",
+   "t": "On paper, by hand, and then typed up again."
+  },
+  {
+   "tag": "li",
+   "t": "People can’t find you when they need you.Someone searches for a clinic near them and your practice isn’t there."
+  },
+  {
+   "tag": "h3",
+   "t": "People can’t find you when they need you."
+  },
+  {
+   "tag": "p",
+   "t": "Someone searches for a clinic near them and your practice isn’t there."
+  },
+  {
+   "tag": "h2",
+   "t": "What we build for health."
+  },
+  {
+   "tag": "li",
+   "t": "A website patients can useServices, doctors, hours, prices where you publish them, and directions, quick to read on a phone.Websites & e-commerce"
+  },
+  {
+   "tag": "li",
+   "t": "Booking and intake onlinePatients pick a slot and complete their forms before they arrive.Web apps & custom solutions"
+  },
+  {
+   "tag": "li",
+   "t": "Reminders that cut no-showsConfirmations and reminders by email or WhatsApp, sent on schedule.Automation & CRM"
+  },
+  {
+   "tag": "li",
+   "t": "Found when it mattersA Google Business Profile and pages that show up for “clinic near me” searches.SEO & AI search"
+  },
+  {
+   "tag": "h2",
+   "t": "Yours could be the first project here."
+  },
+  {
+   "tag": "p",
+   "t": "We haven’t published a project in health yet, so we won’t pretend otherwise. What we bring is the same: a written spec, a fixed price and a build that works on a phone on mobile data. Tell us what you need and we’ll show you how we’d approach it."
+  },
+  {
+   "tag": "a",
+   "t": "Tell us what you need",
+   "href": "https://bankssolution.ng/start/?industry=health"
+  },
+  {
+   "tag": "h2",
+   "t": "The parts that matter more in health."
+  },
+  {
+   "tag": "li",
+   "t": "Health dataHealth information is sensitive personal data under the Nigeria Data Protection Act 2023. We collect only what the practice needs and keep it behind a login."
+  },
+  {
+   "tag": "h3",
+   "t": "Health data"
+  },
+  {
+   "tag": "p",
+   "t": "Health information is sensitive personal data under the Nigeria Data Protection Act 2023. We collect only what the practice needs and keep it behind a login."
+  },
+  {
+   "tag": "li",
+   "t": "No medical adviceAn assistant on a health site answers practical questions only, and always points clinical questions to your staff."
+  },
+  {
+   "tag": "h3",
+   "t": "No medical advice"
+  },
+  {
+   "tag": "p",
+   "t": "An assistant on a health site answers practical questions only, and always points clinical questions to your staff."
+  },
+  {
+   "tag": "li",
+   "t": "Your records systemWe connect to the system you already use where it allows it, rather than asking you to replace it."
+  },
+  {
+   "tag": "h3",
+   "t": "Your records system"
+  },
+  {
+   "tag": "p",
+   "t": "We connect to the system you already use where it allows it, rather than asking you to replace it."
+  },
+  {
+   "tag": "h2",
+   "t": "What health ask us."
+  },
+  {
+   "tag": "summary",
+   "t": "Can patients book appointments on our website?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We build booking that shows your available slots, takes the patient’s details and sends a confirmation and reminder."
+  },
+  {
+   "tag": "summary",
+   "t": "Is patient information safe?"
+  },
+  {
+   "tag": "p",
+   "t": "We treat it as sensitive data under the Nigeria Data Protection Act 2023: encrypted in transit, kept behind a login and visible only to the staff who need it."
+  },
+  {
+   "tag": "summary",
+   "t": "Can an AI assistant answer patient questions?"
+  },
+  {
+   "tag": "p",
+   "t": "Practical ones, like hours, location, services and how to book. It is set up never to give medical advice and to hand clinical questions to your staff."
+  },
+  {
+   "tag": "summary",
+   "t": "How much does a clinic website cost?"
+  },
+  {
+   "tag": "p",
+   "t": "Business websites start at ₦380,000. Booking and patient systems are priced from a written spec."
+  },
+  {
+   "tag": "p",
+   "t": "Other fields we work in"
+  },
+  {
+   "tag": "li",
+   "t": "Finance"
+  },
+  {
+   "tag": "li",
+   "t": "Legal"
+  },
+  {
+   "tag": "li",
+   "t": "Hospitality"
+  },
+  {
+   "tag": "li",
+   "t": "Education"
+  },
+  {
+   "tag": "li",
+   "t": "Non-profit"
+  },
+  {
+   "tag": "li",
+   "t": "Fashion"
+  },
+  {
+   "tag": "li",
+   "t": "All industries"
+  },
+  {
+   "tag": "h2",
+   "t": "Tell us how your business runs."
+  },
+  {
+   "tag": "p",
+   "t": "Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/?industry=health"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/industries/",
+  "https://bankssolution.ng/start/?industry=health",
+  "#in-builds",
+  "https://bankssolution.ng/solutions/websites/",
+  "https://bankssolution.ng/solutions/web-apps/",
+  "https://bankssolution.ng/solutions/automation-crm/",
+  "https://bankssolution.ng/solutions/seo-aeo/",
+  "https://bankssolution.ng/industries/finance/",
+  "https://bankssolution.ng/industries/legal/",
+  "https://bankssolution.ng/industries/hospitality/",
+  "https://bankssolution.ng/industries/education/",
+  "https://bankssolution.ng/industries/non-profit/",
+  "https://bankssolution.ng/industries/fashion/"
+ ]
+}

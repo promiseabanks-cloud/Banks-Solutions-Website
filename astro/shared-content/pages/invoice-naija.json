@@ -1,0 +1,580 @@
+{
+ "html": "<section> <div> <p><a href=\"/labs/\">Banks Labs</a><span>/</span><span>InvoiceNaija</span></p> <h1>Invoices that get paid, receipts that send themselves<span>.</span></h1> <div> <div> <p>InvoiceNaija makes a professional naira invoice in under a minute, with VAT, your bank details and a private payment link. When the money lands, a numbered receipt goes to you and your customer at once.</p> <div> <a href=\"https://invoices.bankssolution.ng/\">Start free</a> <a href=\"/start/?need=automation\">Add it to my website</a> </div> </div> <div> <figure> <div> <header> <div><p>Adunni Interiors Ltd</p><p>Lekki Phase 1, Lagos, RC 1748293</p></div> <p>Invoice<b>INV-2026-0009</b></p> </header> <table> <thead><tr><th>Description</th><th>Qty</th><th>Amount</th></tr></thead> <tbody> <tr><td>Upholstered lobby armchair</td><td>8</td><td>₦1,480,000.00</td></tr> <tr><td>Mahogany side table</td><td>8</td><td>₦496,000.00</td></tr> <tr><td>Delivery and installation</td><td>1</td><td>₦85,000.00</td></tr> </tbody> </table> <dl> <div><dt>Subtotal</dt><dd>₦2,061,000.00</dd></div> <div><dt>Discount (5%)</dt><dd>−₦103,050.00</dd></div> <div><dt>VAT (7.5%)</dt><dd>₦146,846.25</dd></div> <div><dt>Total</dt><dd>₦2,104,796.25</dd></div> </dl> <p>Two Million, One Hundred and Four Thousand, Seven Hundred and Ninety-Six Naira, Twenty-Five Kobo Only</p> <p><b>Pay by transfer</b>GTBank 0234567890, narration INV-2026-0009</p> <span>Paid</span> </div> <p><b>Receipt RCP-2026-0003</b>Emailed to your customer, with a copy to you.</p> </figure> </div> </div> </div> </section> <section> <div> <dl> <div><dt>Free</dt><dd>no subscription, no card</dd></div> <div><dt>7.5%</dt><dd>VAT, handled correctly</dd></div> <div><dt>2</dt><dd>copies of every receipt</dd></div> <div><dt>A4</dt><dd>print-perfect, save as PDF</dd></div> </dl> </div> </section> <section> <div> <p>“Please send your account details.” “I have paid, check your account.” “Can you send me a receipt?” Three messages for every sale, and the receipt is the one that gets forgotten.</p> <p>An invoice is a request. A receipt is proof. InvoiceNaija puts your bank details on the paper and makes the receipt automatic, so both sides hold the same record.</p> </div> </section> <section> <div> <h2>Invoice, payment, receipt. No back-and-forth.</h2> <div> <span></span> <ol> <li> <span>1</span> <div> <h3>Create and send</h3> <p>Pick a saved customer, add your lines, apply a discount and VAT. Print it, email it or send it on WhatsApp with the link.</p> </div> </li> <li> <span>2</span> <div> <h3>Customer pays</h3> <p>By bank transfer to the details on the invoice, or online. They upload their transfer receipt from the invoice page.</p> </div> </li> <li> <span>3</span> <div> <h3>Receipt goes out twice</h3> <p>One confirmed payment becomes one numbered receipt, emailed to your customer and copied to you.</p> </div> </li> </ol> </div> </div> </section> <section id=\"capabilities\"> <div> <div> <h2>Built around how Nigerian businesses get paid.</h2> <p>Not a generic invoicing tool with the naira bolted on. Bank transfers, WhatsApp, VAT and withholding tax are the starting point.</p> </div> <div> <div> <section id=\"cap-naira\"> <header> <h3 id=\"cap-naira-t\">Naira and tax</h3> <p>The numbers the way accountants and auditors expect them.</p> </header> <ul> <li><h4>Naira, properly</h4><p>Thousands separators, kobo and the amount written in words: “One Million Naira and Fifty Kobo Only”.</p></li> <li><h4>VAT at 7.5%</h4><p>Worked out correctly on every invoice, and switchable per invoice.</p></li> <li><h4>Withholding tax</h4><p>Shown as a deduction, so a customer deducting WHT sees exactly what to pay and what to remit.</p></li> <li><h4>Discounts and delivery</h4><p>Percentage discounts and delivery charges, on the line where they belong.</p></li> </ul> </section> <section id=\"cap-paid\"> <header> <h3 id=\"cap-paid-t\">Getting paid</h3> <p>Everything the customer needs to pay you is already on the invoice.</p> </header> <ul> <li><h4>Bank details on the paper</h4><p>Account name, bank and number, with the invoice number as the narration to use.</p></li> <li><h4>Private customer link</h4><p>Your customer opens the invoice on any phone to view, print, pay and upload proof of a transfer.</p></li> <li><h4>Online checkout</h4><p>An optional payment link per invoice for card and USSD. A paid invoice is marked paid on its own.</p></li> <li><h4>No account for customers</h4><p>They open the link, pay and receive their receipt. Nothing to sign up for.</p></li> </ul> </section> <section id=\"cap-receipts\"> <header> <h3 id=\"cap-receipts-t\">Receipts</h3> <p>The part that protects you, made automatic.</p> </header> <ul> <li><h4>Numbered on their own</h4><p>RCP-2026-0001, RCP-2026-0002 and on, separate from invoices, so a gap is easy to spot.</p></li> <li><h4>Sent to both sides</h4><p>Emailed to your customer and copied to you, in your business’s name.</p></li> <li><h4>Part payments</h4><p>Record any amount. Each receipt states the payment and the balance still owed.</p></li> <li><h4>Voidable</h4><p>If money does not clear, one click removes the payment and its receipt and restores the balance.</p></li> </ul> </section> <section id=\"cap-run\"> <header> <h3 id=\"cap-run-t\">Running your books</h3> <p>Small tools that save the most time.</p> </header> <ul> <li><h4>Saved customers</h4><p>Add a customer once and reuse them on every invoice.</p></li> <li><h4>Your numbering</h4><p>Invoice numbers that follow on, plus notes, terms and a signature block.</p></li> <li><h4>Print or PDF</h4><p>A4 invoices and receipts that print the same on Windows, macOS and Android. Print, then save as PDF.</p></li> <li><h4>CSV export</h4><p>Take your invoices and payments to your accountant or a spreadsheet.</p></li> <li><h4>On your phone</h4><p>Add it to your home screen and it opens full-screen like an app, even offline.</p></li> </ul> </section> </div> </div> </div> </section> <section> <div> <div> <span></span><span></span><span></span> <span>Your data</span> </div> <div> <h2>In your browser, or inside your own website.</h2> <p>Most people use the free web app. If you run a WordPress website, the InvoiceNaija plugin adds the same invoicing to your own admin, with receipts sent from your own domain.</p> <ul> <li><h3>The web app</h3><p>Open invoices.bankssolution.ng, sign in with Google or your email, add your business once and send your first invoice.</p></li> <li><h3>The WordPress plugin</h3><p>Invoicing inside your own site, with online checkout and receipts from your domain. We set it up for you.</p></li> <li><h3>Your payment keys stay private</h3><p>They never reach the browser. Payment notices are checked with an HMAC-SHA512 signature.</p></li> <li><h3>Records are kept</h3><p>Invoices are business records, so they stay even if the plugin is removed, unless you choose otherwise.</p></li> </ul> </div> </div> </section> <section> <div> <div> <h2>About InvoiceNaija.</h2> </div> <div> <details> <summary>Is InvoiceNaija really free?<span></span></summary> <div><p>Yes. There is no account charge and no subscription. You only pay your payment provider’s normal fee, when a customer pays online.</p></div> </details> <details> <summary>Do I need an online payment account?<span></span></summary> <div><p>No. Bank transfer is the default and the invoice prints your account details. An online payment link is optional, for card or USSD payments confirmed automatically.</p></div> </details> <details> <summary>Does it work on my phone?<span></span></summary> <div><p>Yes. It is built for the phone. Add it to your home screen and it opens full-screen like an app. Your customer’s invoice page works on any phone too.</p></div> </details> <details> <summary>Who sends the receipt email?<span></span></summary> <div><p>InvoiceNaija does, in your business’s name, the moment you confirm a payment. It goes to your customer and a copy comes to you.</p></div> </details> <details> <summary>Can it handle part payments?<span></span></summary> <div><p>Yes. Record any amount. The invoice shows the balance and each payment gets its own receipt stating what is still outstanding.</p></div> </details> <details> <summary>Can I use it on my WordPress website?<span></span></summary> <div><p>Yes. The InvoiceNaija plugin adds the same invoicing inside your own admin. It is an option, not a requirement. Get in touch and we will set it up.</p></div> </details> </div> </div> </section> <section> <div> <h2>More from Banks Labs.</h2> <ul> <li><a href=\"/banks-business-engine/\"><span>Banks Business Engine</span><span>AI assistant and lead CRM</span><span></span></a></li> <li><a href=\"/labs/project-desk/\"><span>Project Desk</span><span>Client portal and studio desk</span><span></span></a></li> <li><a href=\"/labs/1904-car-wash/\"><span>1904 Car Wash system</span><span>Car wash booking and wallet app</span><span></span></a></li> </ul> </div> </section> <section> <div> <h2>Send your first invoice today<span>.</span></h2> <p>No download and no setup. Sign in, add your business name, logo and bank details once, and every invoice and receipt is ready.</p> <a href=\"https://invoices.bankssolution.ng/\">Start free</a> </div> </section>",
+ "path": "/invoice-naija/",
+ "url": "https://bankssolution.ng/invoice-naija/",
+ "status": 200,
+ "title": "InvoiceNaija: free naira invoices and automatic receipts",
+ "description": "Free naira invoices with VAT, WHT and bank details, an online payment link, and numbered receipts emailed to you and your customer. By Banks Solutions.",
+ "canonical": "https://bankssolution.ng/labs/invoicenaija/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "InvoiceNaija: free naira invoices and automatic receipts",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Banks Labs/InvoiceNaija"
+  },
+  {
+   "tag": "h1",
+   "t": "Invoices that get paid, receipts that send themselves."
+  },
+  {
+   "tag": "p",
+   "t": "InvoiceNaija makes a professional naira invoice in under a minute, with VAT, your bank details and a private payment link. When the money lands, a numbered receipt goes to you and your customer at once."
+  },
+  {
+   "tag": "a",
+   "t": "Start free",
+   "href": "https://invoices.bankssolution.ng/"
+  },
+  {
+   "tag": "a",
+   "t": "Add it to my website",
+   "href": "https://bankssolution.ng/start/?need=automation"
+  },
+  {
+   "tag": "p",
+   "t": "Adunni Interiors Ltd"
+  },
+  {
+   "tag": "p",
+   "t": "Lekki Phase 1, Lagos, RC 1748293"
+  },
+  {
+   "tag": "p",
+   "t": "InvoiceINV-2026-0009"
+  },
+  {
+   "tag": "th",
+   "t": "Description"
+  },
+  {
+   "tag": "th",
+   "t": "Qty"
+  },
+  {
+   "tag": "th",
+   "t": "Amount"
+  },
+  {
+   "tag": "td",
+   "t": "Upholstered lobby armchair"
+  },
+  {
+   "tag": "td",
+   "t": "8"
+  },
+  {
+   "tag": "td",
+   "t": "₦1,480,000.00"
+  },
+  {
+   "tag": "td",
+   "t": "Mahogany side table"
+  },
+  {
+   "tag": "td",
+   "t": "8"
+  },
+  {
+   "tag": "td",
+   "t": "₦496,000.00"
+  },
+  {
+   "tag": "td",
+   "t": "Delivery and installation"
+  },
+  {
+   "tag": "td",
+   "t": "1"
+  },
+  {
+   "tag": "td",
+   "t": "₦85,000.00"
+  },
+  {
+   "tag": "p",
+   "t": "Two Million, One Hundred and Four Thousand, Seven Hundred and Ninety-Six Naira, Twenty-Five Kobo Only"
+  },
+  {
+   "tag": "p",
+   "t": "Pay by transferGTBank 0234567890, narration INV-2026-0009"
+  },
+  {
+   "tag": "p",
+   "t": "Receipt RCP-2026-0003Emailed to your customer, with a copy to you."
+  },
+  {
+   "tag": "p",
+   "t": "“Please send your account details.” “I have paid, check your account.” “Can you send me a receipt?” Three messages for every sale, and the receipt is the one that gets forgotten."
+  },
+  {
+   "tag": "p",
+   "t": "An invoice is a request. A receipt is proof. InvoiceNaija puts your bank details on the paper and makes the receipt automatic, so both sides hold the same record."
+  },
+  {
+   "tag": "h2",
+   "t": "Invoice, payment, receipt. No back-and-forth."
+  },
+  {
+   "tag": "li",
+   "t": "1 Create and send Pick a saved customer, add your lines, apply a discount and VAT. Print it, email it or send it on WhatsApp with the link."
+  },
+  {
+   "tag": "h3",
+   "t": "Create and send"
+  },
+  {
+   "tag": "p",
+   "t": "Pick a saved customer, add your lines, apply a discount and VAT. Print it, email it or send it on WhatsApp with the link."
+  },
+  {
+   "tag": "li",
+   "t": "2 Customer pays By bank transfer to the details on the invoice, or online. They upload their transfer receipt from the invoice page."
+  },
+  {
+   "tag": "h3",
+   "t": "Customer pays"
+  },
+  {
+   "tag": "p",
+   "t": "By bank transfer to the details on the invoice, or online. They upload their transfer receipt from the invoice page."
+  },
+  {
+   "tag": "li",
+   "t": "3 Receipt goes out twice One confirmed payment becomes one numbered receipt, emailed to your customer and copied to you."
+  },
+  {
+   "tag": "h3",
+   "t": "Receipt goes out twice"
+  },
+  {
+   "tag": "p",
+   "t": "One confirmed payment becomes one numbered receipt, emailed to your customer and copied to you."
+  },
+  {
+   "tag": "h2",
+   "t": "Built around how Nigerian businesses get paid."
+  },
+  {
+   "tag": "p",
+   "t": "Not a generic invoicing tool with the naira bolted on. Bank transfers, WhatsApp, VAT and withholding tax are the starting point."
+  },
+  {
+   "tag": "p",
+   "t": "17 capabilities in 4 areas"
+  },
+  {
+   "tag": "li",
+   "t": "Naira and tax"
+  },
+  {
+   "tag": "li",
+   "t": "Getting paid"
+  },
+  {
+   "tag": "li",
+   "t": "Receipts"
+  },
+  {
+   "tag": "li",
+   "t": "Running your books"
+  },
+  {
+   "tag": "h3",
+   "t": "Naira and tax"
+  },
+  {
+   "tag": "p",
+   "t": "The numbers the way accountants and auditors expect them."
+  },
+  {
+   "tag": "li",
+   "t": "Naira, properlyThousands separators, kobo and the amount written in words: “One Million Naira and Fifty Kobo Only”."
+  },
+  {
+   "tag": "h4",
+   "t": "Naira, properly"
+  },
+  {
+   "tag": "p",
+   "t": "Thousands separators, kobo and the amount written in words: “One Million Naira and Fifty Kobo Only”."
+  },
+  {
+   "tag": "li",
+   "t": "VAT at 7.5%Worked out correctly on every invoice, and switchable per invoice."
+  },
+  {
+   "tag": "h4",
+   "t": "VAT at 7.5%"
+  },
+  {
+   "tag": "p",
+   "t": "Worked out correctly on every invoice, and switchable per invoice."
+  },
+  {
+   "tag": "li",
+   "t": "Withholding taxShown as a deduction, so a customer deducting WHT sees exactly what to pay and what to remit."
+  },
+  {
+   "tag": "h4",
+   "t": "Withholding tax"
+  },
+  {
+   "tag": "p",
+   "t": "Shown as a deduction, so a customer deducting WHT sees exactly what to pay and what to remit."
+  },
+  {
+   "tag": "li",
+   "t": "Discounts and deliveryPercentage discounts and delivery charges, on the line where they belong."
+  },
+  {
+   "tag": "h4",
+   "t": "Discounts and delivery"
+  },
+  {
+   "tag": "p",
+   "t": "Percentage discounts and delivery charges, on the line where they belong."
+  },
+  {
+   "tag": "h3",
+   "t": "Getting paid"
+  },
+  {
+   "tag": "p",
+   "t": "Everything the customer needs to pay you is already on the invoice."
+  },
+  {
+   "tag": "li",
+   "t": "Bank details on the paperAccount name, bank and number, with the invoice number as the narration to use."
+  },
+  {
+   "tag": "h4",
+   "t": "Bank details on the paper"
+  },
+  {
+   "tag": "p",
+   "t": "Account name, bank and number, with the invoice number as the narration to use."
+  },
+  {
+   "tag": "li",
+   "t": "Private customer linkYour customer opens the invoice on any phone to view, print, pay and upload proof of a transfer."
+  },
+  {
+   "tag": "h4",
+   "t": "Private customer link"
+  },
+  {
+   "tag": "p",
+   "t": "Your customer opens the invoice on any phone to view, print, pay and upload proof of a transfer."
+  },
+  {
+   "tag": "li",
+   "t": "Online checkoutAn optional payment link per invoice for card and USSD. A paid invoice is marked paid on its own."
+  },
+  {
+   "tag": "h4",
+   "t": "Online checkout"
+  },
+  {
+   "tag": "p",
+   "t": "An optional payment link per invoice for card and USSD. A paid invoice is marked paid on its own."
+  },
+  {
+   "tag": "li",
+   "t": "No account for customersThey open the link, pay and receive their receipt. Nothing to sign up for."
+  },
+  {
+   "tag": "h4",
+   "t": "No account for customers"
+  },
+  {
+   "tag": "p",
+   "t": "They open the link, pay and receive their receipt. Nothing to sign up for."
+  },
+  {
+   "tag": "h3",
+   "t": "Receipts"
+  },
+  {
+   "tag": "p",
+   "t": "The part that protects you, made automatic."
+  },
+  {
+   "tag": "li",
+   "t": "Numbered on their ownRCP-2026-0001, RCP-2026-0002 and on, separate from invoices, so a gap is easy to spot."
+  },
+  {
+   "tag": "h4",
+   "t": "Numbered on their own"
+  },
+  {
+   "tag": "p",
+   "t": "RCP-2026-0001, RCP-2026-0002 and on, separate from invoices, so a gap is easy to spot."
+  },
+  {
+   "tag": "li",
+   "t": "Sent to both sidesEmailed to your customer and copied to you, in your business’s name."
+  },
+  {
+   "tag": "h4",
+   "t": "Sent to both sides"
+  },
+  {
+   "tag": "p",
+   "t": "Emailed to your customer and copied to you, in your business’s name."
+  },
+  {
+   "tag": "li",
+   "t": "Part paymentsRecord any amount. Each receipt states the payment and the balance still owed."
+  },
+  {
+   "tag": "h4",
+   "t": "Part payments"
+  },
+  {
+   "tag": "p",
+   "t": "Record any amount. Each receipt states the payment and the balance still owed."
+  },
+  {
+   "tag": "li",
+   "t": "VoidableIf money does not clear, one click removes the payment and its receipt and restores the balance."
+  },
+  {
+   "tag": "h4",
+   "t": "Voidable"
+  },
+  {
+   "tag": "p",
+   "t": "If money does not clear, one click removes the payment and its receipt and restores the balance."
+  },
+  {
+   "tag": "h3",
+   "t": "Running your books"
+  },
+  {
+   "tag": "p",
+   "t": "Small tools that save the most time."
+  },
+  {
+   "tag": "li",
+   "t": "Saved customersAdd a customer once and reuse them on every invoice."
+  },
+  {
+   "tag": "h4",
+   "t": "Saved customers"
+  },
+  {
+   "tag": "p",
+   "t": "Add a customer once and reuse them on every invoice."
+  },
+  {
+   "tag": "li",
+   "t": "Your numberingInvoice numbers that follow on, plus notes, terms and a signature block."
+  },
+  {
+   "tag": "h4",
+   "t": "Your numbering"
+  },
+  {
+   "tag": "p",
+   "t": "Invoice numbers that follow on, plus notes, terms and a signature block."
+  },
+  {
+   "tag": "li",
+   "t": "Print or PDFA4 invoices and receipts that print the same on Windows, macOS and Android. Print, then save as PDF."
+  },
+  {
+   "tag": "h4",
+   "t": "Print or PDF"
+  },
+  {
+   "tag": "p",
+   "t": "A4 invoices and receipts that print the same on Windows, macOS and Android. Print, then save as PDF."
+  },
+  {
+   "tag": "li",
+   "t": "CSV exportTake your invoices and payments to your accountant or a spreadsheet."
+  },
+  {
+   "tag": "h4",
+   "t": "CSV export"
+  },
+  {
+   "tag": "p",
+   "t": "Take your invoices and payments to your accountant or a spreadsheet."
+  },
+  {
+   "tag": "li",
+   "t": "On your phoneAdd it to your home screen and it opens full-screen like an app, even offline."
+  },
+  {
+   "tag": "h4",
+   "t": "On your phone"
+  },
+  {
+   "tag": "p",
+   "t": "Add it to your home screen and it opens full-screen like an app, even offline."
+  },
+  {
+   "tag": "h2",
+   "t": "In your browser, or inside your own website."
+  },
+  {
+   "tag": "p",
+   "t": "Most people use the free web app. If you run a WordPress website, the InvoiceNaija plugin adds the same invoicing to your own admin, with receipts sent from your own domain."
+  },
+  {
+   "tag": "li",
+   "t": "The web appOpen invoices.bankssolution.ng, sign in with Google or your email, add your business once and send your first invoice."
+  },
+  {
+   "tag": "h3",
+   "t": "The web app"
+  },
+  {
+   "tag": "p",
+   "t": "Open invoices.bankssolution.ng, sign in with Google or your email, add your business once and send your first invoice."
+  },
+  {
+   "tag": "li",
+   "t": "The WordPress pluginInvoicing inside your own site, with online checkout and receipts from your domain. We set it up for you."
+  },
+  {
+   "tag": "h3",
+   "t": "The WordPress plugin"
+  },
+  {
+   "tag": "p",
+   "t": "Invoicing inside your own site, with online checkout and receipts from your domain. We set it up for you."
+  },
+  {
+   "tag": "li",
+   "t": "Your payment keys stay privateThey never reach the browser. Payment notices are checked with an HMAC-SHA512 signature."
+  },
+  {
+   "tag": "h3",
+   "t": "Your payment keys stay private"
+  },
+  {
+   "tag": "p",
+   "t": "They never reach the browser. Payment notices are checked with an HMAC-SHA512 signature."
+  },
+  {
+   "tag": "li",
+   "t": "Records are keptInvoices are business records, so they stay even if the plugin is removed, unless you choose otherwise."
+  },
+  {
+   "tag": "h3",
+   "t": "Records are kept"
+  },
+  {
+   "tag": "p",
+   "t": "Invoices are business records, so they stay even if the plugin is removed, unless you choose otherwise."
+  },
+  {
+   "tag": "h2",
+   "t": "About InvoiceNaija."
+  },
+  {
+   "tag": "summary",
+   "t": "Is InvoiceNaija really free?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. There is no account charge and no subscription. You only pay your payment provider’s normal fee, when a customer pays online."
+  },
+  {
+   "tag": "summary",
+   "t": "Do I need an online payment account?"
+  },
+  {
+   "tag": "p",
+   "t": "No. Bank transfer is the default and the invoice prints your account details. An online payment link is optional, for card or USSD payments confirmed automatically."
+  },
+  {
+   "tag": "summary",
+   "t": "Does it work on my phone?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. It is built for the phone. Add it to your home screen and it opens full-screen like an app. Your customer’s invoice page works on any phone too."
+  },
+  {
+   "tag": "summary",
+   "t": "Who sends the receipt email?"
+  },
+  {
+   "tag": "p",
+   "t": "InvoiceNaija does, in your business’s name, the moment you confirm a payment. It goes to your customer and a copy comes to you."
+  },
+  {
+   "tag": "summary",
+   "t": "Can it handle part payments?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. Record any amount. The invoice shows the balance and each payment gets its own receipt stating what is still outstanding."
+  },
+  {
+   "tag": "summary",
+   "t": "Can I use it on my WordPress website?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. The InvoiceNaija plugin adds the same invoicing inside your own admin. It is an option, not a requirement. Get in touch and we will set it up."
+  },
+  {
+   "tag": "h2",
+   "t": "More from Banks Labs."
+  },
+  {
+   "tag": "li",
+   "t": "Banks Business EngineAI assistant and lead CRM"
+  },
+  {
+   "tag": "li",
+   "t": "Project DeskClient portal and studio desk"
+  },
+  {
+   "tag": "li",
+   "t": "1904 Car Wash systemCar wash booking and wallet app"
+  },
+  {
+   "tag": "h2",
+   "t": "Send your first invoice today."
+  },
+  {
+   "tag": "p",
+   "t": "No download and no setup. Sign in, add your business name, logo and bank details once, and every invoice and receipt is ready."
+  },
+  {
+   "tag": "a",
+   "t": "Start free",
+   "href": "https://invoices.bankssolution.ng/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/labs/",
+  "https://invoices.bankssolution.ng/",
+  "https://bankssolution.ng/start/?need=automation",
+  "#cap-naira",
+  "#cap-paid",
+  "#cap-receipts",
+  "#cap-run",
+  "https://bankssolution.ng/banks-business-engine/",
+  "https://bankssolution.ng/labs/project-desk/",
+  "https://bankssolution.ng/labs/1904-car-wash/"
+ ]
+}

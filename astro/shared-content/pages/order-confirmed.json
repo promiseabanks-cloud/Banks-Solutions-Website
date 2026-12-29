@@ -1,0 +1,45 @@
+{
+ "html": "<section> <div> <div> <p><span>Order</span></p> <h1>We could not find that order<span>.</span></h1> <p>Use the link in your confirmation email to come back to this page. If you have paid and cannot find it, write to <a href=\"/cdn-cgi/l/email-protection#4c24292020230c2e2d22273f3f2320393825232262222b\"><span>[email&nbsp;protected]</span></a> and we will help straight away.</p> <p><a href=\"/\">Back to the home page</a></p> </div> </div> </section>",
+ "path": "/order-confirmed/",
+ "url": "https://bankssolution.ng/order-confirmed/",
+ "status": 200,
+ "title": "Order confirmed - Banks Solutions",
+ "description": "",
+ "canonical": "https://bankssolution.ng/order-confirmed/",
+ "robots": "noindex, follow",
+ "og": {
+  "title": "Order confirmed - Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "p",
+   "t": "Order"
+  },
+  {
+   "tag": "h1",
+   "t": "We could not find that order."
+  },
+  {
+   "tag": "p",
+   "t": "Use the link in your confirmation email to come back to this page. If you have paid and cannot find it, write to [email protected] and we will help straight away."
+  },
+  {
+   "tag": "p",
+   "t": "Back to the home page"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "/cdn-cgi/l/email-protection#4c24292020230c2e2d22273f3f2320393825232262222b",
+  "https://bankssolution.ng/"
+ ]
+}

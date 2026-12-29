@@ -1,0 +1,256 @@
+{
+ "html": "<section> <div> <h1>Website design and web apps in Lagos<span>.</span></h1> <div> <div> <p>Banks Solutions is a Lagos web design and development company. We build business websites from ₦380,000, online stores from ₦450,000, and web apps, CRM and AI tools priced from a written spec, for businesses in Lagos and across Nigeria.</p> <div> <a href=\"/start/\">Start a project</a> <a href=\"#in-builds\">What we build</a> </div> </div> <div> <p>Today, handled for you</p> <ol> <li><span></span><span><strong>Enquiry from Lekki</strong>Captured, answered and logged in seconds</span></li> <li><span></span><span><strong>Order from Ikeja</strong>Paid by transfer, receipt sent</span></li> <li><span></span><span><strong>Booking for Saturday</strong>Confirmed, reminder queued</span></li> </ol> <p>No one had to type, chase or forward any of it.</p> <span></span> </div> </div> </div> </section> <section> <div> <div> <h2>What gets in the way for Lagos businesses.</h2> <p>We hear these from Lagos business owners more than anything else. Each one has a fix that doesn’t mean changing how you work.</p> </div> <div> <span></span> <ol> <li><h3>Customers search on a phone, on mobile data.</h3><p>A slow or heavy site loses a Lagos customer before it loads. We build for a mid-range Android on 4G.</p></li> <li><h3>Enquiries live in WhatsApp and DMs.</h3><p>Leads are scattered across chats, so follow-up depends on someone remembering.</p></li> <li><h3>Payments are manual.</h3><p>Bank transfers, screenshots and \"send your account number\" slow down every sale.</p></li> <li><h3>The website does not bring in business.</h3><p>It looks fine but nobody can find it, and visitors do not know what to do next.</p></li> </ol> </div> </div> </section> <section id=\"in-builds\"> <div> <h2>What we build in Lagos.</h2> <ul> <li><a href=\"/solutions/websites/\"><span>Websites and online stores</span><span>Fast, clear sites that show up in Google and turn visitors into enquiries and orders. From ₦380,000; stores from ₦450,000.<b>Websites &amp; e-commerce</b></span><span></span></a></li> <li><a href=\"/solutions/web-apps/\"><span>Web apps for how you work</span><span>Booking systems, client portals, dashboards and internal tools scoped from a short brief and paid in stages.<b>Web apps &amp; custom solutions</b></span><span></span></a></li> <li><a href=\"/solutions/automation-crm/\"><span>CRM and follow-up</span><span>Every enquiry captured and followed up automatically, from first message to invoice.<b>Automation &amp; CRM</b></span><span></span></a></li> </ul> </div> </section> <section> <div> <h2>How we work with Lagos businesses.</h2> <ul> <li><h3>Naira first</h3><p>Prices in naira, online payments and bank transfer built in, VAT shown on invoices.</p></li> <li><h3>Built for mobile data</h3><p>Light pages that stay usable on a weak connection, tested on mid-range phones.</p></li> <li><h3>A named person after launch</h3><p>Updates, backups and monthly changes handled on a care plan.</p></li> </ul> </div> </section> <section> <div> <div> <h2>What Lagos businesses ask us.</h2> </div> <div> <details> <summary>How much does website design cost in Lagos?<span></span></summary> <div><p>Business websites with Banks Solutions start from ₦380,000 and online stores from ₦450,000. Web apps and custom systems are priced from a written spec after a short brief.</p></div> </details> <details> <summary>How long does a website take to build?<span></span></summary> <div><p>A typical business website is live in about five weeks. We confirm the timeline in writing before you pay anything.</p></div> </details> <details> <summary>Do you work with businesses outside Lagos?<span></span></summary> <div><p>Yes. We work with businesses across Nigeria and have clients in the United States, United Kingdom, Canada, Kenya and Australia. The work is done remotely.</p></div> </details> <details> <summary>Can I meet you in person?<span></span></summary> <div><p>We are based in Lagos and Ilorin. Start with a brief on the Start page and we will arrange a call or a meeting if it helps.</p></div> </details> </div> </div> </section> <section> <div> <h2>Tell us how your business runs<span>.</span></h2> <p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p> <a href=\"/start/\">Start a brief</a> </div> </section>",
+ "path": "/web-design-lagos/",
+ "url": "https://bankssolution.ng/web-design-lagos/",
+ "status": 200,
+ "title": "Website Design Company in Lagos | Banks Solutions",
+ "description": "Banks Solutions builds business websites from ₦380,000, online stores, web apps and CRM for Lagos businesses. Fixed prices, live in about 5 weeks.",
+ "canonical": "https://bankssolution.ng/web-design-lagos/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Website Design Company in Lagos | Banks Solutions",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Website design and web apps in Lagos."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions is a Lagos web design and development company. We build business websites from ₦380,000, online stores from ₦450,000, and web apps, CRM and AI tools priced from a written spec, for businesses in Lagos and across Nigeria."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "a",
+   "t": "What we build",
+   "href": "#in-builds"
+  },
+  {
+   "tag": "p",
+   "t": "Today, handled for you"
+  },
+  {
+   "tag": "li",
+   "t": "Enquiry from LekkiCaptured, answered and logged in seconds"
+  },
+  {
+   "tag": "li",
+   "t": "Order from IkejaPaid by transfer, receipt sent"
+  },
+  {
+   "tag": "li",
+   "t": "Booking for SaturdayConfirmed, reminder queued"
+  },
+  {
+   "tag": "p",
+   "t": "No one had to type, chase or forward any of it."
+  },
+  {
+   "tag": "h2",
+   "t": "What gets in the way for Lagos businesses."
+  },
+  {
+   "tag": "p",
+   "t": "We hear these from Lagos business owners more than anything else. Each one has a fix that doesn’t mean changing how you work."
+  },
+  {
+   "tag": "li",
+   "t": "Customers search on a phone, on mobile data.A slow or heavy site loses a Lagos customer before it loads. We build for a mid-range Android on 4G."
+  },
+  {
+   "tag": "h3",
+   "t": "Customers search on a phone, on mobile data."
+  },
+  {
+   "tag": "p",
+   "t": "A slow or heavy site loses a Lagos customer before it loads. We build for a mid-range Android on 4G."
+  },
+  {
+   "tag": "li",
+   "t": "Enquiries live in WhatsApp and DMs.Leads are scattered across chats, so follow-up depends on someone remembering."
+  },
+  {
+   "tag": "h3",
+   "t": "Enquiries live in WhatsApp and DMs."
+  },
+  {
+   "tag": "p",
+   "t": "Leads are scattered across chats, so follow-up depends on someone remembering."
+  },
+  {
+   "tag": "li",
+   "t": "Payments are manual.Bank transfers, screenshots and \"send your account number\" slow down every sale."
+  },
+  {
+   "tag": "h3",
+   "t": "Payments are manual."
+  },
+  {
+   "tag": "p",
+   "t": "Bank transfers, screenshots and \"send your account number\" slow down every sale."
+  },
+  {
+   "tag": "li",
+   "t": "The website does not bring in business.It looks fine but nobody can find it, and visitors do not know what to do next."
+  },
+  {
+   "tag": "h3",
+   "t": "The website does not bring in business."
+  },
+  {
+   "tag": "p",
+   "t": "It looks fine but nobody can find it, and visitors do not know what to do next."
+  },
+  {
+   "tag": "h2",
+   "t": "What we build in Lagos."
+  },
+  {
+   "tag": "li",
+   "t": "Websites and online storesFast, clear sites that show up in Google and turn visitors into enquiries and orders. From ₦380,000; stores from ₦450,000.Websites & e-commerce"
+  },
+  {
+   "tag": "li",
+   "t": "Web apps for how you workBooking systems, client portals, dashboards and internal tools scoped from a short brief and paid in stages.Web apps & custom solutions"
+  },
+  {
+   "tag": "li",
+   "t": "CRM and follow-upEvery enquiry captured and followed up automatically, from first message to invoice.Automation & CRM"
+  },
+  {
+   "tag": "h2",
+   "t": "How we work with Lagos businesses."
+  },
+  {
+   "tag": "li",
+   "t": "Naira firstPrices in naira, online payments and bank transfer built in, VAT shown on invoices."
+  },
+  {
+   "tag": "h3",
+   "t": "Naira first"
+  },
+  {
+   "tag": "p",
+   "t": "Prices in naira, online payments and bank transfer built in, VAT shown on invoices."
+  },
+  {
+   "tag": "li",
+   "t": "Built for mobile dataLight pages that stay usable on a weak connection, tested on mid-range phones."
+  },
+  {
+   "tag": "h3",
+   "t": "Built for mobile data"
+  },
+  {
+   "tag": "p",
+   "t": "Light pages that stay usable on a weak connection, tested on mid-range phones."
+  },
+  {
+   "tag": "li",
+   "t": "A named person after launchUpdates, backups and monthly changes handled on a care plan."
+  },
+  {
+   "tag": "h3",
+   "t": "A named person after launch"
+  },
+  {
+   "tag": "p",
+   "t": "Updates, backups and monthly changes handled on a care plan."
+  },
+  {
+   "tag": "h2",
+   "t": "What Lagos businesses ask us."
+  },
+  {
+   "tag": "summary",
+   "t": "How much does website design cost in Lagos?"
+  },
+  {
+   "tag": "p",
+   "t": "Business websites with Banks Solutions start from ₦380,000 and online stores from ₦450,000. Web apps and custom systems are priced from a written spec after a short brief."
+  },
+  {
+   "tag": "summary",
+   "t": "How long does a website take to build?"
+  },
+  {
+   "tag": "p",
+   "t": "A typical business website is live in about five weeks. We confirm the timeline in writing before you pay anything."
+  },
+  {
+   "tag": "summary",
+   "t": "Do you work with businesses outside Lagos?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We work with businesses across Nigeria and have clients in the United States, United Kingdom, Canada, Kenya and Australia. The work is done remotely."
+  },
+  {
+   "tag": "summary",
+   "t": "Can I meet you in person?"
+  },
+  {
+   "tag": "p",
+   "t": "We are based in Lagos and Ilorin. Start with a brief on the Start page and we will arrange a call or a meeting if it helps."
+  },
+  {
+   "tag": "p",
+   "t": "Also see"
+  },
+  {
+   "tag": "li",
+   "t": "Web work in Ilorin"
+  },
+  {
+   "tag": "li",
+   "t": "Solutions"
+  },
+  {
+   "tag": "li",
+   "t": "Industries"
+  },
+  {
+   "tag": "li",
+   "t": "Our work"
+  },
+  {
+   "tag": "h2",
+   "t": "Tell us how your business runs."
+  },
+  {
+   "tag": "p",
+   "t": "Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/",
+  "https://bankssolution.ng/start/",
+  "#in-builds",
+  "https://bankssolution.ng/solutions/websites/",
+  "https://bankssolution.ng/solutions/web-apps/",
+  "https://bankssolution.ng/solutions/automation-crm/",
+  "https://bankssolution.ng/web-developer-ilorin/",
+  "https://bankssolution.ng/solutions/",
+  "https://bankssolution.ng/industries/",
+  "https://bankssolution.ng/work/"
+ ]
+}

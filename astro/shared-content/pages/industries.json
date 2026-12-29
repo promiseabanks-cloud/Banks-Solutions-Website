@@ -1,0 +1,258 @@
+{
+ "html": "<section> <div> <h1> <span>Technology built for</span> <span> <span>finance<span></span></span> <span>law firms<span></span></span> <span>hotels<span></span></span> <span>schools<span></span></span> <span>clinics<span></span></span> <span>foundations<span></span></span> <span>fashion<span></span></span> <span></span> </span> <span>finance, law firms, hotels, schools, clinics, foundations and fashion.</span> </h1> <div> <p>Every field runs on its own paperwork, its own customers and its own rules. Banks Solutions builds websites, web apps and custom solutions around how yours actually works, in Nigeria and abroad.</p> <div><a href=\"#fields\">Find your field</a></div> </div> </div> <div> </div> </section> <section id=\"fields\"> <div> <h2>Where we work.</h2> <ul> <li> <a href=\"/industries/finance/\"> <span>Finance</span> <span>Banks, microfinance banks, cooperatives, lenders and investment firms.<b>1 project</b></span> <span></span> </a> </li> <li> <a href=\"/industries/legal/\"> <span>Legal</span> <span>Law firms, chambers and legal practitioners, in Nigeria and abroad.<b>1 project</b></span> <span></span> </a> </li> <li> <a href=\"/industries/hospitality/\"> <span>Hospitality</span> <span>Hotels, short-lets, restaurants, lounges and service businesses.<b>2 projects</b></span> <span></span> </a> </li> <li> <a href=\"/industries/education/\"> <span>Education</span> <span>Schools, training providers, tutors, coaches and course creators.<b>1 project</b></span> <span></span> </a> </li> <li> <a href=\"/industries/health/\"> <span>Health</span> <span>Clinics, hospitals, pharmacies, labs and wellness practices.</span> <span></span> </a> </li> <li> <a href=\"/industries/non-profit/\"> <span>Non-profit</span> <span>Foundations, NGOs, charities, churches and community groups.<b>1 project</b></span> <span></span> </a> </li> <li> <a href=\"/industries/fashion/\"> <span>Fashion</span> <span>Fashion designers, clothing brands, salons and beauty businesses.<b>3 projects</b></span> <span></span> </a> </li> <li> <a href=\"/start/\"> <span>Something else</span> <span>Retail, coaching, logistics, entertainment, professional services. Tell us how yours runs.</span> <span></span> </a> </li> </ul> <div> <div> <p><strong>Loan application</strong>Received online, documents attached</p> <p><strong>KYC check</strong>BVN and ID collected, flagged for review</p> <p><strong>Officer assigned</strong>Customer told when to expect a call</p> </div> <div> <p><strong>New enquiry</strong>Property dispute, Lagos. Conflict check queued</p> <p><strong>Consultation booked</strong>Thursday, 10:00. Reminder sent</p> <p><strong>Documents received</strong>Saved to the matter, not to an inbox</p> </div> <div> <p><strong>Booking confirmed</strong>Deluxe room, 2 nights. Paid online</p> <p><strong>Guest message</strong>Airport pickup requested, sent to the front desk</p> <p><strong>Review request</strong>Sent the morning after checkout</p> </div> <div> <p><strong>Admission form</strong>JSS1 application received, birth certificate attached</p> <p><strong>Fees paid</strong>First term, by transfer. Receipt sent to parent</p> <p><strong>Class reminder</strong>Cohort 4 starts Monday. 38 students notified</p> </div> <div> <p><strong>Appointment booked</strong>General consultation, Tuesday 11:30</p> <p><strong>Intake form</strong>Completed before arrival, not in the waiting room</p> <p><strong>Reminder sent</strong>By WhatsApp, the day before. No-shows down</p> </div> <div> <p><strong>Donation received</strong>₦25,000, monthly. Thank-you email sent</p> <p><strong>Volunteer signed up</strong>Saturday outreach, Ilorin</p> <p><strong>Grant application</strong>Received, sent to the review panel</p> </div> <div> <p><strong>Order paid</strong>Ankara two-piece, size 12. ₦48,000</p> <p><strong>Measurements</strong>Saved to the customer’s profile</p> <p><strong>Appointment</strong>Knotless braids, Saturday 9:00. Deposit paid</p> </div> </div> </div> </section> <section> <div> <h2>Different problems. Same standard.</h2> <ul> <li><h3>A written spec and a fixed price</h3><p>Before any work starts you know what we’ll build, how long it takes and what it costs. Websites from ₦380,000, stores from ₦450,000.</p></li> <li><h3>Built for phones on mobile data</h3><p>Your customers are on a phone, often on a slow connection. Every build is made and tested for that first.</p></li> <li><h3>Yours to own</h3><p>The website, the code and the data belong to you, documented so any developer could take over.</p></li> </ul> </div> </section> <section> <div> <div> <h2>About industries.</h2> </div> <div> <details> <summary>Which industries does Banks Solutions work with?<span></span></summary> <div><p>Any field. We have pages for finance, legal, hospitality, education, health, non-profits and fashion because that is where most of our clients are, and we also work with retail, coaching, entertainment, beauty and professional services.</p></div> </details> <details> <summary>Do you have experience in my industry?<span></span></summary> <div><p>Each industry page shows the projects we have published in that field. Where we have none yet, the page says so, and we will walk you through how we would approach your business before you commit to anything.</p></div> </details> <details> <summary>Is the price different by industry?<span></span></summary> <div><p>No. Business websites start at ₦380,000 and online stores at ₦450,000 in every field. Web apps and custom solutions are priced from a written spec, because the cost depends on what they need to do, not on your industry.</p></div> </details> <details> <summary>Do you work with businesses outside Nigeria?<span></span></summary> <div><p>Yes. We work with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia.</p></div> </details> </div> </div> </section> <section> <div> <h2>Tell us how your business runs<span>.</span></h2> <p>Within two working days you’ll have what we’d build, how long it takes and a fixed price.</p> <a href=\"/start/\">Start a brief</a> </div> </section>",
+ "path": "/industries/",
+ "url": "https://bankssolution.ng/industries/",
+ "status": 200,
+ "title": "Industries We Build For: Finance, Legal, Hotels & More",
+ "description": "Websites, web apps and custom solutions for finance, legal, hospitality, education, health, non-profit and fashion businesses in Nigeria and abroad.",
+ "canonical": "https://bankssolution.ng/industries/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Industries We Build For: Finance, Legal, Hotels & More",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Technology built for finance law firms hotels schools clinics foundations fashion finance, law firms, hotels, schools, clinics, foundations and fashion."
+  },
+  {
+   "tag": "p",
+   "t": "Every field runs on its own paperwork, its own customers and its own rules. Banks Solutions builds websites, web apps and custom solutions around how yours actually works, in Nigeria and abroad."
+  },
+  {
+   "tag": "a",
+   "t": "Find your field",
+   "href": "#fields"
+  },
+  {
+   "tag": "h2",
+   "t": "Where we work."
+  },
+  {
+   "tag": "li",
+   "t": "Finance Banks, microfinance banks, cooperatives, lenders and investment firms.1 project"
+  },
+  {
+   "tag": "li",
+   "t": "Legal Law firms, chambers and legal practitioners, in Nigeria and abroad.1 project"
+  },
+  {
+   "tag": "li",
+   "t": "Hospitality Hotels, short-lets, restaurants, lounges and service businesses.2 projects"
+  },
+  {
+   "tag": "li",
+   "t": "Education Schools, training providers, tutors, coaches and course creators.1 project"
+  },
+  {
+   "tag": "li",
+   "t": "Health Clinics, hospitals, pharmacies, labs and wellness practices."
+  },
+  {
+   "tag": "li",
+   "t": "Non-profit Foundations, NGOs, charities, churches and community groups.1 project"
+  },
+  {
+   "tag": "li",
+   "t": "Fashion Fashion designers, clothing brands, salons and beauty businesses.3 projects"
+  },
+  {
+   "tag": "li",
+   "t": "Something else Retail, coaching, logistics, entertainment, professional services. Tell us how yours runs."
+  },
+  {
+   "tag": "p",
+   "t": "Loan applicationReceived online, documents attached"
+  },
+  {
+   "tag": "p",
+   "t": "KYC checkBVN and ID collected, flagged for review"
+  },
+  {
+   "tag": "p",
+   "t": "Officer assignedCustomer told when to expect a call"
+  },
+  {
+   "tag": "p",
+   "t": "New enquiryProperty dispute, Lagos. Conflict check queued"
+  },
+  {
+   "tag": "p",
+   "t": "Consultation bookedThursday, 10:00. Reminder sent"
+  },
+  {
+   "tag": "p",
+   "t": "Documents receivedSaved to the matter, not to an inbox"
+  },
+  {
+   "tag": "p",
+   "t": "Booking confirmedDeluxe room, 2 nights. Paid online"
+  },
+  {
+   "tag": "p",
+   "t": "Guest messageAirport pickup requested, sent to the front desk"
+  },
+  {
+   "tag": "p",
+   "t": "Review requestSent the morning after checkout"
+  },
+  {
+   "tag": "p",
+   "t": "Admission formJSS1 application received, birth certificate attached"
+  },
+  {
+   "tag": "p",
+   "t": "Fees paidFirst term, by transfer. Receipt sent to parent"
+  },
+  {
+   "tag": "p",
+   "t": "Class reminderCohort 4 starts Monday. 38 students notified"
+  },
+  {
+   "tag": "p",
+   "t": "Appointment bookedGeneral consultation, Tuesday 11:30"
+  },
+  {
+   "tag": "p",
+   "t": "Intake formCompleted before arrival, not in the waiting room"
+  },
+  {
+   "tag": "p",
+   "t": "Reminder sentBy WhatsApp, the day before. No-shows down"
+  },
+  {
+   "tag": "p",
+   "t": "Donation received₦25,000, monthly. Thank-you email sent"
+  },
+  {
+   "tag": "p",
+   "t": "Volunteer signed upSaturday outreach, Ilorin"
+  },
+  {
+   "tag": "p",
+   "t": "Grant applicationReceived, sent to the review panel"
+  },
+  {
+   "tag": "p",
+   "t": "Order paidAnkara two-piece, size 12. ₦48,000"
+  },
+  {
+   "tag": "p",
+   "t": "MeasurementsSaved to the customer’s profile"
+  },
+  {
+   "tag": "p",
+   "t": "AppointmentKnotless braids, Saturday 9:00. Deposit paid"
+  },
+  {
+   "tag": "h2",
+   "t": "Different problems. Same standard."
+  },
+  {
+   "tag": "li",
+   "t": "A written spec and a fixed priceBefore any work starts you know what we’ll build, how long it takes and what it costs. Websites from ₦380,000, stores from ₦450,000."
+  },
+  {
+   "tag": "h3",
+   "t": "A written spec and a fixed price"
+  },
+  {
+   "tag": "p",
+   "t": "Before any work starts you know what we’ll build, how long it takes and what it costs. Websites from ₦380,000, stores from ₦450,000."
+  },
+  {
+   "tag": "li",
+   "t": "Built for phones on mobile dataYour customers are on a phone, often on a slow connection. Every build is made and tested for that first."
+  },
+  {
+   "tag": "h3",
+   "t": "Built for phones on mobile data"
+  },
+  {
+   "tag": "p",
+   "t": "Your customers are on a phone, often on a slow connection. Every build is made and tested for that first."
+  },
+  {
+   "tag": "li",
+   "t": "Yours to ownThe website, the code and the data belong to you, documented so any developer could take over."
+  },
+  {
+   "tag": "h3",
+   "t": "Yours to own"
+  },
+  {
+   "tag": "p",
+   "t": "The website, the code and the data belong to you, documented so any developer could take over."
+  },
+  {
+   "tag": "h2",
+   "t": "About industries."
+  },
+  {
+   "tag": "summary",
+   "t": "Which industries does Banks Solutions work with?"
+  },
+  {
+   "tag": "p",
+   "t": "Any field. We have pages for finance, legal, hospitality, education, health, non-profits and fashion because that is where most of our clients are, and we also work with retail, coaching, entertainment, beauty and professional services."
+  },
+  {
+   "tag": "summary",
+   "t": "Do you have experience in my industry?"
+  },
+  {
+   "tag": "p",
+   "t": "Each industry page shows the projects we have published in that field. Where we have none yet, the page says so, and we will walk you through how we would approach your business before you commit to anything."
+  },
+  {
+   "tag": "summary",
+   "t": "Is the price different by industry?"
+  },
+  {
+   "tag": "p",
+   "t": "No. Business websites start at ₦380,000 and online stores at ₦450,000 in every field. Web apps and custom solutions are priced from a written spec, because the cost depends on what they need to do, not on your industry."
+  },
+  {
+   "tag": "summary",
+   "t": "Do you work with businesses outside Nigeria?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We work with clients in Nigeria, the United States, the United Kingdom, Canada, Kenya and Australia."
+  },
+  {
+   "tag": "h2",
+   "t": "Tell us how your business runs."
+  },
+  {
+   "tag": "p",
+   "t": "Within two working days you’ll have what we’d build, how long it takes and a fixed price."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "#fields",
+  "https://bankssolution.ng/industries/finance/",
+  "https://bankssolution.ng/industries/legal/",
+  "https://bankssolution.ng/industries/hospitality/",
+  "https://bankssolution.ng/industries/education/",
+  "https://bankssolution.ng/industries/health/",
+  "https://bankssolution.ng/industries/non-profit/",
+  "https://bankssolution.ng/industries/fashion/",
+  "https://bankssolution.ng/start/"
+ ]
+}

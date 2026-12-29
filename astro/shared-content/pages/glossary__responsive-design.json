@@ -1,0 +1,242 @@
+{
+ "html": "<article> <header> <div> <h1>Responsive Design<span>.</span></h1> <p>A single website that rearranges itself to suit whatever screen it is viewed on.</p> </div> </header> <div> <div> <h2>Why it matters to you.</h2> <div><p>It is the standard approach, but \"responsive\" only means the layout does not break, not that the experience is good. Genuine mobile design means rethinking navigation, tap targets, image sizes and how much text is reasonable, rather than simply letting things stack.</p></div> </div> </div> </article> <section> <div> <div> <h2>Every term, A to Z.</h2> <a href=\"/glossary/\">Open the glossary</a> </div> <ul> <li><a href=\"/glossary/ai/\">AI (Artificial Intelligence)</a></li> <li><a href=\"/glossary/api/\">API</a></li> <li><a href=\"/glossary/backup/\">Backup</a></li> <li><a href=\"/glossary/bounce-rate/\">Bounce Rate</a></li> <li><a href=\"/glossary/cms/\">CMS (Content Management System)</a></li> <li><a href=\"/glossary/conversion-rate/\">Conversion Rate</a></li> <li><a href=\"/glossary/crm/\">CRM (Customer Relationship Management)</a></li> <li><a href=\"/glossary/domain-name/\">Domain Name</a></li> <li><a href=\"/glossary/e-commerce/\">E-commerce</a></li> <li><a href=\"/glossary/funnel/\">Funnel</a></li> <li><a href=\"/glossary/google-business-profile/\">Google Business Profile</a></li> <li><a href=\"/glossary/hosting/\">Hosting</a></li> <li><a href=\"/glossary/integration/\">Integration</a></li> <li><a href=\"/glossary/javascript/\">JavaScript</a></li> <li><a href=\"/glossary/keyword/\">Keyword</a></li> <li><a href=\"/glossary/landing-page/\">Landing Page</a></li> <li><a href=\"/glossary/mobile-first/\">Mobile-First</a></li> <li><a href=\"/glossary/ndpa-2023/\">NDPA 2023 (Nigeria Data Protection Act)</a></li> <li><a href=\"/glossary/open-graph/\">Open Graph</a></li> <li><a href=\"/glossary/page-speed/\">Page Speed</a></li> <li><a href=\"/glossary/qualified-lead/\">Qualified Lead</a></li> <li><a href=\"/glossary/responsive-design/\">Responsive Design</a></li> <li><a href=\"/glossary/seo/\">SEO (Search Engine Optimisation)</a></li> <li><a href=\"/glossary/traffic/\">Traffic</a></li> <li><a href=\"/glossary/ux/\">UX (User Experience)</a></li> <li><a href=\"/glossary/vps/\">VPS (Virtual Private Server)</a></li> <li><a href=\"/glossary/wordpress/\">WordPress</a></li> <li><a href=\"/glossary/xml-sitemap/\">XML Sitemap</a></li> <li><a href=\"/glossary/ymyl/\">YMYL (Your Money or Your Life)</a></li> <li><a href=\"/glossary/zero-click-search/\">Zero-Click Search</a></li> </ul> </div> </section> <section> <div> <h2>Heard a word you didn’t know?</h2> <p>Ask us. We’ll explain it, and tell you honestly whether it matters for your business.</p> <a href=\"/start/\">Start a brief</a> </div> </section>",
+ "path": "/glossary/responsive-design/",
+ "url": "https://bankssolution.ng/glossary/responsive-design/",
+ "status": 200,
+ "title": "Responsive Design: What It Means - Banks Solutions Glossary",
+ "description": "A single website that rearranges itself to suit whatever screen it is viewed on.",
+ "canonical": "https://bankssolution.ng/glossary/responsive-design/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "Responsive Design: What It Means - Banks Solutions Glossary",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/09/img/glossary-entry-default.jpg"
+ },
+ "schemaTypes": [
+  "Organization",
+  "WebSite",
+  "ImageObject",
+  "WebPage",
+  "Person",
+  "Article"
+ ],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Responsive Design."
+  },
+  {
+   "tag": "p",
+   "t": "A single website that rearranges itself to suit whatever screen it is viewed on."
+  },
+  {
+   "tag": "h2",
+   "t": "Why it matters to you."
+  },
+  {
+   "tag": "p",
+   "t": "It is the standard approach, but \"responsive\" only means the layout does not break, not that the experience is good. Genuine mobile design means rethinking navigation, tap targets, image sizes and how much text is reasonable, rather than simply letting things stack."
+  },
+  {
+   "tag": "h2",
+   "t": "Where we use it"
+  },
+  {
+   "tag": "li",
+   "t": "Mobile-First"
+  },
+  {
+   "tag": "p",
+   "t": "Not sure whether Responsive Design matters for your business? Ask us. We’ll tell you honestly."
+  },
+  {
+   "tag": "a",
+   "t": "Ask us",
+   "href": "https://bankssolution.ng/start/"
+  },
+  {
+   "tag": "h2",
+   "t": "Every term, A to Z."
+  },
+  {
+   "tag": "a",
+   "t": "Open the glossary",
+   "href": "https://bankssolution.ng/glossary/"
+  },
+  {
+   "tag": "li",
+   "t": "AI (Artificial Intelligence)"
+  },
+  {
+   "tag": "li",
+   "t": "API"
+  },
+  {
+   "tag": "li",
+   "t": "Backup"
+  },
+  {
+   "tag": "li",
+   "t": "Bounce Rate"
+  },
+  {
+   "tag": "li",
+   "t": "CMS (Content Management System)"
+  },
+  {
+   "tag": "li",
+   "t": "Conversion Rate"
+  },
+  {
+   "tag": "li",
+   "t": "CRM (Customer Relationship Management)"
+  },
+  {
+   "tag": "li",
+   "t": "Domain Name"
+  },
+  {
+   "tag": "li",
+   "t": "E-commerce"
+  },
+  {
+   "tag": "li",
+   "t": "Funnel"
+  },
+  {
+   "tag": "li",
+   "t": "Google Business Profile"
+  },
+  {
+   "tag": "li",
+   "t": "Hosting"
+  },
+  {
+   "tag": "li",
+   "t": "Integration"
+  },
+  {
+   "tag": "li",
+   "t": "JavaScript"
+  },
+  {
+   "tag": "li",
+   "t": "Keyword"
+  },
+  {
+   "tag": "li",
+   "t": "Landing Page"
+  },
+  {
+   "tag": "li",
+   "t": "Mobile-First"
+  },
+  {
+   "tag": "li",
+   "t": "NDPA 2023 (Nigeria Data Protection Act)"
+  },
+  {
+   "tag": "li",
+   "t": "Open Graph"
+  },
+  {
+   "tag": "li",
+   "t": "Page Speed"
+  },
+  {
+   "tag": "li",
+   "t": "Qualified Lead"
+  },
+  {
+   "tag": "li",
+   "t": "Responsive Design"
+  },
+  {
+   "tag": "li",
+   "t": "SEO (Search Engine Optimisation)"
+  },
+  {
+   "tag": "li",
+   "t": "Traffic"
+  },
+  {
+   "tag": "li",
+   "t": "UX (User Experience)"
+  },
+  {
+   "tag": "li",
+   "t": "VPS (Virtual Private Server)"
+  },
+  {
+   "tag": "li",
+   "t": "WordPress"
+  },
+  {
+   "tag": "li",
+   "t": "XML Sitemap"
+  },
+  {
+   "tag": "li",
+   "t": "YMYL (Your Money or Your Life)"
+  },
+  {
+   "tag": "li",
+   "t": "Zero-Click Search"
+  },
+  {
+   "tag": "h2",
+   "t": "Heard a word you didn’t know?"
+  },
+  {
+   "tag": "p",
+   "t": "Ask us. We’ll explain it, and tell you honestly whether it matters for your business."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [],
+ "links": [
+  "https://bankssolution.ng/glossary/",
+  "/glossary/mobile-first/",
+  "https://bankssolution.ng/start/",
+  "https://bankssolution.ng/glossary/qualified-lead/",
+  "https://bankssolution.ng/glossary/seo/",
+  "https://bankssolution.ng/glossary/ai/",
+  "https://bankssolution.ng/glossary/api/",
+  "https://bankssolution.ng/glossary/backup/",
+  "https://bankssolution.ng/glossary/bounce-rate/",
+  "https://bankssolution.ng/glossary/cms/",
+  "https://bankssolution.ng/glossary/conversion-rate/",
+  "https://bankssolution.ng/glossary/crm/",
+  "https://bankssolution.ng/glossary/domain-name/",
+  "https://bankssolution.ng/glossary/e-commerce/",
+  "https://bankssolution.ng/glossary/funnel/",
+  "https://bankssolution.ng/glossary/google-business-profile/",
+  "https://bankssolution.ng/glossary/hosting/",
+  "https://bankssolution.ng/glossary/integration/",
+  "https://bankssolution.ng/glossary/javascript/",
+  "https://bankssolution.ng/glossary/keyword/",
+  "https://bankssolution.ng/glossary/landing-page/",
+  "https://bankssolution.ng/glossary/mobile-first/",
+  "https://bankssolution.ng/glossary/ndpa-2023/",
+  "https://bankssolution.ng/glossary/open-graph/",
+  "https://bankssolution.ng/glossary/page-speed/",
+  "https://bankssolution.ng/glossary/responsive-design/",
+  "https://bankssolution.ng/glossary/traffic/",
+  "https://bankssolution.ng/glossary/ux/",
+  "https://bankssolution.ng/glossary/vps/",
+  "https://bankssolution.ng/glossary/wordpress/",
+  "https://bankssolution.ng/glossary/xml-sitemap/",
+  "https://bankssolution.ng/glossary/ymyl/",
+  "https://bankssolution.ng/glossary/zero-click-search/"
+ ]
+}

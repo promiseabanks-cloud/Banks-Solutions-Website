@@ -1,0 +1,292 @@
+{
+ "html": "<section> <div> <h1>Admissions, payments and learning, without the paper chase<span>.</span></h1> <div> <div> <p>Banks Solutions builds websites, admission and enrolment forms, fee payment and learning platforms for schools, training providers, coaches and course creators in Nigeria, including coach Bimbo Mesele. Websites start at ₦380,000; portals and learning platforms are priced from a written spec.</p> <div> <a href=\"/start/?industry=education\">Start a project</a> <a href=\"#in-builds\">What we build</a> </div> </div> <div> <p>Today, handled for you</p> <ol> <li><span></span><span><strong>Admission form</strong>JSS1 application received, birth certificate attached</span></li> <li><span></span><span><strong>Fees paid</strong>First term, by transfer. Receipt sent to parent</span></li> <li><span></span><span><strong>Class reminder</strong>Cohort 4 starts Monday. 38 students notified</span></li> </ol> <p>No one had to type, chase or forward any of it.</p> <span></span> </div> </div> </div> </section> <section> <div> <div> <h2>What gets in the way in education.</h2> <p>We hear these from education more than anything else. Each one has a fix that doesn’t mean changing how you work.</p> </div> <div> <span></span> <ol> <li><h3>Parents queue to collect and return forms.</h3><p>Admissions season means paper, photocopies and a crowded office.</p></li> <li><h3>Fee payments are hard to match.</h3><p>Transfers arrive with no name or the wrong one, and the bursar spends days reconciling.</p></li> <li><h3>Your course lives in WhatsApp groups.</h3><p>Lessons, links and files scroll away, and new students can’t find anything.</p></li> <li><h3>The website says nothing a parent needs.</h3><p>No fees, no dates, no clear way to apply. Parents ask the same questions every term.</p></li> </ol> </div> </div> </section> <section id=\"in-builds\"> <div> <h2>What we build for education.</h2> <ul> <li><a href=\"/solutions/websites/\"><span>A website parents and students act on</span><span>Programmes, fees, dates and how to apply, written for the questions you get every term.<b>Websites &amp; e-commerce</b></span><span></span></a></li> <li><a href=\"/solutions/web-apps/\"><span>Admissions and enrolment online</span><span>Application forms with document uploads and a dashboard for your admissions team.<b>Web apps &amp; custom solutions</b></span><span></span></a></li> <li><a href=\"/solutions/automation-crm/\"><span>Fees that match themselves</span><span>Online payments tied to each student, with receipts and reminders sent automatically.<b>Automation &amp; CRM</b></span><span></span></a></li> <li><a href=\"/solutions/web-apps/\"><span>A place to learn</span><span>Courses, lessons and resources behind a login, for a school, a training cohort or a paid programme.<b>Web apps &amp; custom solutions</b></span><span></span></a></li> </ul> </div> </section> <section> <div> <div> <h2>Built for education.</h2> <div><a href=\"/work/\">See all our work</a></div> </div> <ul> <li> <a href=\"/work/bimbo-mesele/\"> <span> <span>Coaching</span> <span>Bimbo Mesele</span> <span>See the project<span></span></span> </span> <span> <span><div> <div> <div> <div><span></span><span></span><span></span><em>bimbomesele.com</em></div> <div> <img src=\"/media/work__bimbomesele-desktop-poster.webp\" alt=\"The Bimbo Mesele website\" width=\"1280\" height=\"800\" loading=\"lazy\"> <video></video> </div> </div> </div> <div></div> </div> </span> <span><div> <div> <div> <div></div> <div> <img src=\"/media/work__bimbomesele-phone-poster.webp\" alt=\"The Bimbo Mesele website on a phone\" width=\"540\" height=\"1168\" loading=\"lazy\"> <video></video> </div> </div> </div> </div> </span> </span> </a> </li> </ul> </div> </section> <section> <div> <h2>The parts that matter more in education.</h2> <ul> <li><h3>Children’s data</h3><p>Pupil details get the strictest handling: collected only for admission and records, and visible only to staff who need them.</p></li> <li><h3>Payments</h3><p>Fees are paid online with a receipt for every payment, so there is a clear trail for parents and the bursar.</p></li> <li><h3>Slow phones</h3><p>Parents and students often use older phones on mobile data, so every page is built light and tested on one.</p></li> </ul> </div> </section> <section> <div> <div> <h2>What education ask us.</h2> </div> <div> <details> <summary>Can parents apply and pay school fees online?<span></span></summary> <div><p>Yes. We build admission forms with document uploads and online fee payment, with a receipt sent to the parent and a record for the school.</p></div> </details> <details> <summary>Can you build a platform to sell an online course?<span></span></summary> <div><p>Yes. We build course platforms where students pay, log in and work through lessons, owned by you rather than rented from a platform.</p></div> </details> <details> <summary>Do you work with coaches and training providers?<span></span></summary> <div><p>Yes. We built the website for coach Bimbo Mesele, and build booking, payment and course tools for trainers.</p></div> </details> <details> <summary>How much does a school website cost?<span></span></summary> <div><p>Business websites start at ₦380,000. Admission portals and learning platforms are priced from a written spec.</p></div> </details> </div> </div> </section> <section> <div> <h2>Tell us how your business runs<span>.</span></h2> <p>Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us.</p> <a href=\"/start/?industry=education\">Start a brief</a> </div> </section>",
+ "path": "/industries/education/",
+ "url": "https://bankssolution.ng/industries/education/",
+ "status": 200,
+ "title": "School Websites, Admission Portals & Course Platforms in Nigeria",
+ "description": "Websites, online admission and fee payment, and course platforms for schools, training providers and coaches in Nigeria. Websites from ₦380,000.",
+ "canonical": "https://bankssolution.ng/industries/education/",
+ "robots": "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+ "og": {
+  "title": "School Websites, Admission Portals & Course Platforms in Nigeria",
+  "image": "https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg"
+ },
+ "schemaTypes": [],
+ "blocks": [
+  {
+   "tag": "h1",
+   "t": "Admissions, payments and learning, without the paper chase."
+  },
+  {
+   "tag": "p",
+   "t": "Banks Solutions builds websites, admission and enrolment forms, fee payment and learning platforms for schools, training providers, coaches and course creators in Nigeria, including coach Bimbo Mesele. Websites start at ₦380,000; portals and learning platforms are priced from a written spec."
+  },
+  {
+   "tag": "a",
+   "t": "Start a project",
+   "href": "https://bankssolution.ng/start/?industry=education"
+  },
+  {
+   "tag": "a",
+   "t": "What we build",
+   "href": "#in-builds"
+  },
+  {
+   "tag": "p",
+   "t": "Today, handled for you"
+  },
+  {
+   "tag": "li",
+   "t": "Admission formJSS1 application received, birth certificate attached"
+  },
+  {
+   "tag": "li",
+   "t": "Fees paidFirst term, by transfer. Receipt sent to parent"
+  },
+  {
+   "tag": "li",
+   "t": "Class reminderCohort 4 starts Monday. 38 students notified"
+  },
+  {
+   "tag": "p",
+   "t": "No one had to type, chase or forward any of it."
+  },
+  {
+   "tag": "h2",
+   "t": "What gets in the way in education."
+  },
+  {
+   "tag": "p",
+   "t": "We hear these from education more than anything else. Each one has a fix that doesn’t mean changing how you work."
+  },
+  {
+   "tag": "li",
+   "t": "Parents queue to collect and return forms.Admissions season means paper, photocopies and a crowded office."
+  },
+  {
+   "tag": "h3",
+   "t": "Parents queue to collect and return forms."
+  },
+  {
+   "tag": "p",
+   "t": "Admissions season means paper, photocopies and a crowded office."
+  },
+  {
+   "tag": "li",
+   "t": "Fee payments are hard to match.Transfers arrive with no name or the wrong one, and the bursar spends days reconciling."
+  },
+  {
+   "tag": "h3",
+   "t": "Fee payments are hard to match."
+  },
+  {
+   "tag": "p",
+   "t": "Transfers arrive with no name or the wrong one, and the bursar spends days reconciling."
+  },
+  {
+   "tag": "li",
+   "t": "Your course lives in WhatsApp groups.Lessons, links and files scroll away, and new students can’t find anything."
+  },
+  {
+   "tag": "h3",
+   "t": "Your course lives in WhatsApp groups."
+  },
+  {
+   "tag": "p",
+   "t": "Lessons, links and files scroll away, and new students can’t find anything."
+  },
+  {
+   "tag": "li",
+   "t": "The website says nothing a parent needs.No fees, no dates, no clear way to apply. Parents ask the same questions every term."
+  },
+  {
+   "tag": "h3",
+   "t": "The website says nothing a parent needs."
+  },
+  {
+   "tag": "p",
+   "t": "No fees, no dates, no clear way to apply. Parents ask the same questions every term."
+  },
+  {
+   "tag": "h2",
+   "t": "What we build for education."
+  },
+  {
+   "tag": "li",
+   "t": "A website parents and students act onProgrammes, fees, dates and how to apply, written for the questions you get every term.Websites & e-commerce"
+  },
+  {
+   "tag": "li",
+   "t": "Admissions and enrolment onlineApplication forms with document uploads and a dashboard for your admissions team.Web apps & custom solutions"
+  },
+  {
+   "tag": "li",
+   "t": "Fees that match themselvesOnline payments tied to each student, with receipts and reminders sent automatically.Automation & CRM"
+  },
+  {
+   "tag": "li",
+   "t": "A place to learnCourses, lessons and resources behind a login, for a school, a training cohort or a paid programme.Web apps & custom solutions"
+  },
+  {
+   "tag": "h2",
+   "t": "Built for education."
+  },
+  {
+   "tag": "a",
+   "t": "See all our work",
+   "href": "https://bankssolution.ng/work/"
+  },
+  {
+   "tag": "li",
+   "t": "Coaching Bimbo Mesele See the project bimbomesele.com"
+  },
+  {
+   "tag": "h2",
+   "t": "The parts that matter more in education."
+  },
+  {
+   "tag": "li",
+   "t": "Children’s dataPupil details get the strictest handling: collected only for admission and records, and visible only to staff who need them."
+  },
+  {
+   "tag": "h3",
+   "t": "Children’s data"
+  },
+  {
+   "tag": "p",
+   "t": "Pupil details get the strictest handling: collected only for admission and records, and visible only to staff who need them."
+  },
+  {
+   "tag": "li",
+   "t": "PaymentsFees are paid online with a receipt for every payment, so there is a clear trail for parents and the bursar."
+  },
+  {
+   "tag": "h3",
+   "t": "Payments"
+  },
+  {
+   "tag": "p",
+   "t": "Fees are paid online with a receipt for every payment, so there is a clear trail for parents and the bursar."
+  },
+  {
+   "tag": "li",
+   "t": "Slow phonesParents and students often use older phones on mobile data, so every page is built light and tested on one."
+  },
+  {
+   "tag": "h3",
+   "t": "Slow phones"
+  },
+  {
+   "tag": "p",
+   "t": "Parents and students often use older phones on mobile data, so every page is built light and tested on one."
+  },
+  {
+   "tag": "h2",
+   "t": "What education ask us."
+  },
+  {
+   "tag": "summary",
+   "t": "Can parents apply and pay school fees online?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We build admission forms with document uploads and online fee payment, with a receipt sent to the parent and a record for the school."
+  },
+  {
+   "tag": "summary",
+   "t": "Can you build a platform to sell an online course?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We build course platforms where students pay, log in and work through lessons, owned by you rather than rented from a platform."
+  },
+  {
+   "tag": "summary",
+   "t": "Do you work with coaches and training providers?"
+  },
+  {
+   "tag": "p",
+   "t": "Yes. We built the website for coach Bimbo Mesele, and build booking, payment and course tools for trainers."
+  },
+  {
+   "tag": "summary",
+   "t": "How much does a school website cost?"
+  },
+  {
+   "tag": "p",
+   "t": "Business websites start at ₦380,000. Admission portals and learning platforms are priced from a written spec."
+  },
+  {
+   "tag": "p",
+   "t": "Other fields we work in"
+  },
+  {
+   "tag": "li",
+   "t": "Finance"
+  },
+  {
+   "tag": "li",
+   "t": "Legal"
+  },
+  {
+   "tag": "li",
+   "t": "Hospitality"
+  },
+  {
+   "tag": "li",
+   "t": "Health"
+  },
+  {
+   "tag": "li",
+   "t": "Non-profit"
+  },
+  {
+   "tag": "li",
+   "t": "Fashion"
+  },
+  {
+   "tag": "li",
+   "t": "All industries"
+  },
+  {
+   "tag": "h2",
+   "t": "Tell us how your business runs."
+  },
+  {
+   "tag": "p",
+   "t": "Within two working days you’ll have what we’d build, how long it takes and a fixed price, or an honest answer that you don’t need us."
+  },
+  {
+   "tag": "a",
+   "t": "Start a brief",
+   "href": "https://bankssolution.ng/start/?industry=education"
+  }
+ ],
+ "forms": [
+  {
+   "action": "",
+   "method": "get",
+   "fields": []
+  }
+ ],
+ "imgs": [
+  "https://bankssolution.ng/wp-content/uploads/work/bimbomesele-desktop-poster.jpg",
+  "https://bankssolution.ng/wp-content/uploads/work/bimbomesele-phone-poster.jpg"
+ ],
+ "links": [
+  "https://bankssolution.ng/industries/",
+  "https://bankssolution.ng/start/?industry=education",
+  "#in-builds",
+  "https://bankssolution.ng/solutions/websites/",
+  "https://bankssolution.ng/solutions/web-apps/",
+  "https://bankssolution.ng/solutions/automation-crm/",
+  "https://bankssolution.ng/work/",
+  "https://bankssolution.ng/work/bimbo-mesele/",
+  "https://bankssolution.ng/industries/finance/",
+  "https://bankssolution.ng/industries/legal/",
+  "https://bankssolution.ng/industries/hospitality/",
+  "https://bankssolution.ng/industries/health/",
+  "https://bankssolution.ng/industries/non-profit/",
+  "https://bankssolution.ng/industries/fashion/"
+ ]
+}
