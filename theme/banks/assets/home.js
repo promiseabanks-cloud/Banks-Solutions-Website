@@ -293,8 +293,9 @@
       gsap.set(tags.slice(1), { yPercent: 100, visibility: 'visible' });
       tl.to(intro, { y: -H * 0.72, duration: 0.66, ease: 'power1.in' }, 0)
         .set(intro, { visibility: 'hidden' }, 0.7)
-        .to(cap, { autoAlpha: 0, duration: 0.12 }, 0)
-        .to(ask, { opacity: 0, y: -20, duration: 0.15 }, 0.02)
+        // (said from start to end: at this moment both may still be waiting for him, unseen)
+        .fromTo(cap, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.12, immediateRender: false }, 0.01)
+        .fromTo(ask, { opacity: 1, y: 0 }, { opacity: 0, y: -20, duration: 0.15, immediateRender: false }, 0.02)
         .fromTo(index, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.85);
 
       var looks = worlds.map(function (w) {

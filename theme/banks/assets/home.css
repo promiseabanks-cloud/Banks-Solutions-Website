@@ -181,7 +181,8 @@
 .js-film .h-title b{transition:translate .9s cubic-bezier(.3,1.5,.5,1) .28s}
 .js-film .h-hero:not(.is-in) .h-title b{translate:-2.34em 0}
 .js-film .h-ask,.js-film .h-tag{opacity:0}
-.js-film .h-cap{transition:opacity .6s 1.2s}
+.js-film .h-hero.is-in .h-cap{animation:h-cap .6s 1.2s backwards}
+@keyframes h-cap{from{opacity:0}}
 .js-film .h-hero:not(.is-in) .h-cap{opacity:0}
 .js-film .h-dot{position:absolute;z-index:24;left:0;top:0;display:block;border-radius:50%;background:var(--b-signal);visibility:hidden}
 
