@@ -1,33 +1,36 @@
 ---
-import Base from '../layouts/Base.astro';
-import {pages} from '../lib/content';
-export function getStaticPaths(){
-  const bespoke=new Set(['/','/start/','/solutions/','/work/']);
-  return pages.filter(p=>!bespoke.has(p.path)).map(p=>({params:{slug:p.path.replace(/^\/|\/$/g,'')},props:{path:p.path}}));
-}
-const {path}=Astro.props;
-const rec=pages.find(p=>p.path===path)!;
-const html=rec.html.replace(/^<div><span><\/span><i><\/i><\/div>\s*/,'');
-const isArticle=html.includes('<article');
+import Base from '../layouts/Base.astro';import Hero from '../components/Hero.astro';import Sections from '../components/Sections.astro';import '../styles/inner.css';
+import {all,cases,services,media,guides,type SPage} from '../lib/content';
+export function getStaticPaths(){const own=new Set(['/','/start/','/work/','/knowledge/','/glossary/']);return all.filter(p=>!own.has(p.path)).map(p=>({params:{slug:p.path.slice(1,-1)},props:{p}}))}
+const {p}=Astro.props as {p:SPage};
+const c=cases.find(c=>c.path===p.path),svc=services.find(s=>s.href===p.path);const a=p.article,t=p.term;
+const hero=p.sections.find(s=>s.kind==='hero'),rest=p.sections.filter(s=>s!==hero);
+const topic=a&&guides.find(g=>g.href===p.path)?.topic;
 ---
-<Base path={path} theme="light">
-  <article class="doc chapter chapter--light" data-chapter="light">
-    <div class={`wrap prose ${isArticle?'is-article':''}`} set:html={html}></div>
-  </article>
+<Base path={p.path} tone={a||t?'lt':'dk'}>
+{a?<>
+  <article class="art lt"><header class="w g"><div class="t">{topic&&<p class="mut crumb"><a href="/knowledge/">Knowledge</a> · {topic}</p>}<h1>{a.h1}</h1></div>
+    <div class="m"><p class="lede">{a.lede[0]}</p><p class="mut">{a.meta.join(' · ')}</p></div></header>
+    {a.image&&<div class="w hero-im"><img src={a.image.src} alt={a.image.alt} width={a.image.w} height={a.image.h} fetchpriority="high"></div>}
+    <div class="w g bodyg">{a.toc.length>1&&<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol>{a.toc.map(x=><li><a href={`#${x.id}`}>{x.label}</a></li>)}</ol></nav>}
+      <div class="prose"><Fragment set:html={a.html}/>
+      {a.faq.length>0&&<section class="faq" aria-labelledby="af"><h2 id="af">Questions people ask</h2>{a.faq.map(x=><details><summary>{x.q}</summary><div class="rich"><Fragment set:html={`<p>${x.a}</p>`}/></div></details>)}</section>}</div></div></article>
+  <Sections sections={rest}/>
+</>:t?<>
+  <section class="lt term"><div class="w g"><p class="crumb mut"><a href="/glossary/">Glossary</a> · {t.kind}</p><h1>{t.h1}</h1><p class="def">{t.def}</p><div class="why"><h2>{t.why}</h2>{t.body.map(x=><p class="lede" set:html={x}/>)}</div></div></section>
+  <Sections sections={rest}/>
+</>:<>
+  {hero&&<Hero s={c?{...hero,images:undefined}:hero} img={svc?`/layers/${svc.layer}.webp`:c?`/cases/${c.slug}.webp`:undefined} alt={c?`The ${c.name} website shown on the Banks Solutions device`:''}/>}
+  {c&&<section class="lt ch cs"><div class="w g"><img class="d" src={media(c.desktop)} alt={`The ${c.name} website on a computer`} width="1280" height="800"><img class="p" src={media(c.phone)} alt={`The ${c.name} website on a phone`} width={c.phone.w} height={c.phone.h}></div></section>}
+  <Sections sections={rest} device={svc?`/layers/${svc.layer}.webp`:undefined}/>
+</>}
 </Base>
 <style is:global>
-.doc{padding:calc(76px + clamp(3rem,7vw,6rem)) 0 var(--chapter);min-height:80vh}
-.prose{max-width:1100px}
-.prose>*{max-width:var(--measure)}
-.prose h1{font-size:var(--t3);margin-bottom:1.4rem;max-width:20ch}
-.prose h2{font-size:var(--t2);margin:3.4rem 0 1.2rem;max-width:24ch}
-.prose h3{font-size:var(--t1);margin:2.2rem 0 .8rem;letter-spacing:-.02em}
-.prose p,.prose li{margin:0 0 1.1rem}.prose ul,.prose ol{padding-left:1.4rem;margin-bottom:1.4rem}
-.prose a{color:var(--current);text-decoration:underline;text-underline-offset:3px}
-.prose img{height:auto;border-radius:6px;margin:2rem 0;max-width:min(100%,900px)}
-.prose figure{margin:2rem 0}.prose blockquote{border-left:2px solid var(--ink);padding-left:1.4rem;margin:1.8rem 0;font:500 var(--t1)/1.4 var(--f-display)}
-.prose table{border-collapse:collapse;width:100%;max-width:900px;margin:2rem 0;font-size:.95rem}.prose th,.prose td{border-bottom:1px solid var(--line);padding:.7rem .8rem;text-align:left;vertical-align:top}
-.prose time,.prose header ul{color:var(--muted);font-size:.9rem}.prose header ul{list-style:none;padding:0;display:flex;gap:1.2rem;flex-wrap:wrap}
-.prose header p{font-size:var(--t1);color:var(--muted);line-height:1.4}
-.prose details{border-top:1px solid var(--line);padding:1rem 0}.prose summary{cursor:pointer;font-weight:600}
+.cs .d{grid-column:1/span 9;width:100%}.cs .p{grid-column:10/-1;width:100%;align-self:end}
+.art{padding-top:calc(var(--head) + clamp(48px,7vw,112px))}.art .t{grid-column:1/span 11}.art h1{font-size:clamp(2.4rem,1.3rem + 3.6vw,5.4rem);line-height:.98}.crumb{margin-bottom:22px}.art .m{grid-column:6/-1;margin-top:clamp(28px,4vw,64px);display:grid;gap:18px}
+.hero-im{margin-top:clamp(40px,5vw,88px)}.hero-im img{width:100%;max-height:78svh;object-fit:cover}
+.bodyg{padding-block:clamp(56px,7vw,120px) var(--ch);align-items:start}.toc{grid-column:1/span 3;position:sticky;top:calc(var(--head) + 28px);font-size:.98rem;line-height:1.4}.toc h2{font:600 1rem var(--body);letter-spacing:0;margin-bottom:12px}.toc a{display:block;padding:8px 0;text-decoration:none;color:var(--mut)}.toc a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:.25em}
+.prose{grid-column:5/span 7;font-size:clamp(1.08rem,1rem + .3vw,1.25rem);line-height:1.62;min-width:0}.prose>*+*{margin-top:1.15em}.prose h2{font-size:clamp(1.8rem,1.4rem + 1.3vw,2.7rem);line-height:1.05;margin-top:1.7em}.prose h3{margin-top:1.6em}.prose ul,.prose ol{padding-left:1.25em;list-style:disc}.prose ol{list-style:decimal}.prose li+li{margin-top:.5em}.prose a{text-underline-offset:.22em}.prose img{width:100%}.prose table{font-size:1rem}.prose>p:first-child{font-size:1.18em;line-height:1.5}.prose .faq{margin-top:4em}.prose .faq h2{margin-bottom:.8em}
+.term{padding:calc(var(--head) + clamp(56px,9vw,150px)) 0 var(--ch)}.term h1{grid-column:1/-1;font-size:clamp(2.8rem,1.2rem + 6vw,8rem)}.term .crumb{grid-column:1/-1}.term .def{grid-column:1/span 9;font:500 var(--h3)/1.18 var(--display);letter-spacing:-.025em;margin-top:clamp(32px,4vw,64px)}.term .why{grid-column:6/-1;margin-top:clamp(56px,7vw,120px)}.term h2{font-size:var(--h3);margin-bottom:18px}
+@media(max-width:900px){.cs .d,.cs .p,.art .t,.art .m,.toc,.prose,.term .def,.term .why{grid-column:1/-1}.cs .p{width:62%;margin-top:20px}.toc{position:static;margin-bottom:40px;border-block:1px solid var(--ln);padding:20px 0}.term h1{font-size:clamp(2.3rem,11vw,4rem)}}
 </style>

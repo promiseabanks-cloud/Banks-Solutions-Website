@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';import Hero from '../../components/Hero.astro';import Sections from '../../components/Sections.astro';import '../../styles/inner.css';
+import {page,guides,topics} from '../../lib/content';
+const p=page('/knowledge/');const hero=p.sections[0];const [lead,...more]=guides;const cta=p.sections.filter(s=>s.kind==='cta'||s.kind==='index');const slug=(t:string)=>t.toLowerCase().replace(/[^a-z]+/g,'-');
+---
+<Base path="/knowledge/" tone="dk"><Hero s={{h1:hero.h1,intro:hero.intro,kind:'hero'}}/>
+<section class="lt ch lib"><div class="w">
+  <a class="lead g" href={lead.href}><img src={lead.image!.src} alt="" width={lead.image!.w} height={lead.image!.h}><div><p class="data mut">{lead.topic} · {lead.time}</p><h2>{lead.title}</h2><p class="lede mut">{lead.desc}</p></div></a>
+  <form class="flt" aria-label="Filter guides by topic"><label><input type="radio" name="t" value="" checked><span>All guides</span></label>{topics.map(t=><label><input type="radio" name="t" value={slug(t)}><span>{t}</span></label>)}</form>
+  <ul class="list">{more.map(g=><li data-t={slug(g.topic)}><a href={g.href}><h3>{g.title}</h3><p class="mut">{g.desc}</p><p class="data mut">{g.topic}<br>{g.time}</p></a></li>)}</ul>
+</div></section>
+<Sections sections={cta}/></Base>
+<script>
+const li=[...document.querySelectorAll<HTMLElement>('.lib .list li')],lead=document.querySelector<HTMLElement>('.lib .lead')!;
+document.querySelector('.flt')!.addEventListener('change',e=>{const v=(e.target as HTMLInputElement).value;lead.hidden=!!v;li.forEach(x=>x.hidden=!!v&&x.dataset.t!==v)});
+</script>
+<style is:global>
+.lib .lead{text-decoration:none;align-items:end;margin-bottom:clamp(56px,7vw,120px)}.lib .lead[hidden]{display:none}.lib .lead img{grid-column:1/span 7;width:100%;aspect-ratio:3/2;object-fit:cover}.lib .lead div{grid-column:8/-1;display:grid;gap:18px}.lib .lead h2{font-size:clamp(2rem,1.3rem + 2vw,3.5rem);line-height:1.02}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}html:not(.js) .flt{display:none}.flt input{position:absolute;opacity:0}.flt span{display:block;padding:11px 16px;border:1px solid var(--ln);border-radius:2px;cursor:pointer}.flt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.flt input:focus-visible+span{outline:3px solid var(--lagoon);outline-offset:3px}
+.lib .list a{display:grid;grid-template-columns:6fr 4fr 2fr;gap:var(--gap);padding:26px 0;border-top:1px solid var(--ln);text-decoration:none}.lib .list h3{font-size:clamp(1.4rem,1.1rem + 1vw,2.1rem);line-height:1.1}.lib .list a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}.lib .list .data{text-align:right}
+@media(max-width:900px){.lib .lead img,.lib .lead div{grid-column:1/-1}.lib .lead div{margin-top:20px}.lib .list a{grid-template-columns:1fr;gap:10px}.lib .list .data{text-align:left}}
+</style>

@@ -1,0 +1,45 @@
+---
+// Lays out typed content sections in the Gen 01 language. One layout per kind, chosen by what the content is.
+import type {Sec,Item} from '../lib/content';
+import {services,caseOf,media,ext} from '../lib/content';
+interface Props{sections:Sec[];device?:string}
+const {sections,device='/film/poster-800.webp'}=Astro.props;
+const body=(i:Item)=>(i.body||[]);
+const short=(v:string)=>v.replace(/<[^>]+>/g,'').length<=8;
+const cols=(n:number)=>n===3||n===6||n===9?'c3':n===2?'c2':'c4';
+---
+{sections.map((s,n)=>{
+  const works=(s.items||[]).filter(i=>caseOf(i.href)),items=(s.items||[]).filter(i=>!caseOf(i.href));
+  const groups=[...new Set(items.map(i=>i.group||''))];const grouped=groups.filter(Boolean).length>1;
+  const links=(s.links||[]);const btn=links.filter(l=>!l.item),idx=links.filter(l=>l.item);
+  const long=items.length>4&&!grouped;const linked=items.length>0&&items.filter(i=>i.href).length>items.length/2;
+  if(s.kind==='cta')return(
+    <section class="dk end cta" id={s.id}><div class="w g"><div class="tx"><h2>{s.h2}</h2>{s.intro?.map(p=><p class="lede mut" set:html={p}/>)}<div class="acts">{btn.map((l,i)=><a class={i?'ln':'btn'} href={l.href}>{l.label}</a>)}</div></div><img src={device} alt="" width="800" height="800" loading="lazy" decoding="async"></div></section>);
+  const dark=s.kind==='prices';
+  return(
+  <section class:list={['ch',dark?'dk':'lt',n>0&&!dark&&sections[n-1].kind!=='prices'&&'same','k-'+s.kind]} id={s.id}><div class="w">
+    {s.kind==='statement'?<div class="g st"><p class="big">{s.pre&&s.intro!==s.pre&&<span class="vh">{s.pre[0]}</span>}<Fragment set:html={s.intro?.[0]}/></p>{(s.intro?.length??0)>1&&<div class="rich">{s.intro!.slice(1).map(p=><p set:html={p}/>)}</div>}</div>
+    :(s.h2||s.intro)&&<div class:list={['sh',(s.faq||long||s.plain)&&!grouped&&'side']}>{s.h2&&<h2>{s.h2}</h2>}{s.intro&&<div class="rich lede mut">{s.intro.map(p=><p set:html={p}/>)}</div>}
+      {s.faq&&<div class="faq">{s.faq.map(x=><details><summary>{x.q}</summary><div class="rich"><Fragment set:html={`<p>${x.a}</p>`}/></div></details>)}</div>}</div>}
+    {!s.h2&&!s.intro&&s.faq&&<div class="faq">{s.faq.map(x=><details><summary>{x.q}</summary><div class="rich"><Fragment set:html={`<p>${x.a}</p>`}/></div></details>)}</div>}
+
+    {s.facts&&(s.facts.every(f=>short(f.v))?<dl class="fx">{s.facts.map(f=><div><dt>{f.k}</dt><dd set:html={f.v.replace(/ ([+%])/,'$1')}/></div>)}</dl>:<dl class="df">{s.facts.map(f=><div><dt>{f.k}</dt><dd set:html={f.v}/></div>)}</dl>)}
+
+    {works.length>0&&<div class:list={['wk',works.length===1&&'solo']}>{works.map(i=>{const c=caseOf(i.href)!;return<a href={c.path}><img src={media(c.desktop)} alt={`The ${c.name} website`} width="1280" height="800" loading="lazy" decoding="async"><h3>{c.name}</h3><p class="mut">{c.sector}</p></a>})}</div>}
+
+    {items.length>0&&(s.kind==='prices'?<div class:list={['pr',cols(items.length)]}>{items.map(i=>{const v=services.find(x=>i.links?.some(l=>l.href===x.href));return<div>{v&&<img src={`/layers/${v.layer}.webp`} alt="" width="640" height="460" loading="lazy" decoding="async">}<h3>{i.title}</h3>{i.price&&<p class:list={['big',i.price.length>14&&'sm']}>{i.price.replace('₦ ','₦')}</p>}{i.meta&&<p class="mut">{i.meta}</p>}<div class="rich mut">{body(i).map(p=><p set:html={p}/>)}{i.list&&<ul>{i.list.map(l=><li set:html={l}/>)}</ul>}</div>{i.links?.map(l=><a class="ln" href={l.href}>{l.label}</a>)}</div>})}</div>
+    :grouped?<div class="gr">{groups.map(gp=><div class="g">{gp&&<h3 class="gh">{gp}</h3>}<div class="gi">{items.filter(i=>(i.group||'')===gp).map(i=><div><h4>{i.title}</h4>{body(i).map(p=><p class="mut" set:html={p}/>)}{i.list&&<ul class="mut">{i.list.map(l=><li set:html={l}/>)}</ul>}</div>)}</div></div>)}</div>
+    :s.kind==='steps'&&items.length<=6?<ol class:list={['sp',items.length===3?'c3':items.length>4?'cm':'c4']}>{items.map(i=><li>{i.meta&&<p class="data">{i.meta}</p>}<h3>{i.title}</h3><div class="rich mut">{body(i).map(p=><p set:html={p}/>)}{i.list&&<ul>{i.list.map(l=><li set:html={l}/>)}</ul>}</div>{i.links?.map(l=><a class="ln" href={l.href}>{l.label}</a>)}</li>)}</ol>
+    :linked?<ul class="rw">{items.map(i=><li><a href={i.href} class:list={[!i.href&&'no']}>{i.images?.[0]&&<img src={i.images[0].src} alt="" width={i.images[0].w} height={i.images[0].h} loading="lazy" decoding="async">}<h3>{i.title}</h3><div><div class="mut">{body(i).map(p=><p set:html={p.replace(/<\/?a[^>]*>/g,'')}/>)}</div>{i.ex&&<dl class="exs">{i.ex.map(e=><div><dt>{e.t}</dt><dd>{e.d}</dd></div>)}</dl>}</div>{i.meta&&<span class="data mut">{i.meta}</span>}</a></li>)}</ul>
+    :<div class:list={['it',items.length>14?'dense':long?'rows':cols(items.length)]}>{items.map(i=><div>{i.images?.[0]&&<img src={i.images[0].src} alt={i.images[0].alt} width={i.images[0].w} height={i.images[0].h} loading="lazy" decoding="async">}{i.meta&&<p class="data mut">{i.meta}</p>}<h3>{i.title}</h3><div class="rich mut">{body(i).map(p=><p set:html={p}/>)}{i.list&&<ul>{i.list.map(l=><li set:html={l}/>)}</ul>}</div>{i.links?.map(l=><a class="ln" href={l.href}>{l.label}</a>)}</div>)}</div>)}
+
+    {s.quotes&&<div class="g say"><figure class="one"><blockquote>{s.quotes[0].quote}</blockquote><figcaption><b>{s.quotes[0].by}</b> <span class="mut">{s.quotes[0].note!==s.quotes[0].by&&s.quotes[0].note}</span></figcaption></figure>{s.quotes.slice(1).map(q=><figure class="sm"><blockquote>{q.quote}</blockquote><figcaption><b>{q.by}</b> <span class="mut">{q.note!==q.by&&q.note}</span></figcaption></figure>)}</div>}
+    {s.chat&&<div class="cht">{s.chat.map(c=><p class={/^(Client|Visitor|Customer|Guest|You)$/.test(c.who)?'v':'a'}><span class="vh">{c.who}: </span>{c.text}</p>)}</div>}
+    {s.plain&&<ul class="pl">{s.plain.map(p=><li set:html={p}/>)}</ul>}
+    {s.examples&&<dl class="df">{s.examples.map(e=><div><dt>{e.t}</dt><dd>{e.d}</dd></div>)}</dl>}
+    {s.tables?.map(t=><div class="tb" tabindex="0" role="region" aria-label={s.h2} set:html={t}/>)}
+    {s.images&&(s.images.every(i=>i.h>i.w)?<div class="phs">{s.images.map(i=><img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async">)}</div>:<div class:list={['gal',s.images.length===1&&'one']}>{s.images.map(i=><figure><img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async">{i.title&&<figcaption><b>{i.title}</b> <span class="mut">{i.caption}</span></figcaption>}</figure>)}</div>)}
+    {idx.length>0&&<ul class="ix">{idx.map(l=><li><a href={l.href}>{l.label}</a></li>)}</ul>}
+    {s.after&&<div class="rich af">{s.after.map(p=><p set:html={p}/>)}</div>}
+    {btn.length>0&&<p class="bl">{btn.map(l=><a class="ln" href={l.href} rel={ext(l.href)?'noopener':undefined} target={ext(l.href)?'_blank':undefined}>{l.label}{ext(l.href)&&<span class="vh"> (opens in a new tab)</span>}</a>)}</p>}
+  </div></section>)})}

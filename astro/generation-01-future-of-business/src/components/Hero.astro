@@ -1,0 +1,16 @@
+---
+import type {Sec} from '../lib/content';
+import {ext} from '../lib/content';
+interface Props{s:Sec;img?:string;alt?:string}
+const {s,img,alt=''}=Astro.props;const chat=!img&&s.chat,ex=!img&&!chat&&s.examples;
+---
+<section class:list={['ih dk',img&&'obj',(chat||ex)&&'has']} id={s.id}><div class="w g">
+  <div class="tx">{s.pre&&<p class="crumb" set:html={s.pre.join(' · ')}/>}<h1>{s.h1}</h1>
+    {s.intro&&<div class="rich lede">{s.intro.map(p=><p set:html={p}/>)}</div>}
+    {s.links&&<div class="acts">{s.links.filter(l=>!l.item).map((l,i)=><a class={i?'ln':'btn'} href={l.href} target={ext(l.href)?'_blank':undefined} rel={ext(l.href)?'noopener':undefined}>{l.label}{ext(l.href)&&<span class="vh"> (opens in a new tab)</span>}</a>)}</div>}</div>
+  {img&&<div class="im"><img src={img} alt={alt} width="900" height="900" fetchpriority="high"></div>}
+  {chat&&<div class="cht">{s.chat!.map(c=><p class={/^(Client|Visitor|Customer|Guest|You)$/.test(c.who)?'v':'a'}><span class="vh">{c.who}: </span>{c.text}</p>)}</div>}
+  {ex&&<dl class="ex">{s.examples!.map(e=><div><dt>{e.t}</dt><dd>{e.d}</dd></div>)}</dl>}
+  {s.facts&&<dl class="hf">{s.facts.map(f=><div><dt>{f.k}</dt><dd set:html={f.v}/></div>)}</dl>}
+  {s.plain&&<ul class="tags">{s.plain.filter(p=>!/<div|<p/.test(p)).map(p=><li set:html={p}/>)}</ul>}
+</div></section>

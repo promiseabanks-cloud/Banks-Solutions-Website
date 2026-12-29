@@ -1,75 +1,49 @@
 ---
-import '@fontsource/familjen-grotesk/600.css';
-import '@fontsource/familjen-grotesk/700.css';
-import '@fontsource-variable/public-sans';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/familjen-grotesk/latin-500.css';import '@fontsource/familjen-grotesk/latin-ext-500.css';
+import '@fontsource-variable/public-sans/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';import '@fontsource/ibm-plex-mono/latin-ext-400.css';
 import '../styles/global.css';
-import '../styles/shared.css';
-import {site,byPath} from '../lib/content';
+import {site,byPath,services} from '../lib/content';
 import {ldFor} from '../lib/seo';
-interface Props{path:string;title?:string;description?:string;theme?:'dark'|'light';robots?:string;image?:string}
-const {path,theme='light',image}=Astro.props;
-const rec=byPath(path);
-const title=Astro.props.title??rec?.title??'Banks Solutions';
-const description=Astro.props.description??rec?.description??'';
-const robots=Astro.props.robots??rec?.robots??'index, follow';
-const canonical=new URL(path,'https://bankssolution.ng').href;
-const og=image??rec?.og?.image??'https://bankssolution.ng/wp-content/themes/banks/assets/img/banks-solutions-og.jpg';
-const ld=ldFor(path);
+interface Props{path:string;tone?:'dk'|'lt';over?:boolean;title?:string}
+const {path,tone='dk',over=false}=Astro.props;const rec=byPath(path);
+const title=Astro.props.title??rec?.title??'Banks Solutions';const desc=rec?.description??'';
+const canonical='https://bankssolution.ng'+path;const og=rec?.og?.image??'https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg';
 ---
 <!doctype html>
 <html lang="en-NG">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title>
-{description&&<meta name="description" content={description}>}
-<meta name="robots" content={robots}><link rel="canonical" href={canonical}>
-<meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:image" content={og}><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0b0c">
-<link rel="icon" href="/favicon.ico">
-<script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+<title>{title}</title>{desc&&<meta name="description" content={desc}>}
+<meta name="robots" content={rec?.robots??'index, follow'}><link rel="canonical" href={canonical}>
+<meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={canonical}><meta property="og:image" content={og}><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0d"><link rel="icon" href="/favicon.ico">
+<script is:inline>(function(d,c){d.classList.add('js');c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&!c.saveData&&!/2g/.test(c.effectiveType||''))d.classList.add('film')})(document.documentElement)</script>
 <slot name="head"/>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ldFor(path))}></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head" data-theme={theme} data-nav>
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Banks Solutions home"><img class="on-dark" src="/logo/lockup-reverse.svg" alt="Banks Solutions" width="200" height="30"><img class="on-light" src="/logo/lockup-lagoon.svg" alt="" width="200" height="30"></a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav" data-menu>Menu</button>
-    <nav id="nav" aria-label="Main">
-      {site.nav.map(n=><a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href)?'page':undefined}>{n.label}</a>)}
-      <a class="btn" href="/start/">Start a project</a>
-    </nav>
-  </div>
-</header>
+<header class="hd" data-t={tone} data-over={over||undefined}><div class="w">
+  <a class="logo" href="/" aria-label="Banks Solutions home"><img class="l" src="/logo/lockup-reverse.svg" alt="" width="186" height="28"><img class="d" src="/logo/lockup-lagoon.svg" alt="" width="186" height="28"></a>
+  <nav aria-label="Main">{site.nav.map(n=><a href={n.href} aria-current={path.startsWith(n.href)?'page':undefined}>{n.label}</a>)}</nav>
+  <a class="btn" href="/start/">Start a project</a>
+  <button class="mb" type="button" aria-haspopup="dialog">Menu</button>
+</div></header>
+<dialog class="mm" aria-label="Menu"><div class="top"><img src="/logo/lockup-reverse.svg" alt="Banks Solutions" width="186" height="28"><button class="mb" type="button" data-x>Close</button></div>
+  <ul>{site.nav.map(n=><li><a href={n.href}>{n.label}</a></li>)}</ul><a class="btn" href="/start/">Start a project</a></dialog>
 <main id="main"><slot/></main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="cols">
-      <div><img src="/logo/lockup-reverse.svg" alt="Banks Solutions" width="200" height="30" style="height:30px;width:auto;margin-bottom:1.4rem"><p style="max-width:34ch;color:#9da2a6">{site.hero.assurance}</p></div>
-      <div><h2>Solutions</h2><ul><li><a href="/solutions/websites/">Websites &amp; e-commerce</a></li><li><a href="/solutions/web-apps/">Web apps &amp; custom solutions</a></li><li><a href="/solutions/automation-crm/">Automation &amp; CRM</a></li><li><a href="/solutions/ai/">AI solutions</a></li><li><a href="/solutions/care-plans/">Care plans</a></li><li><a href="/solutions/seo-aeo/">SEO &amp; AI search</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/banks-business-engine/">Banks Business Engine</a></li><li><a href="/shop/">Shop</a></li><li><a href="/labs/">Labs</a></li><li><a href="/knowledge/">Knowledge</a></li></ul></div>
-      <div><h2>Contact</h2><ul><li><a href="/start/">Start a project</a></li><li><a href="/contact/">Contact</a></li><li>{site.brand.offices.join(' · ')}, Nigeria</li></ul></div>
-    </div>
-    <div class="legal"><span>© {new Date().getFullYear()} {site.brand.legal} · {site.brand.rc}</span><span><a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a></span></div>
-  </div>
-</footer>
+<footer class="ft dk"><div class="w g">
+  <div class="a"><img src="/logo/lockup-reverse.svg" alt="Banks Solutions" width="240" height="36"><p>{site.hero.assurance}</p><p><a href={`mailto:${site.brand.email}`}>{site.brand.email}</a></p></div>
+  <div class="c"><h2>Solutions</h2><ul>{services.map(s=><li><a href={s.href}>{s.title}</a></li>)}</ul></div>
+  <div class="c"><h2>Products</h2><ul><li><a href="/banks-business-engine/">Banks Business Engine</a></li><li><a href="/shop/">Shop</a></li><li><a href="/labs/">Labs</a></li><li><a href="/managed-websites/">Managed websites</a></li></ul></div>
+  <div class="c"><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/industries/">Industries</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+  <div class="c"><h2>Read</h2><ul><li><a href="/knowledge/">Knowledge</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/free-guide/">Free guide</a></li></ul></div>
+</div><div class="w"><div class="end"><span>© {new Date().getFullYear()} {site.brand.legal}</span><span>{site.brand.rc}</span><span>{site.brand.offices.join(' and ')}, Nigeria</span></div></div></footer>
 <script>
-  // mobile menu
-  const b=document.querySelector<HTMLButtonElement>('[data-menu]'),n=document.getElementById('nav');
-  b?.addEventListener('click',()=>{const o=n!.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
-  // header follows the chapter under it (light/dark)
-  const head=document.querySelector<HTMLElement>('[data-nav]');
-  const chapters=[...document.querySelectorAll<HTMLElement>('[data-chapter]')];
-  if(head&&chapters.length){
-    const set=()=>{const y=40;let t=head.dataset.theme!;for(const c of chapters){const r=c.getBoundingClientRect();if(r.top<=y&&r.bottom>y){t=c.dataset.chapter!;break}}if(head.dataset.theme!==t)head.dataset.theme=t};
-    let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;set()})},{passive:true});set();
-  }
-  // quiet reveals: each element once, short, no replay
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target as HTMLElement;el.style.transition='opacity .6s cubic-bezier(.22,.7,.2,1),transform .6s cubic-bezier(.22,.7,.2,1)';el.style.opacity='1';el.style.transform='none'}),{rootMargin:'0px 0px -6% 0px'});
-    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.95)return;el.style.opacity='0';el.style.transform='translateY(10px)';io.observe(el)});
-  }
+const h=document.querySelector<HTMLElement>('.hd')!,secs=[...document.querySelectorAll<HTMLElement>('main .dk,main .lt,.ft')];const over=h.hasAttribute('data-over');
+let q=0;const upd=()=>{q=0;let t=h.dataset.t,o=false;for(const s of secs){const r=s.getBoundingClientRect();if(r.top<=38&&r.bottom>38){t=s.classList.contains('lt')?'lt':'dk';o=s.hasAttribute('data-hero')}}h.dataset.t=t;if(over)h.toggleAttribute('data-over',o)};
+addEventListener('scroll',()=>{q||=requestAnimationFrame(upd)},{passive:true});upd();
+const m=document.querySelector<HTMLDialogElement>('.mm')!;document.querySelector('.hd .mb')!.addEventListener('click',()=>m.showModal());m.querySelector('[data-x]')!.addEventListener('click',()=>m.close());
 </script>
 </body></html>

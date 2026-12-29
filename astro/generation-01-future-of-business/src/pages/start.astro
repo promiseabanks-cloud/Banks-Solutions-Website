@@ -1,52 +1,35 @@
 ---
-import Base from '../layouts/Base.astro';
-import form from '../../../shared-content/brief-form.json';
-export const prerender=true;
+import Base from '../layouts/Base.astro';import form from '../../../shared-content/brief-form.json';import '../styles/inner.css';
 ---
-<Base path="/start/" theme="light">
-  <section class="chapter chapter--light st" data-chapter="light"><div class="wrap grid">
-    <div class="col-a"><p class="label">Digital Systems Audit</p><h1 class="d2">{form.title}</h1><p class="lede" style="margin-top:1.4rem">{form.lede}</p>
-      <ol class="how">{form.steps.map(s=><li><span class="label">{s.n} · {s.when}</span><strong>{s.title}</strong><span>{s.body}</span></li>)}</ol>
-      <p style="margin-top:1.6rem;color:var(--muted)">{form.rather}</p></div>
-    <div class="col-b">
-      <form id="brief" method="post" action="/api/brief/" novalidate>
-        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></p>
-        <fieldset><legend>What do you need?</legend><div class="opts">{form.needs.map(n=><label class="opt"><input type="checkbox" name="needs" value={n}><span>{n}</span></label>)}</div></fieldset>
-        <div class="f"><label for="business">Business name</label><input id="business" name="business" required autocomplete="organization"></div>
-        <div class="f"><label for="industry">Industry</label><select id="industry" name="industry" required><option value="">Choose one</option>{form.industries.map(i=><option>{i}</option>)}</select></div>
-        <div class="f"><label for="website">Current website if you have one</label><input id="website" name="website" inputmode="url" autocomplete="url"></div>
-        <div class="f"><label for="problem">The problem</label><textarea id="problem" name="problem" rows="5" required></textarea></div>
-        <div class="f"><label for="success">What would success look like? <small>optional</small></label><textarea id="success" name="success" rows="3"></textarea></div>
-        <fieldset><legend>Budget</legend><div class="opts">{form.budgets.map(b=><label class="opt"><input type="radio" name="budget" value={b} required><span>{b}</span></label>)}</div></fieldset>
-        <fieldset><legend>Timeline</legend><div class="opts">{form.timelines.map(b=><label class="opt"><input type="radio" name="timeline" value={b} required><span>{b}</span></label>)}</div></fieldset>
-        <div class="f2"><div class="f"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div></div>
-        <div class="f"><label for="phone">Phone or WhatsApp <small>optional</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-        <label class="opt consent"><input type="checkbox" name="consent" value="yes" required><span>{form.consent}</span></label>
-        <p id="msg" role="status" aria-live="polite"></p>
-        <button class="btn" type="submit">Send the brief</button>
-      </form>
-    </div>
-  </div></section>
-</Base>
+<Base path="/start/" tone="lt"><section class="lt st"><div class="w g">
+  <div class="in"><h1>{form.title}</h1><p class="lede mut">{form.lede}</p></div>
+  <aside><ol>{form.steps.map(s=><li><p class="mut">{s.when}</p><h2>{s.title}</h2><p class="mut">{s.body}</p></li>)}</ol><p class="mut ra">{form.rather}</p></aside>
+  <form id="brief" method="post" action="/api/brief/" novalidate>
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="hp" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset><legend>What do you need?</legend><div class="op">{form.needs.map(n=><label><input type="checkbox" name="needs" value={n}><span>{n}</span></label>)}</div></fieldset>
+    <fieldset><legend>Your business</legend><div class="f2"><div class="f"><label for="business">Business name</label><input id="business" name="business" required autocomplete="organization"></div><div class="f"><label for="industry">Industry</label><select id="industry" name="industry" required><option value="">Choose one</option>{form.industries.map(i=><option>{i}</option>)}</select></div></div><div class="f"><label for="website">Current website, if you have one</label><input id="website" name="website" inputmode="url" autocomplete="url"></div></fieldset>
+    <fieldset><legend>The problem</legend><div class="f"><label for="problem">What is not working?</label><textarea id="problem" name="problem" rows="5" required></textarea></div><div class="f"><label for="success">What would success look like? <small>Optional</small></label><textarea id="success" name="success" rows="3"></textarea></div></fieldset>
+    <fieldset><legend>Budget</legend><div class="op">{form.budgets.map(b=><label><input type="radio" name="budget" value={b} required><span>{b}</span></label>)}</div></fieldset>
+    <fieldset><legend>Timeline</legend><div class="op">{form.timelines.map(b=><label><input type="radio" name="timeline" value={b} required><span>{b}</span></label>)}</div></fieldset>
+    <fieldset><legend>How to reach you</legend><div class="f2"><div class="f"><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div></div><div class="f"><label for="phone">Phone or WhatsApp <small>Optional</small></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div></fieldset>
+    <label class="cs"><input type="checkbox" name="consent" value="yes" required><span>{form.consent}</span></label>
+    <p id="msg" role="alert"></p><button class="btn" type="submit">Send the brief</button>
+  </form></div></section></Base>
 <style is:global>
-.st{padding:calc(76px + clamp(3rem,7vw,6rem)) 0 var(--chapter)}
-.how{list-style:none;margin-top:2.4rem;border-top:1px solid var(--line)}.how li{display:grid;gap:.3rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}.how span:last-child{color:var(--muted)}
-#brief{display:grid;gap:1.8rem}.hp{position:absolute;left:-9999px}
-fieldset{border:0}legend{font:600 var(--t1)/1.3 var(--f-display);letter-spacing:-.02em;margin-bottom:.8rem}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
-.opt{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);padding:.9rem 1rem;border-radius:2px;cursor:pointer;min-height:48px}
-.opt:has(input:checked){border-color:var(--ink);background:#fff}.opt input{margin-top:.25rem;accent-color:var(--lagoon)}
-.f{display:grid;gap:.5rem}.f label{font-weight:600}.f small{font-weight:400;color:var(--muted)}
-.f input,.f select,.f textarea{font:inherit;padding:.9rem 1rem;border:1px solid rgba(14,26,27,.35);border-radius:2px;background:#fff;color:var(--ink);min-height:48px;width:100%}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:700px){.f2{grid-template-columns:1fr}}
-#msg{min-height:1.5em;font-weight:600}
+.st{padding:calc(var(--head) + clamp(48px,7vw,112px)) 0 var(--ch)}.st .in{grid-column:1/span 10;display:grid;gap:28px;margin-bottom:clamp(56px,7vw,120px)}.st h1{font-size:clamp(2.8rem,1.3rem + 5vw,6.6rem)}.st aside{grid-column:1/span 4;position:sticky;top:calc(var(--head) + 28px);align-self:start}.st aside li{border-top:1px solid var(--ln);padding:18px 0 22px}.st aside h2{font-size:var(--h4);line-height:1.15;letter-spacing:-.02em;margin:2px 0 8px}.ra{border-top:1px solid var(--ln);padding-top:18px}
+#brief{grid-column:6/-1;display:grid;gap:clamp(48px,5vw,80px)}#brief .hp{position:absolute;left:-9999px}#brief fieldset{border:0;padding:0;min-width:0;display:grid;gap:22px}#brief legend{font:500 var(--h3)/1.05 var(--display);letter-spacing:-.03em;margin-bottom:20px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln)}.op label{background:var(--panel);cursor:pointer;display:block}.op input{position:absolute;opacity:0}.op span{display:flex;align-items:center;min-height:62px;padding:12px 20px;font-weight:500}.op label:hover span{background:#e4e8e8}.op input:checked+span{background:var(--ink);color:#fff}.op input:focus-visible+span{outline:3px solid var(--lagoon);outline-offset:2px;position:relative;z-index:1}
+.f{display:grid;gap:8px}.f label{font-weight:600}.f small{font-weight:400;font-size:.95rem;color:var(--mut)}.f input,.f select,.f textarea{font:inherit;width:100%;min-height:58px;padding:14px 18px;border:1px solid #7c8587;border-radius:2px;background:var(--panel);color:var(--ink)}.f2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.f [aria-invalid=true]{border:2px solid #b3261e}
+#brief .cs{display:flex;gap:14px;align-items:flex-start}.cs input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}#msg:not(:empty){font-weight:600;border-left:3px solid var(--ink);padding-left:16px}#brief .btn{justify-self:start}
+@media(max-width:900px){.st .in,.st aside,#brief{grid-column:1/-1}.st aside{position:static;margin-bottom:56px}.f2,.op{grid-template-columns:1fr}}
 </style>
 <script>
-const f=document.getElementById('brief') as HTMLFormElement|null;const msg=document.getElementById('msg');
-f?.addEventListener('submit',async e=>{e.preventDefault();msg!.textContent='';
-  if(!f.checkValidity()){f.reportValidity();return}
-  const d=new FormData(f);const body={...Object.fromEntries(d),needs:d.getAll('needs')};
-  try{const r=await fetch('/api/brief/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
-    msg!.textContent=r.ok?`Thank you. Your reference is ${j.reference}. ${j.mode==='test'?'(Test mode: nothing was sent.)':'We reply within two working days.'}`:(j.error||'Something went wrong. Please try again or email us.');if(r.ok)f.reset()}
-  catch{msg!.textContent='We could not reach the server. Please try again or email contact@bankssolution.ng.'}});
+const f=document.getElementById('brief') as HTMLFormElement,msg=document.getElementById('msg')!;
+f.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='';const bad=[...f.elements].filter(x=>(x as HTMLInputElement).willValidate&&!(x as HTMLInputElement).checkValidity()) as HTMLInputElement[];
+  f.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));const need=!f.querySelector('[name=needs]:checked');
+  if(bad.length||need){bad.forEach(b=>b.setAttribute('aria-invalid','true'));const first=need?f.querySelector<HTMLInputElement>('[name=needs]')!:bad[0];msg.textContent=need?'Choose at least one thing you need.':'Some answers are missing. We have marked them.';first.focus();first.scrollIntoView({block:'center'});return}
+  const d=new FormData(f);try{const r=await fetch('/api/brief/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...Object.fromEntries(d),needs:d.getAll('needs')})});const j=await r.json();
+    msg.textContent=r.ok?`Thank you. Your reference is ${j.reference}. ${j.mode==='test'?'This is a test copy, so nothing was sent.':'We reply within two working days.'}`:(j.error||'That did not go through. Please try again.');if(r.ok)f.reset()}
+  catch{msg.textContent='We could not reach the server. Please try again, or email contact@bankssolution.ng.'}});
+const q=new URLSearchParams(location.search).get('need');const map:Record<string,string>={ai:'AI for a specific job','web-app':'A web app or custom solution',website:'A website'};if(q&&map[q])f.querySelector<HTMLInputElement>(`[value="${map[q]}"]`)!.checked=true;
 </script>
