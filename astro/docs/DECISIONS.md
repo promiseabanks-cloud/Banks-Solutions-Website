@@ -1,15 +1,12 @@
 # Decisions
 
-1. **Shared content, separate design.** `shared-content/` holds verbatim crawled copy, media and the form definition. Each generation owns all presentation. No generation imports another's code.
-2. **Static pages, Node only for `/api/*`.** Astro static output with the Node standalone adapter for the brief endpoint. Fast, cacheable, simple on a VPS.
-3. **3D is procedural Three.js**, not Blender-sculpted. No Blender in the container. Disclosed limit on "photorealistic": materials are PBR with environment lighting, shapes are lathe/extrude/box.
-4. **Poster first.** The LCP element is a WebP poster rendered from the same scene. The canvas loads on idle by dynamic import, fades in over the poster, pauses offscreen and on hidden tabs, handles context loss, and is skipped on save-data, 2g and 2GB-or-less devices.
-5. **Scroll film is opt-in by JS.** Hero height and sticky behaviour only apply once the engine mounts and motion is allowed (class `is-film`). No JS, reduced motion, WebGL off, weak device: a normal 100svh hero.
-6. **Native scrolling only.** No Lenis, no scroll hijacking. GSAP ScrollTrigger scrubs a number; it never moves the page.
-7. **Brand tokens kept.** Lagoon, Paper, Signal (actions only), Ink, Current, Foam; logo constant. Gen 02 adds Instrument Serif; Gen 03 uses Public Sans light for display.
-8. **Concepts**
-   - 01: obsidian studio, machined glass-and-metal engine of six modules (one per service) with a travelling signal sphere; light "sheet" chapters; dark work gallery.
-   - 02: warm editorial, porcelain disc sculpture that twists with scroll, Instrument Serif, full-screen menu dialog, tone-shifting dark chapter for work.
-   - 03: a dark hall of planes that carry the real client sites, camera dolly with three stations (Enquiry, Website, Business systems), pill navigation, layered-offset project presentation.
-9. **Conflicts left for the owner:** prices ₦380k/₦450k (live) vs ₦499k/₦750k (older notes); "7+ brands" vs "10 websites and platforms". Live copy used.
-10. **Copy rule:** "web apps and custom solutions", never "plugins".
+1. **Blender, not real-time 3D.** The first build said Blender was unavailable. That was wrong: `bpy` installs from PyPI and Cycles path-traces on the CPU. All 3D is now pre-rendered. The hero is a sequence of frames drawn to a canvas as the page scrolls, so there is no WebGL, no Three.js and no GSAP, and a weak phone shows the same picture as a workstation.
+2. **Poster first.** The headline, button and a WebP poster are the page. Frames load on idle after `load`, coarse ones first. Nothing waits for them.
+3. **Motion is opt-in.** An inline script adds `html.film` only when motion is allowed, data saver is off and the connection is not 2G. Without it every hero is a normal section and all its content is in the flow.
+4. **Native scrolling only.** No hijacking, no smooth-scroll library, no cursor replacement, no forced sideways scroll.
+5. **Shared facts, separate design.** `shared-content/` holds copy, media and types. Each generation owns its layout, CSS, components, navigation, type and scene. No generation imports another.
+6. **Structured content.** `tools/structure.mjs` turns the 118 crawled pages into typed sections (hero, prices, steps, facts, questions and so on). Each generation has its own renderer, so every page is designed, not poured into one prose template.
+7. **Demo text left out.** Some live heroes contain animated mock-ups (a fake chat, a fake browser address). Their fragments are not copy, so only the real paragraphs are kept. The list is in `shared-content/content.ts`.
+8. **Copy:** live wording, "web apps and custom solutions", link-only reviews, no invented claims.
+9. **Prices:** live values (N380,000 and N450,000) are used. Older notes say N499k and N750k. Owner to confirm.
+10. **"7+ brands" and "10 websites"** both appear on the live site and are both kept. Owner to confirm.

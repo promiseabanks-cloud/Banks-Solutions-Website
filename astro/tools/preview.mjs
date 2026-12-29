@@ -1,51 +1,34 @@
-// Builds a static, relative-path review copy of all three generations into /tmp/pv (one folder, shared media).
-// Only a chosen subset of pages is included; forms send nothing. Run after each generation is built.
+// Static, relative-path review copy of all three generations (one folder, shared media). Forms send nothing.
+// node tools/preview.mjs <out dir>   run after all three builds
 import fs from 'node:fs';import path from 'node:path';
-const OUT=process.argv[2]||'/tmp/pv';const gens={g1:'generation-01-future-of-business',g2:'generation-02-quiet-revolution',g3:'generation-03-beyond-the-screen'};
-const site=JSON.parse(fs.readFileSync('shared-content/site.json','utf8'));
-const pages=['/','/solutions/','/solutions/websites/','/solutions/automation-crm/','/work/',...site.cases.slice(0,4).map(c=>c.path),'/start/','/about/'];
-fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT+'/media',{recursive:true});
-const media=new Set();
+const OUT=process.argv[2];const gens={g1:'generation-01-future-of-business',g2:'generation-02-quiet-revolution',g3:'generation-03-beyond-the-screen'};
+const data=JSON.parse(fs.readFileSync('shared-content/structured.json','utf8'));
+const arts=Object.values(data).filter(p=>p.article).map(p=>p.path),terms=Object.values(data).filter(p=>p.term).map(p=>p.path);
+const keep=new Set(Object.keys(data).filter(p=>!arts.slice(3).includes(p)&&!terms.slice(2).includes(p)&&p!=='/santa/'));
+fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT+'/media',{recursive:true});const media=new Set();const DIRS='film|layers|cases|wall|stills|portal|logo';
+const w=(f,c)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,c)};
 for(const [k,dir] of Object.entries(gens)){
-  const src=`${dir}/dist/client`;const dst=`${OUT}/${k}`;const assets=new Set();
-  const fix=(txt,d,isHtml)=>{
-    const up='../'.repeat(d);const pre=up||'./';
-    txt=txt.replace(/([\s"'(,;=])\/media\//g,(m,c)=>`${c}${'../'.repeat(d+1)}media/`);
-    txt=txt.replace(/([\s"'(,;=])\/(_astro|poster|logo|fonts)\//g,(m,c,a)=>`${c}${pre}${a}/`);
-    if(isHtml){
-      txt=txt.replace(/href="\/"/g,`href="${pre}index.html"`);
-      txt=txt.replace(/href="\/([^"#?]*\/)"/g,(m,p)=>`href="${pre}${p}index.html"`);
-      txt=txt.replace(/href="\/favicon\.ico"/g,'href="data:,"');
-    }
-    return txt;
-  };
-  for(const p of pages){
-    const f=`${src}${p}index.html`;if(!fs.existsSync(f)){console.log('missing',k,p);continue}
-    const d=p==='/'?0:p.split('/').filter(Boolean).length;
-    const out=`${dst}${p}index.html`;fs.mkdirSync(path.dirname(out),{recursive:true});
-    let h=fix(fs.readFileSync(f,'utf8'),d,true);
-    h=h.replace('<head>','<head><base target="_self">');
-    fs.writeFileSync(out,h);
-    for(const m of h.matchAll(/(?:\.\.\/)+media\/([\w.\-]+)/g))media.add(m[1]);
-    for(const m of h.matchAll(/(?:\.\.\/|\.\/)(?:_astro|poster|logo)\/[\w.\-]+/g)){}
-  }
-  // copy gen assets referenced: whole _astro (js/css), poster, logo; fonts pruned
-  const cp=(rel)=>{fs.mkdirSync(path.dirname(`${dst}/${rel}`),{recursive:true});fs.copyFileSync(`${src}/${rel}`,`${dst}/${rel}`)};
-  for(const rel of ['poster','logo'])if(fs.existsSync(`${src}/${rel}`))for(const f of fs.readdirSync(`${src}/${rel}`))cp(`${rel}/${f}`);
-  fs.mkdirSync(`${dst}/_astro`,{recursive:true});
+  const src=`${dir}/dist/client`,dst=`${OUT}/${k}`;
+  const fix=(t,d)=>{const pre='../'.repeat(d)||'./';
+    return t.replace(/([\s"'`(,;=])\/media\/([\w.%-]+)/g,(m,c,f)=>{media.add(f);return`${c}${'../'.repeat(d+1)}media/${f}`}).replace(new RegExp(`([\\s"'\`(,;=])/(_astro|${DIRS})/`,'g'),(m,c,a)=>`${c}${pre}${a}/`)
+      .replace(/href="\/([^"#?]*)([#?][^"]*)?"/g,(m,p,h='')=>{if(p.includes('.'))return p==='favicon.ico'?'href="data:,"':m;const q='/'+p;return keep.has(q)?`href="${pre}${p}index.html${h}"`:`href="${pre}not-in-review.html"`}).replace(/<link rel="canonical"[^>]*>/,'<meta name="robots" content="noindex">')};
+  const inject='<script>(function(){var d=document.documentElement;if(!d.classList.contains("film"))return;var s=document.createElement("script");s.src="./film/"+(TEST?"m":"d")+".js";document.head.appendChild(s)})()</script>'.replace('TEST',k==='g1'?'!matchMedia("(min-width:901px)").matches':'innerHeight>innerWidth');
+  for(const p of keep){const f=`${src}${p}index.html`;if(!fs.existsSync(f)){console.log('missing',k,p);continue}
+    let h=fix(fs.readFileSync(f,'utf8'),p.split('/').filter(Boolean).length);if(p==='/')h=h.replace('</head>',inject+'</head>');w(`${dst}${p}index.html`,h)}
+  w(`${dst}/not-in-review.html`,fix(fs.readFileSync(`${src}/glossary/index.html`,'utf8'),0).replace(/<main id="main">[\s\S]*<\/main>/,'<main id="main"><section class="lt day dy ch rm sc"><div class="w"><h1 style="font-size:clamp(2.4rem,5vw,5rem);max-width:12em;margin:12vh 0 .5em">This page is built, but left out of the review copy.</h1><p>The full build has all 118 pages. The review copy carries a sample of the guides and glossary terms so it stays light. <a href="index.html">Back to the home page</a></p></div></section></main>'));
+  for(const a of DIRS.split('|'))if(fs.existsSync(`${src}/${a}`))for(const f of fs.readdirSync(`${src}/${a}`))if(/\.(webp|svg)$/.test(f)&&!(a==='film'&&/^\d\d\./.test(f))){fs.mkdirSync(`${dst}/${a}`,{recursive:true});fs.copyFileSync(`${src}/${a}/${f}`,`${dst}/${a}/${f}`)}
+  // frames travel as two files here (desktop, phone) instead of about a hundred
+  for(const [n,sub] of [['d',''],['m','m/']]){const F=!fs.existsSync(`${src}/film/${sub}`)?[]:fs.readdirSync(`${src}/film/${sub}`).filter(f=>/^\d\d\.webp$/.test(f)).sort();w(`${dst}/film/${n}.js`,'window.__F='+JSON.stringify(F.map(f=>'data:image/webp;base64,'+fs.readFileSync(`${src}/film/${sub}${f}`).toString('base64'))))}
   const used=new Set();
-  for(const f of fs.readdirSync(`${src}/_astro`)){
-    if(f.endsWith('.css')){let c=fs.readFileSync(`${src}/_astro/${f}`,'utf8');
-      c=c.replace(/@font-face\s*\{[^}]*\}/g,b=>/(cyrillic|vietnamese|greek|math|symbols|hebrew)/.test(b)?'':b);
-      for(const m of c.matchAll(/url\(([^)]+\.woff2?)\)/g))used.add(m[1].replace(/['"]/g,'').split('/').pop());
-      c=c.replace(/url\((['"]?)\/_astro\//g,'url($1./').replace(/url\((['"]?)\/media\//g,'url($1../../media/').replace(/url\((['"]?)\/(poster|logo|fonts)\//g,'url($1../$2/');
-      fs.writeFileSync(`${dst}/_astro/${f}`,c)}
-    else if(f.endsWith('.js'))fs.writeFileSync(`${dst}/_astro/${f}`,fix(fs.readFileSync(`${src}/_astro/${f}`,'utf8'),0,false).replace(/fetch\(["'`]\/api\/brief\/?["'`]/g,'fetch("about:blank"'));
-  }
+  for(const f of fs.readdirSync(`${src}/_astro`)){const t=()=>fs.readFileSync(`${src}/_astro/${f}`,'utf8');
+    if(f.endsWith('.css')){let c=t().replace(/@font-face\s*\{[^}]*\}/g,b=>/(cyrillic|vietnamese|greek|math|symbols|hebrew|italic)/.test(b)?'':b);for(const m of c.matchAll(/url\(([^)]+\.woff2?)\)/g))used.add(m[1].replace(/['"]/g,'').split('/').pop());w(`${dst}/_astro/${f}`,c.replace(/url\((['"]?)\/_astro\//g,'url($1./'))}
+    else if(f.endsWith('.js'))w(`${dst}/_astro/${f}`,t().replace(/`(?:\.)?\/film\/\$\{[^}]*\}\$\{String\((\w+)\)\.padStart\(2,[^)]*\)\}\.webp`/g,'(window.__F||[])[$1]||""'))}
   for(const f of used)if(fs.existsSync(`${src}/_astro/${f}`))fs.copyFileSync(`${src}/_astro/${f}`,`${dst}/_astro/${f}`);
+  // inline module scripts carry the film path too; the brief form answers locally
+  for(const p of ['/','/start/']){const f=`${dst}${p}index.html`;let h=fs.readFileSync(f,'utf8');h=h.replace(/`(?:\.)?\/film\/\$\{[^}]*\}\$\{String\((\w+)\)\.padStart\(2,[^)]*\)\}\.webp`/g,'(window.__F||[])[$1]||""');fs.writeFileSync(f,h)}
+  for(const base of [`${dst}/_astro`,`${dst}/start`])for(const f of fs.readdirSync(base))if(/\.(js|html)$/.test(f)){const q=`${base}/${f}`;const t=fs.readFileSync(q,'utf8'),n=t.replace(/await fetch\(["'`]\/api\/brief\/["'`],\{[\s\S]*?\}\)\}\)/,'await Promise.resolve({ok:true,json:async()=>({reference:"REVIEW-COPY",mode:"test"})})');if(n!==t)fs.writeFileSync(q,n)}
 }
-for(const f of media)fs.copyFileSync(`shared-content/media/${f}`,`${OUT}/media/${f}`);
-// list for publishing
-const list=[];const walk=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=`${d}/${e.name}`;e.isDirectory()?walk(p):list.push(p)}};walk(OUT);
-console.log('files',list.length,'bytes',list.reduce((a,f)=>a+fs.statSync(f).size,0));
-fs.writeFileSync(OUT+'.list.json',JSON.stringify(list.map(p=>({as:p.slice(OUT.length+1),path:p}))));
+for(const f of media)if(fs.existsSync(`shared-content/media/${f}`))fs.copyFileSync(`shared-content/media/${f}`,`${OUT}/media/${f}`);else console.log('no media',f);
+fs.copyFileSync('tools/review-index.html',`${OUT}/index.html`);
+const list=[];const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=`${d}/${e.name}`;e.isDirectory()?walk(p):list.push(p)}};walk(OUT);
+console.log('files',list.length,'MB',(list.reduce((a,f)=>a+fs.statSync(f).size,0)/1e6).toFixed(1));fs.writeFileSync(OUT+'.list.json',JSON.stringify(list.map(p=>p.slice(OUT.length+1))));
