@@ -45,7 +45,7 @@ if(document.documentElement.classList.contains('film')){
   const hero=document.querySelector<HTMLElement>('.hero')!,q=(s:string)=>hero.querySelector<HTMLElement>(s)!;const tall=innerHeight>innerWidth,copy=q('.copy'),h2=q('.hall h2'),li=[...hero.querySelectorAll<HTMLElement>('.hall li')],at=li.map(l=>+l.dataset.at!);
   const r=(p:number,a:number,b:number)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
   film({el:hero,canvas:q('canvas') as HTMLCanvasElement,count:tall?40:56,src:i=>`/film/${tall?'m/':''}${String(i).padStart(2,'0')}.webp`,onframe(p){
-    const o=r(p,.02,.14);copy.style.opacity=String(1-o);copy.style.visibility=o===1?'hidden':'';copy.style.transform=`scale(${1+o*.12})`;
+    const o=r(p,.02,.14);copy.style.opacity=String(1-o);copy.style.visibility=o===1?'hidden':'';copy.style.transform=tall?`translateY(${o*30}%)`:`scale(${1+o*.12})`;if(tall)hero.style.setProperty('--up',`${-20*(1-r(p,0,.16))}%`);
     const a=r(p,.33,.38),b=r(p,.43,.48);h2.style.opacity=String(a*(1-b));h2.style.visibility=a>0&&b<1?'visible':'hidden';h2.style.fontStretch=`${88+a*32}%`;
     li.forEach((l,i)=>l.classList.toggle('on',p>=Math.max(.45,at[i])&&p<(at[i+2]??.9)))}});
 }
@@ -72,6 +72,7 @@ html.film .hall ul{display:block}html.film .hall li{position:absolute;bottom:cla
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.planes li{animation:back linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}.prob li b{animation:widen linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes widen{from{font-stretch:62%}to{font-stretch:112%}}.doors img{animation:near linear both;animation-timeline:view();animation-range:entry 0% cover 60%}@keyframes near{from{transform:scale(1.14)}to{transform:none}}}}
 @media(max-width:900px){
   .copy h1{font-size:clamp(2.3rem,11.2vw,4rem)}.copy p{margin-top:18px;font-size:1rem}.copy .acts{margin-top:22px;gap:6px 26px}
+  .hero picture img,.hero canvas{transform:translateY(var(--up,-20%))}.copy{min-height:0!important;position:absolute;inset:auto 0 0;padding-top:30px;background:var(--night);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}.hero .stage{min-height:calc(100svh - var(--dock));display:block}html:not(.film) .hero .stage{padding-top:36svh}html:not(.film) .copy{position:relative}html:not(.film) .hero picture img{height:calc(100svh - var(--dock))}html.film .hall h2{font-size:7.2vw}html.film .hall li.l{bottom:calc(clamp(24px,5vh,56px) + 84px)}
   .prob li{display:block}.prob li span{display:block;text-align:left}.prob .lede{margin-left:0}.planes{padding-inline:0}.svc a{grid-template-columns:1fr;gap:10px}.svc .mut{text-align:left}.svc h3{font-stretch:108%}
   .doors a{height:auto;min-height:0;position:relative;padding-bottom:64px}.doors img{height:auto;aspect-ratio:1;object-position:82% 50%}.doors a>div{position:static;max-width:none;padding:24px var(--g) 0}
   .six ul{grid-template-columns:1fr}.six li{grid-column:1/-1!important}.six li:nth-child(6) img{aspect-ratio:auto}.pr3>div{grid-column:1/-1;margin-bottom:36px}.num dl{grid-template-columns:1fr 1fr;row-gap:52px}.num dd{font-size:24vw}.run ol,.voice .w>div{grid-template-columns:1fr;gap:44px}
