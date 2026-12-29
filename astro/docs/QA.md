@@ -18,7 +18,7 @@ Budgets: 150 KB initial, 500 KB poster, 2 MB deferred 3D. All inside.
 |---|---|---|---|---|---|---|---|
 | Gen 01 | 67 | 100 | 1.1 s | 0.008 | 100 | 100 | 100 |
 | Gen 02 | 67 | 100 | 1.1 s | 0.001 | 100 | 100 | 100 |
-| Gen 03 | see note | 100 | 1.1 s | 0 | 100 | 100 | 100 |
+| Gen 03 | 67 | 100 | 1.1 s | 0 | 100 | 100 | 100 |
 Total transfer on the poster path: 306 / 348 / 312 KiB. Desktop preset LCP 0.3 s.
 **Important caveat:** the WebGL-on score is dragged down by Total Blocking Time (15 s to 150 s) because the container renders WebGL on the CPU. That number is a measurement artefact, not what a phone GPU would do, but it is also unproven on a real device. Real-device or GPU-backed runs are still needed before anyone claims the 3D path meets the PageSpeed requirement.
 
