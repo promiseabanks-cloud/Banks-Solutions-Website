@@ -1,32 +1,23 @@
 ---
-import Base from '../layouts/Base.astro';
-import {pages} from '../lib/content';
-export function getStaticPaths(){
-  const bespoke=new Set(['/','/start/','/solutions/','/work/']);
-  return pages.filter(p=>!bespoke.has(p.path)).map(p=>({params:{slug:p.path.replace(/^\/|\/$/g,'')},props:{path:p.path}}));
-}
-const {path}=Astro.props;
-const rec=pages.find(p=>p.path===path)!;
-const html=rec.html.replace(/^<div><span><\/span><i><\/i><\/div>\s*/,'');
-const isArticle=html.includes('<article');
+import Base from '../layouts/Base.astro';import Opening from '../components/Opening.astro';import Sections from '../components/Sections.astro';import '../styles/inner.css';
+import {all,cases,services,media,guides,type SPage} from '../lib/content';
+export function getStaticPaths(){const own=new Set(['/','/start/','/work/','/knowledge/','/glossary/']);return all.filter(p=>!own.has(p.path)).map(p=>({params:{slug:p.path.slice(1,-1)},props:{p}}))}
+const {p}=Astro.props as {p:SPage};const c=cases.find(c=>c.path===p.path),k=services.findIndex(s=>s.href===p.path);const a=p.article,t=p.term;
+const hero=p.sections.find(s=>s.kind==='hero'),rest=p.sections.filter(s=>s!==hero);const topic=a&&guides.find(g=>g.href===p.path)?.topic;
+const st=['arch','stairs','wheel','helix','bowl','wide'];let h=0;for(const x of p.path)h=(h*31+x.charCodeAt(0))%997;const img=c?`/wall/${c.slug}.webp`:`/stills/${st[k>=0?k:h%6]}.webp`;
 ---
-<Base path={path} theme="light">
-  <article class="doc chapter">
-    <div class={`wrap prose ${isArticle?'is-article':''}`} set:html={html}></div>
-  </article>
+<Base path={p.path}>
+{a?<><article class="art day"><header class="w g">{topic&&<p class="mut cr"><a href="/knowledge/">Knowledge</a>, {topic}</p>}<h1>{a.h1}</h1>{a.image&&<img src={a.image.src} alt={a.image.alt} width={a.image.w} height={a.image.h} fetchpriority="high">}<div class="m"><p class="lede">{a.lede[0]}</p><p class="mut">{a.meta.join(', ')}</p>{a.toc.length>1&&<nav aria-label="On this page">{a.toc.map(x=><a href={`#${x.id}`}>{x.label}</a>)}</nav>}</div></header>
+  <div class="w"><div class="prose"><Fragment set:html={a.html}/></div></div>
+  {a.faq.length>0&&<section class="w pf" aria-labelledby="af"><h2 id="af">Questions people ask</h2><dl class="qs">{a.faq.map(x=><div><dt>{x.q}</dt><dd set:html={x.a}/></div>)}</dl></section>}</article><Sections sections={rest}/></>
+:t?<><section class="day term"><div class="w g"><p class="mut cr"><a href="/glossary/">Glossary</a></p><h1>{t.h1}</h1><p class="sf df">{t.def}</p><div class="wy"><h2>{t.why}</h2>{t.body.map(x=><p set:html={x}/>)}</div></div></section><Sections sections={rest}/></>
+:<>{hero&&<Opening s={hero} img={img} alt={c?`The ${c.name} website, framed and hung on a plaster wall`:''}/>}{c&&<section class="day pair"><div class="w g"><img class="p" src={media(c.phone)} alt={`The ${c.name} website on a phone`} width={c.phone.w} height={c.phone.h} loading="lazy"><img class="d" src={media(c.desktop)} alt={`The ${c.name} website on a computer`} width="1280" height="800" loading="lazy"></div></section>}<Sections sections={rest}/></>}
 </Base>
 <style is:global>
-.doc{padding:calc(84px + clamp(4rem,8vw,7rem)) 0 var(--chapter);min-height:80vh}
-.prose{max-width:1100px}.prose>*{max-width:var(--measure)}
-.prose h1{font-size:var(--t3);margin-bottom:1.4rem;max-width:14ch}
-.prose h2{font-size:var(--t2);margin:3.6rem 0 1.2rem;max-width:20ch}
-.prose h3{font-size:var(--t1);margin:2.2rem 0 .8rem}
-.prose p,.prose li{margin:0 0 1.1rem}.prose ul,.prose ol{padding-left:1.4rem;margin-bottom:1.4rem}
-.prose a{color:var(--current);text-underline-offset:3px}
-.prose img{height:auto;margin:2.4rem 0;max-width:min(100%,920px)}
-.prose figure{margin:2rem 0}.prose blockquote{border-left:1px solid var(--ink);padding-left:1.4rem;margin:1.8rem 0;font:400 var(--t1)/1.35 var(--f-serif);font-style:italic}
-.prose table{border-collapse:collapse;width:100%;max-width:900px;margin:2rem 0;font-size:.95rem}.prose th,.prose td{border-bottom:1px solid var(--line);padding:.7rem .8rem;text-align:left;vertical-align:top}
-.prose time,.prose header ul{color:var(--muted);font-size:.9rem}.prose header ul{list-style:none;padding:0;display:flex;gap:1.2rem;flex-wrap:wrap}
-.prose header p{font:400 var(--t1)/1.4 var(--f-serif);color:var(--muted)}
-.prose details{border-top:1px solid var(--line);padding:1rem 0}.prose summary{cursor:pointer;font-weight:600}
+.pair{padding-bottom:var(--ch)}.pair .p{grid-column:2/span 2;width:100%;align-self:end}.pair .d{grid-column:4/-1;width:100%}.pair img{box-shadow:18px 26px 40px -18px rgba(40,30,16,.42)}
+.art{padding:calc(var(--head) + clamp(24px,4vw,72px)) 0 0}.art .cr,.art h1{grid-column:1/-1}.art .cr{margin-bottom:18px}.art h1{font-size:clamp(2.6rem,1.2rem + 5vw,7.2rem);line-height:.94;max-width:13em;margin-bottom:clamp(40px,5vw,96px)}.art header img{grid-column:1/span 7;width:100%;max-height:92vh;object-fit:cover}.art .m{grid-column:8/-1;display:grid;gap:22px;align-content:end}.art .m nav{border-top:1px solid var(--ln);padding-top:18px;margin-top:20px;display:grid}.art .m nav a{padding:6px 0;text-decoration:none}.art .m nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.prose{max-width:44rem;margin:clamp(72px,9vw,168px) auto var(--ch);font:390 clamp(1.25rem,1.12rem + .5vw,1.55rem)/1.5 var(--serif)}.prose>*+*{margin-top:1.1em}.prose h2{margin-top:1.9em;font-size:clamp(2rem,1.5rem + 1.8vw,3.4rem)}.prose h3{margin-top:1.6em;font-size:1.35em}.prose ul{list-style:disc;padding-left:1.2em}.prose ol{list-style:decimal;padding-left:1.2em}.prose li+li{margin-top:.4em}.prose a{text-decoration-thickness:1px;text-underline-offset:.18em}.prose img{width:100%}.prose table{font:400 1rem/1.5 var(--sans)}
+.pf{padding-bottom:var(--ch)}.pf h2{margin-bottom:clamp(48px,6vw,96px);max-width:8em}
+.term{padding:calc(var(--head) + clamp(24px,4vw,72px)) 0 var(--ch)}.term .cr,.term h1{grid-column:1/-1}.term h1{font-size:clamp(3rem,1rem + 9.4vw,12.5rem);margin:18px 0 clamp(48px,7vw,136px);overflow-wrap:anywhere}.term .df{grid-column:1/span 7;font-size:clamp(1.8rem,1.2rem + 2vw,3.4rem);line-height:1.1}.term .wy{grid-column:9/-1;display:grid;gap:18px;align-content:start}.term .wy h2{font-size:var(--h3)}
+@media(max-width:900px){.art header img{grid-column:1/-1;margin-inline:calc(var(--g)*-1);width:calc(100% + 2*var(--g));max-width:none}.art .m,.term .df,.term .wy{grid-column:1/-1;margin-top:32px}.pair .p{display:none}.pair .d{grid-column:1/-1}.term h1{font-size:clamp(2.4rem,12vw,4.4rem)}}
 </style>

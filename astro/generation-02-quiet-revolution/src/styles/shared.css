@@ -1,8 +1,0 @@
-/* reused page furniture */
-.cat{list-style:none;border-top:1px solid var(--line)}
-.cat li{border-bottom:1px solid var(--line)}
-.cat a{display:grid;grid-template-columns:5rem 1.3fr 1.2fr 12rem;gap:1.6rem;align-items:baseline;padding:2.2rem 0;text-decoration:none;transition:padding .4s var(--ease)}
-.cat a:hover{padding-left:1.2rem}
-.cat .n{font:400 var(--t-1) var(--f-mono);letter-spacing:.1em;color:var(--stone)}
-.cat h3{font-size:var(--t2)}.cat p{color:var(--muted)}.cat .price{font:400 var(--t-1)/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-align:right}
-@media(max-width:900px){.cat a{grid-template-columns:3rem 1fr;gap:.4rem 1rem}.cat a p,.cat a .price{grid-column:2;text-align:left}}

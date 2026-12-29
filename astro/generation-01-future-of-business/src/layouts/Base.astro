@@ -7,7 +7,7 @@ import {site,byPath,services} from '../lib/content';
 import {ldFor} from '../lib/seo';
 interface Props{path:string;tone?:'dk'|'lt';over?:boolean;title?:string}
 const {path,tone='dk',over=false}=Astro.props;const rec=byPath(path);
-const title=Astro.props.title??rec?.title??'Banks Solutions';const desc=rec?.description??'';
+const title=Astro.props.title??rec?.title??'Banks Solutions';const desc=rec?.description||'Your order with Banks Solutions.';
 const canonical='https://bankssolution.ng'+path;const og=rec?.og?.image??'https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg';
 ---
 <!doctype html>

@@ -1,153 +1,87 @@
 ---
-import Base from '../layouts/Base.astro';
-import {site,mediaUrl} from '../lib/content';
-const cases=site.cases;const featured=cases.slice(0,4);const more=cases.slice(4);
-const solPaths=['/solutions/websites/','/solutions/web-apps/','/solutions/automation-crm/','/solutions/ai/','/solutions/care-plans/','/solutions/seo-aeo/'];
-const roman=['I','II','III','IV','V','VI'];
-const bbe=site.products[0];
+import Base from '../layouts/Base.astro';import {site,services,cases,quotes,page} from '../lib/content';
+const H=site.hero,S=page('/').sections;const pile=S.find(s=>s.h2?.startsWith('Most businesses'))!.intro!.filter(x=>x.startsWith('<b>'));const bbe=S.find(s=>s.h2?.startsWith('Things we'))!.items![0];
+const pick=['bimbo-mesele','kuupsy','1904-solutions','peakstone-law'].map(s=>cases.find(c=>c.slug===s)!);const rest=cases.filter(c=>!pick.includes(c));
+const still=['arch','stairs','wheel','helix','bowl','wide'];
 ---
-<Base path="/" theme="light">
-<link slot="head" rel="preload" as="image" href="/poster/sculpture-1920.webp" imagesrcset="/poster/sculpture-1000.webp 1000w, /poster/sculpture-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-
-<section class="hero chapter" data-hero aria-labelledby="h1">
-  <picture class="poster"><source type="image/webp" srcset="/poster/sculpture-1000.webp 1000w, /poster/sculpture-1920.webp 1920w" sizes="100vw"><img src="/poster/sculpture-1920.webp" alt="" width="1920" height="1080" fetchpriority="high" decoding="async"></picture>
-  <canvas data-engine aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <p class="label top">Websites · Web apps · Automation · AI</p>
-    <h1 id="h1" class="d1">{site.hero.h1}</h1>
-    <div class="under">
-      <p class="lede">{site.hero.lede}</p>
-      <div class="cta"><a class="btn" href={site.hero.ctaPrimary.href}>{site.hero.ctaPrimary.label} <span aria-hidden="true">→</span></a><a class="link" href={site.hero.ctaSecondary.href}>{site.hero.ctaSecondary.label}</a></div>
-      <p class="label assure">{site.hero.assurance}</p>
-    </div>
-    <p class="label fig">Fig. 1 — Thirty discs, one channel</p>
-  </div>
-</section>
-
-<section class="chapter proof" aria-label="Credibility"><div class="wrap">
-  <p class="label" data-reveal>{site.trust.label}</p>
-  <p class="names" data-reveal>{site.trust.names.map((n,i)=><span>{n}{i<site.trust.names.length-1?<i> / </i>:null} </span>)}</p>
-  <dl class="stats">{site.stats.map((s,i)=><div class={`s${i}`} data-reveal><dd class="num">{s.value}</dd><dt>{s.label}</dt></div>)}</dl>
+<Base path="/" over>
+<Fragment slot="head"><link rel="preload" as="image" href="/film/poster.webp" media="(min-aspect-ratio:1/1)" fetchpriority="high"><link rel="preload" as="image" href="/film/poster-m.webp" media="(max-aspect-ratio:1/1)" fetchpriority="high"></Fragment>
+<section class="hero day" data-hero aria-labelledby="h1"><div class="stage">
+  <picture><source srcset="/film/poster-m.webp" media="(max-aspect-ratio:1/1)" width="640" height="960"><img src="/film/poster.webp" width="1920" height="1080" fetchpriority="high" alt="A sunlit plaster wall carrying a sculpture: a yellow ball at the top of a run of chutes, an arch, steps, a green wheel and a spiral, ending in a brass bowl."></picture><canvas aria-hidden="true"></canvas>
+  <div class="copy"><h1 id="h1">{H.h1}</h1><p class="ld">{H.lede}</p><div class="acts"><a class="go" href={H.ctaPrimary.href}><span>{H.ctaPrimary.label}</span></a><a class="un" href={H.ctaSecondary.href}>{H.ctaSecondary.label}</a></div></div>
+  <ol class="cards" aria-label="What happens to one enquiry">{site.flow.map(f=><li><p class="mut">{f.label}</p><h2>{f.line}</h2><p>{f.detail}</p></li>)}</ol>
 </div></section>
 
-<section class="chapter problem" aria-labelledby="prob-h"><div class="wrap">
-  <h2 id="prob-h" class="d2" data-reveal>{site.problem.h2}</h2>
-  <div class="margin"><ul>{site.problem.items.map(i=><li data-reveal>{i}</li>)}</ul><p class="lede" data-reveal>{site.problem.body}</p></div>
-</div></section>
+<section class="day rm prob" aria-labelledby="p-h"><div class="w"><h2 id="p-h">{site.problem.h2}</h2>
+  <div class="g"><p class="lede">{site.problem.body}</p><ul>{pile.map(x=><li set:html={x.replace(/<b>(.*?)<\/b>\s*/,'<b>$1</b>, ')}/>)}</ul></div></div></section>
 
-<section class="chapter solutions" aria-labelledby="sol-h"><div class="wrap">
-  <p class="label">Solutions</p><h2 id="sol-h" class="d3" data-reveal style="max-width:18ch;margin:1rem 0 4rem">{site.servicesTitle}</h2>
-  <ol class="cat">{site.services.map((s,i)=><li data-reveal><a href={solPaths[i]}><span class="n">{roman[i]}</span><h3>{s.title}</h3><p>{s.summary}</p><span class="price num">{s.price}</span></a></li>)}</ol>
-</div></section>
+<section class="day rm on svc" aria-labelledby="s-h"><div class="w"><h2 id="s-h">{site.servicesTitle}</h2><div class="g">
+  <div class="pic" aria-hidden="true">{still.map((s,i)=><img src={`/stills/${s}.webp`} alt="" width="1600" height="1000" loading="lazy" decoding="async" class={i?'':'on'}>)}</div>
+  <ol>{services.map((s,i)=><li><img src={`/stills/${still[i]}.webp`} alt="" width="1600" height="1000" loading="lazy" decoding="async"><h3><a href={s.href}>{s.title}</a></h3><p class="lede">{s.summary}</p><p class="mut">{s.price}</p></li>)}</ol></div></div></section>
 
-<section class="chapter journey" aria-labelledby="flow-h"><div class="wrap">
-  <p class="label">One enquiry, four systems</p>
-  <h2 id="flow-h" class="d3" data-reveal style="max-width:16ch;margin:1rem 0 4rem">An enquiry, followed all the way.</h2>
-  <ol class="stairs">{site.flow.map((f,i)=><li data-reveal style={`--i:${i}`}><span class="label">Plate {i+1}</span><h3 class="d3">{f.label}</h3><p class="line">{f.line}</p><p class="detail">{f.detail}</p></li>)}</ol>
-  <p class="label" style="margin-top:3rem;max-width:80ch;text-transform:none;letter-spacing:0;font-size:.9rem">{site.hero.figcaption}</p>
-</div></section>
+<section class="deep rm work" aria-labelledby="w-h"><div class="w"><h2 id="w-h">{site.workTitle}</h2></div>
+  {pick.map((c,i)=><a class={`ex e${i}`} href={c.path}><img src={`/wall/${c.slug}.webp`} alt={`The ${c.name} website, framed and hung on a plaster wall`} width="1400" height="900" loading="lazy" decoding="async"><div class="lb"><h3>{c.name}</h3><p>{c.blurb}</p><p class="mut">{c.sector}, {c.domain}</p></div></a>)}
+  <div class="w"><p class="also">{rest.map((c,i)=><><a href={c.path}>{c.name}<small>{c.sector}</small></a>{i<rest.length-1?', ':'.'}</>)}</p><a class="un" href="/work/">See all our work</a></div></section>
 
-<section class="chapter gallery" data-tone="dark" aria-labelledby="work-h"><div class="wrap">
-  <p class="label">The exhibition</p><h2 id="work-h" class="d2" data-reveal style="max-width:14ch;margin:1rem 0 clamp(4rem,9vw,8rem)">{site.workTitle}</h2>
-  {featured.map((c,i)=>(
-    <article class={`plate p${i}`} data-reveal>
-      <a class="frame" href={c.path} aria-label={`Read the story of ${c.name}`}>
-        {c.desktop&&<img src={mediaUrl(c.desktop)} alt={`${c.name} website on a desktop screen`} width={c.desktop.w} height={c.desktop.h} loading="lazy" decoding="async">}
-      </a>
-      <div class="label-wall"><p class="label">No. {String(i+1).padStart(2,'0')} · {c.sector} · {c.domain}</p><h3 class="d3">{c.name}</h3><p>{c.blurb}</p><a class="link" href={c.path}>Read the story of {c.name}</a></div>
-      {c.phone&&<img class="phone" src={mediaUrl(c.phone)} alt={`${c.name} website on a phone`} width={c.phone.w} height={c.phone.h} loading="lazy" decoding="async">}
-    </article>))}
-  <ul class="index">{more.map(c=><li><a href={c.path}><span>{c.name}</span><span class="label">{c.sector}</span><span class="label">{c.domain}</span></a></li>)}</ul>
-  <p style="margin-top:2.4rem"><a class="link" href="/work/">See every project</a></p>
-</div></section>
+<section class="deep rm on play" aria-labelledby="b-h"><div class="w g">
+  <h2 id="b-h">{site.productsTitle}</h2>
+  <div class="t"><h3>{bbe.title}</h3><p class="lede">{site.products[0].body}</p><a class="un" href="/banks-business-engine/">See the product</a></div>
+  <dl><div><dt>Customer</dt><dd>{bbe.body![1]}</dd></div><div><dt>Engine</dt><dd>{bbe.body![2]}</dd></div><div class="nl"><dt>{bbe.body![3].match(/<b>(.*?)<\/b>/)?.[1]}</dt><dd>{bbe.body![3].replace(/<b>.*?<\/b>\s*/,'')}</dd></div></dl>
+  {site.products.slice(1).map((p,i)=><div class={`o o${i}`}><h3>{p.title}</h3><p class="mut">{p.body}</p><a class="un" href={p.href}>{['Browse the shop','Try a tool'][i]}</a></div>)}</div></section>
 
-<section class="chapter inuse" data-tone="dark" aria-labelledby="prod-h"><div class="wrap">
-  <p class="label">In use</p><h2 id="prod-h" class="d2" data-reveal style="max-width:14ch;margin:1rem 0 4rem">{site.productsTitle}</h2>
-  <div class="split">
-    <div class="chat" data-reveal aria-label="Example conversation with Banks Business Engine"><p class="label">Banks Business Engine · example</p><p class="q">Do you deliver to Abuja, and how much for 50 pieces?</p><p class="a">Yes, in 3 working days. I can send a quote for 50 now. What name should I put on it?</p><p class="label lead">New lead · 50 pieces, Abuja, ready to buy</p></div>
-    <ul class="prods">{site.products.map(p=><li data-reveal><a href={p.href}><h3 class="d3">{p.title}</h3><p>{p.body}</p><span class="link">Open</span></a></li>)}</ul>
-  </div>
-</div></section>
+<section class="day rm tally" aria-label="Results"><div class="w"><p>{site.stats.map((s,i)=><><b>{s.value}</b> {s.label}{i<3?'. ':'.'}</>)}</p><p class="lede"><span class="mut">{site.trust.label}:</span> {site.trust.names.join(', ')}.</p></div></section>
 
-<section class="chapter process" aria-labelledby="proc-h"><div class="wrap">
-  <p class="label">Process</p><h2 id="proc-h" class="d2" data-reveal style="max-width:12ch;margin:1rem 0 1.6rem">{site.processTitle}</h2><p class="lede" data-reveal>{site.processLede}</p>
-  <ol class="four">{site.process.map((p,i)=><li data-reveal><span class="big num">{i+1}</span><h3 class="d3">{p.title}</h3><p>{p.body}</p></li>)}</ol>
-  <p style="margin-top:3rem"><a class="btn" href="/start/">Start the brief</a></p>
-</div></section>
+<section class="day rm on steps" aria-labelledby="c-h"><div class="w"><div class="g"><h2 id="c-h">{site.processTitle}</h2><p class="lede">{site.processLede}</p></div>
+  <ol>{site.process.map(p=><li><h3>{p.title}</h3><p>{p.body}</p></li>)}</ol></div></section>
 
-<section class="chapter voices" aria-labelledby="voice-h"><div class="wrap">
-  <p class="label">Testimonials</p><h2 id="voice-h" class="d3" data-reveal style="margin:1rem 0 4rem">{site.testimonialsTitle}</h2>
-  <div class="quotes">{site.testimonials.map((t,i)=><figure data-reveal class={`q${i}`}><blockquote>{t.quote}</blockquote><figcaption class="label">{t.by}</figcaption></figure>)}</div>
-</div></section>
+<section class="day rm on words" aria-labelledby="q-h"><div class="w g"><h2 id="q-h">{site.testimonialsTitle}</h2>{quotes.map((q,i)=><figure class={`q${i}`}><blockquote>{q.quote}</blockquote><figcaption>{q.by}<span class="mut">, {q.note}</span></figcaption></figure>)}</div></section>
 
-<section class="chapter faq" aria-labelledby="faq-h"><div class="wrap two">
-  <div><p class="label">FAQ</p><h2 id="faq-h" class="d3" data-reveal style="margin-top:1rem">{site.faqTitle}</h2></div>
-  <div>{site.faqs.map(f=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-</div></section>
-</Base>
+<section class="day rm on" aria-labelledby="a-h"><div class="w"><h2 id="a-h" class="qh">{site.faqTitle}</h2><dl class="qs">{site.faqs.map(x=><div><dt>{x.q}</dt><dd>{x.a}</dd></div>)}</dl></div></section>
 
+<section class="day last" aria-labelledby="e-h"><img src="/stills/bowl.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><div class="tx"><h2 id="e-h">{site.finalCta.h2}</h2><p>{site.finalCta.body}</p><a class="go" href={site.finalCta.href}><span>{site.finalCta.label}</span></a></div></section>
+<script>
+import {film} from '../scripts/film';
+const hero=document.querySelector<HTMLElement>('.hero')!;
+if(document.documentElement.classList.contains('film')){
+  const tall=innerHeight>innerWidth,copy=hero.querySelector<HTMLElement>('.copy')!,cards=[...hero.querySelectorAll<HTMLElement>('.cards li')];const A=[.15,.36,.57,.8,1.01];
+  film({el:hero,canvas:hero.querySelector('canvas')!,count:tall?40:60,src:i=>`/film/${tall?'m/':''}${String(i).padStart(2,'0')}.webp`,onframe(p){
+    const o=Math.min(1,p/.09);copy.style.opacity=String(1-o);copy.style.visibility=o===1?'hidden':'';copy.style.transform=`translateY(${-30*o}px)`;
+    cards.forEach((c,i)=>c.classList.toggle('on',p>=A[i]&&p<A[i+1]))}});
+}
+const li=[...document.querySelectorAll('.svc li')],pics=[...document.querySelectorAll('.svc .pic img')];
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=li.indexOf(e.target);pics.forEach((p,j)=>p.classList.toggle('on',i===j))}}),{rootMargin:'-49% 0px -49% 0px'});li.forEach(l=>io.observe(l));
+</script></Base>
 <style is:global>
-.hero{height:100svh;min-height:640px;overflow:hidden}
-.hero .poster,.hero .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.hero.is-live canvas{opacity:1}
-.hero.is-live .poster{visibility:hidden}
-.hero-grid{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto 1fr auto;align-content:end;padding-top:110px;padding-bottom:clamp(1.6rem,5vh,3.4rem)}
-.hero .top{align-self:start}
-.hero h1{align-self:end;font-size:clamp(3.2rem,.6rem + 8.2vw,9.8rem);max-width:9.5ch;margin-bottom:2rem}
-.hero .under{display:grid;grid-template-columns:minmax(0,40ch) auto;gap:1.6rem 4rem;align-items:end;justify-content:space-between}
-.hero .lede{font-size:clamp(1rem,.9rem + .4vw,1.25rem);max-width:44ch}
-.hero .cta{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
-.hero .assure{grid-column:1/-1;text-transform:none;letter-spacing:0;font-size:.85rem}
-.hero .fig{position:absolute;right:var(--gutter);top:50%;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);font-size:.7rem}
-@media(max-width:800px){.hero .under{grid-template-columns:1fr}.hero h1{margin-bottom:1.2rem}.hero .fig{display:none}.hero .poster img{object-position:70% 20%}.hero{min-height:760px}}
-.proof{padding-block:var(--chapter) 0}
-.names{font:400 var(--t2)/1.2 var(--f-serif);margin:1.6rem 0 4rem;max-width:30ch}.names i{font-style:normal;color:var(--stone)}
-.stats{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem 0;border-top:1px solid var(--line);padding-top:2rem}
-.stats div{display:flex;flex-direction:column-reverse}.stats dd{font:400 clamp(4rem,1rem + 9vw,10rem)/.9 var(--f-serif);letter-spacing:-.03em}.stats dt{color:var(--muted);font-size:.95rem;max-width:20ch;margin-top:.8rem}
-.s0{grid-column:1/4}.s1{grid-column:4/7}.s2{grid-column:7/10}.s3{grid-column:10/13}
-@media(max-width:800px){.s0,.s1,.s2,.s3{grid-column:span 6}.stats{grid-template-columns:repeat(12,1fr)}}
-.problem{padding-block:var(--chapter)}
-.problem h2{font-size:clamp(2.6rem,.8rem + 6.4vw,7.2rem);max-width:14ch;grid-column:1}
-.problem .margin{margin:3rem 0 0 auto;max-width:44rem}.problem ul{list-style:none;margin-bottom:2rem}
-.problem li{font:400 var(--t1)/1.35 var(--f-serif);font-style:italic;color:var(--muted);padding:.7rem 0;border-bottom:1px solid var(--line)}
-.solutions{padding-bottom:var(--chapter)}
-.journey{padding-bottom:var(--chapter)}
-.stairs{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(1rem,3vw,3rem)}
-.stairs li{margin-top:calc(var(--i) * clamp(1.5rem,4vw,5rem));border-top:1px solid var(--ink);padding-top:1.2rem}
-.stairs h3{margin:.8rem 0 1rem;font-size:var(--t2)}.stairs .line{font:400 var(--t1)/1.25 var(--f-serif);margin-bottom:.9rem}.stairs .detail{color:var(--muted);font-size:.93rem}
-@media(max-width:900px){.stairs{grid-template-columns:1fr 1fr;row-gap:2rem}.stairs li{margin-top:0}}@media(max-width:560px){.stairs{grid-template-columns:1fr}}
-.gallery{padding-block:var(--chapter)}
-.plate{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.6rem;align-items:end;margin-bottom:clamp(5rem,11vw,10rem)}
-.frame{display:block;background:#ece8df;padding:clamp(.8rem,2.4vw,2.6rem);grid-column:1/9;border-radius:2px}.frame img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.label-wall{grid-column:9/13;padding-bottom:.6rem}.label-wall h3{margin:.8rem 0 1.1rem}.label-wall p:not(.label){color:var(--muted);margin-bottom:1.4rem;max-width:36ch;font-size:.98rem}
-.plate .phone{position:absolute;left:calc(66.6% - 3rem);bottom:-3rem;width:min(11%,150px);height:auto;border:4px solid #ece8df;border-radius:12px}
-.plate.p1 .frame{grid-column:5/13;grid-row:1}.plate.p1 .label-wall{grid-column:1/5;grid-row:1}.plate.p1 .phone{left:auto;right:calc(66.6% - 3rem)}
-.plate.p2 .frame{grid-column:2/9}.plate.p2 .label-wall{grid-column:9/13}.plate.p2 .phone{left:calc(66.6% - 1rem)}
-.plate.p3 .frame{grid-column:4/12;grid-row:1}.plate.p3 .label-wall{grid-column:1/4;grid-row:1}.plate.p3 .phone{display:none}
-@media(max-width:900px){.plate{display:block}.plate .label-wall{margin-top:1.6rem}.plate .phone{display:none}}
-.index{list-style:none;border-top:1px solid var(--line)}.index a{display:grid;grid-template-columns:2fr 1.2fr 1.4fr;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 var(--t1)/1.2 var(--f-serif);transition:padding .35s var(--ease)}.index a:hover{padding-left:.8rem;font-style:italic}
-@media(max-width:700px){.index a{grid-template-columns:1fr 1fr}.index a span:nth-child(3){display:none}}
-.inuse{padding-block:0 var(--chapter)}
-.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,8rem);align-items:start}
-.chat{border:1px solid var(--line);padding:clamp(1.4rem,3vw,2.6rem);border-radius:2px;display:grid;gap:1.4rem}
-.chat .q{font:400 var(--t1)/1.3 var(--f-serif);justify-self:end;max-width:24ch;text-align:right;color:var(--muted)}.chat .a{font:400 var(--t1)/1.35 var(--f-serif);max-width:28ch}.chat .lead{color:var(--foam)}
-.prods{list-style:none}.prods li{border-top:1px solid var(--line)}.prods li:last-child{border-bottom:1px solid var(--line)}.prods a{display:grid;grid-template-columns:1fr 1fr auto;gap:1.4rem;padding:1.8rem 0;text-decoration:none;align-items:baseline}.prods p{color:var(--muted)}
-@media(max-width:900px){.split{grid-template-columns:1fr}.prods a{grid-template-columns:1fr}}
-.process{padding-block:var(--chapter)}
-.four{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.4rem,3vw,3rem);margin-top:4rem}
-.four li{border-top:1px solid var(--ink);padding-top:1rem}.four .big{display:block;font:400 clamp(4.5rem,1rem + 8vw,9rem)/.9 var(--f-serif);color:var(--current)}.four h3{font-size:var(--t2);margin:.6rem 0 .8rem}.four p{color:var(--muted)}
-@media(max-width:900px){.four{grid-template-columns:1fr 1fr}}@media(max-width:560px){.four{grid-template-columns:1fr}}
-.voices{padding-bottom:var(--chapter)}
-.quotes{display:grid;grid-template-columns:repeat(12,1fr);gap:3.4rem 1.6rem}
-.quotes figure{grid-column:span 6;border-top:1px solid var(--ink);padding-top:1.4rem}.quotes .q0{grid-column:1/9}.quotes .q1{grid-column:7/13}.quotes .q2{grid-column:2/8}.quotes .q3{grid-column:7/13}
-.quotes blockquote{font:400 clamp(1.4rem,1rem + 1.4vw,2.3rem)/1.25 var(--f-serif);margin-bottom:1.2rem}
-@media(max-width:800px){.quotes figure,.quotes .q0,.quotes .q1,.quotes .q2,.quotes .q3{grid-column:1/-1}}
-.faq{padding-bottom:var(--chapter)}.faq .two{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,8rem)}
-@media(max-width:900px){.faq .two{grid-template-columns:1fr}}
-.faq details{border-top:1px solid var(--line);padding:1.3rem 0}.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font:400 var(--t1)/1.3 var(--f-serif);list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:44px;align-items:center}
-.faq summary::after{content:"+";font-family:var(--f-mono)}.faq details[open] summary::after{content:"–"}.faq details p{margin-top:1rem;color:var(--muted);max-width:60ch}
-@media(max-width:800px){.hero{min-height:0;height:100svh}.hero .poster,.hero .poster img,.hero canvas{bottom:auto;top:56px;height:40svh}.hero-grid{padding-top:calc(40svh + 64px);align-content:start;grid-template-rows:none}.hero .top{display:none}.hero h1{font-size:clamp(2.7rem,12.5vw,3.5rem);margin-bottom:.9rem}.hero .lede{font-size:.95rem;line-height:1.5}.hero .under{gap:1rem}.hero .assure{display:block}}
+.hero .stage{position:relative;min-height:100svh;overflow:hidden;background:#f4ebdc}.hero picture img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero canvas{opacity:0}
+.hero .copy{position:relative;z-index:2;min-height:100svh;padding:calc(var(--head) + 2vh) var(--g) clamp(28px,5vh,56px);display:flex;flex-direction:column}.hero h1{max-width:5.1em;font-size:clamp(3.1rem,min(8.1vw,14.6vh),10rem)}.hero .ld{max-width:25rem;margin-top:auto;padding-top:28px;font-size:1.02rem;line-height:1.5}.hero .acts{margin-top:24px}
+.cards{padding:var(--ch) var(--g) 0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);position:relative;background:var(--plaster)}.cards h2{font-size:var(--l);line-height:1.12;margin:8px 0 14px}.cards li{font-size:1rem;line-height:1.5}
+html.film .hero{height:560vh}html.film .hero .stage{position:sticky;top:0;height:100vh;height:100svh}
+html.film .cards{display:block;position:absolute;inset:auto auto clamp(20px,5vh,56px) var(--g);padding:0;background:none;width:min(25rem,calc(100vw - 2*var(--g)))}
+html.film .cards li{position:absolute;left:0;bottom:0;width:100%;background:var(--sheet);padding:26px 28px 28px;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease),visibility 0s .45s}html.film .cards li.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s,transform .6s var(--ease)}
+html.film .cards h2{font-size:clamp(1.7rem,1.4rem + 1vw,2.3rem);margin:10px 0 14px}
+.prob h2{font-size:var(--h1);font-weight:300;letter-spacing:-.045em;line-height:.93;max-width:9.6em}.prob .g{margin-top:clamp(64px,9vw,168px);align-items:end}.prob .lede{grid-column:6/-1;max-width:34em}.prob ul{grid-column:1/span 4;grid-row:1;color:var(--mut)}.prob li{padding:5px 0}.prob li b{font-weight:500;color:var(--ink)}
+.svc h2{max-width:8em;margin-bottom:clamp(48px,6vw,112px)}.svc .pic{grid-column:7/-1;position:sticky;top:12vh;height:76vh;margin-right:calc(var(--g)*-1);overflow:hidden}.svc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.svc .pic .on{opacity:1}
+.svc ol{grid-column:1/span 5;grid-row:1}.svc li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:20px}.svc li img{display:none}.svc li h3{font-size:clamp(2.3rem,1.6rem + 2.6vw,4.4rem);line-height:.96;letter-spacing:-.035em}.svc h3 a{text-decoration-thickness:1px;text-underline-offset:.12em;text-decoration-color:transparent;transition:text-decoration-color .3s}.svc h3 a:hover{text-decoration-color:currentColor}.svc li:first-child{min-height:76vh}.svc li:last-child{min-height:76vh}
+.work{overflow:clip}.work h2{font-size:var(--h1);font-weight:300;letter-spacing:-.045em;margin-bottom:clamp(64px,8vw,144px)}
+.ex{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);text-decoration:none;align-items:end;margin-bottom:clamp(88px,11vw,200px)}.ex img{width:100%;grid-row:1}.ex .lb{grid-row:1}.ex h3{font-size:clamp(2.2rem,1.4rem + 2.8vw,4.4rem);margin-bottom:18px}.ex .mut{margin-top:14px}.ex:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.e0 img{grid-column:1/span 9}.e0 .lb{grid-column:10/-1;padding-right:var(--g)}.e1 img{grid-column:6/-1}.e1 .lb{grid-column:2/span 4}.e2 img{grid-column:3/span 7}.e2 .lb{grid-column:10/-1;padding-right:var(--g);align-self:start}.e3 img{grid-column:1/span 7}.e3 .lb{grid-column:8/span 4}
+.also{font:300 clamp(2.2rem,1.1rem + 4.4vw,6.4rem)/1.08 var(--serif);letter-spacing:-.04em;margin-bottom:40px}.also a{text-decoration:none}.also a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.1em}.also small{font:400 1rem/1 var(--sans);letter-spacing:0;color:var(--mut);vertical-align:super;margin-left:.6em}
+.play h2{grid-column:1/-1;margin-bottom:clamp(56px,7vw,128px);max-width:8em}.play .t{grid-column:1/span 4;display:grid;gap:20px;align-content:start;justify-items:start}.play dl{grid-column:6/-1;font:320 clamp(1.7rem,1.1rem + 2vw,3.4rem)/1.12 var(--serif);letter-spacing:-.025em}.play dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:var(--gap);padding:26px 0;border-top:1px solid var(--ln)}.play dt{font:400 1rem/1.6 var(--sans);letter-spacing:0;color:var(--mut);padding-top:.5em}.play .nl dd{color:var(--mut)}.play dd{margin:0}
+.play .o{margin-top:clamp(64px,8vw,144px);display:grid;gap:12px;justify-items:start}.play .o0{grid-column:6/span 3}.play .o1{grid-column:9/span 4}
+.tally p:first-child{font:300 clamp(2.2rem,1rem + 5vw,7rem)/1.06 var(--serif);letter-spacing:-.04em;color:var(--mut);text-wrap:pretty}.tally b{font-weight:300;color:var(--ink);font-size:1.5em;line-height:.8;letter-spacing:-.05em}.tally .lede{margin-top:clamp(48px,6vw,104px);max-width:38em}
+.steps h2{grid-column:1/span 7}.steps .lede{grid-column:8/-1;align-self:end}.steps ol{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(56px,7vw,120px)}.steps li{border-top:1px solid var(--ink);border-left:1px solid var(--ink);padding:22px 24px 40px;margin-top:calc(var(--i,0)*clamp(40px,5vw,96px))}.steps li:nth-child(2){--i:1}.steps li:nth-child(3){--i:2}.steps li:nth-child(4){--i:3}.steps li h3{margin-bottom:16px}
+.words h2{grid-column:1/-1;margin-bottom:clamp(56px,7vw,120px)}.words blockquote{font:340 clamp(1.4rem,1.1rem + 1.1vw,2.2rem)/1.24 var(--serif);letter-spacing:-.018em;margin-bottom:20px}.words .q0{grid-column:1/span 7}.words .q0 blockquote{font-size:clamp(1.9rem,1.2rem + 2.2vw,3.7rem);line-height:1.08;letter-spacing:-.03em}.words .q1{grid-column:9/-1;align-self:end}.words .q2{grid-column:3/span 4;margin-top:96px}.words .q3{grid-column:8/span 4;margin-top:160px}
+.qh{margin-bottom:clamp(56px,7vw,120px);max-width:8em}
+.last{position:relative;min-height:100svh;display:grid;overflow:hidden}.last img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.last .tx{position:relative;padding:clamp(64px,10vh,120px) var(--g);display:flex;flex-direction:column;align-items:flex-start;gap:28px}.last h2{font-size:clamp(3rem,min(7.6vw,14vh),9.4rem);font-weight:300;letter-spacing:-.045em;line-height:.9;max-width:5.6em}.last p{max-width:22rem}
+/* the lagoon room opens like the arch on the wall */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.work{animation:arch linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes arch{from{clip-path:inset(0 28vw 0 28vw round 24vw 24vw 0 0)}to{clip-path:inset(0 0 0 0 round 0 0 0 0)}}}}
+@media(max-width:900px){
+  .hero h1{font-size:clamp(2.9rem,15vw,5rem)}.hero .ld{background:var(--sheet);padding:18px 20px;margin-inline:calc(var(--g)*-1);max-width:none;font-size:1rem;padding-inline:var(--g)}.hero .copy{padding-bottom:0}.hero .acts{margin:0 calc(var(--g)*-1);padding:4px var(--g) 22px;background:var(--sheet);gap:10px 28px}
+  .cards{grid-template-columns:1fr;gap:40px}.prob .lede,.prob ul{grid-column:1/-1;grid-row:auto}.prob ul{margin-top:40px}.prob h2,.work h2{font-size:clamp(2.9rem,14vw,5rem)}
+  .svc .pic{display:none}.svc ol{grid-column:1/-1}.svc li,.svc li:first-child,.svc li:last-child{min-height:0;margin-bottom:72px;gap:14px}.svc li img{display:block;width:calc(100% + 2*var(--g));max-width:none;margin:0 calc(var(--g)*-1) 10px;aspect-ratio:4/3;object-fit:cover}
+  .ex{display:block}.ex .lb{padding:24px var(--g) 0!important}.play .t,.play dl,.play .o{grid-column:1/-1}.play dl{margin-top:48px}.play dl div{grid-template-columns:1fr;gap:4px}
+  .steps h2,.steps .lede{grid-column:1/-1}.steps .lede{margin-top:24px}.steps ol{grid-template-columns:1fr}.steps li{margin:0 0 0 calc(var(--i,0)*22px)}.words figure{grid-column:1/-1!important;margin:0 0 56px!important}
+  .last img{object-position:78% 50%}.last .tx{padding-bottom:62vh}
+}
 </style>
-<script>import "../scripts/hero.ts";</script>

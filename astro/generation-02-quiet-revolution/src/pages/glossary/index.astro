@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';import Sections from '../../components/Sections.astro';import '../../styles/inner.css';import {page,terms} from '../../lib/content';
+const p=page('/glossary/'),h=p.sections.find(s=>s.h1)!;const ts=[...terms].sort((a,b)=>a.name.localeCompare(b.name));
+---
+<Base path="/glossary/"><section class="day gl" id="terms"><div class="w"><h1>{h.h1}</h1><p class="lede">{h.intro![0]}</p><ul>{ts.map(t=><li><a href={t.href}>{t.name}</a><p class="mut">{t.def}</p></li>)}</ul></div></section>
+<Sections sections={p.sections.filter(s=>s!==h&&['cta','faq'].includes(s.kind))}/></Base>
+<style is:global>.gl{padding:calc(var(--head) + clamp(24px,4vw,72px)) 0 var(--ch)}.gl h1{font-size:clamp(3rem,1rem + 8.4vw,11.5rem);max-width:8em}.gl .lede{max-width:30em;margin:clamp(36px,4vw,64px) 0 clamp(72px,9vw,160px)}.gl ul{columns:2;column-gap:var(--gap)}.gl li{break-inside:avoid;border-top:1px solid var(--ln)}.gl li a{display:block;padding:16px 0 8px;font:330 clamp(1.6rem,1.1rem + 2vw,3.3rem)/1.05 var(--serif);letter-spacing:-.03em;text-decoration:none;transition:padding .4s var(--ease)}.gl li p{padding-bottom:24px;max-width:34em}.gl li a:hover{padding-left:20px}@media(max-width:900px){.gl ul{columns:1}}</style>

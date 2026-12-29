@@ -1,0 +1,13 @@
+---
+import type {Sec} from '../lib/content';import {ext} from '../lib/content';
+interface Props{s:Sec;img?:string;alt?:string;portal?:boolean}
+const {s,img='/stills/hall.webp',alt='',portal=false}=Astro.props;
+---
+<section class:list={['op nt',portal&&'po']} id={s.id}><img src={img} alt={alt} width="1600" height="900" fetchpriority="high">
+  <div class="slab">{s.pre&&<p class="mut" set:html={s.pre.join(' / ')}/>}<h1>{s.h1}</h1>{s.intro&&<div class="rich lede">{s.intro.map(p=><p set:html={p}/>)}</div>}
+    {s.links&&<div class="acts">{s.links.filter(l=>!l.item).map((l,i)=><a class={i?'un':'go'} href={l.href} target={ext(l.href)?'_blank':undefined} rel={ext(l.href)?'noopener':undefined}>{l.label}{ext(l.href)&&<span class="vh"> (opens in a new tab)</span>}</a>)}</div>}</div></section>
+{(s.facts||s.plain||s.chat||s.examples)&&<section class="nt sc ex"><div class="w">
+  {s.facts&&<dl class="fx">{s.facts.map(f=><div><dt class="mut">{f.k}</dt><dd class={f.v.replace(/<[^>]+>/g,'').length<7?'n':''} set:html={f.v}/></div>)}</dl>}
+  {s.chat&&<div class="talk">{s.chat.map(c=><p class={/^(Client|Visitor|Customer|Guest|You)$/.test(c.who)?'in':'out'}><span class="vh">{c.who}: </span>{c.text}</p>)}</div>}
+  {s.examples&&<dl class="fx">{s.examples.map(e=><div><dt class="mut">{e.t}</dt><dd>{e.d}</dd></div>)}</dl>}
+  {s.plain&&<ul class="tg">{s.plain.filter(p=>!/<div|<p/.test(p)).map(p=><li set:html={p}/>)}</ul>}</div></section>}

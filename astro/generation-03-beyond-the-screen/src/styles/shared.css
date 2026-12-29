@@ -1,7 +1,0 @@
-.layers{list-style:none;border-top:1px solid var(--line)}
-.layers li{border-bottom:1px solid var(--line)}
-.layers a{display:grid;grid-template-columns:5.5rem 1.2fr 1.2fr 11rem;gap:1.6rem;align-items:center;padding:2rem 0;text-decoration:none;transition:padding .4s var(--ease)}
-.layers a:hover{padding-left:1rem}
-.layers h3{font-size:var(--t2);font-weight:300}.layers p{color:var(--muted)}.layers .price{font:400 var(--t-1)/1.5 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-align:right}
-.stack{width:4.5rem;height:3.2rem;overflow:visible}.stack rect{fill:none;stroke:currentColor;stroke-width:1;opacity:.28}.stack rect.on{fill:var(--current);stroke:var(--current);opacity:1}
-@media(max-width:900px){.layers a{grid-template-columns:4.5rem 1fr;gap:.4rem 1rem}.layers a p,.layers a .price{grid-column:2;text-align:left}.layers .stack{grid-row:span 2}}

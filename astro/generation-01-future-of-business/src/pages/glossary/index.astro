@@ -4,8 +4,8 @@ import {page,terms} from '../../lib/content';
 const p=page('/glossary/');const hero=p.sections.find(s=>s.h1)!;const L=[...new Set(terms.map(t=>t.name[0].toUpperCase()))].sort();const rest=p.sections.filter(s=>s!==hero&&['cta','faq'].includes(s.kind));
 ---
 <Base path="/glossary/" tone="dk"><Hero s={{h1:hero.h1,intro:hero.intro,kind:'hero'}}/>
-<section class="lt ch glo"><div class="w">{L.map(l=><div class="g"><h2 aria-label={`Terms starting with ${l}`}>{l}</h2><ul>{terms.filter(t=>t.name[0].toUpperCase()===l).map(t=><li><a href={t.href}><span>{t.name}</span><span class="mut">{t.kind}</span></a></li>)}</ul></div>)}</div></section>
+<section class="lt ch glo" id="terms"><div class="w">{L.map(l=><div class="g"><h2 aria-label={`Terms starting with ${l}`}>{l}</h2><ul>{terms.filter(t=>t.name[0].toUpperCase()===l).map(t=><li><a href={t.href}><span>{t.name}</span><span class="mut">{t.def}</span></a></li>)}</ul></div>)}</div></section>
 <Sections sections={rest}/></Base>
 <style is:global>
-.glo .g{border-top:1px solid var(--ln);padding:20px 0}.glo h2{grid-column:1/span 3;font-size:clamp(3rem,6vw,6.5rem);line-height:.9}.glo ul{grid-column:4/-1}.glo a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;text-decoration:none;font:500 var(--h3)/1.12 var(--display);letter-spacing:-.03em}.glo a:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}.glo a .mut{font:400 1rem/1.6 var(--body);letter-spacing:0;white-space:nowrap}
+.glo .g{border-top:1px solid var(--ln);padding:20px 0}.glo h2{grid-column:1/span 3;font-size:clamp(3rem,6vw,6.5rem);line-height:.9}.glo ul{grid-column:4/-1}.glo a{display:grid;grid-template-columns:5fr 6fr;gap:8px var(--gap);padding:14px 0;text-decoration:none;font:500 var(--h3)/1.12 var(--display);letter-spacing:-.03em}.glo a:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}.glo a .mut{font:400 1rem/1.6 var(--body);letter-spacing:0}@media(max-width:900px){.glo a{grid-template-columns:1fr}.glo h2,.glo ul{grid-column:1/-1}.glo ul{margin-top:12px}}
 </style>

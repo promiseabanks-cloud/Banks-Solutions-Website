@@ -102,10 +102,10 @@ if(d.classList.contains('film')){
 .sys li a{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-top:1px solid var(--ln);text-decoration:none}.sys li strong{font:500 var(--h4)/1.15 var(--display);letter-spacing:-.02em}.sys li span{color:var(--mut);text-align:right;font-size:.98rem}
 @media(min-width:901px){
   html.film .hero{height:460vh}html.film .hero .stage{position:sticky;top:0;height:100vh}
-  html.film .hero .obj{transform:translate3d(calc(var(--k,0)*-16vw),-50%,0)}
+  html.film .hero .obj{transform:translate3d(calc(var(--k,0)*-16vw),calc(-50% + var(--k,0)*3vh),0) scale(calc(1 - var(--k,0)*.13))}
   html.film .sys{position:absolute;inset:0;padding-block:0;pointer-events:none;z-index:2}html.film .sys .open{display:none}
   html.film .sys h2{position:absolute;left:var(--g);top:50%;transform:translateY(-50%);max-width:5.6em;opacity:0;font-size:clamp(2.6rem,4.6vw,5.4rem)}
-  html.film .sys ol{position:absolute;left:calc(100vw - 9vw - min(112svh,68vw)*.24);top:calc(50% - min(112svh,68vw)/2);height:min(112svh,68vw);width:auto;right:24px}
+  html.film .sys ol{position:absolute;left:calc(100vw - 9vw - min(112svh,68vw)*.27);top:calc(53% - min(112svh,68vw)*.435);height:calc(min(112svh,68vw)*.87);width:auto;right:24px}
   html.film .sys li{visibility:hidden;position:absolute;right:0;top:calc(var(--y)*100%);width:100%;pointer-events:auto}
   html.film .sys li a{display:block;border:0;padding:0 0 0 88px;position:relative;transform:translateY(-.8em)}
   html.film .sys li a::before{content:"";position:absolute;left:0;top:.8em;width:72px;height:1px;background:#eef0f0;transform-origin:left;transform:scaleX(var(--a,0))}

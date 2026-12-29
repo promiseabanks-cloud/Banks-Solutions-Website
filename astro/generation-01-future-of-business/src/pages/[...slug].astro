@@ -17,7 +17,7 @@ const topic=a&&guides.find(g=>g.href===p.path)?.topic;
       {a.faq.length>0&&<section class="faq" aria-labelledby="af"><h2 id="af">Questions people ask</h2>{a.faq.map(x=><details><summary>{x.q}</summary><div class="rich"><Fragment set:html={`<p>${x.a}</p>`}/></div></details>)}</section>}</div></div></article>
   <Sections sections={rest}/>
 </>:t?<>
-  <section class="lt term"><div class="w g"><p class="crumb mut"><a href="/glossary/">Glossary</a> · {t.kind}</p><h1>{t.h1}</h1><p class="def">{t.def}</p><div class="why"><h2>{t.why}</h2>{t.body.map(x=><p class="lede" set:html={x}/>)}</div></div></section>
+  <section class="lt term"><div class="w g"><p class="crumb mut"><a href="/glossary/">Glossary</a></p><h1>{t.h1}</h1><p class="def">{t.def}</p><div class="why"><h2>{t.why}</h2>{t.body.map(x=><p class="lede" set:html={x}/>)}</div></div></section>
   <Sections sections={rest}/>
 </>:<>
   {hero&&<Hero s={c?{...hero,images:undefined}:hero} img={svc?`/layers/${svc.layer}.webp`:c?`/cases/${c.slug}.webp`:undefined} alt={c?`The ${c.name} website shown on the Banks Solutions device`:''}/>}

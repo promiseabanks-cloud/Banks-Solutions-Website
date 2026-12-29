@@ -1,0 +1,39 @@
+---
+// Gen 02 page grammar: the heading hangs in the margin, the matter sits in the wide column.
+import type {Sec,Item} from '../lib/content';import {caseOf,services,ext} from '../lib/content';
+interface Props{sections:Sec[];still?:string}
+const {sections,still='/stills/bowl.webp'}=Astro.props;
+const who=(w:string)=>/^(Client|Visitor|Customer|Guest|You)$/.test(w);
+const P=(i:Item)=>(i.body||[]).map(p=>p);
+const pic=['arch','stairs','wheel','helix','bowl','wide'];
+---
+{sections.map((s,n)=>{
+  const btn=(s.links||[]).filter(l=>!l.item),idx=(s.links||[]).filter(l=>l.item);
+  if(s.kind==='cta')return <section class="day last" id={s.id}><img src={still} alt="" width="1600" height="1000" loading="lazy" decoding="async"><div class="tx"><h2>{s.h2}</h2>{s.intro?.map(p=><p set:html={p}/>)}{btn.map((l,i)=><a class={i?'un':'go'} href={l.href}><span>{l.label}</span></a>)}</div></section>;
+  const works=(s.items||[]).filter(i=>caseOf(i.href)),items=(s.items||[]).filter(i=>!caseOf(i.href));
+  const gs=[...new Set(items.map(i=>i.group||''))],grouped=gs.filter(Boolean).length>1;
+  const svc=items.filter(i=>i.links?.some(l=>services.some(v=>v.href===l.href)));
+  const deep=s.kind==='prices',full=s.kind==='statement'||s.kind==='gallery'||deep||!!works.length||s.kind==='steps'||(!s.h2&&!s.intro);
+  const prev=n>0&&sections[n-1].kind!=='prices';
+  return <section class:list={[deep?'deep':'day','rm',!deep&&prev&&'on','k-'+s.kind,full?'full':'mar']} id={s.id}><div class="w"><div class="g">
+    {s.kind==='statement'?<><p class="sf stt"><Fragment set:html={s.intro?.[0]}/></p>{(s.intro?.length??0)>1&&<div class="rich two">{s.intro!.slice(1).map(p=><p set:html={p}/>)}</div>}</>
+    :(s.h2||s.intro)&&<div class="hh">{s.h2&&<h2>{s.h2}</h2>}{s.intro&&<div class="rich mut">{s.intro.map(p=><p set:html={p}/>)}</div>}</div>}
+    <div class="mt">
+    {s.faq&&<dl class="qs">{s.faq.map(x=><div><dt>{x.q}</dt><dd set:html={x.a}/></div>)}</dl>}
+    {s.facts&&<dl class="fc">{s.facts.map(f=><div class:list={[f.v.replace(/<[^>]+>/g,'').length<6&&'n']}><dt>{f.k}</dt><dd set:html={f.v.replace(/ ([+%])/,'$1')}/></div>)}</dl>}
+    {works.length>0&&<div class="wl">{works.map(i=>{const c=caseOf(i.href)!;return <a href={c.path}><img src={`/wall/${c.slug}.webp`} alt={`The ${c.name} website, framed on a wall`} width="1400" height="900" loading="lazy" decoding="async"><h3>{c.name}</h3><p class="mut">{c.sector}</p></a>})}</div>}
+    {items.length>0&&(deep&&svc.length===items.length?<ol class="sv">{items.map((i,k)=><li><img src={`/stills/${pic[k%6]}.webp`} alt="" width="1600" height="1000" loading="lazy" decoding="async"><div><h3><a href={i.links![0].href}>{i.title}</a></h3>{i.price&&<p class="lede">{i.price}</p>}{P(i).map(p=><p set:html={p}/>)}{i.list&&<p class="mut">{i.list.map(x=>x.replace(/<[^>]+>/g,'')).join(', ')}.</p>}</div></li>)}</ol>
+    :deep?<ol class="pc">{items.map(i=><li><h3>{i.title}</h3><p class="sf am">{i.price?.replace('₦ ','₦')||''}</p><div class="rich">{i.meta&&<p>{i.meta}</p>}{P(i).map(p=><p class="mut" set:html={p}/>)}{i.list&&<ul class="ds">{i.list.map(l=><li set:html={l}/>)}</ul>}{i.links?.map(l=><p><a class="un" href={l.href}>{l.label}</a></p>)}</div></li>)}</ol>
+    :grouped?gs.map(gp=><div class="gr">{gp&&<h3>{gp}</h3>}<dl>{items.filter(i=>(i.group||'')===gp).map(i=><div><dt>{i.title}</dt><dd class="mut">{P(i).map(p=><p set:html={p}/>)}{i.list&&<ul class="ds">{i.list.map(l=><li set:html={l}/>)}</ul>}</dd></div>)}</dl></div>)
+    :s.kind==='steps'&&items.length<=6?<ol class="stp" style={`--n:${items.length}`}>{items.map((i,k)=><li style={`--i:${k}`}>{i.meta&&<p class="mut">{i.meta}</p>}<h3>{i.title}</h3><div class="rich">{P(i).map(p=><p set:html={p}/>)}{i.list&&<ul class="ds">{i.list.map(l=><li set:html={l}/>)}</ul>}</div></li>)}</ol>
+    :<ul class:list={['it',items.length>14?'tri':items.some(i=>i.images?.length)?'pics':items.length>1&&items.length<5&&'duo']}>{items.map(i=><li>{i.images?.[0]&&<img src={i.images[0].src} alt={i.images[0].alt} width={i.images[0].w} height={i.images[0].h} loading="lazy" decoding="async">}<h3>{i.href?<a href={i.href}>{i.title}</a>:i.title}</h3>{i.meta&&<p class="mut me">{i.meta}</p>}<div class="rich mut">{P(i).map(p=><p set:html={i.href?p.replace(/<\/?a[^>]*>/g,''):p}/>)}{i.list&&<ul class="ds">{i.list.map(l=><li set:html={l}/>)}</ul>}{i.ex&&<p class="ex3">{i.ex.map(e=>`${e.t}: ${e.d.charAt(0).toLowerCase()+e.d.slice(1)}`).join('. ')}.</p>}{i.links?.map(l=><p><a class="un" href={l.href}>{l.label}</a></p>)}</div></li>)}</ul>)}
+    {s.quotes&&<div class="qw">{s.quotes.map(q=><figure><blockquote>{q.quote}</blockquote><figcaption>{q.by}<span class="mut">{q.note!==q.by&&`, ${q.note}`}</span></figcaption></figure>)}</div>}
+    {s.chat&&<dl class="pl">{s.chat.map(c=><div><dt>{c.who}</dt><dd class={who(c.who)?'':'mut'}>{c.text}</dd></div>)}</dl>}
+    {s.plain&&<ul class="ds pln">{s.plain.map(p=><li set:html={p}/>)}</ul>}
+    {s.examples&&<dl class="fc">{s.examples.map(e=><div><dt>{e.t}</dt><dd>{e.d}</dd></div>)}</dl>}
+    {s.tables?.map(t=><div class="tb" tabindex="0" role="region" aria-label={s.h2} set:html={t}/>)}
+    {s.images&&<div class:list={['hang',s.images.every(i=>i.h>i.w)&&'ph']}>{s.images.map(i=><figure><img src={i.src} alt={i.alt} width={i.w} height={i.h} loading="lazy" decoding="async">{i.title&&<figcaption><span class="sf">{i.title}</span> <span class="mut">{i.caption}</span></figcaption>}</figure>)}</div>}
+    {idx.length>0&&<ul class="ix">{idx.map(l=><li><a href={l.href}>{l.label}</a></li>)}</ul>}
+    {s.after&&<div class="rich af mut">{s.after.map(p=><p set:html={p}/>)}</div>}
+    {btn.length>0&&<p class="bl">{btn.map(l=><a class="un" href={l.href} rel={ext(l.href)?'noopener':undefined} target={ext(l.href)?'_blank':undefined}>{l.label}{ext(l.href)&&<span class="vh"> (opens in a new tab)</span>}</a>)}</p>}
+    </div></div></div></section>})}

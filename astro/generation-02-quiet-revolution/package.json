@@ -2,27 +2,21 @@
   "name": "banks-gen-02-quiet-revolution",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "scripts": {
     "sync": "node scripts/sync-media.mjs",
-    "dev": "npm run sync && astro dev --port 4321",
+    "dev": "npm run sync && astro dev --port 4322",
     "build": "npm run sync && astro check && astro build",
-    "preview": "astro preview --port 4321",
-    "poster": "node scripts/poster.mjs"
+    "preview": "astro preview --port 4322"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/node": "^11.2.3",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/public-sans": "^6.0.1",
-    "@fontsource/familjen-grotesk": "^6.0.1",
-    "@fontsource/ibm-plex-mono": "^6.0.1",
-    "@fontsource/instrument-serif": "^6.0.0",
-    "@types/three": "^0.188.0",
     "astro": "^7.5.4",
-    "gsap": "^3.15.1",
-    "three": "^0.188.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "@fontsource-variable/newsreader": "^6.0.0"
   },
   "devDependencies": {
     "playwright": "^1.66.1",

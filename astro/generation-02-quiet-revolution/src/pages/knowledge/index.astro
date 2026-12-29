@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';import Sections from '../../components/Sections.astro';import '../../styles/inner.css';import {page,guides,topics} from '../../lib/content';
+const p=page('/knowledge/'),h=p.sections[0];const id=(t:string)=>t.toLowerCase().replace(/[^a-z]+/g,'-');
+---
+<Base path="/knowledge/"><section class="day kn" id="library"><div class="w g"><h1>{h.h1}</h1><div class="lede rich">{h.intro!.map(x=><p set:html={x}/>)}</div><nav aria-label="Topics">{topics.map(t=><a href={`#${id(t)}`}>{t}</a>)}</nav></div></section>
+{topics.map((t,i)=>{const [f,...m]=guides.filter(g=>g.topic===t);return <section class="day rm on tp" id={id(t)}><div class="w g"><h2>{t}</h2><a class="f" href={f.href}><img src={f.image!.src} alt="" width={f.image!.w} height={f.image!.h} loading={i?'lazy':'eager'} decoding="async"><h3>{f.title}</h3><p class="mut">{f.desc}</p></a><ul>{m.map(g=><li><a href={g.href}><h3>{g.title}</h3><p class="mut">{g.desc}</p></a></li>)}</ul></div></section>})}
+<Sections sections={p.sections.filter(s=>s.kind==='cta'||s.kind==='index')}/></Base>
+<style is:global>
+.kn{padding:calc(var(--head) + clamp(24px,4vw,72px)) 0 var(--ch)}.kn h1{grid-column:1/-1;font-size:clamp(3rem,1rem + 8.4vw,11.5rem);max-width:7em;margin-bottom:clamp(48px,6vw,112px)}.kn .lede{grid-column:1/span 6}.kn nav{grid-column:8/-1;columns:2;column-gap:var(--gap)}.kn nav a{display:block;padding:6px 0;text-underline-offset:.25em;text-decoration-thickness:1px}
+.tp h2{grid-column:1/-1;border-top:1px solid var(--ink);padding-top:20px;margin-bottom:clamp(36px,4vw,72px)}.tp .f{grid-column:1/span 5;text-decoration:none}.tp .f img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:22px}.tp ul{grid-column:7/-1}.tp li{border-top:1px solid var(--ln)}.tp li:first-child{border:0}.tp li a{display:block;padding:22px 0 26px;text-decoration:none}.tp li:first-child a{padding-top:0}.tp h3{margin-bottom:10px;font-size:clamp(1.5rem,1.2rem + 1vw,2.2rem)}.tp a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}.tp .mut{max-width:36em}
+@media(max-width:900px){.kn .lede,.kn nav,.tp .f,.tp ul{grid-column:1/-1}.kn nav{columns:1;margin-top:32px}.tp ul{margin-top:36px}.tp li:first-child{border-top:1px solid var(--ln)}.tp li:first-child a{padding-top:22px}.tp .f img{aspect-ratio:1}}
+</style>

@@ -1,20 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import {site,byPath,mediaUrl} from '../../lib/content';
-const rec=byPath('/work/')!;
-const intro=rec.blocks.find(b=>b.tag==='p'&&b.t.includes('websites and platforms Banks Solutions has built'))?.t??'';
+import Base from '../../layouts/Base.astro';import Opening from '../../components/Opening.astro';import Sections from '../../components/Sections.astro';import '../../styles/inner.css';import {page,cases,media} from '../../lib/content';
+const p=page('/work/'),h=p.sections[0],rest=p.sections.slice(1).filter(s=>(s.items?.length??0)<10);
 ---
-<Base path="/work/" theme="dark">
-  <section class="chapter chapter--dark wk-hero" data-chapter="dark"><div class="wrap">
-    <p class="label">Work</p><h1 class="d1" style="max-width:14ch">{site.workTitle}</h1><p class="lede" style="margin-top:1.6rem">{intro}</p>
-  </div></section>
-  <section class="chapter chapter--dark wk-grid" data-chapter="dark"><div class="wrap">
-    <ul class="wk-list">{site.cases.map(c=><li><a href={c.path}>{c.desktop&&<img src={mediaUrl(c.desktop)} alt={`${c.name} website`} width={c.desktop.w} height={c.desktop.h} loading="lazy" decoding="async">}<div><p class="label">{c.sector} · {c.domain}</p><h2 class="d3">{c.name}</h2><p>{c.blurb}</p></div></a></li>)}</ul>
-    <p style="margin-top:4rem"><a class="btn" href="/start/">Start a project</a></p>
-  </div></section>
-</Base>
-<style is:global>.wk-hero{padding:calc(76px + clamp(3rem,8vw,7rem)) 0 3rem}.wk-grid{padding-bottom:var(--chapter)}
-.wk-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(3rem,6vw,6rem) clamp(1.5rem,4vw,4rem)}
-.wk-list a{text-decoration:none;display:grid;gap:1.4rem}.wk-list img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#121416}
-.wk-list a:hover img{opacity:.92}.wk-list img{transition:opacity .3s}.wk-list p:not(.label){color:var(--muted);margin-top:.8rem;max-width:44ch}.wk-list h2{margin-top:.6rem}
-@media(max-width:800px){.wk-list{grid-template-columns:1fr}}</style>
+<Base path="/work/"><Opening s={{kind:'hero',h1:h.h1,intro:h.intro,links:h.links?.filter(l=>!cases.some(c=>c.path===l.href))}} img="/stills/hall.webp"/>
+<section class="nt sc screens" id="builds"><div class="w"><ul>{cases.map((c,i)=><li class={`s${i%6}`}><a href={c.path}><img src={media(c.desktop)} alt={`The ${c.name} website`} width="1280" height="800" loading="lazy" decoding="async"><h2>{c.name}</h2><p>{c.blurb}</p><p class="mut">{c.sector}. {c.domain}</p></a></li>)}</ul></div></section>
+<Sections sections={rest}/></Base>
+<style is:global>.screens ul{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(72px,9vw,168px) var(--gap)}.screens a{text-decoration:none;display:block}.screens img{width:100%;margin-bottom:20px}.screens h2{font-size:clamp(1.6rem,1.1rem + 1.9vw,3.2rem);margin-bottom:12px;font-stretch:92%;transition:font-stretch .5s var(--ease)}.screens a:hover h2{font-stretch:120%}.screens p{max-width:34em}.screens .mut{margin-top:8px}.s0,.s5{grid-column:1/-1}.s1{grid-column:1/span 5;align-self:end}.s2{grid-column:6/-1}.s3{grid-column:1/span 7}.s4{grid-column:8/-1;align-self:end}@media(max-width:900px){.screens li{grid-column:1/-1!important}}</style>

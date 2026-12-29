@@ -22,7 +22,7 @@ miss=[]
 def need(ok,n):
     if not ok:miss.append(n)
 if '1' in only:
-    need(seq('q1',60,f'{G1}/film',900,62)==60,'q1');seq('q1',60,f'{G1}/film/m',560,55)
+    need(seq('q1',60,f'{G1}/film',820,46)==60,'q1');seq('q1',60,f'{G1}/film/m',480,42)
     need(put('hero1_0',f'{G1}/film/poster.webp',1500,84,fill='s1_0'),'hero1');put('hero1_0',f'{G1}/film/poster-800.webp',800,80,fill='s1_0')
     need(put('q1/059',f'{G1}/film/open.webp',1000,80,fill='s1_1'),'open')
     for l in 'web apps auto ai care search'.split():need(put(f'still/g1_{l}',f'{G1}/layers/{l}.webp',900,82,fill='s1_.45'),l)

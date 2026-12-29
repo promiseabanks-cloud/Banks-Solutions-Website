@@ -4,7 +4,7 @@ import {page,guides,topics} from '../../lib/content';
 const p=page('/knowledge/');const hero=p.sections[0];const [lead,...more]=guides;const cta=p.sections.filter(s=>s.kind==='cta'||s.kind==='index');const slug=(t:string)=>t.toLowerCase().replace(/[^a-z]+/g,'-');
 ---
 <Base path="/knowledge/" tone="dk"><Hero s={{h1:hero.h1,intro:hero.intro,kind:'hero'}}/>
-<section class="lt ch lib"><div class="w">
+<section class="lt ch lib" id="library"><div class="w">
   <a class="lead g" href={lead.href}><img src={lead.image!.src} alt="" width={lead.image!.w} height={lead.image!.h}><div><p class="data mut">{lead.topic} · {lead.time}</p><h2>{lead.title}</h2><p class="lede mut">{lead.desc}</p></div></a>
   <form class="flt" aria-label="Filter guides by topic"><label><input type="radio" name="t" value="" checked><span>All guides</span></label>{topics.map(t=><label><input type="radio" name="t" value={slug(t)}><span>{t}</span></label>)}</form>
   <ul class="list">{more.map(g=><li data-t={slug(g.topic)}><a href={g.href}><h3>{g.title}</h3><p class="mut">{g.desc}</p><p class="data mut">{g.topic}<br>{g.time}</p></a></li>)}</ul>

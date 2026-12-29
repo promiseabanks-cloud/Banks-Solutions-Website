@@ -1,18 +1,13 @@
 ---
-import Base from '../../layouts/Base.astro';
-import {site,byPath,mediaUrl} from '../../lib/content';
-const rec=byPath('/work/')!;
-const intro=rec.blocks.find(b=>b.tag==='p'&&b.t.includes('websites and platforms Banks Solutions has built'))?.t??'';
+import Base from '../../layouts/Base.astro';import Sections from '../../components/Sections.astro';import '../../styles/inner.css';import {page,cases} from '../../lib/content';
+const p=page('/work/'),h=p.sections[0],rest=p.sections.slice(1).filter(s=>(s.items?.length??0)<10);
 ---
-<Base path="/work/" theme="dark">
-  <section class="chapter wk-hero" data-tone="dark"><div class="wrap"><p class="label">The exhibition</p><h1 class="d2" style="max-width:14ch;margin:1.2rem 0 2rem">{site.workTitle}</h1><p class="lede">{intro}</p></div></section>
-  <section class="chapter wk-wall" data-tone="dark"><div class="wrap">
-    <ul>{site.cases.map((c,i)=><li class={i%3===1?'low':''}><a href={c.path}><span class="mat">{c.desktop&&<img src={mediaUrl(c.desktop)} alt={`${c.name} website`} width={c.desktop.w} height={c.desktop.h} loading="lazy" decoding="async">}</span><span class="label">No. {String(i+1).padStart(2,'0')} · {c.sector} · {c.domain}</span><h2 class="d3">{c.name}</h2><p>{c.blurb}</p></a></li>)}</ul>
-    <p style="margin-top:5rem"><a class="btn" href="/start/">Start a project</a></p>
-  </div></section>
-</Base>
-<style is:global>.wk-hero{padding:calc(84px + clamp(4rem,9vw,8rem)) 0 3rem}.wk-wall{padding-bottom:var(--chapter)}
-.wk-wall ul{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4rem,8vw,7rem) 1.6rem}.wk-wall li{grid-column:span 6}.wk-wall li.low{margin-top:clamp(3rem,8vw,8rem)}
-.wk-wall a{text-decoration:none;display:grid;gap:.9rem}.mat{display:block;background:#ece8df;padding:clamp(.7rem,1.8vw,1.8rem)}.mat img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.wk-wall h2{font-size:var(--t2)}.wk-wall p{color:var(--muted);max-width:44ch}.wk-wall a:hover h2{font-style:italic}
-@media(max-width:800px){.wk-wall li{grid-column:1/-1}.wk-wall li.low{margin-top:0}}</style>
+<Base path="/work/"><section class="day gal" id="builds"><div class="w"><h1>{h.h1}</h1><p class="lede">{h.intro![0]}</p></div>
+  {cases.map((c,i)=><a href={c.path} class={`r${i%4}`}><img src={`/wall/${c.slug}.webp`} alt={`The ${c.name} website, framed and hung on a plaster wall`} width="1400" height="900" loading={i?'lazy':'eager'} decoding="async"><div><h2>{c.name}</h2><p>{c.blurb}</p><p class="mut">{c.sector}, {c.domain}</p></div></a>)}</section>
+<Sections sections={rest}/></Base>
+<style is:global>
+.gal{padding:calc(var(--head) + clamp(24px,4vw,72px)) 0 var(--ch)}.gal h1{font-size:clamp(3rem,1rem + 8.4vw,11.5rem);max-width:7em}.gal .w .lede{max-width:30em;margin:clamp(36px,4vw,64px) 0 clamp(72px,9vw,160px)}
+.gal>a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;text-decoration:none;margin-bottom:clamp(96px,12vw,220px)}.gal>a:last-child{margin-bottom:0}.gal a img{width:100%;grid-row:1}.gal a>div{grid-row:1;display:grid;gap:14px}.gal h2{font-size:clamp(2.2rem,1.4rem + 2.8vw,4.6rem)}.gal a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.r0 img{grid-column:1/span 9}.r0 div{grid-column:10/-1;padding-right:var(--g)}.r1 img{grid-column:7/-1}.r1 div{grid-column:2/span 4}.r2 img{grid-column:3/span 6}.r2 div{grid-column:9/span 4;padding-right:var(--g)}.r3 img{grid-column:5/-1}.r3 div{grid-column:1/span 4;padding-left:var(--g)}
+@media(max-width:900px){.gal>a{display:block}.gal a>div{padding:22px var(--g) 0!important}}
+</style>
