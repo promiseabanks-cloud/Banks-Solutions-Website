@@ -43,7 +43,7 @@ const still=['arch','stairs','wheel','helix','bowl','wide'];
 import {film} from '../scripts/film';
 const hero=document.querySelector<HTMLElement>('.hero')!;
 if(document.documentElement.classList.contains('film')){
-  const tall=innerHeight>innerWidth,copy=hero.querySelector<HTMLElement>('.copy')!,cards=[...hero.querySelectorAll<HTMLElement>('.cards li')];const A=[.15,.36,.57,.8,1.01];
+  const tall=innerHeight>innerWidth,copy=hero.querySelector<HTMLElement>('.copy')!,cards=[...hero.querySelectorAll<HTMLElement>('.cards li')];const A=[.13,.31,.57,.8,1.01];
   film({el:hero,canvas:hero.querySelector('canvas')!,count:tall?40:60,src:i=>`/film/${tall?'m/':''}${String(i).padStart(2,'0')}.webp`,onframe(p){
     const o=Math.min(1,p/.09);copy.style.opacity=String(1-o);copy.style.visibility=o===1?'hidden':'';copy.style.transform=`translateY(${-30*o}px)`;
     cards.forEach((c,i)=>c.classList.toggle('on',p>=A[i]&&p<A[i+1]))}});
