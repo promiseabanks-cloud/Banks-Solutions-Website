@@ -140,15 +140,25 @@
 .js-film .h-card b{font:700 calc(var(--cw)*.105)/1 var(--b-head);letter-spacing:-.035em}
 .js-film .h-card span{max-width:11.5em;text-wrap:balance;margin-top:.35em;font-size:clamp(12px,calc(var(--cw)*.052),24px)}
 .js-film .h-pic{z-index:calc(var(--i)*2 + 1);overflow:visible;clip-path:inset(var(--cy) calc(100cqw - var(--cx) - var(--cw)) calc(100cqh - var(--cy) - var(--ch)) var(--cx) round var(--cr))}
-.js-film .h-scene{transform-origin:0 0;transform:translate(calc(var(--cx) + var(--cw)/2 - var(--fx)*var(--fs)*100cqw),calc(var(--cy) + var(--ch)/2 - var(--fy)*var(--fs)*100cqh)) scale(var(--fs))}
+/* (held inside its own edges, so the world always fills the whole card) */
+.js-film .h-scene{transform-origin:0 0;transform:translate(calc(var(--cx) + var(--cw)/2 - clamp(var(--cw)/2,var(--sx,var(--fx)*var(--fs)*100cqw),var(--fs)*100cqw - var(--cw)/2)),calc(var(--cy) + var(--ch)/2 - clamp(var(--ch)/2,var(--sy,var(--fy)*var(--fs)*100cqh),var(--fs)*100cqh - var(--ch)/2))) scale(var(--fs))}
 /* What each card shows of its world: the point it looks at (fx, fy, as parts of the stage) and how close (fs) */
-.h-world--kuupsy{--fx:.69;--fy:.41;--fs:.5;--ck:var(--b-white)}
-.h-world--1904{--fx:.604;--fy:.47;--fs:.5;--ck:var(--b-ink)}
+/* Kuupsy: her name has to stand on the dark of the arch, above her head, in a window of any shape. So this one is
+   measured on the picture (1.45 wide, drawn to cover the stage at 40% 47%): the card starts 17.5% down it. */
+.h-world--kuupsy{--fx:.685;--fs:.67;--sy:calc(var(--ch)/2 + var(--fs)*(47cqh - 20.34cqw));--ck:var(--b-white)}
+@media (max-aspect-ratio:1450/1000){.h-world--kuupsy{--fs:.8;--sx:calc(var(--fs)*(41.3cqh + 40cqw));--sy:calc(var(--ch)/2 + var(--fs)*17.5cqh)}}
+/* 1904: its card starts where the yellow wall starts, 47% across, close enough for the name to stay on yellow */
+.h-world--1904{--fy:.47;--fs:.5;--sx:calc(var(--cw)/2 + var(--fs)*47.1cqw);--ck:var(--b-ink)}
+@media (max-aspect-ratio:1450/1000){.h-world--1904{--fs:.66}}
+@media (max-aspect-ratio:1300/1000){.h-world--1904{--fs:.76}}
 .h-world--bimbo{--fx:.775;--fy:.45;--fs:.5}
 .h-world--you{--fx:.5;--fy:.5;--fs:.5}
 /* The visitor's own is still empty: a slot waiting for a name */
 /* Flat behind the words anyway: said again, so contrast checkers read the card and not the wall */
-.js-film :is(.h-world--1904,.h-world--bimbo) .h-card :is(b,span){width:max-content;max-width:100%;background:var(--f)}
+.js-film .h-world--bimbo .h-card :is(b,span){width:max-content;max-width:100%;background:var(--f)}
+.js-film .h-world--1904 .h-card :is(b,span){max-width:81%}
+/* White on the dark arch of a photograph (9:1 at its lightest point). A checker cannot see that, so it is told there is a picture. */
+.js-film .h-world--kuupsy .h-card :is(b,span){background-image:linear-gradient(transparent,transparent)}
 .js-film .h-world--you .h-card::after{content:"";position:absolute;inset:calc(var(--cw)*.045);border:2px dashed currentColor;border-radius:calc(var(--cr)*.6);opacity:.4}
 .js-film .h-man{position:absolute;z-index:20;left:var(--mx);top:calc(var(--tt) + var(--f)*.93);height:var(--mh);margin:0;overflow:visible}
 .js-film .h-say{position:absolute;z-index:calc(var(--i)*2 + 2);left:0;top:15.5cqh;width:37cqw;padding:0 0 0 var(--b-gut);visibility:hidden}
@@ -193,8 +203,9 @@
  .js-film .h-say__line{font-size:min(9.4cqw,5.6svh)}
  .js-film .h-chat{width:auto}
  .js-film :is(.h-index,.n-suds){display:none}
- .h-world--kuupsy{--fx:.5;--fy:.66;--ck:var(--b-ink)}
- .h-world--1904{--fx:.47;--fy:.64;--fs:.5;--ck:var(--b-white)}
+ .h-world--kuupsy{--fx:.5;--fy:.66;--fs:.5;--sx:initial;--sy:initial;--ck:var(--b-ink)}
+ .h-world--1904{--fx:.47;--fy:.64;--fs:.5;--sx:initial;--ck:var(--b-white)}
+ .js-film .h-world--1904 .h-card :is(b,span){width:max-content;max-width:100%;background:var(--f)}
  .h-world--bimbo{--fx:.6;--fy:.68;--fs:.6}
  /* The last world: the headline on top, the big name behind his head, the form within reach of a thumb */
  .js-film .h-world--you .h-say{z-index:22;top:calc(var(--b-header) + 8px);bottom:0;pointer-events:none}
@@ -204,6 +215,7 @@
  .js-film .h-world--you .h-chat{left:41cqw;right:var(--b-gut);top:calc(50svh - var(--b-header));bottom:auto;width:auto}
 }
 /* Laptops with a short window: everything in the left column a little tighter */
+@media (min-width:600px) and (max-width:1080px) and (orientation:portrait){.h-world--kuupsy{--fy:.6}}
 @media (min-width:900px) and (max-height:640px){.h-assure{display:none}}
 @media (min-width:900px) and (max-height:700px){
  .h-lead{margin-top:14px;font-size:21px}

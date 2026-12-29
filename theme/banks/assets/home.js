@@ -299,8 +299,9 @@
 
       var looks = worlds.map(function (w) {
         var css = getComputedStyle(w);
-        var num = function (n) { return parseFloat(css.getPropertyValue(n)); };
-        return { x: num('--fx'), y: num('--fy'), s: num('--fs'), k: css.getPropertyValue('--k').trim() };
+        // Where the styles put the picture inside its card
+        var put = new DOMMatrixReadOnly(getComputedStyle($('.h-scene', w)).transform);
+        return { x: put.e, y: put.f, s: put.a, k: css.getPropertyValue('--k').trim() };
       });
       worlds.forEach(function (w, i) {
         var t = at(i);
@@ -312,7 +313,7 @@
         var say = $('.h-say', w);
 
         gsap.set(pic, { clipPath: 'inset(' + c.y + 'px ' + (W - c.x - c.w) + 'px ' + (H - c.y - c.h) + 'px ' + c.x + 'px round ' + R + 'px)' });
-        gsap.set(scene, { x: c.x + c.w / 2 - look.x * look.s * W, y: c.y + c.h / 2 - look.y * look.s * H, scale: look.s, transformOrigin: '0 0' });
+        gsap.set(scene, { x: look.x, y: look.y, scale: look.s, transformOrigin: '0 0' });
 
         // Waiting: each opening brings the next card to the edge.
         later(function () {
