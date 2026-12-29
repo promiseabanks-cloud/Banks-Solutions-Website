@@ -16,6 +16,7 @@ if(stage&&canvas){
       const lite=!poster&&(innerWidth<760||(navigator.hardwareConcurrency||4)<=4);
       const eng=mountEngine({canvas,lite,poster,onReady:()=>stage.classList.add('is-live'),onLost:()=>stage.classList.remove('is-live')});
       if(!reduce&&!poster){
+        stage.parentElement?.classList.add('is-film');
         ScrollTrigger.create({trigger:stage,start:'top top',end:'bottom bottom',scrub:0.6,onUpdate:s=>{eng.state.progress=s.progress}});
         // copy fades out as the sculpture separates; native scrolling throughout
         gsap.to('[data-hero-copy]',{opacity:0,y:-24,ease:'none',scrollTrigger:{trigger:stage,start:'12% top',end:'38% top',scrub:true}});

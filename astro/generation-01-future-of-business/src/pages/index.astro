@@ -111,7 +111,7 @@ const solPaths=['/solutions/websites/','/solutions/web-apps/','/solutions/automa
 </Base>
 
 <style is:global>
-.hero{height:230vh}
+.hero{height:100svh}.hero.is-film{height:230vh}
 .hero .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--obsidian)}
 .hero .poster,.hero .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s var(--ease)}
@@ -124,7 +124,7 @@ const solPaths=['/solutions/websites/','/solutions/web-apps/','/solutions/automa
 .hero .cta{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;margin-top:2rem}
 .hero .assure{margin-top:1.6rem;color:var(--muted);font-size:.95rem;max-width:44ch}
 .hero .cue{position:absolute;right:var(--gutter);bottom:clamp(2rem,6vh,3.4rem);z-index:2;text-decoration:none;writing-mode:vertical-rl;opacity:.7}
-@media(max-width:760px){.hero{height:180vh}.hero .copy{padding-bottom:2.2rem;justify-content:flex-end}.hero .cue{display:none}.hero .poster img{object-position:60% 20%}}
+@media(max-width:760px){.hero.is-film{height:180vh}.hero .copy{padding-bottom:2.2rem;justify-content:flex-end}.hero .cue{display:none}.hero .poster img{object-position:60% 20%}}
 .sheet{margin-top:-3.5rem;border-radius:32px 32px 0 0;z-index:3;padding-top:clamp(3rem,6vw,5rem)}
 .proof{display:grid;gap:2.4rem;padding-bottom:var(--chapter)}
 .names{display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;list-style:none;font:600 var(--t1)/1.2 var(--f-display);letter-spacing:-.02em}
@@ -179,5 +179,6 @@ const solPaths=['/solutions/websites/','/solutions/web-apps/','/solutions/automa
 .faq summary::after{content:"+";font-family:var(--f-mono);font-size:1.4rem}.faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:1rem;color:var(--muted);max-width:60ch}
 .final{padding-block:calc(var(--chapter) * 1.3)}.final .label{margin-bottom:1.6rem}.final h2{max-width:16ch;margin-bottom:2rem}
+@media(max-width:760px){.hero .poster,.hero .poster img,.hero canvas{bottom:auto;height:42svh}.hero .copy{justify-content:flex-start;padding-top:calc(42svh + 4px);padding-bottom:1rem}.hero h1{font-size:2.35rem;margin-bottom:.9rem}.hero .copy .label{margin-bottom:.8rem}.hero .lede{font-size:.95rem;line-height:1.5}.hero .cta{margin-top:1.1rem}.hero .assure{margin-top:.9rem;font-size:.82rem}}
 </style>
 <script>import "../scripts/hero.ts";</script>

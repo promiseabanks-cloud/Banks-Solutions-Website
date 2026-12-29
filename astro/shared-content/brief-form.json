@@ -1,0 +1,15 @@
+{
+ "title": "Tell us what you’re building.",
+ "lede": "Answer a few questions about your business and what’s not working. It takes about 10 minutes. We reply within two working days with what we’d build, how long it takes and what it costs.",
+ "steps": [
+  {"n":"1","when":"About 10 minutes","title":"You answer six short questions","body":"What you need, your business, what is not working, budget, timeline and how to reach you."},
+  {"n":"2","when":"Within two working days","title":"We reply with a proposal","body":"What we would build, how long it takes and what it costs. If a smaller fix would do, we say so."},
+  {"n":"3","when":"When you accept","title":"It becomes your project","body":"Your brief opens as a project in your client portal, with files, progress and payments in one place."}
+ ],
+ "needs": ["A website","An online store","A web app or custom solution","Automation & CRM","AI for a specific job","Looking after what I have","Getting found on Google and in AI","Not sure yet"],
+ "industries": ["Finance and microfinance","Legal","Hotels and hospitality","Education","Health","Non-profit","Fashion","Retail and e-commerce","Professional services","Something else"],
+ "budgets": ["Under ₦500,000","₦500,000 to ₦1 million","₦1 million to ₦3 million","₦3 million to ₦10 million","Over ₦10 million","Not sure yet"],
+ "timelines": ["As soon as possible","Within a month","In the next 1 to 3 months","Just exploring for now"],
+ "consent": "Banks Solutions may use these details to reply to this brief. We never sell them.",
+ "rather": "Rather talk first? Email contact@bankssolution.ng."
+}

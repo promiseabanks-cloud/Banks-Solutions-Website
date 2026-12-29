@@ -97,10 +97,10 @@ const stations=[{k:'Enquiry',t:site.flow[0].line},{k:'Website',t:'Where the cust
 .hero.is-film .stage{position:sticky;top:0}
 .poster,.poster img,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero canvas{opacity:0}.hero.is-live canvas{opacity:1}.hero.is-live .poster{visibility:hidden}
-.lead{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;max-width:min(52rem,100%);padding-top:100px;margin-left:0;padding-bottom:3rem}
+.hero .lead{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:1.6rem;max-width:min(52rem,100%);padding-top:100px;margin-left:0;padding-bottom:3rem}
 .lead h1{max-width:11ch}.lead .lede{max-width:40ch}.lead .cta{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}.lead .assure{max-width:50ch}
 .station{position:absolute;left:var(--gutter);bottom:clamp(2rem,8vh,5rem);max-width:26ch}.station .d3{margin-top:.8rem;font-size:var(--t2)}
-@media(max-width:760px){.hero:not(.is-film) .poster img{object-position:70% 50%}.lead{justify-content:flex-end;padding-top:90px}.lead h1{font-size:clamp(2.6rem,12vw,3.6rem)}.lead .lede{font-size:1.05rem}}
+@media(max-width:760px){.hero:not(.is-film) .poster img{object-position:70% 50%}.hero .lead{justify-content:flex-end;padding-top:90px}.lead h1{font-size:clamp(2.6rem,12vw,3.6rem)}.lead .lede{font-size:1.05rem}}
 .chapter .wrap{padding-block:0}
 .proof,.problem,.solutions,.flow,.work,.products,.process,.voices,.faq,.cta{padding-block:var(--chapter)}
 .proof{padding-block:clamp(4rem,8vw,7rem)}
@@ -143,4 +143,5 @@ const stations=[{k:'Enquiry',t:site.flow[0].line},{k:'Website',t:'Where the cust
 .faq summary{cursor:pointer;font-size:var(--t1);font-weight:300;list-style:none;display:flex;justify-content:space-between;gap:2rem}.faq summary::after{content:'+';font-family:var(--f-mono)}.faq details[open] summary::after{content:'–'}
 .faq summary::-webkit-details-marker{display:none}.faq details p{margin-top:1rem;color:var(--muted);max-width:60ch}
 .cta h2{max-width:13ch}.cta .lede{margin-top:2rem}
+@media(max-width:760px){.poster,.poster img,.hero canvas{bottom:auto;height:42svh}.hero .lead{justify-content:flex-start;padding-top:calc(42svh + 8px);gap:1rem;padding-bottom:1rem}.lead h1{font-size:2.5rem}.lead .lede{font-size:.95rem;line-height:1.5}.lead .assure{font-size:.72rem}.lead .cta{gap:1.2rem}.station{bottom:1.6rem}.hero.is-film .lead~.station{top:auto}}
 </style>
