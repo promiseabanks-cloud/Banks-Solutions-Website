@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import {pages} from '../lib/content';
+export function getStaticPaths(){
+  const bespoke=new Set(['/','/start/','/solutions/','/work/']);
+  return pages.filter(p=>!bespoke.has(p.path)).map(p=>({params:{slug:p.path.replace(/^\/|\/$/g,'')},props:{path:p.path}}));
+}
+const {path}=Astro.props;
+const rec=pages.find(p=>p.path===path)!;
+const html=rec.html.replace(/^<div><span><\/span><i><\/i><\/div>\s*/,'');
+const isArticle=html.includes('<article');
+---
+<Base path={path} theme="light">
+  <article class="doc chapter">
+    <div class={`wrap prose ${isArticle?'is-article':''}`} set:html={html}></div>
+  </article>
+</Base>
+<style is:global>
+.doc{padding:calc(84px + clamp(4rem,8vw,7rem)) 0 var(--chapter);min-height:80vh}
+.prose{max-width:1100px}.prose>*{max-width:var(--measure)}
+.prose h1{font-size:var(--t3);margin-bottom:1.4rem;max-width:14ch}
+.prose h2{font-size:var(--t2);margin:3.6rem 0 1.2rem;max-width:20ch}
+.prose h3{font-size:var(--t1);margin:2.2rem 0 .8rem}
+.prose p,.prose li{margin:0 0 1.1rem}.prose ul,.prose ol{padding-left:1.4rem;margin-bottom:1.4rem}
+.prose a{color:var(--current);text-underline-offset:3px}
+.prose img{height:auto;margin:2.4rem 0;max-width:min(100%,920px)}
+.prose figure{margin:2rem 0}.prose blockquote{border-left:1px solid var(--ink);padding-left:1.4rem;margin:1.8rem 0;font:400 var(--t1)/1.35 var(--f-serif);font-style:italic}
+.prose table{border-collapse:collapse;width:100%;max-width:900px;margin:2rem 0;font-size:.95rem}.prose th,.prose td{border-bottom:1px solid var(--line);padding:.7rem .8rem;text-align:left;vertical-align:top}
+.prose time,.prose header ul{color:var(--muted);font-size:.9rem}.prose header ul{list-style:none;padding:0;display:flex;gap:1.2rem;flex-wrap:wrap}
+.prose header p{font:400 var(--t1)/1.4 var(--f-serif);color:var(--muted)}
+.prose details{border-top:1px solid var(--line);padding:1rem 0}.prose summary{cursor:pointer;font-weight:600}
+</style>

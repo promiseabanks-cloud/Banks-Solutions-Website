@@ -1,0 +1,84 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/public-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import '../styles/shared.css';
+import {site,byPath} from '../lib/content';
+import {ldFor} from '../lib/seo';
+interface Props{path:string;title?:string;description?:string;theme?:'dark'|'light';robots?:string;image?:string}
+const {path,theme='light',image}=Astro.props;
+const rec=byPath(path);
+const title=Astro.props.title??rec?.title??'Banks Solutions';
+const description=Astro.props.description??rec?.description??'';
+const robots=Astro.props.robots??rec?.robots??'index, follow';
+const canonical=new URL(path,'https://bankssolution.ng').href;
+const og=image??rec?.og?.image??'https://bankssolution.ng/wp-content/themes/banks/assets/img/banks-solutions-og.jpg';
+const ld=ldFor(path);
+---
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+{description&&<meta name="description" content={description}>}
+<meta name="robots" content={robots}><link rel="canonical" href={canonical}>
+<meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:image" content={og}><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3efe8">
+<link rel="icon" href="/favicon.ico">
+<script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+<slot name="head"/>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Banks Solutions home"><img class="on-light" src="/logo/lockup-lagoon.svg" alt="Banks Solutions" width="200" height="30"><img class="on-dark" src="/logo/lockup-reverse.svg" alt="" width="200" height="30"></a>
+    <div class="head-r"><a class="t" href="/start/">Start a project</a><button class="menu-btn" data-open aria-haspopup="dialog" aria-controls="menu"><i aria-hidden="true"></i>Menu</button></div>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button class="close" data-close>Close</button>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      {site.nav.map(n=><a href={n.href}>{n.label}</a>)}
+      <a href="/start/">Start a project</a>
+    </nav>
+    <div class="side"><p class="label">Lagos · Ilorin</p><p style="max-width:30ch;font-size:var(--t1);line-height:1.4">{site.hero.assurance}</p><p class="label">{site.brand.legal} · {site.brand.rc}</p></div>
+  </div>
+</dialog>
+<main id="main"><slot/></main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="big">{site.finalCta.h2}</p>
+    <p style="margin-bottom:4rem"><a class="btn" href="/start/">Start a project</a></p>
+    <div class="cols">
+      <div><h2>Solutions</h2><ul><li><a href="/solutions/websites/">Websites &amp; e-commerce</a></li><li><a href="/solutions/web-apps/">Web apps &amp; custom solutions</a></li><li><a href="/solutions/automation-crm/">Automation &amp; CRM</a></li><li><a href="/solutions/ai/">AI solutions</a></li><li><a href="/solutions/care-plans/">Care plans</a></li><li><a href="/solutions/seo-aeo/">SEO &amp; AI search</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/work/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/banks-business-engine/">Banks Business Engine</a></li><li><a href="/shop/">Shop</a></li><li><a href="/labs/">Labs</a></li></ul></div>
+      <div><h2>Read</h2><ul><li><a href="/knowledge/">Knowledge</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/industries/">Industries</a></li><li><a href="/managed-websites/">Managed websites</a></li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="/contact/">Contact</a></li><li><a href="/start/">Start a project</a></li><li>{site.brand.offices.join(' · ')}, Nigeria</li></ul></div>
+    </div>
+    <div class="legal"><span>© {new Date().getFullYear()} {site.brand.legal} · {site.brand.rc}</span><span><a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a></span></div>
+  </div>
+</footer>
+<script>
+  const dlg=document.getElementById('menu') as HTMLDialogElement;
+  document.querySelector('[data-open]')?.addEventListener('click',()=>dlg.showModal());
+  document.querySelector('[data-close]')?.addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if((e.target as HTMLElement).closest('a'))dlg.close()});
+  // chapter tone: the whole page changes colour once, on purpose, while a dark chapter is on screen
+  const dark=[...document.querySelectorAll<HTMLElement>('[data-tone="dark"]')];
+  if(dark.length){
+    const on=new Set<Element>();
+    const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.dataset.tone=on.size?'dark':'light'},{rootMargin:'-45% 0px -45% 0px'});
+    dark.forEach(d=>io.observe(d));
+  }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target as HTMLElement;el.style.transition='opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1)';el.style.opacity='1';el.style.transform='none'}),{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.95)return;el.style.opacity='0';el.style.transform='translateY(12px)';io.observe(el)});
+  }
+</script>
+</body></html>
