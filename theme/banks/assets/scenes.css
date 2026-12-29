@@ -116,6 +116,7 @@
 :is(.f-sky,.f-coral,.f-lilac,.f-clay,.f-signal,.f-silver,.f-cloud){--b-act:var(--b-ink);--b-act-on:var(--b-white)}
 :is(.f-black,.f-graphite,.f-ink,.f-cobalt,.f-pine){--b-act:var(--b-white);--b-act-on:var(--b-ink)}
 :is(.f-signal,.f-clay){--dot:var(--b-white)}
+body:not(.b-nav-open):has([data-hero]:is(.f-signal,.f-clay)) .b-header:not(.is-scrolled) .b-mark__dot{fill:var(--b-white)}
 /* The layer that floods an opening with its next colour, and the boxes that change tone with it (B.wall) */
 .s-wall{position:absolute;inset:0;z-index:0}
 .s-tone.s-tone{background:none}

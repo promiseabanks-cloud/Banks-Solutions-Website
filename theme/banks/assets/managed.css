@@ -265,7 +265,7 @@ button.mw-day__in{cursor:pointer}
 .mw-done strong{white-space:nowrap}
 
 /* Project Desk's own receipt and renewal pages at this address */
-.pd-managed-page.pd-managed-page{width:auto;max-width:var(--b-wrap);padding-block:clamp(120px,14vw,220px)}
+.pd-managed-page.pd-managed-page{width:auto;max-width:none;padding-block:clamp(120px,14vw,220px)}
 .pd-managed-page h1{max-width:9em;font-size:clamp(3rem,8vw,8.4rem);line-height:.89;letter-spacing:-.058em}
 .pd-managed-page p{max-width:34em;margin-bottom:28px;font-size:clamp(1rem,1.25vw,1.3rem)}
 

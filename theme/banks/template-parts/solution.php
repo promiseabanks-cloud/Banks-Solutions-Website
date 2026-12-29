@@ -21,7 +21,7 @@ $b_tick  = '--tf:var(--b-' . $b_look['tick'] . ');--tk:var(--b-' . ( banks_field
 				<p class="p-lede"><?php echo esc_html( $b['answer'] ); ?></p>
 				<div class="p-actions">
 					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b['start'] ); ?>" data-magnetic>Start a project</a>
-					<a class="b-btn b-btn--on b-btn--lg" href="#so-plans">See prices</a>
+					<a class="b-btn b-btn--on b-btn--lg" href="#so-plans"><?php echo esc_html( array_filter( array_column( $b['plans'], 'naira' ) ) ? 'See prices' : 'What it costs' ); ?></a>
 				</div>
 				<ul class="so-hero__facts">
 					<?php foreach ( $b['facts'] as $b_f ) : ?>

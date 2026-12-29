@@ -15,9 +15,9 @@ get_template_part(
 		'service_type' => 'Website and web app maintenance and support',
 		'start'        => banks_route( '/start/', '/contact/' ),
 		'h1'           => 'Someone who already knows your setup',
-		'answer'       => 'A Banks Solutions care plan keeps your website or app updated, backed up, secure and monitored, with a monthly allowance for changes. Plans start at ₦150,000 a month, and support requests go through the Support tab in your client portal, so nothing gets lost in WhatsApp.',
+		'answer'       => 'A Banks Solutions care plan keeps your website or app updated, backed up, secure and monitored, with a monthly allowance for changes. Every plan is sized to what you run, and support requests go through the Support tab in your client portal, so nothing gets lost in WhatsApp.',
 		'facts'        => array(
-			array( '₦150k', 'a month, from' ),
+			array( 'Fixed', 'monthly fee' ),
 			array( '24/7', 'uptime monitoring' ),
 			array( '1', 'named person to call' ),
 		),
@@ -86,7 +86,7 @@ get_template_part(
 			'You only want the cheapest hosting available',
 		),
 		'plans_title'  => 'How much does website maintenance cost in Nigeria?',
-		'plans_text'   => 'Care plans start at ₦150,000 a month. The exact figure depends on how much we look after, how much change work you need and how fast you need us; we size it after the takeover audit and give you a number, not a range.',
+		'plans_text'   => 'The monthly figure depends on how much we look after, how much change work you need and how fast you need us; we size it after the takeover audit and give you a number, not a range.',
 		'plans'        => array(
 			array(
 				'name'  => 'Takeover audit',
@@ -97,8 +97,7 @@ get_template_part(
 			),
 			array(
 				'name'     => 'Care plan',
-				'naira'    => 150000,
-				'from'     => true,
+				'label'    => 'Sized to you',
 				'featured' => true,
 				'when'     => 'A month',
 				'text'     => 'Tested updates, verified backups, security and uptime monitoring, speed care, monthly change work and a named person.',
@@ -114,7 +113,7 @@ get_template_part(
 		),
 		'plans_note'   => 'No long lock-in. New features and redesigns are quoted as separate projects, so the plan stays honestly priced.',
 		'faqs'         => array(
-			array( 'What does website maintenance include?', 'A Banks Solutions care plan includes tested updates, verified off-site backups, security monitoring, uptime monitoring, speed care, a monthly allowance for small changes and a written monthly report, all handled by a named person who knows your setup. Plans start at ₦150,000 a month.' ),
+			array( 'What does website maintenance include?', 'A Banks Solutions care plan includes tested updates, verified off-site backups, security monitoring, uptime monitoring, speed care, a monthly allowance for small changes and a written monthly report, all handled by a named person who knows your setup.' ),
 			array( 'How fast do you respond?', 'Response time depends on the plan and is written into your agreement. A site that is down is treated as urgent on every plan, including the entry one. You can follow every request in the Support tab of your client portal.' ),
 			array( 'Do you look after sites you didn’t build?', 'Yes. We take over existing websites and apps regularly. It starts with a takeover audit so we know exactly what we are inheriting, and occasionally that audit finds problems serious enough that we fix them before the plan starts.' ),
 			array( 'What counts as included change work?', 'Content edits, new or updated pages, swapped images, updated details and small layout changes. New features and redesigns are not included: those are projects, quoted separately, so the monthly fee stays honest.' ),
