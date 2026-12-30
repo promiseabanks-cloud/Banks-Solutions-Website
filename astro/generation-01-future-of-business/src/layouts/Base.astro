@@ -7,7 +7,7 @@ import {site,byPath,services} from '../lib/content';
 import {ldFor} from '../lib/seo';
 interface Props{path:string;tone?:'dk'|'lt';over?:boolean;title?:string}
 const {path,tone='dk',over=false}=Astro.props;const rec=byPath(path);
-const title=Astro.props.title??rec?.title??'Banks Solutions';const desc=rec?.description||'Your order with Banks Solutions.';
+const title=Astro.props.title??rec?.title??'Banks Solutions';const desc=rec?.description||(path==='/404/'?'This page could not be found.':'Your order with Banks Solutions.');
 const canonical='https://bankssolution.ng'+path;const og=rec?.og?.image??'https://bankssolution.ng/wp-content/uploads/2026/10/banks-solutions-og.jpg';
 ---
 <!doctype html>
@@ -15,7 +15,7 @@ const canonical='https://bankssolution.ng'+path;const og=rec?.og?.image??'https:
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>{desc&&<meta name="description" content={desc}>}
-<meta name="robots" content={rec?.robots??'index, follow'}><link rel="canonical" href={canonical}>
+<meta name="robots" content={rec?.robots??(path==='/404/'?'noindex':'index, follow')}><link rel="canonical" href={canonical}>
 <meta property="og:type" content="website"><meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:url" content={canonical}><meta property="og:image" content={og}><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0c0d"><link rel="icon" href="/favicon.ico">
 <script is:inline>(function(d,c){d.classList.add('js');c=navigator.connection||{};if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&!c.saveData&&!/2g/.test(c.effectiveType||''))d.classList.add('film')})(document.documentElement)</script>

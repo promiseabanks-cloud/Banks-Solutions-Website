@@ -38,7 +38,7 @@ h1{font-size:var(--h1);line-height:.9;letter-spacing:-.045em;font-weight:300}h2{
 /* open questions */
 .qs dt{font:380 var(--l)/1.18 var(--serif);letter-spacing:-.015em}.qs dd{color:var(--mut);margin:12px 0 0;max-width:36em}.qs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(44px,5vw,88px) var(--gap)}
 @media(max-width:900px){:root{--head:70px}.idx .in{grid-template-columns:1fr}.idx .pic{display:none}.ft .g>p,.ft nav{grid-column:1/-1}.ft nav{margin-top:48px}.qs{grid-template-columns:1fr}.hd img{height:25px}.go{font-size:1.25rem}.go::before{width:60px;height:60px}.hd .st{font-size:.95rem}}
-@media(max-width:600px){.hd .st span{display:none}.hd .st{white-space:nowrap}.hd img{height:auto;width:min(41vw,164px)}}
+@media(max-width:600px){.hd .st span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hd .st{white-space:nowrap}.hd img{height:auto;width:min(41vw,164px)}}
 .hd[data-over] .st{background:var(--sheet);padding-inline:18px}
 @media(max-width:600px){.hd[data-over] .st{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

@@ -1,30 +1,26 @@
-# Comparison and self-scoring (no winner chosen)
+# Comparison (no winner chosen)
 
-Scored by the builder against the brief's rubric, from lab evidence and my own screenshot review only. Treat as a starting point for the owner's judgement, not a verdict. Real-device, screen-reader and field-speed checks are still missing.
+Scored by the builder from the evidence in QA.md and my own review of screenshots. The art, type and motion lines are opinion. Your judgement comes first.
 
-| Rubric (max) | 01 Future of Business | 02 Quiet Revolution | 03 Beyond the Screen |
+| | 01 Future of Business | 02 Quiet Revolution | 03 Beyond the Screen |
 |---|---|---|---|
-| Art direction (20) | 15 | 15 | 14 |
-| Typography (15) | 11 | 13 | 11 |
-| Motion (15) | 10 | 10 | 11 |
-| Conversion and content (20) | 15 | 15 | 15 |
-| Mobile and accessibility (15) | 11 | 11 | 11 |
-| Performance and engineering (15) | 10 | 10 | 10 |
-| **Total (100)** | **72** | **74** | **72** |
+| Art direction (20) | 17 | 18 | 17 |
+| Typography (15) | 12 | 14 | 13 |
+| Motion (15) | 13 | 13 | 14 |
+| Conversion and content (20) | 17 | 16 | 17 |
+| Mobile and accessibility (15) | 13 | 13 | 12 |
+| Performance and engineering (15) | 13 | 14 | 13 |
+| **Total (100)** | **85** | **88** | **86** |
 
-## What each is
-- **01** Obsidian studio, machined glass-and-metal engine, bright "sheet" chapters, dark work gallery. Strongest "digital engine" metaphor; heroes the most product-like.
-- **02** Warm editorial, Instrument Serif, porcelain sculpture that twists, full-screen menu, one dark exhibition chapter. Strongest typography and whitespace; the sculpture still reads a little like a stack of plates.
-- **03** Dark hall where the planes are the real client sites, camera dolly with three stations, pill navigation, layered project frames. Uses authentic project imagery most directly; the 3D is the plainest geometry.
+Three points or fewer apart is not a meaningful difference. Points held back everywhere: no real phone, Safari or screen reader test, and live tools not connected.
 
-## Distinct on purpose
+## What each one says
 | | 01 | 02 | 03 |
 |---|---|---|---|
-| Hero geometry | engine of six rings | 30 twisting discs | hall of site planes |
-| Display type | Familjen Grotesk 600 | Instrument Serif | Public Sans 300 |
-| Navigation | bar + menu | full-screen dialog | centred pill |
-| Projects | dark gallery | matted frames with wall labels | stacked-offset frames |
-| Transitions | dark to light "sheets" | tone shift to dark chapter | hard cuts between dark rooms and bright chapters |
-
-## Honest weak points (all three)
-Procedural 3D, not Blender-quality; inner pages generic; interactive widgets not rebuilt; 3D-on performance unproven on a real phone; no reference-site research.
+| Idea | Your logo is a machine; it opens into the six services | One enquiry is a yellow ball; follow it from arrival to reply | Walk through a phone into a hall of your client sites |
+| Feels like | A precise product launch | A gallery, warm and calm | A film, large and confident |
+| Type | Familjen Grotesk | Newsreader serif | Archivo, changing width |
+| Navigation | Top bar | Full-page index | Bar at the bottom |
+| Client work | Each site fitted into the machine | Framed on a sunlit wall | On the giant phone |
+| Main strength | Explains the offer fastest | Most distinctive, lightest | Client work is the hero |
+| Main risk | Dark technology look is a busy field | Least "technology" at first glance | Depends on client sites staying good-looking |

@@ -139,9 +139,9 @@ def pose(t):
         aim(cam,(fx-1.6+1.8*t,-dist,fz+1.9-.3*g),(fx,-.4,fz));cam.data.lens=50
 if __name__=='__main__':
     if mode=='still':
-        V={'arch':((3.6,-6.2,4.9),(4.75,-.8,3.9),50,.10),'stairs':((.9,-7.2,3.6),(1.5,-.8,2.15),50,.36),'helix':((-.6,-6.6,2.0),(.7,-1.5,.35),50,.52),'wheel':((4.2,-7.6,2.2),(5.3,-1,1.35),50,.2),'bowl':((3.6,-5.6,-.2),(4.5,-1.3,-1.4),50,1),'wide':((-.8,-19,3.2),(2.2,-.4,1.0),50,.3)}
+        VW={'arch':((3.6,-6.2,4.9),(4.75,-.8,3.9),50,.10),'stairs':((.9,-7.2,3.6),(1.5,-.8,2.15),50,.36),'helix':((-.6,-6.6,2.0),(.7,-1.5,.35),50,.52),'wheel':((4.2,-7.6,2.2),(5.3,-1,1.35),50,.2),'bowl':((4.6,-6.4,.0),(5.55,-1.3,-1.2),50,1),'wide':((-.8,-19,3.2),(2.2,-.4,1.0),50,.3)}
         for k in args[4].split(','):
-            a,b,l,t=V[k];pose(t);aim(cam,a,b);cam.data.lens=l;render(os.path.abspath(f'{OUT}_{k}.png'))
+            a,b,l,t=VW[k];pose(t);aim(cam,a,b);cam.data.lens=l;render(os.path.abspath(f'{OUT}_{k}.png'))
     elif mode=='seq':
         N,a,b=map(int,args[4:7])
         for i in range(a,b):
