@@ -30,5 +30,13 @@ for(const [k,dir] of Object.entries(gens)){
 }
 for(const f of media)if(fs.existsSync(`shared-content/media/${f}`))fs.copyFileSync(`shared-content/media/${f}`,`${OUT}/media/${f}`);else console.log('no media',f);
 fs.copyFileSync('tools/review-index.html',`${OUT}/index.html`);
+// review copy only: a switcher on every page, so a reader can move between the three designs and back to the start
+const NAMES={g1:'The Future of Business',g2:'The Quiet Revolution',g3:'Beyond the Screen'};
+const CSS='<style>.rvw{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:2147483000;display:grid;background:#fff;box-shadow:0 0 0 1px #0e1a1b;font:600 15px/1 system-ui,sans-serif;letter-spacing:0}.rvw a{display:grid;place-items:center;width:46px;height:46px;color:#0e1a1b;text-decoration:none}.rvw a+a{border-top:1px solid #0e1a1b}.rvw a:hover{background:#e6eae8}.rvw a[aria-current]{background:#0e1a1b;color:#fff}.rvw a:focus-visible{outline:3px solid #0b3b40;outline-offset:-5px}@media(max-width:700px){.rvw{font-size:14px}.rvw a{width:36px;height:44px}}</style>';
+const sw=(dir,k)=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=`${dir}/${e.name}`;if(e.isDirectory()){sw(f,k);continue}if(!e.name.endsWith('.html'))continue;
+  const rel=path.relative(`${OUT}/${k}`,f),up='../'.repeat(rel.split('/').length);
+  const nav=`${CSS}<nav class="rvw" aria-label="Review: switch design"><a href="${up}index.html" title="All three designs" aria-label="All three designs">All</a>${Object.keys(gens).map(g=>`<a href="${up}${g}/${rel}" title="${NAMES[g]}" aria-label="Design ${g[1]}: ${NAMES[g]}"${g===k?' aria-current="true"':''}>${g[1]}</a>`).join('')}</nav>`;
+  fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace('</body>',()=>nav+'</body>'))}};
+for(const k of Object.keys(gens))sw(`${OUT}/${k}`,k);
 const list=[];const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=`${d}/${e.name}`;e.isDirectory()?walk(p):list.push(p)}};walk(OUT);
 console.log('files',list.length,'MB',(list.reduce((a,f)=>a+fs.statSync(f).size,0)/1e6).toFixed(1));fs.writeFileSync(OUT+'.list.json',JSON.stringify(list.map(p=>p.slice(OUT.length+1))));
