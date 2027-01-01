@@ -7,19 +7,35 @@
   var B = window.Banks || {};
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* Questions: smooth open and close (without the motion libraries the native details still works) */
-  document.querySelectorAll('.s-qa').forEach(function (d) {
-    var s = d.querySelector('summary');
+  /* Questions: one answer open at a time. Opening one closes the last in the same movement
+     (without the motion libraries the browser does it, from the shared name) */
+  var asks = [].slice.call(document.querySelectorAll('.s-qa'));
+  var fold = function (d, open) {
     var a = d.querySelector('.s-qa__a');
-    if (!gsap || B.reduce || !s || !a) return;
-    s.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (d.open) {
-        gsap.to(a, { height: 0, duration: 0.45, ease: 'power2.inOut', onComplete: function () { d.open = false; gsap.set(a, { clearProps: 'height' }); } });
-      } else {
-        d.open = true;
-        gsap.from(a, { height: 0, duration: 0.55, ease: 'power3.out', clearProps: 'height' });
+    var h = d.open ? a.offsetHeight : 0;
+    d.classList.toggle('is-closing', !open);
+    if (open) d.open = true;
+    gsap.killTweensOf(a);
+    gsap.fromTo(a, { height: h }, {
+      height: open ? a.scrollHeight : 0, duration: 0.5, ease: 'power2.inOut',
+      onComplete: function () {
+        if (!open) { d.open = false; d.classList.remove('is-closing'); }
+        gsap.set(a, { clearProps: 'height' });
+        // A long answer closing above can carry the question off the top: bring it back.
+        var top = d.getBoundingClientRect().top;
+        if (!open || top > 80) return;
+        if (B.lenis) B.lenis.scrollTo(window.scrollY + top - 110, { duration: 0.8 });
+        else window.scrollTo({ top: window.scrollY + top - 110, behavior: 'smooth' });
       }
+    });
+  };
+  asks.forEach(function (d) {
+    if (!gsap || B.reduce) { d.setAttribute('name', 'questions'); return; }
+    d.querySelector('summary').addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = !d.open || d.classList.contains('is-closing');
+      if (open) asks.forEach(function (o) { if (o !== d && o.open && !o.classList.contains('is-closing')) fold(o, false); });
+      fold(d, open);
     });
   });
 

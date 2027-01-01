@@ -19,8 +19,8 @@
 .s-qa__icon::before,.s-qa__icon::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;background:currentColor}
 .s-qa__icon::after{transform:rotate(90deg);transition:transform .5s var(--b-ease-inout)}
 .s-qa summary:hover .s-qa__icon{background:var(--b-foam);color:var(--b-ink)}
-.s-qa[open] .s-qa__icon{rotate:180deg;background:var(--b-current);color:var(--b-white)}
-.s-qa[open] .s-qa__icon::after{transform:rotate(0)}
+.s-qa[open]:not(.is-closing) .s-qa__icon{rotate:180deg;background:var(--b-current);color:var(--b-white)}
+.s-qa[open]:not(.is-closing) .s-qa__icon::after{transform:rotate(0)}
 .s-qa__a{overflow:hidden}
 .s-qa__a p{color:var(--b-muted);max-width:58ch;padding-bottom:32px;margin:0}
 
