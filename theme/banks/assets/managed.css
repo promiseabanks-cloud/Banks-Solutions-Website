@@ -1,6 +1,6 @@
 /* Managed websites (/managed-websites/): a website paid for by the month. Phone sizes are set by hand. */
 
-/* Opening: the promise, and a one-page site finished over five working days */
+/* Opening: the promise, and a one-page site finished in two working days */
 .mw-hero{--t:8vw;--tm:12.4vw}
 .mw-hero__title{max-width:9.6em}
 @media (min-width:1000px){.mw-hero{overflow:clip}}
@@ -41,7 +41,7 @@
 .mw-vis:is([data-day="1"],[data-day="2"]) .mw-site__row .mw-w{background:var(--b-rule);color:transparent}
 .mw-vis[data-day="1"] .mw-w{background:var(--b-rule);color:transparent}
 
-/* The week above it: five days, and the dot on the one you're looking at */
+/* The build above it: five stages over two days, and the dot on the one you're looking at */
 .mw-week{position:relative;margin-bottom:1.3em}
 .mw-week__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5em;list-style:none;margin:0;padding:0}
 .mw-day__in{display:grid;align-content:start;width:100%;height:100%;padding:1em .2em .4em 0;border:0;border-top:4px solid color-mix(in srgb,var(--b-paper) 38%,var(--b-current));background:none;color:inherit;font:400 max(15px,1em)/1.3 var(--b-body);text-align:left;transition:border-color .3s}

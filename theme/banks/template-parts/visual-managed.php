@@ -1,7 +1,7 @@
 <?php
 /*
- * Managed websites hero drawing: one page of a made-up tailor's site, finished a little more each
- * working day. .mw-vis[data-day] says how far along it is (managed.css); managed.js moves it on.
+ * Managed websites hero drawing: one page of a made-up tailor's site, finished a little more at each
+ * of five stages over two working days. .mw-vis[data-day] says how far along it is (managed.css); managed.js moves it on.
  * Drawn complete, so it reads without JavaScript. Decorative.
  */
 ?>

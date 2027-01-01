@@ -43,9 +43,9 @@ $b_n = function ( $amount ) {
 };
 
 $b_days = array(
-	array( 'Layout', 'Your payment, agreement and brief are in, so we plan the page.' ),
+	array( 'Layout', 'Day one: your payment, agreement and brief are in, so we plan the page.' ),
 	array( 'Your look', 'Your colours, your name, your words.' ),
-	array( 'Your work', 'Photos and services go in.' ),
+	array( 'Your work', 'Day two: photos and services go in.' ),
 	array( 'You check', 'You ask for changes on a private link.' ),
 	array( 'Live', 'It goes on your domain. Your months start.' ),
 );
@@ -60,7 +60,7 @@ $b_both = array(
 $b_steps = array(
 	array( 'You book', 'Choose a website, tell us about the business and pay for your first ' . $b_two . ' months through Paystack. That holds your place.', 'Today' ),
 	array( 'You sign and send', 'We email you a login to Project Desk, our client portal. Sign the agreement there and upload your logo, photos and text.', 'As soon as you’re ready' ),
-	array( 'We build, you check', 'You get a private link to the finished site and one round of changes.', 'From 5 working days' ),
+	array( 'We build, you check', 'You get a private link to the finished site and one round of changes.', 'From ' . min( wp_list_pluck( $b_plans, 'days' ) ) . ' working days' ),
 	array( 'It goes live', 'You approve it, we put it on your domain, and the ' . $b_two . ' months you paid for start that day.', 'Month one, day one' ),
 );
 
@@ -79,11 +79,11 @@ $b_high = max( wp_list_pluck( $b_plans, 'price' ) );
 $b_versus = array(
 	array( 'To start', 'Your first ' . $b_two . ' months, from ' . $b_n( $b_low * $b_up ), 'From ₦380,000, or ₦450,000 for a store' ),
 	array( 'After that', 'From ' . $b_n( $b_low ) . ' a month', 'Nothing more for the build' ),
-	array( 'Ready in', $b_plans['launch']['days'] . ' to ' . max( wp_list_pluck( $b_plans, 'days' ) ) . ' working days', 'About 5 weeks' ),
+	array( 'Ready in', $b_plans['launch']['days'] . ' working days for one page, ' . $b_plans['business']['days'] . ' for up to five pages, ' . max( wp_list_pluck( $b_plans, 'days' ) ) . ' for a store', 'It depends on the features you need. We agree the date with you before we start' ),
 	array( 'Size', 'Up to five pages, or a store of up to 100 products', 'Planned around your business' ),
 	array( 'The words', 'Built from your brief and the text you send', 'We write every word' ),
-	array( 'Running it', 'Hosting, a .com.ng address, backups and small edits are in the price', 'Yours to host, with a care plan if you want one' ),
-	array( 'Commitment', ucfirst( $b_two ) . ' months, then month by month', 'None once it’s handed over' ),
+	array( 'Running it', 'We host it, back it up and make your small edits. It’s all in the monthly price', 'Host it yourself, or pay us a monthly fee to host it, update it and fix anything that breaks' ),
+	array( 'Commitment', ucfirst( $b_two ) . ' months, then month by month', 'One month of maintenance after launch. After that, it’s up to you' ),
 	array( 'Choose it if', 'You need a proper website now and would rather not pay for it all at once', 'You want to own it outright and build on it for years' ),
 );
 
@@ -137,9 +137,9 @@ $b_choose = function ( $key ) {
 			<div class="mw-vis" data-day="5">
 				<div class="mw-week">
 					<span class="mw-week__dot" aria-hidden="true"></span>
-					<ol class="mw-week__list" aria-label="A one-page website, day by day">
+					<ol class="mw-week__list" aria-label="A one-page website, built in two working days">
 						<?php foreach ( $b_days as $b_i => $b_d ) : ?>
-							<li class="mw-day is-on"><span class="mw-day__in"><b>Day <?php echo esc_html( $b_i + 1 ); ?></b> <?php echo esc_html( $b_d[0] ); ?></span></li>
+							<li class="mw-day is-on"><span class="mw-day__in"><b><?php echo 0 === $b_i ? 'Day 1' : ( 2 === $b_i ? 'Day 2' : '&nbsp;' ); ?></b> <?php echo esc_html( $b_d[0] ); ?></span></li>
 						<?php endforeach; ?>
 					</ol>
 					<p class="mw-week__say" data-say="<?php echo esc_attr( wp_json_encode( wp_list_pluck( $b_days, 1 ) ) ); ?>"><?php echo esc_html( $b_days[4][1] ); ?></p>

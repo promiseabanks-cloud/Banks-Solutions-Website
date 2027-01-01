@@ -21,7 +21,7 @@ function banks_managed_plans() {
 			'short'  => 'One page',
 			'choose' => 'Choose one page',
 			'price'  => 16500,
-			'days'   => 5,
+			'days'   => 2,
 			'pages'  => 1,
 			'line'   => 'Everything about your business on one page that people scroll through: what you do, where you are and how to reach you.',
 			'has'    => array( 'One page, made for phones first', 'An enquiry form that comes to you', 'A WhatsApp link', 'Up to 30 minutes of small edits a month' ),
