@@ -20,7 +20,7 @@ function banks_managed_plans() {
 			'name'   => 'One-page website',
 			'short'  => 'One page',
 			'choose' => 'Choose one page',
-			'price'  => 19900,
+			'price'  => 16500,
 			'days'   => 5,
 			'pages'  => 1,
 			'line'   => 'Everything about your business on one page that people scroll through: what you do, where you are and how to reach you.',
@@ -30,14 +30,14 @@ function banks_managed_plans() {
 			'name'   => 'Website with up to 5 pages',
 			'short'  => 'Up to 5 pages',
 			'choose' => 'Choose up to 5 pages',
-			'price'  => 29900,
+			'price'  => 24900,
 			'days'   => 10,
 			'pages'  => 5,
 			'line'   => 'A menu with separate pages, such as Home, About, Services, Gallery and Contact.',
 			'has'    => array( 'Up to five pages, made for phones first', 'An enquiry form that comes to you', 'Visitor numbers and a basic Google search setup', 'Up to 60 minutes of small edits a month' ),
 		),
 	);
-	foreach ( array( array( 20, 'Up to 20 products', 25000 ), array( 50, '21 to 50 products', 40000 ), array( 100, '51 to 100 products', 65000 ) ) as $size ) {
+	foreach ( array( array( 30, 'Up to 30 products', 25000 ), array( 50, '31 to 50 products', 30000 ), array( 100, '51 to 100 products', 40000 ) ) as $size ) {
 		$plans[ 'store' . $size[0] ] = array(
 			'name'     => 'Online store, ' . lcfirst( $size[1] ),
 			'short'    => 'Store, ' . lcfirst( $size[1] ),

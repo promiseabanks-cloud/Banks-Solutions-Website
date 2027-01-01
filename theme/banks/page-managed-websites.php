@@ -71,7 +71,7 @@ $b_late = array(
 );
 
 $b_in_plan = array( 'New prices or opening hours', 'A fresh photo or banner', 'A holiday notice', 'A new testimonial', 'Corrected or updated text' );
-$b_quoted  = array( 'A .com, .org or other web address', 'Extra pages', 'A redesign', 'Business email inboxes', 'Loading more than 20 products for you' );
+$b_quoted  = array( 'A .com, .org or other web address', 'Extra pages', 'A redesign', 'Business email inboxes', 'Uploading your products for you' );
 
 $b_low  = min( wp_list_pluck( $b_plans, 'price' ) );
 $b_high = max( wp_list_pluck( $b_plans, 'price' ) );
@@ -95,6 +95,7 @@ $b_faqs = array(
 	array( 'How soon will my website be live?', 'Our target is ' . $b_plans['launch']['days'] . ' working days for one page, ' . $b_plans['business']['days'] . ' for up to five pages and 15 for an online store. The count begins when we have your payment, your signed agreement and a complete brief. Missing photos, late approvals or a domain we can’t get into will move the date.' ),
 	array( 'Will you charge my card every month?', 'No. Three days before each payment is due we email you an invoice with a Paystack link, and you pay it yourself. We never see or keep your card details.' ),
 	array( 'Can I stop?', 'Yes. After your first ' . $b_two . ' months you carry on month by month. If you want to stop, tell us in Project Desk before your next payment and we’ll agree the handover with you. Your .com.ng address is registered in your name.' ),
+	array( 'Can I add products to my store myself?', 'Yes. You get your own login to a dashboard where you upload products, change prices and see your orders and sales. We show you how to use it, and we handle the technical part: hosting, updates, backups and payments setup.' ),
 	array( 'What if my store grows past its product limit?', 'You move up to the next size and its monthly price. Tell us in Project Desk when you need the room. Above 100 products, we price the store for you.' ),
 	array( 'I already have a website. Can you look after it?', 'Yes, but not on these plans, which are for sites we build. Tell us about the one you have and we’ll quote for looking after it.' ),
 );
@@ -186,7 +187,7 @@ $b_choose = function ( $key ) {
 				<article class="mw-plan mw-shop f-soft" id="stores">
 					<div class="mw-plan__top">
 						<h3>Online store</h3>
-						<p>Customers choose a product and pay you online. The price depends on how many products you sell.</p>
+						<p>Customers choose a product and pay you online. You manage it from your own dashboard. The price depends on how many products you sell.</p>
 					</div>
 					<ul class="mw-shop__sizes">
 						<?php foreach ( $b_shops as $b_k => $b_p ) : ?>
@@ -199,16 +200,27 @@ $b_choose = function ( $key ) {
 							</li>
 						<?php endforeach; ?>
 					</ul>
-					<div class="mw-shop__all">
-						<p>Every store, whatever its size:</p>
-						<ul>
-							<li>We build it and set it up for you</li>
-							<li>We load your first 20 products and show you how to add more</li>
-							<li>Card and transfer payments, paid into your account</li>
-							<li>Delivery or pickup rules</li>
-							<li>Up to 90 minutes of small edits a month</li>
-							<li>Target: live in <?php echo esc_html( reset( $b_shops )['days'] ); ?> working days</li>
-						</ul>
+					<div class="mw-shop__who">
+						<div>
+							<h4>You run the shop</h4>
+							<p>You get your own login and dashboard. We show you how to use it.</p>
+							<ul class="mw-tick">
+								<li>Upload new products and photos</li>
+								<li>Change prices and stock</li>
+								<li>See each order as it comes in</li>
+								<li>Check your sales and how the store is doing</li>
+							</ul>
+						</div>
+						<div>
+							<h4>We handle the technical part</h4>
+							<p>You never have to touch it. Live in about <?php echo esc_html( reset( $b_shops )['days'] ); ?> working days.</p>
+							<ul class="mw-tick">
+								<li>Building and setting up the store</li>
+								<li>Online payments, paid into your account</li>
+								<li>Delivery or pickup rules</li>
+								<li>Hosting, updates, backups and up to 90 minutes of small edits a month</li>
+							</ul>
+						</div>
 					</div>
 				</article>
 			<?php endif; ?>
