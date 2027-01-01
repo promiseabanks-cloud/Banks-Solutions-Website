@@ -20,8 +20,13 @@ $b_brief = function_exists( 'banks_core_brief_plan' ) && function_exists( 'pd_ma
 $b_grace = function_exists( 'pd_managed_grace_days' ) ? pd_managed_grace_days() : 5;
 $b_mail  = banks_detail( 'email' );
 $b_start = banks_route( '/start/', '/contact/' );
+$b_up    = banks_managed_upfront();
+$b_words = array( 1 => 'one', 2 => 'two', 3 => 'three' );
+$b_two   = isset( $b_words[ $b_up ] ) ? $b_words[ $b_up ] : (string) $b_up;
+$b_sites = array_filter( $b_plans, function ( $p ) { return empty( $p['products'] ); } );
+$b_shops = array_diff_key( $b_plans, $b_sites );
 
-// Which plan is chosen: what was posted, then the link that led here (?plan=business), then Launch.
+// Which plan is chosen: what was posted, then the link that led here (?plan=business), then one page.
 $b_pick = isset( $b_in['plan'] ) ? $b_in['plan'] : ( isset( $_GET['plan'] ) ? sanitize_key( wp_unslash( $_GET['plan'] ) ) : 'launch' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
 $b_pick = isset( $b_plans[ $b_pick ] ) ? $b_pick : 'launch';
 $b_now  = $b_plans[ $b_pick ];
@@ -42,21 +47,21 @@ $b_days = array(
 	array( 'Your look', 'Your colours, your name, your words.' ),
 	array( 'Your work', 'Photos and services go in.' ),
 	array( 'You check', 'You ask for changes on a private link.' ),
-	array( 'Live', 'It goes on your domain. Month one starts.' ),
+	array( 'Live', 'It goes on your domain. Your months start.' ),
 );
 
 $b_both = array(
 	array( 'Hosting and SSL', 'The site stays online and shows as secure.' ),
-	array( 'A .com.ng domain', 'Registered in your name, and renewed while you subscribe.' ),
+	array( 'A .com.ng web address', 'Registered in your name, and renewed while you subscribe.' ),
 	array( 'Maintenance and backups', 'Updates and copies are our job, every month.' ),
 	array( 'One round of changes', 'You see it on a private link and tell us what to fix before launch.' ),
 );
 
 $b_steps = array(
-	array( 'You book', 'Choose a plan, tell us about the business and pay the first month through Paystack. That holds your place.', 'Today' ),
+	array( 'You book', 'Choose a website, tell us about the business and pay for your first ' . $b_two . ' months through Paystack. That holds your place.', 'Today' ),
 	array( 'You sign and send', 'We email you a login to Project Desk, our client portal. Sign the agreement there and upload your logo, photos and text.', 'As soon as you’re ready' ),
 	array( 'We build, you check', 'You get a private link to the finished site and one round of changes.', 'From 5 working days' ),
-	array( 'It goes live', 'You approve it, we put it on your domain, and your first month starts that day.', 'Month one, day one' ),
+	array( 'It goes live', 'You approve it, we put it on your domain, and the ' . $b_two . ' months you paid for start that day.', 'Month one, day one' ),
 );
 
 $b_late = array(
@@ -66,24 +71,31 @@ $b_late = array(
 );
 
 $b_in_plan = array( 'New prices or opening hours', 'A fresh photo or banner', 'A holiday notice', 'A new testimonial', 'Corrected or updated text' );
-$b_quoted  = array( 'Extra pages', 'A redesign', 'Business email inboxes', 'Premium domain names', 'Connecting other software' );
+$b_quoted  = array( 'A .com, .org or other web address', 'Extra pages', 'A redesign', 'Business email inboxes', 'Loading more than 20 products for you' );
+
+$b_low  = min( wp_list_pluck( $b_plans, 'price' ) );
+$b_high = max( wp_list_pluck( $b_plans, 'price' ) );
 
 $b_versus = array(
-	array( 'To start', $b_n( $b_plans['launch']['price'] ) . ' or ' . $b_n( $b_plans['business']['price'] ), 'From ₦380,000' ),
-	array( 'Ready in', $b_plans['launch']['days'] . ' to ' . $b_plans['business']['days'] . ' working days', 'About 5 weeks' ),
-	array( 'Size', 'One to five pages', 'Planned around your business' ),
+	array( 'To start', 'Your first ' . $b_two . ' months, from ' . $b_n( $b_low * $b_up ), 'From ₦380,000, or ₦450,000 for a store' ),
+	array( 'After that', 'From ' . $b_n( $b_low ) . ' a month', 'Nothing more for the build' ),
+	array( 'Ready in', $b_plans['launch']['days'] . ' to ' . max( wp_list_pluck( $b_plans, 'days' ) ) . ' working days', 'About 5 weeks' ),
+	array( 'Size', 'Up to five pages, or a store of up to 100 products', 'Planned around your business' ),
 	array( 'The words', 'Built from your brief and the text you send', 'We write every word' ),
-	array( 'Running it', 'Hosting, domain, backups and small edits are in the price', 'Yours to host, with a care plan if you want one' ),
-	array( 'Commitment', 'Six months, billed monthly, then month by month', 'None once it’s handed over' ),
+	array( 'Running it', 'Hosting, a .com.ng address, backups and small edits are in the price', 'Yours to host, with a care plan if you want one' ),
+	array( 'Commitment', ucfirst( $b_two ) . ' months, then month by month', 'None once it’s handed over' ),
 	array( 'Choose it if', 'You need a proper website now and would rather not pay for it all at once', 'You want to own it outright and build on it for years' ),
 );
 
+$b_store_say = implode( ', ', array_map( function ( $p ) use ( $b_n ) { return $b_n( $p['price'] ) . ' a month for ' . lcfirst( $p['range'] ); }, $b_shops ) );
 $b_faqs = array(
-	array( 'How much does a monthly website cost in Nigeria?', 'At Banks Solutions a one-page Launch Website is ' . $b_n( $b_plans['launch']['price'] ) . ' a month and a Business Website of up to five pages is ' . $b_n( $b_plans['business']['price'] ) . ' a month. There is no setup fee. Both include hosting, SSL, a .com.ng domain, maintenance, backups and small edits every month.' ),
-	array( 'Do I pay while you’re still building?', 'You pay one month upfront to book the build. That month doesn’t start until your site goes live, so you never spend a paid month waiting. Your second payment is due one month after launch day.' ),
-	array( 'How soon will my website be live?', 'Our target is ' . $b_plans['launch']['days'] . ' working days for a Launch Website and ' . $b_plans['business']['days'] . ' for a Business Website. The count begins when we have your payment, your signed agreement and a complete brief. Missing photos, late approvals or a domain we can’t get into will move the date.' ),
+	array( 'How much does a monthly website cost in Nigeria?', 'At Banks Solutions a one-page website is ' . $b_n( $b_plans['launch']['price'] ) . ' a month and a website with up to five pages is ' . $b_n( $b_plans['business']['price'] ) . ' a month. An online store is ' . $b_store_say . '. You pay for the first ' . $b_two . ' months together to start, then month by month.' ),
+	array( 'Why do I pay for ' . $b_two . ' months first?', 'It books your build and is the only entry fee. There is no separate charge for design or setup. The ' . $b_two . ' months don’t start until your site goes live, so you never spend a paid month waiting.' ),
+	array( 'Can I have a .com or .org address?', 'Yes, but it isn’t part of the monthly fee. Every plan includes a .com.ng address. If you want a .com, .org or any other ending, you pay for that separately, and we tell you the price before we buy it.' ),
+	array( 'How soon will my website be live?', 'Our target is ' . $b_plans['launch']['days'] . ' working days for one page, ' . $b_plans['business']['days'] . ' for up to five pages and 15 for an online store. The count begins when we have your payment, your signed agreement and a complete brief. Missing photos, late approvals or a domain we can’t get into will move the date.' ),
 	array( 'Will you charge my card every month?', 'No. Three days before each payment is due we email you an invoice with a Paystack link, and you pay it yourself. We never see or keep your card details.' ),
-	array( 'Can I stop after six months?', 'Yes. The six months are a minimum, billed monthly. After that you carry on month by month, and if you want to stop, tell us in Project Desk and we’ll agree the handover with you. The domain is registered in your name.' ),
+	array( 'Can I stop?', 'Yes. After your first ' . $b_two . ' months you carry on month by month. If you want to stop, tell us in Project Desk before your next payment and we’ll agree the handover with you. Your .com.ng address is registered in your name.' ),
+	array( 'What if my store grows past its product limit?', 'You move up to the next size and its monthly price. Tell us in Project Desk when you need the room. Above 100 products, we price the store for you.' ),
 	array( 'I already have a website. Can you look after it?', 'Yes, but not on these plans, which are for sites we build. Tell us about the one you have and we’ll quote for looking after it.' ),
 );
 
@@ -99,7 +111,7 @@ foreach ( $b_plans as $b_k => $b_p ) {
 	$b_js[ $b_k ] = array(
 		'name'  => $b_p['name'],
 		'price' => $b_n( $b_p['price'] ),
-		'six'   => $b_n( $b_p['price'] * 6 ),
+		'start' => $b_n( $b_p['price'] * $b_up ),
 		'days'  => $b_p['days'],
 		'dates' => $b_cal[ $b_k ],
 	);
@@ -115,16 +127,16 @@ $b_choose = function ( $key ) {
 		<h1 class="p-title mw-hero__title">A business website you pay for by the month<span class="s-dot">.</span></h1>
 		<div class="mw-hero__row p-un">
 			<div class="mw-hero__copy p-un">
-				<p class="p-lede">We design it, build it, host it and keep it up to date, from <?php echo esc_html( $b_n( $b_plans['launch']['price'] ) ); ?> a month with no setup fee. You pay one month to book your build, and that month only starts counting the day your site goes live.</p>
+				<p class="p-lede">We design it, build it, host it and keep it up to date, from <?php echo esc_html( $b_n( $b_low ) ); ?> a month. Pay for your first <?php echo esc_html( $b_two ); ?> months to start, then carry on month by month. Your months only start counting the day your site goes live.</p>
 				<div class="p-actions">
-					<a class="b-btn b-btn--signal b-btn--lg" href="#plans" data-magnetic>Choose a plan</a>
+					<a class="b-btn b-btn--signal b-btn--lg" href="#plans" data-magnetic>See prices</a>
 					<a class="b-btn b-btn--on b-btn--lg" href="#payments">See when you pay</a>
 				</div>
 			</div>
 			<div class="mw-vis" data-day="5">
 				<div class="mw-week">
 					<span class="mw-week__dot" aria-hidden="true"></span>
-					<ol class="mw-week__list" aria-label="A Launch Website, day by day">
+					<ol class="mw-week__list" aria-label="A one-page website, day by day">
 						<?php foreach ( $b_days as $b_i => $b_d ) : ?>
 							<li class="mw-day is-on"><span class="mw-day__in"><b>Day <?php echo esc_html( $b_i + 1 ); ?></b> <?php echo esc_html( $b_d[0] ); ?></span></li>
 						<?php endforeach; ?>
@@ -140,12 +152,12 @@ $b_choose = function ( $key ) {
 <section class="mw-plans" id="plans">
 	<div class="b-wrap">
 		<div class="p-head">
-			<h2 class="p-h2" data-split>How many pages do you need?</h2>
-			<p>Start there. One page is enough to say what you do and get a message. Go for more when each service needs room of its own.</p>
+			<h2 class="p-h2" data-split>What do you need?</h2>
+			<p>Pick one page, a few pages or an online store. The price you see is what you pay each month, and you pay for the first <?php echo esc_html( $b_two ); ?> months together to start.</p>
 		</div>
 		<div class="mw-plans__grid">
 			<?php
-			foreach ( $b_plans as $b_k => $b_p ) :
+			foreach ( $b_sites as $b_k => $b_p ) :
 				$b_dark = 'business' === $b_k;
 				?>
 				<article class="mw-plan f-<?php echo $b_dark ? 'lagoon' : 'foam'; ?><?php echo $b_k === $b_pick ? ' is-picked' : ''; ?>"<?php echo $b_dark ? ' data-dark' : ''; ?> data-plan-card="<?php echo esc_attr( $b_k ); ?>">
@@ -159,14 +171,55 @@ $b_choose = function ( $key ) {
 						<?php endfor; ?>
 					</div>
 					<p class="mw-plan__price"><strong><?php echo esc_html( $b_n( $b_p['price'] ) ); ?></strong> a month</p>
+					<p class="mw-plan__start">To start: <b><?php echo esc_html( $b_n( $b_p['price'] * $b_up ) ); ?></b> for your first <?php echo esc_html( $b_two ); ?> months</p>
 					<ul class="mw-plan__list">
 						<?php foreach ( $b_p['has'] as $b_h ) : ?>
 							<li><?php echo esc_html( $b_h ); ?></li>
 						<?php endforeach; ?>
+						<li>Target: live in <?php echo esc_html( $b_p['days'] ); ?> working days</li>
 					</ul>
-					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_choose( $b_k ) ); ?>" data-choose="<?php echo esc_attr( $b_k ); ?>" data-magnetic>Choose <?php echo esc_html( $b_p['short'] ); ?></a>
+					<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_choose( $b_k ) ); ?>" data-choose="<?php echo esc_attr( $b_k ); ?>" data-magnetic><?php echo esc_html( $b_p['choose'] ); ?></a>
 				</article>
 			<?php endforeach; ?>
+
+			<?php if ( $b_shops ) : ?>
+				<article class="mw-plan mw-shop f-soft" id="stores">
+					<div class="mw-plan__top">
+						<h3>Online store</h3>
+						<p>Customers choose a product and pay you online. The price depends on how many products you sell.</p>
+					</div>
+					<ul class="mw-shop__sizes">
+						<?php foreach ( $b_shops as $b_k => $b_p ) : ?>
+							<li class="mw-size">
+								<span class="mw-shelf" aria-hidden="true"><?php echo str_repeat( '<i></i>', (int) $b_p['products'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?></span>
+								<h4><?php echo esc_html( $b_p['range'] ); ?></h4>
+								<p class="mw-plan__price"><strong><?php echo esc_html( $b_n( $b_p['price'] ) ); ?></strong> a month</p>
+								<p class="mw-plan__start">To start: <b><?php echo esc_html( $b_n( $b_p['price'] * $b_up ) ); ?></b> for your first <?php echo esc_html( $b_two ); ?> months</p>
+								<a class="b-btn b-btn--signal b-btn--lg" href="<?php echo esc_url( $b_choose( $b_k ) ); ?>" data-choose="<?php echo esc_attr( $b_k ); ?>" aria-label="<?php echo esc_attr( 'Choose the store for ' . lcfirst( $b_p['range'] ) ); ?>" data-magnetic>Choose this store</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+					<div class="mw-shop__all">
+						<p>Every store, whatever its size:</p>
+						<ul>
+							<li>We build it and set it up for you</li>
+							<li>We load your first 20 products and show you how to add more</li>
+							<li>Card and transfer payments, paid into your account</li>
+							<li>Delivery or pickup rules</li>
+							<li>Up to 90 minutes of small edits a month</li>
+							<li>Target: live in <?php echo esc_html( reset( $b_shops )['days'] ); ?> working days</li>
+						</ul>
+					</div>
+				</article>
+			<?php endif; ?>
+		</div>
+
+		<div class="mw-web">
+			<h3 class="mw-both__title">Your web address</h3>
+			<div class="mw-web__row">
+				<p class="mw-web__one f-foam"><b>yourbusiness<em>.com.ng</em></b><strong>In your monthly fee</strong>Registered in your name, and we renew it while you subscribe.</p>
+				<p class="mw-web__one mw-web__one--own"><b>yourbusiness<em>.com</em></b><strong>You pay for this separately</strong>The same goes for .org and every other ending. We tell you the price before we buy it.</p>
+			</div>
 		</div>
 
 		<div class="mw-both">
@@ -179,10 +232,7 @@ $b_choose = function ( $key ) {
 		</div>
 
 		<ul class="p-rows mw-else">
-			<?php if ( ! isset( $b_plans['store'] ) ) : ?>
-				<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( add_query_arg( 'need', 'store', $b_start ) ); ?>"><span class="p-row__name">Selling online?</span><span class="p-row__text">A Managed Online Store will be ₦54,900 a month, with up to 20 products to start. It isn’t open yet. Tell us what you sell and we’ll let you know when it is.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
-			<?php endif; ?>
-			<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( $b_start ); ?>"><span class="p-row__name">Need more than five pages?</span><span class="p-row__text">Bookings, customer logins or a bigger site are a project of their own. Send a short brief and we’ll price it.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
+			<li class="p-row"><a class="p-row__in" href="<?php echo esc_url( $b_start ); ?>"><span class="p-row__name">Need something bigger?</span><span class="p-row__text">More than five pages, more than 100 products, bookings or customer logins are a project of their own. Send a short brief and we’ll price it.</span><span class="p-row__go" aria-hidden="true"></span></a></li>
 		</ul>
 	</div>
 </section>
@@ -215,30 +265,30 @@ $b_choose = function ( $key ) {
 				<li class="mw-pay mw-pay--now">
 					<span class="mw-pay__block"><b>Book</b></span>
 					<span class="mw-pay__date"><?php echo esc_html( $b_dates['book'] ); ?></span>
-					<strong class="mw-pay__sum" data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></strong>
-					<span class="mw-pay__why">Pays for month one</span>
+					<strong class="mw-pay__sum" data-mw-start><?php echo esc_html( $b_n( $b_now['price'] * $b_up ) ); ?></strong>
+					<span class="mw-pay__why">Pays for your first <?php echo esc_html( $b_two ); ?> months</span>
 				</li>
 				<li class="mw-pay mw-pay--build">
 					<span class="mw-pay__block"><b>Build</b></span>
 					<span class="mw-pay__date"><span data-mw-days><?php echo esc_html( $b_now['days'] ); ?></span> working days</span>
 					<strong class="mw-pay__sum">₦0</strong>
-					<span class="mw-pay__why">Your month hasn’t started</span>
+					<span class="mw-pay__why">Your months haven’t started</span>
 				</li>
 				<?php foreach ( $b_dates['months'] as $b_i => $b_d ) : ?>
-					<li class="mw-pay mw-pay--month">
+					<li class="mw-pay mw-pay--month<?php echo $b_i < $b_up ? ' mw-pay--paid' : ''; ?>">
 						<span class="mw-pay__block"><b><?php echo $b_i ? '' : 'Live '; ?><span class="b-sr">Month </span><i><?php echo esc_html( $b_i + 1 ); ?></i></b></span>
 						<span class="mw-pay__date" data-mw-month="<?php echo esc_attr( $b_i ); ?>"><?php echo esc_html( $b_d ); ?></span>
-						<?php if ( $b_i ) : ?>
+						<?php if ( $b_i >= $b_up ) : ?>
 							<strong class="mw-pay__sum" data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></strong>
 						<?php else : ?>
 							<strong class="mw-pay__sum">Paid</strong>
-							<span class="mw-pay__why">Month one starts here</span>
+							<?php if ( ! $b_i ) : ?><span class="mw-pay__why">Month one starts here</span><?php endif; ?>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
 			</ol>
 		</div>
-		<p class="mw-money__sum">Your first six months come to <strong data-mw-six><?php echo esc_html( $b_n( $b_now['price'] * 6 ) ); ?></strong>, in six equal payments. That is the minimum term. After that you carry on month by month, on the same date.</p>
+		<p class="mw-money__sum">You pay <strong data-mw-start><?php echo esc_html( $b_n( $b_now['price'] * $b_up ) ); ?></strong> to start. From <span data-mw-month="<?php echo esc_attr( $b_up ); ?>"><?php echo esc_html( $b_dates['months'][ $b_up ] ); ?></span> it’s <strong data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></strong> on the same date each month, for as long as you want the website.</p>
 
 		<div class="mw-late">
 			<h3 class="mw-late__title">And if a payment is late?</h3>
@@ -255,7 +305,7 @@ $b_choose = function ( $key ) {
 	<div class="b-wrap">
 		<div class="p-head">
 			<h2 class="p-h2" data-split>Small edits are in.<br>Big jobs get a quote.</h2>
-			<p>Send a change through Project Desk whenever you need one. Launch covers up to 30 minutes of edits a month and Business up to 60.</p>
+			<p>Send a change through Project Desk whenever you need one. One-page websites get up to 30 minutes of edits a month, five-page websites 60 and online stores 90.</p>
 		</div>
 		<div class="mw-edits__grid">
 			<div class="mw-edits__col f-foam">
@@ -309,9 +359,9 @@ $b_choose = function ( $key ) {
 		<div class="mw-book__say">
 			<h2 class="s-cta__title">Book your build<span class="s-dot">.</span></h2>
 			<dl class="mw-sum">
-				<div><dt>Your plan</dt><dd data-mw-name><?php echo esc_html( $b_now['name'] ); ?></dd></div>
-				<div><dt><?php echo $b_pay ? 'You pay now' : 'First payment, before we build'; ?></dt><dd data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></dd></div>
-				<div><dt>Next payment</dt><dd>One month after you go live</dd></div>
+				<div><dt>Your website</dt><dd data-mw-name><?php echo esc_html( $b_now['name'] ); ?></dd></div>
+				<div><dt><?php echo $b_pay ? 'You pay now' : 'To start, before we build'; ?></dt><dd><span data-mw-start><?php echo esc_html( $b_n( $b_now['price'] * $b_up ) ); ?></span> for your first <?php echo esc_html( $b_two ); ?> months</dd></div>
+				<div><dt>After that</dt><dd><span data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></span> a month, starting <?php echo esc_html( $b_two ); ?> months after you go live</dd></div>
 				<div><dt>Live in</dt><dd><span data-mw-days><?php echo esc_html( $b_now['days'] ); ?></span> working days, once your payment, agreement and brief are in</dd></div>
 			</dl>
 		</div>
@@ -320,12 +370,12 @@ $b_choose = function ( $key ) {
 			<?php if ( $b_ref ) : ?>
 				<div class="mw-done" role="status">
 					<h3>Request received.</h3>
-					<p>Your reference is <strong><?php echo esc_html( $b_ref ); ?></strong>, and we’ve emailed you a copy. Within two working days we’ll reply with your agreement and how to pay the first month.</p>
+					<p>Your reference is <strong><?php echo esc_html( $b_ref ); ?></strong>, and we’ve emailed you a copy. Within two working days we’ll reply with your agreement and how to pay for your first <?php echo esc_html( $b_two ); ?> months.</p>
 				</div>
 			<?php elseif ( ! $b_pay && ! $b_brief ) : ?>
 				<div class="mw-done">
 					<h3>Booking is offline for a moment.</h3>
-					<p>Email <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a> with your business name and the plan you want, and we’ll reply within two working days.</p>
+					<p>Email <a href="<?php echo esc_url( 'mailto:' . $b_mail ); ?>"><?php echo esc_html( $b_mail ); ?></a> with your business name and the website you want, and we’ll reply within two working days.</p>
 				</div>
 			<?php else : ?>
 				<?php
@@ -353,7 +403,7 @@ $b_choose = function ( $key ) {
 					<p class="mw-alert" role="alert"<?php echo $b_error ? '' : ' hidden'; ?>><?php echo esc_html( $b_error ); ?></p>
 
 					<fieldset class="mw-pick">
-						<legend>Your plan</legend>
+						<legend>Which website?</legend>
 						<?php foreach ( $b_plans as $b_k => $b_p ) : ?>
 							<label class="mw-opt"><input type="radio" name="plan" value="<?php echo esc_attr( $b_k ); ?>"<?php checked( $b_k, $b_pick ); ?> required><span><b><?php echo esc_html( $b_p['short'] ); ?></b> <?php echo esc_html( $b_n( $b_p['price'] ) . ' a month' ); ?></span></label>
 						<?php endforeach; ?>
@@ -372,23 +422,23 @@ $b_choose = function ( $key ) {
 							<label class="mw-field"><span>Where are you?</span><input type="text" maxlength="160" required data-part="Where we are" placeholder="12 Adelabu Street, Surulere"></label>
 							<label class="mw-field"><span>How should customers reach you?</span><input type="text" maxlength="200" required data-part="How customers reach us" placeholder="WhatsApp, 0803 000 0000"></label>
 						</div>
-						<label class="mw-field"><span>Web address you’d like <em>optional</em></span><input type="text" maxlength="120" autocapitalize="off" spellcheck="false" data-part="Web address we would like" placeholder="yourbusiness.com.ng"></label>
+						<label class="mw-field"><span>Web address you’d like <em>a .com.ng is included, others cost extra</em></span><input type="text" maxlength="120" autocapitalize="off" spellcheck="false" data-part="Web address we would like" placeholder="yourbusiness.com.ng"></label>
 					</template>
 
 					<?php if ( $b_pay ) : ?>
-						<label class="mw-check"><input type="checkbox" name="terms" value="yes" required<?php checked( $b_in['terms'] ?? '', 'yes' ); ?>><span>I agree to a six-month minimum, billed monthly, and I understand the website pauses if a payment is more than <?php echo esc_html( $b_grace ); ?> days late.</span></label>
+						<label class="mw-check"><input type="checkbox" name="terms" value="yes" required<?php checked( $b_in['terms'] ?? '', 'yes' ); ?>><span>I agree to pay for my first <?php echo esc_html( $b_two ); ?> months now and then month by month, and I understand the website pauses if a payment is more than <?php echo esc_html( $b_grace ); ?> days late.</span></label>
 						<details class="mw-terms">
 							<summary>Read the full terms</summary>
 							<?php foreach ( pd_managed_plans() as $b_k => $b_p ) : ?>
 								<div data-terms="<?php echo esc_attr( $b_k ); ?>"><?php echo wp_kses_post( wpautop( esc_html( pd_managed_terms( $b_p ) ) ) ); ?></div>
 							<?php endforeach; ?>
 						</details>
-						<button class="b-btn b-btn--signal b-btn--lg mw-send" type="submit">Pay <span data-mw-price><?php echo esc_html( $b_n( $b_now['price'] ) ); ?></span> with Paystack</button>
+						<button class="b-btn b-btn--signal b-btn--lg mw-send" type="submit">Pay <span data-mw-start><?php echo esc_html( $b_n( $b_now['price'] * $b_up ) ); ?></span> with Paystack</button>
 						<p class="mw-form__after">Next you’ll go to Paystack to pay securely. Then check your email for your Project Desk login.</p>
 					<?php else : ?>
 						<label class="mw-check"><input type="checkbox" name="consent" value="1" required><span>Banks Solutions may use these details to reply to me. We never sell them.</span></label>
-						<button class="b-btn b-btn--signal b-btn--lg mw-send" type="submit">Request this plan</button>
-						<p class="mw-form__after">You pay nothing today. Within two working days we’ll send your agreement and how to pay the first month.</p>
+						<button class="b-btn b-btn--signal b-btn--lg mw-send" type="submit">Request this website</button>
+						<p class="mw-form__after">You pay nothing today. Within two working days we’ll send your agreement and how to pay for your first <?php echo esc_html( $b_two ); ?> months.</p>
 					<?php endif; ?>
 				</form>
 			<?php endif; ?>
@@ -408,7 +458,7 @@ echo wp_json_encode(
 				'@type'       => 'Service',
 				'name'        => 'Managed websites',
 				'serviceType' => 'Monthly website subscription',
-				'description' => 'Banks Solutions designs, builds, hosts and maintains business websites for a monthly fee, with no setup fee. The first paid month starts when the site goes live.',
+				'description' => 'Banks Solutions designs, builds, hosts and maintains business websites and online stores for a monthly fee. Customers pay for the first ' . $b_two . ' months to start, then month by month. The paid months start when the site goes live.',
 				'url'         => $b_url,
 				'areaServed'  => 'Nigeria',
 				'provider'    => array(

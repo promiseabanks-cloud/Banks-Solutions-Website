@@ -50,7 +50,7 @@
     var p = plans[key];
     if (!p) return;
     $$('[data-mw-price]').forEach(function (el) { el.textContent = p.price; });
-    $$('[data-mw-six]').forEach(function (el) { el.textContent = p.six; });
+    $$('[data-mw-start]').forEach(function (el) { el.textContent = p.start; });
     $$('[data-mw-name]').forEach(function (el) { el.textContent = p.name; });
     $$('[data-mw-days]').forEach(function (el) { el.textContent = p.days; });
     $$('[data-mw-month]').forEach(function (el) { el.textContent = p.dates.months[el.getAttribute('data-mw-month')]; });
@@ -58,7 +58,7 @@
     $$('[data-terms]').forEach(function (t) { t.hidden = t.getAttribute('data-terms') !== key; });
     var radio = form && form.querySelector('input[name="plan"][value="' + key + '"]');
     if (radio) radio.checked = true;
-    if (motion && !quiet) gsap.fromTo($$('.mw-rail [data-mw-price], .mw-rail [data-mw-month], [data-mw-six]'), { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out', stagger: 0.02, clearProps: 'transform,opacity' });
+    if (motion && !quiet) gsap.fromTo($$('.mw-rail [data-mw-price], .mw-rail [data-mw-start], .mw-rail [data-mw-month]'), { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out', stagger: 0.02, clearProps: 'transform,opacity' });
   };
   $('.mw-switch').hidden = false;
   $$('[data-choose-quiet]').forEach(function (b) { b.addEventListener('click', function () { setPlan(b.getAttribute('data-choose-quiet')); }); });
@@ -152,7 +152,7 @@
       var d = document.createElement('div');
       d.className = 'mw-done';
       d.setAttribute('role', 'status');
-      d.innerHTML = '<h3>Request received.</h3><p>Your reference is <strong></strong>, and we’ve emailed you a copy. Within two working days we’ll reply with your agreement and how to pay the first month.</p>';
+      d.innerHTML = '<h3>Request received.</h3><p>Your reference is <strong></strong>, and we’ve emailed you a copy. Within two working days we’ll reply with your agreement and how to pay for your first two months.</p>';
       d.querySelector('strong').textContent = ref;
       form.replaceWith(d);
       if (motion) gsap.from(d.children, { y: 30, opacity: 0, duration: 0.9, ease: 'expo.out', stagger: 0.1 });
@@ -213,6 +213,11 @@
       gsap.from(card, { y: 90, duration: 1.1, ease: 'expo.out', delay: i * 0.08, clearProps: 'transform', scrollTrigger: once(card, 'top 90%') });
       if (pages.length > 1 && !B.lite) gsap.from(pages, { x: function (n, p) { return pages[0].offsetLeft - p.offsetLeft; }, duration: 1.3, ease: 'expo.inOut', stagger: 0.04, clearProps: 'transform', scrollTrigger: once($('.mw-pages', card), 'top 78%') });
     });
+  });
+  /* Stores: the shelf fills up, one row of products at a time */
+  B.near($('.mw-shop__sizes'), function (l) {
+    if (B.lite) return;
+    $$('.mw-shelf', l).forEach(function (s) { gsap.from(s, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath', scrollTrigger: once(s, 'top 88%') }); });
   });
   B.near($('.mw-both__list'), function (l) { gsap.from(l.children, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.07, scrollTrigger: once(l, 'top 88%') }); });
 
