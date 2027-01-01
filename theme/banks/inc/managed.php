@@ -10,53 +10,57 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Plans on sale, keyed as Project Desk keys them. Prices and launch targets come from Project Desk;
- * the figures here only stand in when it is off.
+ * the figures here only stand in when it is off. Stores share one card and differ by product count.
  *
  * @return array[]
  */
 function banks_managed_plans() {
 	$plans = array(
 		'launch'   => array(
-			'name'  => 'Launch Website',
-			'short' => 'Launch',
-			'price' => 19900,
-			'days'  => 5,
-			'pages' => 1,
-			'line'  => 'One page that says what you do and gets people to contact you.',
-			'has'   => array( 'One page, made for phones first', 'An enquiry form that comes to you', 'A WhatsApp link', 'Up to 30 minutes of small edits a month', 'Target: live in 5 working days' ),
+			'name'   => 'One-page website',
+			'short'  => 'One page',
+			'choose' => 'Choose one page',
+			'price'  => 16500,
+			'days'   => 2,
+			'pages'  => 1,
+			'line'   => 'Everything about your business on one page that people scroll through: what you do, where you are and how to reach you.',
+			'has'    => array( 'One page, made for phones first', 'An enquiry form that comes to you', 'A WhatsApp link', 'Up to 30 minutes of small edits a month' ),
 		),
 		'business' => array(
-			'name'  => 'Business Website',
-			'short' => 'Business',
-			'price' => 29900,
-			'days'  => 10,
-			'pages' => 5,
-			'line'  => 'Up to five pages, so each service gets explained properly.',
-			'has'   => array( 'Up to five pages, made for phones first', 'An enquiry form that comes to you', 'Visitor numbers and a basic Google search setup', 'Up to 60 minutes of small edits a month', 'Target: live in 10 working days' ),
-		),
-		'store'    => array(
-			'name'  => 'Managed Online Store',
-			'short' => 'Store',
-			'price' => 54900,
-			'days'  => 15,
-			'pages' => 5,
-			'line'  => 'A shop that takes payments, set up and looked after for you.',
-			'has'   => array( 'Up to 20 products to start', 'One payment gateway, paid into your account', 'Delivery or pickup rules, and training', 'Up to 90 minutes of small edits a month', 'Target: live in 15 working days' ),
+			'name'   => 'Website with up to 5 pages',
+			'short'  => 'Up to 5 pages',
+			'choose' => 'Choose up to 5 pages',
+			'price'  => 24900,
+			'days'   => 10,
+			'pages'  => 5,
+			'line'   => 'A menu with separate pages, such as Home, About, Services, Gallery and Contact.',
+			'has'    => array( 'Up to five pages, made for phones first', 'An enquiry form that comes to you', 'Visitor numbers and a basic Google search setup', 'Up to 60 minutes of small edits a month' ),
 		),
 	);
-	$desk  = function_exists( 'pd_managed_plans' ) ? pd_managed_plans() : null;
-	if ( ! $desk ) {
-		unset( $plans['store'] ); // Not open during the pilot.
-		return $plans;
+	foreach ( array( array( 30, 'Up to 30 products', 25000 ), array( 50, '31 to 50 products', 30000 ), array( 100, '51 to 100 products', 40000 ) ) as $size ) {
+		$plans[ 'store' . $size[0] ] = array(
+			'name'     => 'Online store, ' . lcfirst( $size[1] ),
+			'short'    => 'Store, ' . lcfirst( $size[1] ),
+			'price'    => $size[2],
+			'days'     => 15,
+			'products' => $size[0],
+			'range'    => $size[1],
+		);
 	}
-	$plans = array_intersect_key( $plans, $desk );
-	foreach ( $plans as $key => $plan ) {
-		$plans[ $key ]['name']  = $desk[ $key ][0];
-		$plans[ $key ]['price'] = (int) round( $desk[ $key ][1] / 100 );
-		$plans[ $key ]['days']  = (int) $desk[ $key ][2];
-		$plans[ $key ]['has'][4] = sprintf( 'Target: live in %d working days', $desk[ $key ][2] );
+	$desk = function_exists( 'pd_managed_plans' ) ? pd_managed_plans() : null;
+	if ( $desk ) {
+		$plans = array_intersect_key( $plans, $desk );
+		foreach ( $plans as $key => $plan ) {
+			$plans[ $key ]['price'] = (int) round( $desk[ $key ][1] / 100 );
+			$plans[ $key ]['days']  = (int) $desk[ $key ][2];
+		}
 	}
 	return $plans;
+}
+
+/** Months paid together before the build. Project Desk sets it. */
+function banks_managed_upfront() {
+	return function_exists( 'pd_managed_upfront_months' ) ? pd_managed_upfront_months() : 2;
 }
 
 /**

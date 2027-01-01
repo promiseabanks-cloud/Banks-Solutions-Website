@@ -1,6 +1,6 @@
 /* Managed websites (/managed-websites/): a website paid for by the month. Phone sizes are set by hand. */
 
-/* Opening: the promise, and a one-page site finished over five working days */
+/* Opening: the promise, and a one-page site finished in two working days */
 .mw-hero{--t:8vw;--tm:12.4vw}
 .mw-hero__title{max-width:9.6em}
 @media (min-width:1000px){.mw-hero{overflow:clip}}
@@ -41,7 +41,7 @@
 .mw-vis:is([data-day="1"],[data-day="2"]) .mw-site__row .mw-w{background:var(--b-rule);color:transparent}
 .mw-vis[data-day="1"] .mw-w{background:var(--b-rule);color:transparent}
 
-/* The week above it: five days, and the dot on the one you're looking at */
+/* The build above it: five stages over two days, and the dot on the one you're looking at */
 .mw-week{position:relative;margin-bottom:1.3em}
 .mw-week__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5em;list-style:none;margin:0;padding:0}
 .mw-day__in{display:grid;align-content:start;width:100%;height:100%;padding:1em .2em .4em 0;border:0;border-top:4px solid color-mix(in srgb,var(--b-paper) 38%,var(--b-current));background:none;color:inherit;font:400 max(15px,1em)/1.3 var(--b-body);text-align:left;transition:border-color .3s}
@@ -78,6 +78,33 @@ button.mw-day__in{cursor:pointer}
 .mw-plan__list li{padding:11px 0;border-top:2px solid var(--kl)}
 .mw-plan .b-btn{margin-top:auto}
 @media (min-width:900px){.mw-plans__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mw-plan__start{margin:0 0 24px;font-size:1.05rem;line-height:1.4}
+.mw-plan__price:has(+.mw-plan__start){margin-bottom:12px}
+/* The store: one card, three sizes, told apart by how full the shelf is */
+.mw-shop__sizes{display:grid;gap:36px;width:100%;list-style:none;margin:clamp(30px,3.4vw,56px) 0 0;padding:0}
+.mw-size{display:flex;flex-direction:column;align-items:flex-start}
+.mw-shelf{display:grid;grid-template-columns:repeat(10,1fr);align-content:end;gap:5px;width:100%;max-width:300px;margin-bottom:22px}
+.mw-shelf i{aspect-ratio:1;border-radius:4px;background:var(--b-lagoon)}
+.mw-size h4{margin:0 0 .6em;font-size:clamp(1.4rem,2vw,2.1rem);line-height:1.05;letter-spacing:-.04em}
+.mw-size .mw-plan__price strong{font-size:clamp(2.7rem,4.2vw,4.6rem)}
+.mw-shop__who{display:grid;gap:36px clamp(24px,3vw,56px);width:100%;margin-top:clamp(36px,4vw,64px);padding-top:clamp(26px,3vw,44px);border-top:2px solid var(--kl)}
+.mw-shop__who h4{margin:0 0 .3em;font-size:clamp(1.5rem,2.5vw,2.7rem);line-height:1;letter-spacing:-.045em}
+.mw-shop__who p{margin:0 0 18px}
+@media (min-width:900px){
+ .mw-shop{grid-column:1/-1}
+ .mw-shop__sizes{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px)}
+ .mw-shelf{height:clamp(240px,23vw,300px)}
+ .mw-shop__who{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Web address: what the fee covers, and what it doesn't */
+.mw-web{display:grid;gap:24px;margin-top:clamp(56px,6vw,100px)}
+.mw-web__row{display:grid;gap:16px}
+.mw-web__one{margin:0;padding:clamp(24px,2.6vw,44px);border-radius:clamp(24px,2.6vw,36px);line-height:1.45}
+.mw-web__one--own{box-shadow:inset 0 0 0 2px var(--b-line)}
+.mw-web__one b{display:block;margin-bottom:.7em;font:700 clamp(1.55rem,2.9vw,3.2rem)/1 var(--b-head);letter-spacing:-.05em}
+.mw-web__one em{font-style:normal;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em}
+.mw-web__one strong{display:block;margin-bottom:.2em;font-size:clamp(1.05rem,1.3vw,1.3rem)}
+@media (min-width:900px){.mw-web__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mw-both{display:grid;gap:24px;margin-top:clamp(44px,5vw,84px)}
 .mw-both__title{margin:0;font-size:clamp(1.5rem,2.5vw,2.7rem);line-height:1;letter-spacing:-.045em;font-weight:700}
 .mw-both__list{display:grid;gap:24px clamp(24px,3vw,56px);list-style:none;margin:0;padding:0}
@@ -93,7 +120,7 @@ button.mw-day__in{cursor:pointer}
 
 /* What you pay, and when: one block per month, with real dates */
 .mw-money{padding-block:clamp(88px,10vw,160px)}
-.mw-switch{display:inline-flex;gap:4px;margin-bottom:clamp(28px,3vw,48px);padding:5px;border-radius:99px;background:var(--b-ink)}
+.mw-switch{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:clamp(28px,3vw,48px);padding:5px;border-radius:28px;background:var(--b-ink)}
 .mw-switch[hidden]{display:none}
 .mw-switch button{min-height:44px;padding:8px 24px;border:0;border-radius:99px;background:none;color:var(--b-paper);font:600 16px/1 var(--b-body);cursor:pointer;transition:background-color .3s,color .3s}
 .mw-switch button[aria-pressed="true"]{background:var(--b-foam);color:var(--b-ink)}
@@ -107,7 +134,7 @@ button.mw-day__in{cursor:pointer}
 .mw-pay__why{grid-area:w;color:var(--b-soft);line-height:1.3}
 .mw-pay--now .mw-pay__block{background:var(--b-foam);color:var(--b-ink)}
 .mw-pay--build .mw-pay__block{background:none;box-shadow:inset 0 0 0 3px var(--b-current)}
-.mw-pay--build+.mw-pay .mw-pay__block{background:var(--b-foam);color:var(--b-ink)}
+.mw-pay--paid .mw-pay__block{background:var(--b-foam);color:var(--b-ink)}
 @media (max-width:1099px){.mw-pay:not(:has(.mw-pay__why)){grid-template-areas:"b d s"}}
 @media (min-width:1100px){
  .mw-rail__list{grid-template-columns:1.15fr 1.15fr 1.25fr repeat(5,1fr);gap:8px}
@@ -130,9 +157,9 @@ button.mw-day__in{cursor:pointer}
 .mw-edits__grid{display:grid;gap:16px}
 .mw-edits__col{padding:clamp(26px,3vw,52px);border-radius:clamp(24px,2.6vw,36px)}
 .mw-edits__col h3{margin:0 0 .8em;font-size:clamp(1.5rem,2.5vw,2.7rem);letter-spacing:-.045em;font-weight:700}
-.mw-edits ul{list-style:none;margin:0;padding:0}
-.mw-edits li{position:relative;padding:15px 0 15px 42px;border-top:2px solid var(--kl);font-weight:600;font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.3}
-.mw-edits li::before{content:"";position:absolute;left:4px;top:calc(15px + .22em)}
+.mw-edits ul,.mw-shop__who ul{list-style:none;margin:0;padding:0}
+.mw-edits li,.mw-shop__who li{position:relative;padding:15px 0 15px 42px;border-top:2px solid var(--kl);font-weight:600;font-size:clamp(1.05rem,1.3vw,1.3rem);line-height:1.3}
+.mw-edits li::before,.mw-shop__who li::before{content:"";position:absolute;left:4px;top:calc(15px + .22em)}
 .mw-tick li::before{width:18px;height:9px;border:solid currentColor;border-width:0 0 3px 3px;rotate:-45deg}
 .mw-tag li::before{left:2px;top:calc(15px + .08em);content:"₦";font:700 1.15em/1 var(--b-head);color:var(--b-foam)}
 @media (min-width:900px){.mw-edits__grid{grid-template-columns:7fr 5fr}}

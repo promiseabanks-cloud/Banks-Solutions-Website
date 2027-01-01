@@ -242,7 +242,7 @@ function banks_core_brief_emails( $id, $ref, array $brief ) {
 	$studio = banks_core_brief_recipient();
 	$link   = admin_url( 'post.php?post=' . $id . '&action=edit' );
 	$next   = $brief['plan']
-		? "Within two working days we'll send your agreement and how to pay the first month. You have paid nothing so far.\n\n"
+		? "Within two working days we'll send your agreement and how to pay for your first two months. You have paid nothing so far.\n\n"
 		: "Within two working days we'll reply with what we'd build, how long it takes and what it costs. If a smaller fix would do, we'll say so.\n\n";
 	wp_mail(
 		$studio,
